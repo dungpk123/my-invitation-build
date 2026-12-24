@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#f2eee6">
+    <meta name="description" content="Thực đơn trực tuyến">
+    <title>Menu · Continuous View</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        :root {
+            --ratio: .707;
+            --ink: #181817;
+            --muted: #74716a;
+            --paper: #fffefa;
+            --red: #9e3028;
+            --line: rgba(24, 24, 23, .13)
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: #e7e1d7
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100%;
+            color: var(--ink);
+            font-family: "DM Sans", Arial, sans-serif;
+            background:
+                radial-gradient(circle at 12% 8%, rgba(255, 255, 255, .9), transparent 26%),
+                radial-gradient(circle at 88% 36%, rgba(255, 255, 255, .54), transparent 25%),
+                linear-gradient(145deg, #eee9df, #ddd6cb)
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            opacity: .18;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")
+        }
+
+        .progress {
+            position: fixed;
+            z-index: 80;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(24, 24, 23, .08)
+        }
+
+        .progress span {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: var(--red);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .1s linear
+        }
+
+        .topbar {
+            position: sticky;
+            z-index: 60;
+            top: 0;
+            min-height: 76px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 24px;
+            padding: 12px clamp(20px, 4vw, 64px);
+            border-bottom: 1px solid var(--line);
+            background: rgba(226, 204, 156, 0.82);
+            backdrop-filter: blur(18px)
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            min-width: 0
+        }
+
+        .center-mark {
+            display: grid;
+            place-items: center;
+            min-width: 112px
+        }
+
+        .monogram {
+            flex: 0 0 auto;
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(24, 24, 23, .35);
+            border-radius: 50%;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 18px
+        }
+
+        #logo {
+            display: none;
+            max-width: 112px;
+            max-height: 54px;
+            object-fit: contain
+        }
+
+        .brand-copy {
+            min-width: 0
+        }
+
+        h1 {
+            overflow: hidden;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(20px, 2vw, 30px);
+            line-height: 1;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        #subtitle {
+            margin-top: 4px;
+            overflow: hidden;
+            color: var(--muted);
+            font-size: 7px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-overflow: ellipsis;
+            text-transform: uppercase;
+            white-space: nowrap
+        }
+
+        .hero {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: clamp(42px, 7vw, 84px) 24px clamp(30px, 5vw, 58px);
+            text-align: center
+        }
+
+        .hero .kicker {
+            color: var(--red);
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase
+        }
+
+        .hero h2 {
+            margin-top: 15px;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(38px, 6vw, 74px);
+            font-style: italic;
+            font-weight: 600;
+            line-height: .98
+        }
+
+        .hero p {
+            max-width: 520px;
+            margin: 20px auto 0;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.8;
+            letter-spacing: 1.4px;
+            text-transform: uppercase
+        }
+
+        .hero::after {
+            content: "";
+            display: block;
+            width: 1px;
+            height: 42px;
+            margin: 28px auto 0;
+            background: linear-gradient(var(--red), transparent)
+        }
+
+        .pages {
+            width: min(92vw, 760px);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(22px, 4vw, 48px);
+            margin: 0 auto;
+            padding-bottom: clamp(54px, 8vw, 100px)
+        }
+
+        .menu-page {
+            position: relative;
+            width: 100%;
+            aspect-ratio: var(--ratio);
+            padding: clamp(5px, .8vw, 9px);
+            background: linear-gradient(145deg, #fff, #e5e0d7);
+            box-shadow: 0 28px 65px rgba(54, 47, 38, .18), 0 5px 14px rgba(54, 47, 38, .12);
+            opacity: 0;
+            transform: translateY(34px);
+            transition: opacity .55s ease, transform .7s cubic-bezier(.2, .75, .2, 1)
+        }
+
+        .menu-page.visible {
+            opacity: 1;
+            transform: none
+        }
+
+        .menu-page canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: var(--paper)
+        }
+
+        .page-number {
+            position: absolute;
+            right: -42px;
+            top: 12px;
+            color: rgba(24, 24, 23, .52);
+            font-size: 7px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            writing-mode: vertical-rl
+        }
+
+        .page-placeholder {
+            position: absolute;
+            inset: 9px;
+            z-index: -1;
+            display: grid;
+            place-items: center;
+            color: rgba(24, 24, 23, .38);
+            font-size: 7px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: #f7f4ed
+        }
+
+        footer {
+            display: grid;
+            place-items: center;
+            min-height: 160px;
+            padding: 36px 24px;
+            border-top: 1px solid var(--line);
+            text-align: center;
+            background: rgba(241, 237, 229, .68)
+        }
+
+        footer::before {
+            content: "M";
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 16px;
+            border: 1px solid rgba(24, 24, 23, .25);
+            border-radius: 50%;
+            font-family: "Playfair Display", Georgia, serif
+        }
+
+        #address {
+            max-width: 640px;
+            color: var(--muted);
+            font-size: 8px;
+            font-weight: 600;
+            line-height: 1.8;
+            letter-spacing: 1.8px;
+            text-transform: uppercase
+        }
+
+        .to-top {
+            position: fixed;
+            z-index: 55;
+            right: clamp(16px, 3vw, 36px);
+            bottom: clamp(16px, 3vw, 36px);
+            width: 46px;
+            height: 46px;
+            border: 1px solid rgba(24, 24, 23, .16);
+            border-radius: 50%;
+            color: var(--ink);
+            font-size: 17px;
+            background: rgba(250, 248, 243, .86);
+            box-shadow: 0 12px 30px rgba(54, 47, 38, .14);
+            backdrop-filter: blur(12px);
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+            transition: .25s
+        }
+
+        .to-top.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: none
+        }
+
+        #loading,
+        #error {
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            display: grid;
+            place-items: center;
+            color: var(--ink);
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-align: center;
+            text-transform: uppercase;
+            background: #eee9df
+        }
+
+        #loading.hidden {
+            display: none
+        }
+
+        #error {
+            display: none;
+            line-height: 2
+        }
+
+        @media (max-width: 760px) {
+            .topbar {
+                grid-template-columns: minmax(0, 1fr) auto;
+                min-height: 68px;
+                gap: 12px;
+                padding: max(10px, env(safe-area-inset-top)) 14px 9px
+            }
+
+            .monogram {
+                width: 34px;
+                height: 34px;
+                font-size: 15px
+            }
+
+            #logo {
+                max-width: 62px;
+                max-height: 36px
+            }
+
+            .center-mark {
+                min-width: 62px
+            }
+
+            h1 {
+                max-width: 56vw;
+                font-size: clamp(18px, 5vw, 23px)
+            }
+
+            #subtitle {
+                max-width: 56vw;
+                font-size: 5.5px
+            }
+
+            .hero {
+                padding: 32px 20px 26px
+            }
+
+            .hero h2 {
+                font-size: clamp(35px, 12vw, 52px)
+            }
+
+            .hero p {
+                margin-top: 14px;
+                font-size: 7px
+            }
+
+            .hero::after {
+                height: 28px;
+                margin-top: 20px
+            }
+
+            .pages {
+                width: 94vw;
+                gap: 18px;
+                padding-bottom: 48px
+            }
+
+            .menu-page {
+                padding: 4px;
+                box-shadow: 0 18px 38px rgba(54, 47, 38, .19), 0 3px 9px rgba(54, 47, 38, .12)
+            }
+
+            .page-number {
+                display: none
+            }
+
+            footer {
+                min-height: 120px;
+                padding: 26px 20px max(26px, env(safe-area-inset-bottom))
+            }
+
+            #address {
+                font-size: 7px;
+                letter-spacing: 1.3px
+            }
+
+            .to-top {
+                right: 14px;
+                bottom: max(14px, env(safe-area-inset-bottom));
+                width: 42px;
+                height: 42px
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loading">Preparing the full menu</div>
+    <div id="error">Không thể tải nội dung menu.<br>Vui lòng thử lại sau.</div>
+    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-copy">
+                <h1 id="title">Menu Collection</h1>
+                <p id="subtitle">A complete dining selection</p>
+            </div>
+        </div>
+        <div class="center-mark">
+            <div class="monogram" id="monogram">M</div>
+            <img id="logo" alt="Logo nhà hàng">
+        </div>
+    </header>
+    <section class="hero">
+        <p class="kicker">Full collection</p>
+        <h2 id="hero-title">Explore every page</h2>
+        <p>Cuộn xuống để xem toàn bộ thực đơn</p>
+    </section>
+    <main class="pages" id="pages"></main>
+    <footer>
+        <p id="address">Welcome to our restaurant</p>
+    </footer>
+    <button class="to-top" id="to-top" aria-label="Lên đầu trang">↑</button>
+
+    <script type="module">
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+        const $ = id => document.getElementById(id);
+        const loading = $("loading"), error = $("error"), pagesRoot = $("pages");
+        const progress = $("progress"), toTop = $("to-top");
+        const wrappers = [], canvases = [], rendered = new Set(), imageUrls = [];
+        let config, pdf, total = 0;
+
+        try {
+            const host = location.hostname;
+            const uuid = host.endsWith(".qr.guine.vn") ? host.replace(".qr.guine.vn", "") : (window.__MENU__?.menu_uuid || "1124");
+            const response = await fetch(`https://api.guine.vn/api/v1/qr/guine_menu_online?menu_uuid=${encodeURIComponent(uuid)}`);
+            const json = await response.json();
+            if (!json.status) throw Error("Menu not found");
+            config = json.data;
+
+            if (config.type === "pdf") {
+                pdf = await pdfjsLib.getDocument(config.files[0] + "?v=" + config.version).promise;
+                total = pdf.numPages;
+                const first = await pdf.getPage(1), viewport = first.getViewport({ scale: 1 });
+                document.documentElement.style.setProperty("--ratio", viewport.width / viewport.height);
+            } else {
+                imageUrls.push(...config.files);
+                total = imageUrls.length;
+                if (imageUrls[0]) {
+                    const first = await loadImage(imageUrls[0] + "?v=" + config.version);
+                    document.documentElement.style.setProperty("--ratio", first.naturalWidth / first.naturalHeight);
+                }
+            }
+        } catch (e) {
+            loading.style.display = "none";
+            error.style.display = "grid";
+            console.error(e);
+        }
+
+        if (config) {
+            applyConfig();
+            buildPages();
+            setupObservers();
+            await render(0);
+            wrappers[0]?.classList.add("visible");
+            loading.classList.add("hidden");
+        }
+
+        function buildPages() {
+            for (let i = 0; i < total; i++) {
+                const wrapper = document.createElement("article");
+                const canvas = document.createElement("canvas");
+                const number = document.createElement("span");
+                const placeholder = document.createElement("span");
+                wrapper.className = "menu-page";
+                wrapper.dataset.index = i;
+                number.className = "page-number";
+                number.textContent = `Page ${String(i + 1).padStart(2, "0")}`;
+                placeholder.className = "page-placeholder";
+                placeholder.textContent = `Loading page ${String(i + 1).padStart(2, "0")}`;
+                wrapper.append(canvas, number, placeholder);
+                pagesRoot.append(wrapper);
+                wrappers.push(wrapper);
+                canvases.push(canvas);
+            }
+        }
+
+        function setupObservers() {
+            const renderObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const i = Number(entry.target.dataset.index);
+                    render(i);
+                    entry.target.classList.add("visible");
+                });
+            }, { rootMargin: "900px 0px", threshold: .01 });
+
+            wrappers.forEach(wrapper => {
+                renderObserver.observe(wrapper);
+            });
+
+            window.addEventListener("scroll", updateProgress, { passive: true });
+            updateProgress();
+        }
+
+        async function render(i) {
+            if (i < 0 || i >= total || rendered.has(i)) return;
+            rendered.add(i);
+            const canvas = canvases[i], context = canvas.getContext("2d");
+            try {
+                if (config.type === "images") {
+                    const image = await loadImage(imageUrls[i] + "?v=" + config.version);
+                    canvas.width = image.naturalWidth;
+                    canvas.height = image.naturalHeight;
+                    context.drawImage(image, 0, 0);
+                } else {
+                    const page = await pdf.getPage(i + 1);
+                    const base = page.getViewport({ scale: 1 });
+                    const targetWidth = Math.min(1520, Math.max(720, wrappers[i].clientWidth * Math.min(devicePixelRatio, 2)));
+                    const viewport = page.getViewport({ scale: targetWidth / base.width });
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    await page.render({ canvasContext: context, viewport }).promise;
+                }
+                wrappers[i].querySelector(".page-placeholder")?.remove();
+            } catch (e) {
+                rendered.delete(i);
+                console.error(`Cannot render page ${i + 1}`, e);
+            }
+        }
+
+        function loadImage(src) {
+            return new Promise((resolve, reject) => {
+                const image = new Image();
+                image.onload = () => resolve(image);
+                image.onerror = reject;
+                image.src = src;
+            });
+        }
+
+        function updateProgress() {
+            const max = document.documentElement.scrollHeight - innerHeight;
+            const value = max > 0 ? scrollY / max : 0;
+            progress.style.transform = `scaleX(${Math.max(0, Math.min(1, value))})`;
+            toTop.classList.toggle("show", scrollY > innerHeight * .7);
+        }
+
+        toTop.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+
+        function applyConfig() {
+            const title = config.title || "Menu Collection";
+            const desc = config.description || "A complete dining selection";
+            const address = config.footer || config.address || config.restaurant_address || "Welcome to our restaurant";
+            document.title = title;
+            $("title").textContent = title;
+            $("hero-title").textContent = title;
+            $("subtitle").textContent = desc;
+            $("address").textContent = address;
+            $("monogram").textContent = title.trim().charAt(0).toUpperCase() || "M";
+            if (config.logo) {
+                $("logo").src = config.logo;
+                $("logo").style.display = "block";
+                $("monogram").style.display = "none";
+            }
+        }
+    </script>
+</body>
+
+</html>

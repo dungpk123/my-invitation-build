@@ -1,0 +1,2525 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>MAN &amp; JOLI | Wedding Invitation</title>
+    <meta name="description" content="Join us in celebrating the wedding of Man & Joli. A romantic celebration.">
+    <meta property="og:title" content="MAN & JOLI | Wedding Invitation">
+    <meta property="og:description" content="Join us in celebrating our special day.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&family=Parisienne&family=Raleway:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FDF5F0;
+            --cream-alt: #FCE8E0;
+            --white: #FFF8F5;
+            --sage: #5C6B5A;
+            --sage-dark: #3D4A3B;
+            --sage-light: #A8C0A3;
+            --gold: #D4A373;
+            --tan: #E8D5C4;
+            --tan-light: #F2E6DA;
+            --tan-dark: #B8A08E;
+            --charcoal: #4A3F3A;
+            --charcoal-soft: #7A6F68;
+            --border-tan: #EAD5C5;
+            --shadow: 0 24px 60px rgba(92, 107, 90, .15);
+            --content: 1120px;
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --sans: 'Montserrat', Arial, sans-serif;
+            --script: 'Parisienne', cursive;
+            --body-font: 'Raleway', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--body-font);
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--serif);
+            font-weight: 500;
+            color: var(--sage);
+        }
+
+        .title {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: clamp(38px, 8vw, 52px);
+            font-weight: 500;
+            color: var(--sage);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .subhead,
+        .eyebrow {
+            font-family: var(--sans);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--tan-dark);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .lead {
+            font-size: 17px;
+            color: var(--charcoal-soft);
+            max-width: 600px;
+            margin: 10px auto 0;
+            font-weight: 300;
+        }
+
+        .divider {
+            width: 70px;
+            height: 1px;
+            background: var(--tan);
+            margin: 25px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--sage);
+            padding: 14px 38px;
+            border-radius: 0;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-top: 25px;
+            border: 1.5px solid var(--sage);
+            transition: all 0.3s ease;
+            background: white;
+            cursor: pointer;
+            font-family: var(--sans);
+        }
+
+        .btn:hover {
+            background: var(--sage);
+            color: white;
+        }
+
+        .btn-dark {
+            background: var(--sage);
+            color: white;
+            border: 1.5px solid var(--sage);
+        }
+
+        .btn-dark:hover {
+            background: var(--sage-dark);
+            border-color: var(--sage-dark);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            width: 100%;
+            padding: 50px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            scroll-margin-top: 84px;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== HEADER / HERO — SPLIT LAYOUT ===== */
+        .site-header {
+            width: 100%;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 60px 50px 60px 70px;
+            background: var(--cream);
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-left .brand-kicker {
+            font-family: var(--sans);
+            font-weight: 400;
+            letter-spacing: 6px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            color: var(--sage);
+        }
+
+        .header-left .brand {
+            font-family: var(--script);
+            font-size: clamp(52px, 9vw, 96px);
+            font-weight: 400;
+            line-height: 1.05;
+            color: var(--sage);
+        }
+
+        .header-left .brand-ornament {
+            width: min(280px, 60vw);
+            height: 30px;
+            margin: 20px 0 12px;
+            position: relative;
+        }
+
+        .header-left .brand-ornament::before,
+        .header-left .brand-ornament::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: calc(50% - 22px);
+            height: 1px;
+            background: var(--sage-light);
+        }
+
+        .header-left .brand-ornament::before {
+            left: 0;
+        }
+        .header-left .brand-ornament::after {
+            right: 0;
+        }
+
+        .header-left .brand-ornament span {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            border: 1px solid var(--sage-light);
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        .header-left .brand-subtitle {
+            font-family: var(--sans);
+            font-size: 14px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 400;
+            color: var(--sage-dark);
+        }
+
+        .header-left .brand-date {
+            font-family: var(--serif);
+            font-size: clamp(24px, 3vw, 38px);
+            letter-spacing: .12em;
+            margin: 18px 0 0;
+            color: var(--charcoal);
+        }
+
+        .header-left .date-badge {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 24px;
+            border: 1px solid var(--sage-light);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .5);
+            font-family: var(--sans);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .18em;
+            font-weight: 700;
+            color: var(--sage);
+        }
+
+        .header-right {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(92, 107, 90, 0.25), rgba(92, 107, 90, 0.35)),
+                url('https://lh3.googleusercontent.com/aida-public/AB6AXuAYr49NZGBzjVjUNuHbrv9jNAqw33t28_lKtfmH0cus1E6HIybLseX9FQ36SWCSLS5WMQOQ9Iu66mH5QTkcuJUR4MZZ5BEEc8EZac92Pf5NZB-jlLaehpnF2kyXxWCZejjTQwSzfb6WrkYFqJTKMjcfaeHpIuFMtPjshdj2SzzatbM6UCjn2J3-HH0Z4BCMU4Efjb8nz2WJRiQe2Sqz131p0xQJoQldC6Ke-QSmfjZD3zj2jehDfpFvrQ') center 30% / cover no-repeat;
+        }
+
+        .header-right::after {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            width: 28px;
+            height: 44px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            padding-top: 10px;
+        }
+
+        .scroll-indicator::after {
+            content: '';
+            width: 2px;
+            height: 8px;
+            background: white;
+            border-radius: 2px;
+            animation: scrollDown 2s infinite;
+        }
+
+        @keyframes scrollDown {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+        }
+
+        /* ===== NAV — DESKTOP ===== */
+        .main-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 18px;
+            background: rgba(255, 248, 245, .92);
+            border-bottom: 1px solid rgba(92, 107, 90, .12);
+            backdrop-filter: blur(16px);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .main-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .main-nav a {
+            flex: 0 0 auto;
+            padding: 8px 16px;
+            border-radius: 999px;
+            color: var(--sage-dark);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            font-family: var(--sans);
+            transition: all 0.3s;
+        }
+
+        .main-nav a.active,
+        .main-nav a:hover {
+            color: #fff;
+            background: var(--sage);
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        /* ===== WELCOME — CARD SPLIT ===== */
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px 56px;
+            box-shadow: 0 30px 80px rgba(92, 107, 90, 0.08);
+            border: 1px solid rgba(92, 107, 90, 0.10);
+            position: relative;
+        }
+
+        .welcome-grid .welcome-text {
+            text-align: left;
+        }
+
+        .welcome-grid .welcome-text .eyebrow {
+            font-size: 12px;
+            letter-spacing: 5px;
+            color: var(--gold);
+            margin-bottom: 12px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .welcome-grid .welcome-text .eyebrow::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 36px;
+            height: 2px;
+            background: var(--sage);
+            opacity: 0.35;
+        }
+
+        .welcome-grid .welcome-text .title {
+            font-size: clamp(36px, 5vw, 54px);
+            color: var(--charcoal);
+            margin-bottom: 14px;
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        .welcome-grid .welcome-text .title span {
+            color: var(--sage);
+            font-style: italic;
+        }
+
+        .welcome-grid .welcome-text .lead {
+            font-size: 17px;
+            max-width: 480px;
+            margin: 0 0 24px 0;
+            color: var(--charcoal-soft);
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .welcome-grid .countdown {
+            display: flex;
+            gap: 28px;
+            justify-content: flex-start;
+            margin: 0;
+        }
+
+        .welcome-grid .countdown div {
+            text-align: center;
+            padding: 6px 0;
+            min-width: 60px;
+        }
+
+        .welcome-grid .countdown strong {
+            display: block;
+            font-family: var(--serif);
+            font-size: 38px;
+            font-weight: 600;
+            color: var(--sage);
+        }
+
+        .welcome-grid .countdown span {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--tan-dark);
+            font-family: var(--sans);
+        }
+
+        .welcome-grid .welcome-photo {
+            position: relative;
+            min-height: 420px;
+            height: 420px;
+            max-height: 420px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(92, 107, 90, 0.12);
+        }
+
+        .welcome-grid .welcome-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            border-radius: 20px;
+            transition: transform 0.6s ease;
+        }
+
+        .welcome-grid .welcome-photo:hover img {
+            transform: scale(1.03);
+        }
+
+        .welcome-grid .welcome-photo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 60%, rgba(92, 107, 90, 0.12));
+            pointer-events: none;
+            border-radius: 20px;
+        }
+
+        /* ===== COUPLE — SPLIT WITH OVERLAP ===== */
+        .couple-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .couple-wrap::before {
+            content: "&";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--script);
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--sage-light);
+            z-index: 3;
+            line-height: 1;
+        }
+
+        .couple-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(92, 107, 90, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .couple-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .couple-card .photo {
+            width: 100%;
+            height: 440px;
+            overflow: hidden;
+        }
+
+        .couple-card .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            transition: transform 0.5s ease;
+        }
+
+        .couple-card:hover .photo img {
+            transform: scale(1.04);
+        }
+
+        .couple-card .info {
+            padding: 28px 30px 32px;
+            text-align: center;
+        }
+
+        .couple-card .info .role {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .20em;
+            text-transform: uppercase;
+            font-family: var(--sans);
+        }
+
+        .couple-card .info h3 {
+            margin: 6px 0 12px;
+            color: var(--sage);
+            font-family: var(--serif);
+            font-size: clamp(32px, 3.6vw, 46px);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .couple-card .info p {
+            max-width: 440px;
+            margin: 0 auto;
+            color: var(--charcoal-soft);
+            font-size: 15px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ===== LOVE STORY — VERTICAL TIMELINE ===== */
+        .story-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin-top: 30px;
+            max-width: 820px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
+
+        .story-item {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 28px;
+            padding: 30px 36px;
+            background: rgba(255, 255, 255, .62);
+            border-radius: 16px;
+            border: 1px solid rgba(92, 107, 90, 0.12);
+            text-align: left;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .story-item:hover {
+            box-shadow: 0 12px 40px rgba(92, 107, 90, 0.08);
+        }
+
+        .story-item .num {
+            font-family: var(--serif);
+            font-size: 48px;
+            color: var(--sage-light);
+            line-height: 1;
+            font-weight: 400;
+        }
+
+        .story-item .content .label {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            font-family: var(--sans);
+        }
+
+        .story-item .content .date {
+            display: inline-block;
+            margin: 2px 0 8px;
+            color: var(--sage);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            font-family: var(--sans);
+            border-bottom: 1px solid rgba(92, 107, 90, 0.18);
+            padding-bottom: 3px;
+        }
+
+        .story-item .content h3 {
+            margin: 0 0 8px;
+            color: var(--sage);
+            font-family: var(--serif);
+            font-size: clamp(26px, 3vw, 38px);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .story-item .content p {
+            margin: 0;
+            color: var(--charcoal-soft);
+            font-size: 15px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .story-item .thumb {
+            display: none;
+        }
+
+        /* ===== GALLERY — DIAGONAL ON MOBILE ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            width: min(1320px, calc(100% - 32px));
+            margin: 10px auto 0;
+        }
+
+        .gallery-grid .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            background: var(--white);
+            aspect-ratio: 4/5;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-grid .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-grid .gallery-item:active img {
+            transform: scale(0.97);
+        }
+
+        /* desktop masonry-ish */
+        .gallery-grid .gallery-item:nth-child(1) {
+            grid-column: 1 / 3;
+            grid-row: 1 / 3;
+            aspect-ratio: 4/5;
+        }
+        .gallery-grid .gallery-item:nth-child(2) {
+            grid-column: 3 / 4;
+            grid-row: 1 / 2;
+            aspect-ratio: 3/4;
+        }
+        .gallery-grid .gallery-item:nth-child(3) {
+            grid-column: 4 / 5;
+            grid-row: 1 / 2;
+            aspect-ratio: 3/4;
+        }
+        .gallery-grid .gallery-item:nth-child(4) {
+            grid-column: 3 / 5;
+            grid-row: 2 / 3;
+            aspect-ratio: 16/9;
+        }
+        .gallery-grid .gallery-item:nth-child(5) {
+            grid-column: 1 / 2;
+            grid-row: 3 / 4;
+            aspect-ratio: 3/4;
+        }
+        .gallery-grid .gallery-item:nth-child(6) {
+            grid-column: 2 / 4;
+            grid-row: 3 / 4;
+            aspect-ratio: 16/9;
+        }
+        .gallery-grid .gallery-item:nth-child(7) {
+            grid-column: 4 / 5;
+            grid-row: 3 / 4;
+            aspect-ratio: 3/4;
+        }
+        .gallery-grid .gallery-item:nth-child(8) {
+            grid-column: 1 / 3;
+            grid-row: 4 / 5;
+            aspect-ratio: 16/9;
+        }
+
+        /* ===== WEDDING DETAILS — CARD ROW ===== */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 32px;
+            width: 100%;
+        }
+
+        .detail-card {
+            padding: 28px 18px 30px;
+            background: rgba(255, 255, 255, .6);
+            border: 1px solid rgba(92, 107, 90, 0.10);
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(92, 107, 90, 0.08);
+        }
+
+        .detail-card .time {
+            font-family: var(--sans);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .detail-card h3 {
+            margin: 8px 0 4px;
+            color: var(--sage);
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .detail-card p {
+            margin: 6px 0 0;
+            color: var(--charcoal-soft);
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .detail-card .map-wrap {
+            margin-top: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .detail-card .map-wrap iframe {
+            width: 100%;
+            height: 180px;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        .detail-card .link-row {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: var(--sans);
+            flex-wrap: wrap;
+        }
+
+        .detail-card .link-row a {
+            color: var(--sage);
+            border-bottom: 1px solid currentColor;
+        }
+
+        .detail-card .link-row span {
+            color: rgba(92, 107, 90, 0.25);
+        }
+
+        /* ===== FAQ — ACCORDION STYLE ===== */
+        .faq-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 30px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+            text-align: left;
+        }
+
+        .faq-item {
+            padding: 20px 24px;
+            background: rgba(255, 255, 255, .6);
+            border: 1px solid rgba(92, 107, 90, 0.10);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 8px 24px rgba(92, 107, 90, 0.06);
+        }
+
+        .faq-item .q {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--serif);
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--sage);
+            line-height: 1.2;
+        }
+
+        .faq-item .q .icon {
+            font-size: 26px;
+            color: var(--sage-light);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .faq-item.open .q .icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-item .a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            color: var(--charcoal-soft);
+            font-size: 15px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .faq-item.open .a {
+            max-height: 300px;
+            padding-top: 14px;
+        }
+
+        /* ===== TRAVEL — SPLIT WITH IMAGE ===== */
+        .travel-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .travel-wrap .travel-info {
+            text-align: left;
+        }
+
+        .travel-wrap .travel-info .lead {
+            margin: 10px 0 0 0;
+            max-width: 480px;
+        }
+
+        .travel-list {
+            display: grid;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .travel-list .t-item {
+            padding: 20px 24px;
+            background: rgba(255, 255, 255, .6);
+            border: 1px solid rgba(92, 107, 90, 0.10);
+            border-radius: 12px;
+        }
+
+        .travel-list .t-item h3 {
+            margin: 0;
+            color: var(--sage);
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .travel-list .t-item p,
+        .travel-list .t-item ul {
+            margin-top: 8px;
+            color: var(--charcoal-soft);
+            font-size: 14px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .travel-list .t-item ul {
+            padding-left: 18px;
+        }
+
+        .travel-wrap .travel-img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== TO-DO — MINIMAL CARDS ===== */
+        .todo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 30px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
+
+        .todo-card {
+            padding: 28px 22px 30px;
+            background: rgba(255, 255, 255, .6);
+            border: 1px solid rgba(92, 107, 90, 0.10);
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .todo-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .todo-card .tag {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: var(--gold);
+            font-family: var(--sans);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        .todo-card h3 {
+            margin: 0;
+            color: var(--sage);
+            font-family: var(--serif);
+            font-size: 26px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .todo-card p {
+            margin-top: 10px;
+            color: var(--charcoal-soft);
+            font-size: 14px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* ===== THANK YOU — CENTERED ===== */
+        .thanks-section {
+            background: linear-gradient(180deg, transparent 0%, rgba(92, 107, 90, 0.05) 100%);
+        }
+
+        .thanks-section .thanks-photo {
+            width: min(740px, calc(100% - 40px));
+            height: 440px;
+            margin: 28px auto 28px;
+            overflow: hidden;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .thanks-section .thanks-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 35%;
+        }
+
+        .thanks-section p {
+            max-width: 720px;
+            margin: 0 auto;
+            color: var(--charcoal-soft);
+            font-size: 17px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .thanks-section .sign {
+            margin-top: 32px;
+            color: var(--sage);
+            font-family: var(--serif);
+            font-size: 34px;
+            font-style: italic;
+            line-height: 1.45;
+        }
+
+        .thanks-section .sign span {
+            display: block;
+            margin-top: 4px;
+            font-family: var(--sans);
+            font-size: 13px;
+            font-style: normal;
+            font-weight: 800;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.88);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            backdrop-filter: blur(6px);
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: min(1000px, 92vw);
+            max-height: 88vh;
+            border-radius: 8px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 28px;
+            background: none;
+            border: 0;
+            color: #fff;
+            font-size: 42px;
+            cursor: pointer;
+            line-height: 1;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .lightbox-close:hover {
+            opacity: 1;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: #fff;
+            font-size: 32px;
+            padding: 12px 18px;
+            cursor: pointer;
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+            transition: background 0.3s;
+            line-height: 1;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .lightbox-nav.prev {
+            left: 20px;
+        }
+        .lightbox-nav.next {
+            right: 20px;
+        }
+
+        /* ============================================================
+                   RESPONSIVE
+                   ============================================================ */
+
+        /* ----- TABLET & SMALL LAPTOP ----- */
+        @media (max-width: 1024px) {
+            .site-header {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .header-left {
+                padding: 50px 40px 40px;
+                align-items: center;
+                text-align: center;
+            }
+
+            .header-left .brand-ornament {
+                margin: 16px auto 10px;
+            }
+
+            .header-left .brand-date {
+                margin: 14px 0 0;
+            }
+
+            .header-right {
+                min-height: 460px;
+                height: 50vh;
+            }
+
+            .header-right .scroll-indicator {
+                display: none;
+            }
+
+            .welcome-grid {
+                grid-template-columns: 1fr;
+                padding: 32px 28px;
+                gap: 30px;
+            }
+
+            .welcome-grid .welcome-text {
+                text-align: center;
+            }
+
+            .welcome-grid .welcome-text .eyebrow::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .welcome-grid .welcome-text .lead {
+                margin: 0 auto 24px;
+            }
+
+            .welcome-grid .countdown {
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .welcome-grid .welcome-photo {
+                min-height: 340px;
+                height: 340px;
+                max-height: 340px;
+            }
+
+            .couple-wrap {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .couple-wrap::before {
+                display: none;
+            }
+
+            .couple-card .photo {
+                height: 380px;
+            }
+
+            .story-item {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 24px 24px 28px;
+                text-align: center;
+            }
+
+            .story-item .num {
+                font-size: 38px;
+                text-align: center;
+            }
+
+            .story-item .content {
+                text-align: center;
+            }
+
+            .details-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            .faq-list {
+                grid-template-columns: 1fr;
+            }
+
+            .travel-wrap {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .travel-wrap .travel-info {
+                text-align: center;
+            }
+
+            .travel-wrap .travel-info .lead {
+                margin: 10px auto 0;
+            }
+
+            .travel-wrap .travel-img {
+                height: 400px;
+            }
+
+            .todo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+
+            .gallery-grid .gallery-item:nth-child(n) {
+                grid-column: auto;
+                grid-row: auto;
+                aspect-ratio: 4/5;
+            }
+
+            .gallery-grid .gallery-item {
+                aspect-ratio: 4/5 !important;
+            }
+        }
+
+        /* ----- MOBILE ( ≤ 768px ) — NEW HORIZONTAL HEADER NAV ----- */
+        @media (max-width: 768px) {
+            section {
+                padding: 36px 16px;
+            }
+
+            .site-header {
+                min-height: 0;
+            }
+
+            .header-left {
+                padding: 40px 24px 32px;
+            }
+
+            .header-left .brand {
+                font-size: clamp(44px, 14vw, 68px);
+            }
+
+            .header-left .brand-date {
+                font-size: 22px;
+            }
+
+            .header-right {
+                min-height: 380px;
+                height: 44vh;
+            }
+
+            .header-right::after {
+                inset: 12px;
+            }
+
+            /* ---- MOBILE NAV: FULL-WIDTH HORIZONTAL HEADER ---- */
+            .main-nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                z-index: 1000;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 10px 18px;
+                background: rgba(255, 248, 245, .96);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border-bottom: 1px solid rgba(92, 107, 90, .10);
+                box-shadow: 0 4px 24px rgba(92, 107, 90, .06);
+                gap: 0;
+                /* Reset from desktop */
+                overflow: visible;
+            }
+
+            .main-nav .nav-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 10px 14px;
+                border-radius: 999px;
+                color: var(--sage);
+                border: 1px solid rgba(92, 107, 90, .18);
+                background: rgba(255, 255, 255, .7);
+                font-size: 22px;
+                font-weight: 400;
+                cursor: pointer;
+                font-family: var(--sans);
+                width: auto;
+                height: auto;
+                line-height: 1;
+                transition: all 0.3s ease;
+                flex-shrink: 0;
+                letter-spacing: 0;
+                box-shadow: 0 4px 12px rgba(92, 107, 90, .06);
+            }
+
+            .main-nav .nav-toggle:hover {
+                background: var(--sage);
+                color: #fff;
+                border-color: var(--sage);
+            }
+
+            .main-nav .nav-toggle:active {
+                transform: scale(0.94);
+            }
+
+            /* Brand text on left side of nav */
+            .main-nav .nav-brand {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-family: var(--script);
+                font-size: 20px;
+                color: var(--sage);
+                letter-spacing: 0.02em;
+                font-weight: 400;
+                line-height: 1.2;
+                white-space: nowrap;
+            }
+
+            .main-nav .nav-brand .amp {
+                font-family: var(--serif);
+                font-size: 16px;
+                color: var(--sage-light);
+                margin: 0 2px;
+            }
+
+            .main-nav .nav-brand .dot {
+                display: inline-block;
+                width: 4px;
+                height: 4px;
+                border-radius: 50%;
+                background: var(--gold);
+                margin: 0 4px;
+                opacity: 0.6;
+            }
+
+            .main-nav-links {
+                display: none;
+                position: absolute;
+                top: calc(100% + 8px);
+                left: 12px;
+                right: 12px;
+                flex-direction: column;
+                gap: 4px;
+                padding: 12px 14px 16px;
+                background: rgba(255, 248, 245, .98);
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                border: 1px solid rgba(92, 107, 90, .08);
+                border-radius: 16px;
+                box-shadow: 0 20px 60px rgba(92, 107, 90, .18);
+                transition: all 0.3s ease;
+            }
+
+            .main-nav.open .main-nav-links {
+                display: flex;
+            }
+
+            .main-nav a {
+                width: 100%;
+                padding: 12px 16px;
+                text-align: left;
+                color: var(--charcoal);
+                background: transparent;
+                border: none;
+                border-radius: 10px;
+                font-size: 13px;
+                font-weight: 600;
+                font-family: var(--sans);
+                letter-spacing: 0.04em;
+                transition: all 0.2s ease;
+                white-space: nowrap;
+                flex: 0 0 auto;
+            }
+
+            .main-nav a.active {
+                color: #fff;
+                background: var(--sage);
+                box-shadow: 0 4px 12px rgba(92, 107, 90, .25);
+            }
+
+            .main-nav a:hover {
+                background: rgba(92, 107, 90, .08);
+            }
+
+            .main-nav a.active:hover {
+                background: var(--sage-dark);
+            }
+
+            /* Close icon when open */
+            .main-nav.open .nav-toggle {
+                background: var(--sage);
+                color: #fff;
+                border-color: var(--sage);
+            }
+
+            /* Rest of mobile styles */
+            .welcome-grid {
+                padding: 24px 18px;
+                border-radius: 18px;
+                gap: 24px;
+            }
+
+            .welcome-grid .welcome-photo {
+                min-height: 280px;
+                height: 280px;
+                max-height: 280px;
+                border-radius: 14px;
+            }
+
+            .welcome-grid .welcome-photo img {
+                border-radius: 14px;
+            }
+
+            .welcome-grid .welcome-text .title {
+                font-size: 30px;
+            }
+
+            .welcome-grid .welcome-text .lead {
+                font-size: 15px;
+            }
+
+            .welcome-grid .countdown strong {
+                font-size: 30px;
+            }
+
+            .welcome-grid .countdown {
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+
+            .welcome-grid .countdown div {
+                min-width: 54px;
+                flex: 1 1 54px;
+                border-bottom: 1px solid rgba(92, 107, 90, 0.08);
+                padding-bottom: 6px;
+            }
+
+            .welcome-grid .countdown div:last-child {
+                border-bottom: none;
+            }
+
+            .couple-card .photo {
+                height: 340px;
+            }
+
+            .couple-card .info {
+                padding: 22px 20px 26px;
+            }
+
+            .couple-card .info h3 {
+                font-size: 30px;
+            }
+
+            .couple-card .info p {
+                font-size: 14px;
+            }
+
+            .story-item {
+                padding: 20px 18px 24px;
+            }
+
+            .story-item .content h3 {
+                font-size: 28px;
+            }
+
+            .story-item .content p {
+                font-size: 14px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .detail-card {
+                padding: 20px 14px 22px;
+            }
+
+            .detail-card h3 {
+                font-size: 20px;
+            }
+
+            .detail-card .time {
+                font-size: 11px;
+            }
+
+            .detail-card .map-wrap iframe {
+                height: 140px;
+            }
+
+            .faq-item {
+                padding: 16px 18px;
+            }
+
+            .faq-item .q {
+                font-size: 19px;
+            }
+
+            .faq-item .a {
+                font-size: 14px;
+            }
+
+            .travel-wrap .travel-img {
+                height: 340px;
+            }
+
+            .travel-list .t-item {
+                padding: 16px 18px;
+            }
+
+            .travel-list .t-item h3 {
+                font-size: 20px;
+            }
+
+            .todo-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .todo-card {
+                padding: 22px 18px 24px;
+            }
+
+            .todo-card h3 {
+                font-size: 22px;
+            }
+
+            .thanks-section .thanks-photo {
+                height: 340px;
+            }
+
+            .thanks-section p {
+                font-size: 15px;
+            }
+
+            .thanks-section .sign {
+                font-size: 28px;
+            }
+
+            /* ----- GALLERY DIAGONAL ON MOBILE ----- */
+            .gallery-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                width: calc(100% - 16px);
+                margin: 10px auto 0;
+            }
+
+            .gallery-grid .gallery-item:nth-child(n) {
+                grid-column: auto;
+                grid-row: auto;
+                aspect-ratio: 4/5 !important;
+            }
+
+            .gallery-grid .gallery-item {
+                aspect-ratio: 4/5 !important;
+                border-radius: 12px;
+                transform: rotate(0deg);
+                transition: transform 0.3s ease;
+            }
+
+            .gallery-grid .gallery-item:nth-child(odd) {
+                transform: rotate(-3deg) translateY(4px);
+            }
+
+            .gallery-grid .gallery-item:nth-child(even) {
+                transform: rotate(3deg) translateY(-4px);
+            }
+
+            .gallery-grid .gallery-item:nth-child(3n+1) {
+                transform: rotate(-4deg) translateY(8px);
+            }
+
+            .gallery-grid .gallery-item:nth-child(3n+2) {
+                transform: rotate(2deg) translateY(-6px);
+            }
+
+            .gallery-grid .gallery-item:nth-child(3n+3) {
+                transform: rotate(-1deg) translateY(2px);
+            }
+
+            .gallery-grid .gallery-item::after {
+                display: none !important;
+            }
+
+            .gallery-grid .gallery-item:hover {
+                transform: none;
+                box-shadow: var(--shadow);
+            }
+
+            .gallery-grid .gallery-item:active {
+                transform: scale(0.96);
+            }
+
+            .lightbox-nav {
+                font-size: 24px;
+                padding: 8px 14px;
+            }
+
+            .lightbox-nav.prev {
+                left: 8px;
+            }
+            .lightbox-nav.next {
+                right: 8px;
+            }
+
+            .lightbox img {
+                max-width: 96vw;
+                max-height: 80vh;
+            }
+
+            .lightbox-close {
+                top: 12px;
+                right: 18px;
+                font-size: 34px;
+            }
+        }
+
+        /* ----- SMALL PHONE ( ≤ 480px ) ----- */
+        @media (max-width: 480px) {
+            section {
+                padding: 28px 12px;
+            }
+
+            .header-left {
+                padding: 30px 16px 24px;
+            }
+
+            .header-left .brand {
+                font-size: clamp(36px, 13vw, 54px);
+            }
+
+            .header-left .brand-date {
+                font-size: 20px;
+            }
+
+            .header-right {
+                min-height: 300px;
+                height: 38vh;
+            }
+
+            .main-nav {
+                padding: 8px 14px;
+            }
+
+            .main-nav .nav-brand {
+                font-size: 17px;
+            }
+
+            .main-nav .nav-brand .amp {
+                font-size: 14px;
+            }
+
+            .main-nav .nav-toggle {
+                padding: 8px 12px;
+                font-size: 19px;
+            }
+
+            .main-nav-links {
+                padding: 10px 12px 14px;
+                top: calc(100% + 6px);
+                left: 8px;
+                right: 8px;
+                border-radius: 14px;
+            }
+
+            .main-nav a {
+                padding: 10px 14px;
+                font-size: 12px;
+            }
+
+            .welcome-grid {
+                padding: 18px 14px;
+                border-radius: 14px;
+                gap: 18px;
+            }
+
+            .welcome-grid .welcome-photo {
+                min-height: 220px;
+                height: 220px;
+                max-height: 220px;
+            }
+
+            .welcome-grid .welcome-text .title {
+                font-size: 26px;
+            }
+
+            .welcome-grid .welcome-text .lead {
+                font-size: 14px;
+            }
+
+            .welcome-grid .countdown strong {
+                font-size: 26px;
+            }
+
+            .couple-card .photo {
+                height: 280px;
+            }
+
+            .couple-card .info h3 {
+                font-size: 26px;
+            }
+
+            .couple-card .info p {
+                font-size: 13px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .detail-card {
+                padding: 16px 14px 18px;
+            }
+
+            .detail-card .map-wrap iframe {
+                height: 120px;
+            }
+
+            .travel-wrap .travel-img {
+                height: 280px;
+            }
+
+            .thanks-section .thanks-photo {
+                height: 280px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                width: calc(100% - 8px);
+            }
+
+            .gallery-grid .gallery-item {
+                border-radius: 10px;
+                aspect-ratio: 4/5 !important;
+            }
+
+            .gallery-grid .gallery-item:nth-child(odd) {
+                transform: rotate(-2deg) translateY(3px);
+            }
+
+            .gallery-grid .gallery-item:nth-child(even) {
+                transform: rotate(2deg) translateY(-3px);
+            }
+
+            .gallery-grid .gallery-item:nth-child(3n+1) {
+                transform: rotate(-3deg) translateY(5px);
+            }
+
+            .gallery-grid .gallery-item:nth-child(3n+2) {
+                transform: rotate(1.5deg) translateY(-4px);
+            }
+
+            .gallery-grid .gallery-item:nth-child(3n+3) {
+                transform: rotate(-0.5deg) translateY(2px);
+            }
+
+            .lightbox-nav {
+                font-size: 18px;
+                padding: 6px 12px;
+            }
+            .lightbox-nav.prev {
+                left: 4px;
+            }
+            .lightbox-nav.next {
+                right: 4px;
+            }
+        }
+
+        /* ===== HELPERS ===== */
+        .mt-0 {
+            margin-top: 0;
+        }
+        .mb-0 {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER / HERO — SPLIT LAYOUT ===== -->
+    <header class="site-header" id="home">
+        <div class="header-left">
+            <p class="brand-kicker">Cordially Inviting You</p>
+            <h1 class="brand">MAN &amp; JOLI</h1>
+            <div class="brand-ornament" aria-hidden="true"><span></span></div>
+            <p class="brand-subtitle">Wedding Ceremony</p>
+            <p class="brand-date">
+                <span id="js-day" data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD"
+                data-editdate-value="21 · 01 · 2027">21</span>/<span id="js-month" data-editable="calendar-month"
+                data-editdate="data-date" data-editdate-format="MM" data-editdate-value="21 · 01 · 2027">01</span>/<span
+                id="js-year" data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY"
+                data-editdate-value="21 · 01 · 2027">2027</span>
+            </p>
+            <span class="date-badge">Save the date</span>
+        </div>
+        <div class="header-right">
+            <div class="scroll-indicator"></div>
+        </div>
+    </header>
+
+    <!-- ===== NAV — HORIZONTAL HEADER ON MOBILE ===== -->
+    <nav class="main-nav" aria-label="Wedding invitation navigation">
+        <!-- Brand / Logo on left -->
+        <div class="nav-brand">
+            <span>M</span><span class="amp">&amp;</span><span>J</span>
+            <span class="dot"></span>
+            <span style="font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:0.1em;opacity:0.5;text-transform:uppercase;">wed</span>
+        </div>
+
+        <!-- Toggle button (hamburger) -->
+        <button class="nav-toggle" type="button" aria-expanded="false">
+            <span id="navIcon">☰</span>
+        </button>
+
+        <!-- Links dropdown -->
+        <div class="main-nav-links">
+            <a class="active" href="#home">Home</a>
+            <a href="#couple">Couple</a>
+            <a href="#story">Our Story</a>
+            <a href="#photos">Photos</a>
+            <a href="#wedding">Details</a>
+            <a href="#questions">FAQ</a>
+            <a href="#travel">Travel</a>
+            <a href="#todo">To-Do</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- ===== WELCOME ===== -->
+        <section id="welcome">
+            <div class="section-inner">
+                <div class="welcome-grid">
+                    <div class="welcome-text">
+                        <p class="eyebrow">Our Day</p>
+                        <h2 class="title">We're Getting <span>Married</span></h2>
+                        <p class="lead">From our first sparks to a promise that lasts a lifetime, we can't wait to
+                            welcome you on our happiest day.</p>
+                        <!-- Hidden editable date fields (used by editor to set the wedding date) -->
+                        <span id="count-day" data-editable="calendar-day" data-editdate="data-date"
+                            data-editdate-format="DD" data-editdate-value="21 · 01 · 2027"
+                            style="display:none">21</span>
+                        <span id="count-month" data-editable="calendar-month" data-editdate="data-date"
+                            data-editdate-format="MM" data-editdate-value="21 · 01 · 2027"
+                            style="display:none">01</span>
+                        <span id="count-year" data-editable="calendar-year" data-editdate="data-date"
+                            data-editdate-format="YYYY" data-editdate-value="21 · 01 · 2027"
+                            style="display:none">2027</span>
+
+                        <div class="countdown" aria-label="Countdown to wedding day" id="welcome-countdown" aria-live="polite">
+                            <div>
+                                <strong id="cd-days">--</strong>
+                                <span>Days</span>
+                            </div>
+                            <div>
+                                <strong id="cd-hours">--</strong>
+                                <span>Hours</span>
+                            </div>
+                            <div>
+                                <strong id="cd-minutes">--</strong>
+                                <span>Minutes</span>
+                            </div>
+                            <div>
+                                <strong id="cd-seconds">--</strong>
+                                <span>Seconds</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="welcome-photo" aria-label="Romantic wedding photos">
+                        <img data-image-editable="template95_hero_2"
+                        src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80"
+                        alt="The bride and groom holding hands">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== COUPLE ===== -->
+        <section id="couple">
+            <div class="section-inner">
+                <p class="eyebrow">Meet the Couple</p>
+                <h2 class="title">The Bride &amp; The Groom</h2>
+                <p class="lead">Two different hearts, one shared promise, and a lifetime of ordinary days we cannot
+                    wait to spend together.</p>
+
+                <div class="couple-wrap">
+                    <article class="couple-card groom">
+                        <div class="photo">
+                            <img data-image-editable="template95_groom"
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80"
+                            alt="Portrait of the groom">
+                        </div>
+                        <div class="info">
+                            <span class="role">The Groom</span>
+                            <h3 data-editable="couple-groom-name">MAN</h3>
+                            <p data-editable="couple-groom-bio">Calm, thoughtful, and quietly romantic, Man is
+                                happiest in the simple moments: a long conversation, a familiar place, a shared meal,
+                                and the feeling of building something meaningful one day at a time.</p>
+                        </div>
+                    </article>
+
+                    <article class="couple-card bride">
+                        <div class="photo">
+                            <img data-image-editable="template95_bride"
+                            src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&q=80"
+                            alt="Portrait of the bride">
+                        </div>
+                        <div class="info">
+                            <span class="role">The Bride</span>
+                            <h3 data-editable="couple-bride-name">JOLI</h3>
+                            <p data-editable="couple-bride-bio">Warm, graceful, and full of curiosity, Joli notices
+                                the little details that make ordinary days memorable. She brings softness, laughter,
+                                and a sense of adventure into every chapter they share.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== LOVE STORY — VERTICAL TIMELINE ===== -->
+        <section id="story">
+            <div class="section-inner">
+                <p class="eyebrow">Love Story</p>
+                <h2 class="title">Our Story, One Date at a Time</h2>
+                <p class="lead">Four moments that quietly changed the direction of our lives—from the first
+                    conversations to the day we chose forever.</p>
+
+                <div class="story-timeline">
+                    <article class="story-item">
+                        <div class="num">01</div>
+                        <div class="content">
+                            <span class="label">Getting to Know Each Other</span>
+                            <time class="date" data-editable="love-date-1">August 12, 2022</time>
+                            <h3 data-editable="love-title-1">The First Conversations</h3>
+                            <p data-editable="love-copy-1">We met on an ordinary afternoon and expected nothing more
+                                than a friendly conversation. Instead, one topic led to another, messages grew longer,
+                                and we began looking forward to the next chance to talk. Curiosity slowly became
+                                comfort, and two separate routines started making room for one another.</p>
+                        </div>
+                    </article>
+
+                    <article class="story-item">
+                        <div class="num">02</div>
+                        <div class="content">
+                            <span class="label">Our First Date</span>
+                            <time class="date" data-editable="love-date-2">September 24, 2022</time>
+                            <h3 data-editable="love-title-2">The First Real Date</h3>
+                            <p data-editable="love-copy-2">Our first date was simple—good food, a long walk, and a
+                                conversation that made us forget to check the time. One date became another, then came
+                                little trips, shared playlists, favorite cafés, and the easy habit of finding reasons
+                                to see each other again.</p>
+                        </div>
+                    </article>
+
+                    <article class="story-item">
+                        <div class="num">03</div>
+                        <div class="content">
+                            <span class="label">We Fell in Love</span>
+                            <time class="date" data-editable="love-date-start">December 18, 2022</time>
+                            <h3 data-editable="love-title-3">The Day It Became Love</h3>
+                            <p data-editable="love-copy-3">Somewhere between slow mornings, spontaneous plans, and
+                                evenings that never seemed long enough, being together stopped feeling new and started
+                                feeling like home. On December 18, we finally said the words that had already been
+                                appearing in a hundred smaller ways: this was love, and it was the future we both
+                                wanted.</p>
+                        </div>
+                    </article>
+
+                    <article class="story-item">
+                        <div class="num">04</div>
+                        <div class="content">
+                            <span class="label">The Proposal</span>
+                            <time class="date" data-editable="love-date-4">February 14, 2026</time>
+                            <h3 data-editable="love-title-4">The Promise of Forever</h3>
+                            <p data-editable="love-copy-4">The proposal was intimate, emotional, and completely ours.
+                                One question turned every conversation about someday into a real plan. The answer was
+                                yes, followed by laughter, happy tears, and the beginning of a new countdown toward
+                                the day we would celebrate with everyone we love.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== GALLERY — DIAGONAL ON MOBILE ===== -->
+        <section id="photos">
+            <div class="section-inner" style="padding-bottom:20px;">
+                <p class="eyebrow">Gallery</p>
+                <h2 class="title">Our Story in Frames</h2>
+                <p class="lead">Eight moments from our favorite reel — a glimpse into the joy, the laughter, and the
+                    love we share.</p>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <div class="gallery-item" data-index="0"><img data-image-editable="gallery-1"
+                    src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80"
+                alt="Wedding frame 1"></div>
+                <div class="gallery-item" data-index="1"><img data-image-editable="gallery-2"
+                    src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80"
+                alt="Wedding frame 2"></div>
+                <div class="gallery-item" data-index="2"><img data-image-editable="gallery-3"
+                    src="https://images.unsplash.com/photo-1509927083803-4bd519298ac4?w=800&q=80"
+                alt="Wedding frame 3"></div>
+                <div class="gallery-item" data-index="3"><img data-image-editable="gallery-4"
+                    src="https://images.unsplash.com/photo-1525772764200-be829a350797?w=800&q=80"
+                alt="Wedding frame 4"></div>
+                <div class="gallery-item" data-index="4"><img data-image-editable="gallery-5"
+                    src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=80"
+                alt="Wedding frame 5"></div>
+                <div class="gallery-item" data-index="5"><img data-image-editable="gallery-6"
+                    src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=800&q=80"
+                alt="Wedding frame 6"></div>
+                <div class="gallery-item" data-index="6"><img data-image-editable="gallery-7"
+                    src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"
+                alt="Wedding frame 7"></div>
+                <div class="gallery-item" data-index="7"><img data-image-editable="gallery-8"
+                    src="https://images.unsplash.com/photo-1509927083803-4bd519298ac4?w=800&q=80"
+                alt="Wedding frame 8"></div>
+            </div>
+        </section>
+
+        <!-- ===== WEDDING DETAILS ===== -->
+        <section id="wedding">
+            <div class="section-inner">
+                <p class="eyebrow" id="schedule-date">21 / 01 / 2027</p>
+                <h2 class="title">Wedding Details</h2>
+                <p class="lead">A full day of ceremony, an intimate dinner, music, and heartfelt blessings.</p>
+
+                <div class="details-grid">
+                    <article class="detail-card">
+                        <div class="time">09:00 · Guest Arrival</div>
+                        <h3>Family Ceremony</h3>
+                        <p>At the family home<br>Warm &amp; intimate</p>
+                    </article>
+
+                    <article class="detail-card">
+                        <div class="time">17:30 · Ceremony</div>
+                        <h3>Wedding Ceremony</h3>
+                        <p>Seattle Japanese Garden<br>Smart attire · pastel or neutral</p>
+                        <div class="map-wrap">
+                            <iframe data-edit-map="map" title="Wedding venue map"
+                            src="https://www.google.com/maps?q=Seattle%20Japanese%20Garden&output=embed"
+                            allowfullscreen loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <div class="link-row">
+                        <a data-edit-map-href="map" data-editable="map_link"
+                        href="https://www.google.com/maps/search/?api=1&query=Seattle+Japanese+Garden"
+                    target="_blank" rel="noopener">Directions</a>
+                    <span>|</span>
+                    <a href="#travel">Travel info</a>
+                </div>
+            </article>
+
+            <article class="detail-card">
+                <div class="time">18:30 · Dinner</div>
+                <h3>Evening Dinner</h3>
+                <p>Celebration, toasts &amp; joyful moments together</p>
+            </article>
+
+            <article class="detail-card">
+                <div class="time">20:00 · Dance</div>
+                <h3>Dance &amp; Music</h3>
+                <p>Candlelight, music &amp; dancing to close the day with joy</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FAQ — ACCORDION ===== -->
+<section id="questions">
+    <div class="section-inner">
+        <p class="eyebrow">Q&amp;A</p>
+        <h2 class="title">FAQ</h2>
+        <p class="lead">A few helpful details so you can feel completely ready for the big day.</p>
+
+        <div class="faq-list" id="faqList">
+            <div class="faq-item open">
+                <div class="q">When should I RSVP? <span class="icon">+</span></div>
+                <div class="a">Please respond by April 15 so we can plan accordingly.</div>
+            </div>
+            <div class="faq-item">
+                <div class="q">Can I bring a guest? <span class="icon">+</span></div>
+                <div class="a">Guest details will be noted on your personal invitation.</div>
+            </div>
+            <div class="faq-item">
+                <div class="q">Indoors or outdoors? <span class="icon">+</span></div>
+                <div class="a">The ceremony takes place in the garden; dinner is in a covered space.</div>
+            </div>
+            <div class="faq-item">
+                <div class="q">What should I wear? <span class="icon">+</span></div>
+                <div class="a">Smart, elegant attire. Soft pink, cream, beige, and olive tones suit the setting beautifully.</div>
+            </div>
+            <div class="faq-item">
+                <div class="q">Is parking available? <span class="icon">+</span></div>
+                <div class="a">Yes, there is parking near the venue. Check the map in Wedding Details for directions.</div>
+            </div>
+            <div class="faq-item">
+                <div class="q">May I take photos? <span class="icon">+</span></div>
+                <div class="a">Absolutely. During the ceremony, please keep your phone on silent so the moment can be fully enjoyed.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TRAVEL ===== -->
+<section id="travel">
+    <div class="section-inner">
+        <div class="travel-wrap">
+            <div class="travel-info">
+                <p class="eyebrow">Travel</p>
+                <h2 class="title">Travel</h2>
+                <p class="lead">Helpful travel and accommodation tips for guests coming from afar.</p>
+                <div class="travel-list">
+                    <article class="t-item">
+                        <h3>Getting There</h3>
+                        <p>Take a rideshare or taxi directly to the venue. Please arrive about 20 minutes before the ceremony starts.</p>
+                    </article>
+                    <article class="t-item">
+                        <h3>Accommodation</h3>
+                        <p>The city center has many convenient hotels. Booking early is recommended for the best options.</p>
+                    </article>
+                    <article class="t-item">
+                        <h3>Places to Visit</h3>
+                        <ul>
+                            <li>Japanese garden</li>
+                            <li>Lakeside cafe</li>
+                            <li>City sunset spots</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+            <img class="travel-img" data-image-editable="template95_party_1"
+            src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=800&q=80"
+            alt="Guest portrait on the wedding day">
+        </div>
+    </div>
+</section>
+
+<!-- ===== TO-DO ===== -->
+<section id="todo">
+    <div class="section-inner">
+        <p class="eyebrow">Checklist</p>
+        <h2 class="title">To-Do</h2>
+        <p class="lead">A short checklist to help the celebration run smoothly.</p>
+        <div class="todo-grid">
+            <article class="todo-card">
+                <span class="tag">01</span>
+                <h3>RSVP</h3>
+                <p>Please confirm your number of guests by the deadline so we can prepare seating.</p>
+            </article>
+            <article class="todo-card">
+                <span class="tag">02</span>
+                <h3>Save the Map</h3>
+                <p>Open the directions and save the location before you leave.</p>
+            </article>
+            <article class="todo-card">
+                <span class="tag">03</span>
+                <h3>Bring Your Wishes</h3>
+                <p>Come with a kind wish, a warm smile, and plenty of love.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ===== THANK YOU ===== -->
+<section class="thanks-section" id="thanks">
+    <div class="section-inner">
+        <h2 class="title">Thank You</h2>
+        <div class="thanks-photo">
+            <img data-image-editable="template95_thankyou"
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80"
+            alt="The couple thanking guests">
+        </div>
+        <p>Thank you for taking the time to celebrate with us and witness this special moment in our lives. We hope
+            that day becomes a beautiful memory for all of us.</p>
+        <div class="sign">With all our love,<span>MAN &amp; JOLI</span></div>
+    </div>
+</section>
+
+</main>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="galleryLightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close gallery">&times;</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous">‹</button>
+    <button class="lightbox-nav next" id="lightboxNext" aria-label="Next">›</button>
+    <img id="lightboxImg" src="" alt="Enlarged image">
+</div>
+
+<script>
+    // ================================================================
+    // NAV TOGGLE
+    // ================================================================
+    (function navToggle() {
+        const toggle = document.querySelector('.nav-toggle');
+        const nav = document.querySelector('.main-nav');
+        const navIcon = document.getElementById('navIcon');
+        if (!toggle || !nav) return;
+
+        toggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const open = nav.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', String(open));
+            if (open) {
+                navIcon.textContent = '✕';
+            } else {
+                navIcon.textContent = '☰';
+            }
+        });
+
+        nav.addEventListener('click', function(e) {
+            const target = e.target;
+            if (target && target.matches('.main-nav a')) {
+                nav.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+                navIcon.textContent = '☰';
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (nav.classList.contains('open') && !nav.contains(e.target) && e.target !== toggle) {
+                nav.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+                navIcon.textContent = '☰';
+            }
+        });
+    })();
+
+    // ================================================================
+    // ACTIVE NAV LINK
+    // ================================================================
+    (function activeNav() {
+        const links = document.querySelectorAll('.main-nav a');
+        const sections = Array.from(links).map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+        if (!sections.length) return;
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                links.forEach(link => {
+                    const href = link.getAttribute('href');
+                    link.classList.toggle('active', href === '#' + entry.target.id);
+                });
+            });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+        sections.forEach(s => obs.observe(s));
+    })();
+
+    // ================================================================
+    // GALLERY LIGHTBOX
+    // ================================================================
+    (function galleryLightbox() {
+        const items = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('galleryLightbox');
+        const img = document.getElementById('lightboxImg');
+        const closeBtn = document.getElementById('lightboxClose');
+        const prevBtn = document.getElementById('lightboxPrev');
+        const nextBtn = document.getElementById('lightboxNext');
+
+        let images = [];
+        let currentIndex = 0;
+
+        items.forEach(el => {
+            const src = el.querySelector('img')?.getAttribute('src');
+            if (src) images.push(src);
+        });
+
+        if (!images.length) return;
+
+        function openGallery(index) {
+            currentIndex = Math.min(Math.max(index, 0), images.length - 1);
+            img.src = images[currentIndex];
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGallery() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            img.src = images[currentIndex];
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % images.length;
+            img.src = images[currentIndex];
+        }
+
+        items.forEach((el, idx) => {
+            el.addEventListener('click', function() {
+                openGallery(idx);
+            });
+        });
+
+        closeBtn.addEventListener('click', closeGallery);
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === this) closeGallery();
+        });
+
+        prevBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            prevImage();
+        });
+        nextBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            nextImage();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeGallery();
+            if (e.key === 'ArrowLeft') prevImage();
+            if (e.key === 'ArrowRight') nextImage();
+        });
+    })();
+
+    // ================================================================
+    // FAQ ACCORDION
+    // ================================================================
+    (function faqAccordion() {
+        const items = document.querySelectorAll('.faq-item');
+        items.forEach(item => {
+            const q = item.querySelector('.q');
+            if (!q) return;
+            q.addEventListener('click', function() {
+                item.classList.toggle('open');
+            });
+        });
+        if (items.length) items[0].classList.add('open');
+    })();
+
+    // ================================================================
+    // SYNC DATE + COUNTDOWN (Days / Hours / Minutes / Seconds)
+    // Logic: đọc ngày từ calendar-day/month/year (data-editable)
+    // rồi đếm ngược thời gian thực, giống mau222.html
+    // ================================================================
+    (function syncDateAndCountdown() {
+        const dayEl = document.getElementById('js-day');
+        const monthEl = document.getElementById('js-month');
+        const yearEl = document.getElementById('js-year');
+        const scheduleEl = document.getElementById('schedule-date');
+
+        // Lấy ngày cưới từ các element data-editable="calendar-day/month/year"
+        function getEventDate() {
+            var cdDay = document.getElementById('count-day');
+            var cdMonth = document.getElementById('count-month');
+            var cdYear = document.getElementById('count-year');
+            if (cdDay && cdMonth && cdYear) {
+                var d = Number(cdDay.textContent.trim());
+                var m = Number(cdMonth.textContent.trim());
+                var y = Number(cdYear.textContent.trim());
+                if (d && m && y) {
+                    var eventDate = new Date(y, m - 1, d, 0, 0, 0, 0);
+                    if (!Number.isNaN(eventDate.getTime())) return eventDate;
+                }
+            }
+            return null;
+        }
+
+        // Cập nhật countdown mỗi giây
+        function updateCountdown() {
+            var target = getEventDate();
+            if (!target) return;
+            var remainingSeconds = Math.max(0, Math.floor((target.getTime() - Date.now()) / 1000));
+            var days    = Math.floor(remainingSeconds / 86400);
+            var hours   = Math.floor((remainingSeconds % 86400) / 3600);
+            var minutes = Math.floor((remainingSeconds % 3600) / 60);
+            var seconds = remainingSeconds % 60;
+            var elDays    = document.getElementById('cd-days');
+            var elHours   = document.getElementById('cd-hours');
+            var elMinutes = document.getElementById('cd-minutes');
+            var elSeconds = document.getElementById('cd-seconds');
+            if (elDays)    elDays.textContent    = String(days).padStart(2, '0');
+            if (elHours)   elHours.textContent   = String(hours).padStart(2, '0');
+            if (elMinutes) elMinutes.textContent = String(minutes).padStart(2, '0');
+            if (elSeconds) elSeconds.textContent = String(seconds).padStart(2, '0');
+        }
+
+        // Đồng bộ ngày từ editor hero (js-day/month/year) → hidden count-day/month/year + schedule
+        function syncToCountdownEls() {
+            const d = dayEl ? dayEl.textContent.trim() : '21';
+            const m = monthEl ? monthEl.textContent.trim() : '01';
+            const y = yearEl ? yearEl.textContent.trim() : '2027';
+            if (scheduleEl) scheduleEl.textContent = d + ' / ' + m + ' / ' + y;
+            var cdDay   = document.getElementById('count-day');
+            var cdMonth = document.getElementById('count-month');
+            var cdYear  = document.getElementById('count-year');
+            if (cdDay)   cdDay.textContent   = d;
+            if (cdMonth) cdMonth.textContent = m;
+            if (cdYear)  cdYear.textContent  = y;
+            updateCountdown();
+        }
+
+        // Chạy ngay lần đầu
+        syncToCountdownEls();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Lắng nghe thay đổi từ editor
+        [dayEl, monthEl, yearEl].forEach(el => {
+            if (!el) return;
+            el.addEventListener('input', syncToCountdownEls);
+            el.addEventListener('blur', syncToCountdownEls);
+        });
+
+        window.addEventListener('message', function(e) {
+            const data = e && e.data;
+            if (data && ['GUINE_DATE_UPDATED', 'UPDATE_DATE_FIELD', 'template-field-update'].includes(data.type)) {
+                setTimeout(syncToCountdownEls, 60);
+            }
+        });
+    })();
+
+    // ================================================================
+    // MAP SYNC
+    // ================================================================
+    (function mapSync() {
+        function buildEmbedUrl(address) {
+            return 'https://www.google.com/maps?q=' + encodeURIComponent(address) + '&output=embed';
+        }
+
+        function buildSearchUrl(address) {
+            return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
+        }
+
+        function updateMap(address) {
+            const clean = String(address || '').replace(/\s+/g, ' ').trim();
+            if (!clean) return;
+            const iframe = document.querySelector('iframe[data-edit-map="map"]');
+            const links = document.querySelectorAll('[data-edit-map-href="map"]');
+            if (iframe) {
+                iframe.removeAttribute('srcdoc');
+                iframe.setAttribute('src', buildEmbedUrl(clean));
+            }
+            links.forEach(link => {
+                const target = buildSearchUrl(clean);
+                if (link.getAttribute('href') !== target) link.setAttribute('href', target);
+            });
+        }
+
+        function readAddressFromLink() {
+            const link = document.querySelector('[data-edit-map-href="map"]');
+            if (!link) return '';
+            try {
+                const href = link.getAttribute('href') || '';
+                const url = new URL(href, window.location.href);
+                return url.searchParams.get('query') || url.searchParams.get('q') || '';
+            } catch (_) { return ''; }
+        }
+
+        const saved = readAddressFromLink();
+        if (saved) updateMap(saved);
+
+        window.addEventListener('message', function(e) {
+            const data = e && e.data;
+            if (!data || data.type !== 'map:update') return;
+            const payload = data.payload || {};
+            const iframe = document.querySelector('iframe[data-edit-map="map"]');
+            if (iframe && payload.embedUrl) {
+                iframe.removeAttribute('srcdoc');
+                iframe.setAttribute('src', payload.embedUrl);
+            } else if (payload.address) {
+                updateMap(payload.address);
+            } else if (payload.lat !== undefined && payload.lng !== undefined && iframe) {
+                const zoom = payload.zoom !== undefined ? payload.zoom : 15;
+                iframe.removeAttribute('srcdoc');
+                iframe.setAttribute('src', 'https://www.google.com/maps?q=' + payload.lat + ',' + payload.lng +
+                    '&z=' + zoom + '&output=embed');
+            }
+        });
+    })();
+</script>
+
+</body>
+
+</html>

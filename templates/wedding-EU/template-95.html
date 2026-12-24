@@ -1,0 +1,4061 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2139">
+  <title>Lê &amp; Dũng | Wedding Schedule</title>
+  <style>
+    :root {
+      --navy: #071b2f;
+      --navy-deep: #041323;
+      --gold: #e7c875;
+      --gold-soft: #c99f58;
+      --rose: #d9a8a1;
+      --ivory: #fff4df;
+      --ink: #f7ecd0;
+      --line: rgba(231, 200, 117, .42);
+      --content: 1134px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--gold);
+      background:
+        linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 42%, #09253b 100%);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .site-header {
+      position: relative;
+      min-height: 520px;
+      padding: 82px 28px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 42px;
+      border-top: 3px solid rgba(231, 200, 117, .72);
+      background:
+        linear-gradient(135deg, rgba(217, 168, 161, .12), transparent 30%),
+        linear-gradient(225deg, rgba(255, 244, 223, .08), transparent 34%),
+        radial-gradient(circle at 50% 22%, rgba(231, 200, 117, .16), transparent 28%),
+        linear-gradient(180deg, #061a2e 0%, #08233a 58%, #071b2f 100%);
+      overflow: hidden;
+    }
+
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(231, 200, 117, .28);
+      background:
+        linear-gradient(90deg, transparent, rgba(255, 244, 223, .12), transparent) center 48% / 58% 1px no-repeat,
+        radial-gradient(ellipse at center, rgba(231, 200, 117, .14) 0%, rgba(217, 168, 161, .07) 34%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .header-corners {
+      position: absolute;
+      inset: 34px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .header-corners span {
+      position: absolute;
+      width: 86px;
+      height: 86px;
+      border-color: rgba(231, 200, 117, .58);
+      opacity: .9;
+    }
+
+    .header-corners span::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 1px solid rgba(217, 168, 161, .8);
+      transform: rotate(45deg);
+    }
+
+    .corner-tl {
+      top: 0;
+      left: 0;
+      border-top: 1px solid;
+      border-left: 1px solid;
+    }
+
+    .corner-tr {
+      top: 0;
+      right: 0;
+      border-top: 1px solid;
+      border-right: 1px solid;
+    }
+
+    .corner-bl {
+      bottom: 0;
+      left: 0;
+      border-bottom: 1px solid;
+      border-left: 1px solid;
+    }
+
+    .corner-br {
+      right: 0;
+      bottom: 0;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+    }
+
+    .corner-tl::after {
+      top: 16px;
+      left: 16px;
+    }
+
+    .corner-tr::after {
+      top: 16px;
+      right: 16px;
+    }
+
+    .corner-bl::after {
+      left: 16px;
+      bottom: 16px;
+    }
+
+    .corner-br::after {
+      right: 16px;
+      bottom: 16px;
+    }
+
+    .header-row {
+      position: relative;
+      z-index: 2;
+      width: min(var(--content), 100%);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      grid-template-rows: auto auto auto auto auto;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .brand-kicker,
+    .brand-subtitle {
+      grid-column: 2;
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .34em;
+      color: rgba(255, 244, 223, .82);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .brand-kicker {
+      position: relative;
+      margin-bottom: 18px;
+      padding: 0 88px;
+    }
+
+    .brand-kicker::before,
+    .brand-kicker::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 62px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(231, 200, 117, .76), rgba(217, 168, 161, .58));
+    }
+
+    .brand-kicker::before {
+      left: 0;
+    }
+
+    .brand-kicker::after {
+      right: 0;
+    }
+
+    .brand {
+      grid-column: 2;
+      margin: 0;
+      font-size: clamp(78px, 7.2vw, 124px);
+      font-weight: 400;
+      letter-spacing: .03em;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff1c4 0%, #e7c875 42%, #b9863e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 12px 34px rgba(0, 0, 0, .36), 0 0 22px rgba(231, 200, 117, .18);
+    }
+
+    .brand-ornament {
+      grid-column: 2;
+      width: min(360px, 74vw);
+      height: 32px;
+      margin: 18px 0 2px;
+      position: relative;
+    }
+
+    .brand-ornament::before,
+    .brand-ornament::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: calc(50% - 28px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(231, 200, 117, .86), rgba(217, 168, 161, .55), transparent);
+    }
+
+    .brand-ornament::before {
+      left: 0;
+    }
+
+    .brand-ornament::after {
+      right: 0;
+    }
+
+    .brand-ornament span {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 26px;
+      height: 26px;
+      border: 1px solid rgba(231, 200, 117, .78);
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    .brand-ornament span::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(217, 168, 161, .46);
+    }
+
+    .brand-subtitle {
+      margin-top: 24px;
+      letter-spacing: .3em;
+    }
+
+    .brand-date {
+      grid-column: 2;
+      position: relative;
+      margin: 26px 0 0;
+      font-size: clamp(24px, 2.8vw, 36px);
+      font-weight: 400;
+      letter-spacing: .18em;
+      line-height: 1.2;
+    }
+
+    .date-badge {
+      grid-column: 2;
+      margin-top: 22px;
+      padding: 10px 18px;
+      border: 1px solid rgba(231, 200, 117, .46);
+      border-radius: 999px;
+      color: rgba(255, 244, 223, .92);
+      background: linear-gradient(90deg, rgba(217, 168, 161, .12), rgba(255, 244, 223, .05), rgba(231, 200, 117, .1));
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .brand-date::after {
+      content: "";
+      display: block;
+      width: 144px;
+      height: 1px;
+      margin: 30px auto 0;
+      background: linear-gradient(90deg, transparent, var(--rose), var(--gold), transparent);
+    }
+
+    .edit-button {
+      grid-column: 3;
+      justify-self: end;
+      padding: 10px 25px;
+      border: 0;
+      border-radius: 99px;
+      color: #292929;
+      background: #fff;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      color: var(--rose-deep);
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(126, 65, 73, .18);
+    }
+
+    .nav-toggle::before {
+      content: "☰";
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .main-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: auto;
+      max-width: min(var(--content), calc(100% - 72px));
+      padding: 12px 18px;
+      margin: 0 auto;
+      background: rgba(28, 18, 19, .58);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .main-nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex: 0 1 auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .main-nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .main-nav a {
+      position: relative;
+      text-decoration: none;
+      color: rgba(255, 255, 255, .82);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      padding: 10px 15px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .main-nav a::after {
+      display: none;
+    }
+
+    .main-nav a.active,
+    .main-nav a:hover::after,
+    .main-nav a.active::after {
+      color: #181112;
+      background: #fff;
+      border-color: rgba(255, 255, 255, .3);
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 10px 0;
+    }
+
+    .hero-grid::before {
+      content: "";
+      grid-column: 1 / -1;
+      height: 1px;
+      margin: 0 18% 4px;
+      background: linear-gradient(90deg, transparent, rgba(217, 168, 161, .58), rgba(231, 200, 117, .7), transparent);
+    }
+
+    .hero-grid img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      filter: saturate(.94) contrast(1.03);
+    }
+
+    .section,
+    .section-wide {
+      padding: 28px;
+      scroll-margin-top: 20px;
+    }
+
+    .section {
+      max-width: calc(var(--content) + 56px);
+      margin: 0 auto;
+    }
+
+    .section-wide {
+      width: 100%;
+    }
+
+    .title {
+      margin: 0 0 48px;
+      text-align: center;
+      font-size: clamp(34px, 4vw, 50px);
+      font-weight: 400;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      min-height: 610px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .intro p {
+      max-width: 620px;
+      margin: 34px 0 0;
+      font-weight: 600;
+    }
+
+    .outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 130px;
+      min-height: 48px;
+      padding: 10px 25px;
+      border: 2px solid var(--gold);
+      border-radius: 99px;
+      color: var(--gold);
+      background: transparent;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .outline-btn:hover {
+      color: var(--navy);
+      background: var(--gold);
+    }
+
+    .feature-image {
+      width: 100%;
+      max-height: 720px;
+      object-fit: cover;
+    }
+
+    .story-copy {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .story-copy>p {
+      margin: 0 0 36px;
+    }
+
+    .qa-list {
+      margin-top: 64px;
+    }
+
+    .qa-item {
+      margin-bottom: 38px;
+    }
+
+    .qa-item h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .qa-item p {
+      margin: 0;
+    }
+
+    .banner {
+      width: min(var(--content), calc(100% - 56px));
+      height: clamp(320px, 45vw, 560px);
+      margin: 24px auto 0;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .schedule {
+   
+      padding-bottom: 46px;
+      background-color: #fce1e5;
+    }
+
+    #travel {
+      padding-top: 96px;
+        background-color: #ffeef0;
+    }
+
+    .eyebrow {
+      margin: 0 0 42px;
+      font-size: 18px;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+    }
+
+    .timeline {
+      position: relative;
+      margin-left: 16px;
+      padding-left: 54px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      bottom: 16px;
+      left: 6px;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .event {
+      position: relative;
+      margin-bottom: 48px;
+    }
+
+    .event:last-child {
+      margin-bottom: 0;
+    }
+
+    .event::before {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      left: -54px;
+      top: 10px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      background: var(--navy);
+    }
+
+    .event h3 {
+      margin: 0 0 12px;
+      font-size: 46px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .event p {
+      max-width: 760px;
+      margin: 8px 0;
+    }
+
+    .meta {
+      font-size: 14px;
+    }
+
+    .event-links {
+      margin-top: 16px;
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .event-links a {
+      text-decoration: none;
+    }
+
+    .event-links span {
+      margin: 0 10px;
+      opacity: .55;
+    }
+
+    .map {
+      width: min(100%, 1007px);
+      height: 288px;
+      margin: 20px 0;
+      border: 0;
+      border-radius: 14px;
+    }
+
+    .stay {
+      min-height: 1360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .stay-actions {
+      margin-top: auto;
+    }
+
+    .stay-actions p {
+      margin: 0 0 12px;
+      font-family: Arial, sans-serif;
+    }
+
+    .stay-actions .outline-btn {
+      min-width: 240px;
+      margin-bottom: 32px;
+    }
+
+    .stay .feature-image {
+      margin-top: 110px;
+      max-width: var(--content);
+      height: 650px;
+    }
+
+    .travel-layout {
+      display: grid;
+      grid-template-columns: 1fr 2.25fr;
+      gap: 30px 45px;
+    }
+
+    .travel-item {
+      display: contents;
+    }
+
+    .travel-item h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .travel-detail {
+      padding-bottom: 30px;
+    }
+
+    .travel-detail p {
+      margin-top: 0;
+    }
+
+    .travel-detail ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    .travel-card {
+      max-width: 560px;
+      margin-top: 18px;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .02);
+    }
+
+    .party-hero {
+      max-height: 740px;
+      object-position: center 58%;
+    }
+
+    .party-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 44px 6px;
+    }
+
+    .person img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    .person h3 {
+      margin: 8px 0 0;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .person p {
+      margin: 2px 0 0;
+    }
+
+    .questions {
+      max-width: 1080px;
+    }
+
+    .questions .feature-image {
+      max-width: 948px;
+      margin: 0 auto;
+    }
+
+    .questions .title {
+      margin: 54px 0 26px;
+    }
+
+    .questions .lead {
+      text-align: left;
+    }
+
+    .thanks {
+      text-align: center;
+
+    }
+
+    .thanks-photo {
+      width: min(100%, 760px);
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .thanks .feature-image {
+      width: 112%;
+      height: 100%;
+      max-width: none;
+      margin-left: -6%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+
+
+    .thanks>p {
+      max-width: 760px;
+      margin: 0 auto;
+      font-weight: 600;
+    }
+
+    .thanks-sign {
+      margin: 64px auto 0;
+      font-size: 28px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .thanks-sign span {
+      display: block;
+      margin-top: 8px;
+      font-size: 18px;
+      font-style: normal;
+      letter-spacing: .12em;
+    }
+
+    .site-footer {
+      padding: 0 24px 95px;
+      text-align: center;
+    }
+
+    .joy {
+      margin-bottom: 22px;
+      font-size: 44px;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .chat {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 20;
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #161616;
+      background: #fff;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, .35);
+      text-decoration: none;
+      font-size: 22px;
+    }
+
+    @media (max-width: 820px) {
+      .site-header {
+        min-height: auto;
+        padding: 42px 18px 24px;
+        gap: 24px;
+        align-items: center;
+        text-align: center;
+      }
+
+      .site-header::before {
+        inset: 10px;
+        border-color: rgba(231, 200, 117, .2);
+        background:
+          linear-gradient(180deg, rgba(255, 244, 223, .065), transparent 44%),
+          radial-gradient(ellipse at center, rgba(217, 168, 161, .11) 0%, rgba(231, 200, 117, .08) 34%, transparent 70%);
+      }
+
+      .header-corners {
+        inset: 16px;
+      }
+
+      .header-corners span {
+        width: 48px;
+        height: 48px;
+      }
+
+      .header-corners span::after {
+        width: 12px;
+        height: 12px;
+      }
+
+      .header-row {
+        width: 100%;
+        display: block;
+      }
+
+      .brand {
+        font-size: clamp(46px, 12vw, 58px);
+        line-height: .92;
+        letter-spacing: .015em;
+      }
+
+      .brand-ornament {
+        width: min(260px, 72vw);
+        height: 24px;
+        margin: 12px auto 0;
+      }
+
+      .brand-ornament span {
+        width: 22px;
+        height: 22px;
+      }
+
+      .brand-kicker,
+      .brand-subtitle {
+        font-size: 10px;
+        letter-spacing: .18em;
+      }
+
+      .brand-kicker {
+        display: inline-block;
+        margin-bottom: 14px;
+        padding: 0 44px;
+      }
+
+      .brand-kicker::before,
+      .brand-kicker::after {
+        width: 34px;
+      }
+
+      .brand-subtitle {
+        margin-top: 14px;
+        color: rgba(217, 168, 161, .86);
+      }
+
+      .brand-date {
+        margin-top: 16px;
+        font-size: 20px;
+        letter-spacing: .11em;
+      }
+
+      .brand-date::after {
+        width: 92px;
+        margin: 18px auto 0;
+      }
+
+      .date-badge {
+        margin-top: 14px;
+        padding: 8px 13px;
+        font-size: 10px;
+        letter-spacing: .16em;
+      }
+
+      .edit-button {
+        display: none;
+      }
+
+      .main-nav {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        width: 184px;
+        padding: 12px;
+        z-index: 100;
+       
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 18px;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, .26);
+       background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        
+      }
+
+      .main-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+        margin-left: auto;
+      }
+
+      .main-nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 12px;
+      }
+
+      .main-nav.open .main-nav-links {
+        display: flex;
+      }
+
+      .main-nav a {
+        width: 100%;
+        text-align: left;
+        color: #111;
+        padding: 10px 14px;
+        border: 1px solid rgba(255, 255, 255, .7);
+        border-radius: 999px;
+        background: linear-gradient(180deg, #f9f4ef, #ece2d8);
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .06em;
+        flex: 0 0 auto;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, .14);
+      }
+
+      .main-nav a.active {
+        color: #111;
+        border-color: rgba(255, 255, 255, .9);
+        background: linear-gradient(180deg, #ffffff, #f2e8dd);
+      }
+
+      .main-nav a:hover {
+        color: #111;
+        background: linear-gradient(180deg, #fff, #f6eee4);
+      }
+
+      .main-nav a::after {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 10px 12px 0;
+      }
+
+      .hero-grid::before {
+        margin: 0 16% 2px;
+      }
+
+      .hero-grid img {
+        aspect-ratio: 1 / 1.18;
+        border-radius: 8px;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, .18);
+      }
+
+      .hero-grid img:first-child {
+        grid-column: 1 / -1;
+        aspect-ratio: 4 / 4.8;
+        object-position: center top;
+      }
+
+      .section,
+      .section-wide {
+        padding: 68px 20px;
+      }
+
+      .intro {
+        min-height: 470px;
+      }
+
+      .title {
+        margin-bottom: 36px;
+      }
+
+      .banner {
+        width: calc(100% - 24px);
+        height: 292px;
+        margin-top: 12px;
+        border-radius: 10px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, .2);
+      }
+
+      .schedule {
+        padding-left: 18px;
+        padding-right: 18px;
+        padding-bottom: 38px;
+      }
+
+      #travel {
+        padding-top: 38px;
+      }
+
+      .timeline {
+        margin-left: 0;
+        padding-left: 33px;
+      }
+
+      .event::before {
+        left: -33px;
+      }
+
+      .event h3 {
+        font-size: 24px;
+      }
+
+      .stay {
+        min-height: auto;
+      }
+
+      .stay .feature-image {
+        height: 430px;
+        margin-top: 54px;
+      }
+
+      .travel-layout {
+        display: block;
+      }
+
+      .travel-item {
+        display: block;
+        margin-bottom: 42px;
+      }
+
+      .travel-item h3 {
+        margin-bottom: 10px;
+        font-size: 22px;
+      }
+
+      .party-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 34px 6px;
+      }
+
+      .thanks-sign {
+        margin-top: 48px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        font-size: 15px;
+      }
+
+      .site-header {
+        padding: 38px 14px 22px;
+        gap: 22px;
+      }
+
+      .brand {
+        font-size: clamp(42px, 12vw, 48px);
+      }
+
+      .brand-ornament {
+        width: 220px;
+      }
+
+      .brand-kicker,
+      .brand-subtitle {
+        font-size: 9px;
+        letter-spacing: .12em;
+      }
+
+      .brand-kicker {
+        padding: 0 30px;
+      }
+
+      .brand-kicker::before,
+      .brand-kicker::after {
+        width: 20px;
+      }
+
+      .brand-date {
+        font-size: 18px;
+        letter-spacing: .1em;
+      }
+
+      .date-badge {
+        max-width: 260px;
+        line-height: 1.4;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+        padding: 8px 9px 0;
+      }
+
+      .hero-grid img {
+        aspect-ratio: 1 / 1.14;
+        border-radius: 7px;
+      }
+
+      .hero-grid img:first-child {
+        grid-column: 1 / -1;
+        aspect-ratio: 4 / 4.75;
+      }
+
+      .hero-grid img:last-child {
+        grid-column: auto;
+        aspect-ratio: 1 / 1.14;
+        object-position: center;
+      }
+
+      .section,
+      .section-wide {
+        padding: 56px 16px;
+      }
+
+      .banner {
+        width: calc(100% - 18px);
+        height: 232px;
+        margin-top: 10px;
+      }
+
+      .schedule {
+        padding-bottom: 34px;
+      }
+
+      #travel {
+        padding-top: 34px;
+      }
+
+      .timeline {
+        padding-left: 28px;
+      }
+
+      .event::before {
+        left: -28px;
+      }
+
+      .event h3 {
+        font-size: 22px;
+      }
+
+      .stay {
+        min-height: auto;
+      }
+
+      .stay .feature-image {
+        height: 330px;
+      }
+
+      .party-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .person h3 {
+        font-size: 18px;
+      }
+
+      .person p {
+        font-size: 13px;
+      }
+
+      .thanks-sign {
+        font-size: 24px;
+      }
+
+      .chat {
+        width: 44px;
+        height: 44px;
+        right: 14px;
+        bottom: 14px;
+      }
+    }
+  
+    /* =====================================================
+       HEADER BACKGROUND IMAGE
+       Turn the blue hero area into an editable background image
+       while keeping text readable and editable above it.
+       ===================================================== */
+    .site-header {
+      isolation: isolate;
+      background:
+        linear-gradient(180deg, #061a2e 0%, #08233a 58%, #071b2f 100%);
+    }
+
+    .header-bg-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .header-bg-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+      filter: saturate(.92) contrast(1.03) brightness(.72);
+      transform: scale(1.01);
+    }
+
+    .header-bg-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(217, 168, 161, .18), transparent 30%),
+        linear-gradient(225deg, rgba(255, 244, 223, .08), transparent 34%),
+        radial-gradient(circle at 50% 22%, rgba(231, 200, 117, .18), transparent 28%),
+        linear-gradient(180deg, rgba(4, 19, 35, .32) 0%, rgba(7, 27, 47, .38) 48%, rgba(4, 19, 35, .78) 100%);
+      pointer-events: none;
+    }
+
+    .site-header::before {
+      z-index: 1;
+    }
+
+    .header-corners {
+      z-index: 2;
+    }
+
+    .header-row {
+      z-index: 3;
+    }
+
+    @media (max-width: 820px) {
+      .header-bg-image {
+        object-position: center 34%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-bg-image {
+        object-position: center 30%;
+      }
+    }
+
+
+    /* =========================================================
+       WEDDING PARTY — 6 PHOTO ALBUM
+       Replace the single large hero image with a fixed 6-photo album.
+       ========================================================= */
+
+    .wedding-party-album {
+      width: min(1120px, 100%);
+      margin: 0 auto 64px;
+
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 260px;
+      gap: 10px;
+    }
+
+    .party-album-item {
+      position: relative;
+      min-width: 0;
+      height: 260px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .party-album-item--wide {
+      grid-column: span 2;
+    }
+
+    .party-album-item img {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-width: 100% !important;
+      min-height: 100% !important;
+
+      object-fit: cover !important;
+      object-position: center center !important;
+
+      transition: transform .35s ease, filter .35s ease;
+    }
+
+    .party-album-item:hover img {
+      transform: scale(1.025);
+      filter: brightness(.95);
+    }
+
+    /* Elegant inner frame */
+    .party-album-item::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(231, 200, 117, .28);
+      pointer-events: none;
+    }
+
+    /* Slight focal-point tuning */
+    .party-album-item:nth-child(1) img { object-position: center 46% !important; }
+    .party-album-item:nth-child(2) img { object-position: center 42% !important; }
+    .party-album-item:nth-child(3) img { object-position: center 38% !important; }
+    .party-album-item:nth-child(4) img { object-position: center 42% !important; }
+    .party-album-item:nth-child(5) img { object-position: center 40% !important; }
+    .party-album-item:nth-child(6) img { object-position: center 44% !important; }
+
+    @media (max-width: 820px) {
+      .wedding-party-album {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 240px;
+        gap: 8px;
+        margin-bottom: 48px;
+      }
+
+      .party-album-item,
+      .party-album-item--wide {
+        grid-column: span 1;
+        height: 240px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wedding-party-album {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 200px;
+        gap: 7px;
+        margin-bottom: 42px;
+      }
+
+      .party-album-item,
+      .party-album-item--wide {
+        height: 200px;
+      }
+
+      .party-album-item::after {
+        inset: 5px;
+      }
+    }
+
+
+    /* =====================================================
+       REFINED MIDNIGHT ROSE TONE + STORY + QA
+       Midnight plum / champagne / dusty rose wedding palette
+       ===================================================== */
+
+    :root {
+      --tone-night: #11131d;
+      --tone-plum: #211923;
+      --tone-plum-2: #2d202a;
+      --tone-wine: #3a252e;
+      --tone-champagne: #d8b777;
+      --tone-champagne-soft: #ead9b7;
+      --tone-rose: #b88789;
+      --tone-ivory: #f6efe5;
+      --tone-muted: #cfc5bd;
+      --tone-line: rgba(216, 183, 119, .24);
+    }
+
+    body {
+      color: var(--tone-ivory) !important;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(184,135,137,.14), transparent 24%),
+        radial-gradient(circle at 86% 20%, rgba(216,183,119,.08), transparent 22%),
+        linear-gradient(180deg, #10121b 0%, #211923 48%, #14151f 100%) !important;
+    }
+
+    main {
+      background:
+        radial-gradient(circle at 20% 28%, rgba(184,135,137,.055), transparent 24%),
+        radial-gradient(circle at 82% 70%, rgba(216,183,119,.05), transparent 22%),
+        linear-gradient(180deg, rgba(17,19,29,.98), rgba(33,25,35,.98) 52%, rgba(17,19,29,.98)) !important;
+    }
+
+    .site-header {
+      border-top-color: rgba(216,183,119,.68) !important;
+    }
+
+    .main-nav {
+      background: rgba(17, 19, 29, .78) !important;
+      border-bottom-color: rgba(216,183,119,.16) !important;
+    }
+
+    .main-nav a {
+      color: rgba(246,239,229,.84) !important;
+    }
+
+    .main-nav a.active,
+    .main-nav a:hover {
+      color: #17141a !important;
+      background: linear-gradient(180deg, #f6efe5, #e8d8bf) !important;
+      border-color: rgba(216,183,119,.30) !important;
+    }
+
+    .title,
+    .eyebrow,
+    .event h3,
+    .travel-item h3,
+    .person h3,
+    .thanks-sign {
+      color: var(--tone-champagne-soft) !important;
+    }
+
+    p,
+    li,
+    .meta,
+    .person p,
+    .travel-detail {
+      color: var(--tone-muted);
+    }
+
+    .event::before {
+      border-color: var(--tone-champagne) !important;
+      background: var(--tone-plum) !important;
+    }
+
+    .timeline::before,
+    .travel-card,
+    .qa-item {
+      border-color: var(--tone-line) !important;
+    }
+
+    .outline-btn {
+      color: var(--tone-champagne-soft) !important;
+      border-color: rgba(216,183,119,.62) !important;
+    }
+
+    .outline-btn:hover {
+      color: var(--tone-night) !important;
+      background: var(--tone-champagne) !important;
+    }
+
+    /* ---------------- OUR STORY ---------------- */
+    #story.story-editorial {
+      max-width: 1220px;
+      padding-top: 110px;
+      padding-bottom: 118px;
+    }
+
+    .story-editorial-head {
+      max-width: 880px;
+      margin: 0 auto 70px;
+      text-align: center;
+    }
+
+    .story-kicker,
+    .qa-kicker {
+      margin: 0 0 18px;
+      color: var(--tone-rose);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .story-title {
+      margin: 0;
+      color: var(--tone-ivory);
+      font-size: clamp(50px, 6vw, 82px);
+      font-weight: 400;
+      line-height: .98;
+      letter-spacing: -.03em;
+    }
+
+    .story-deck {
+      max-width: 720px;
+      margin: 28px auto 0;
+      color: var(--tone-muted);
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    .story-editorial-grid {
+      display: grid;
+      grid-template-columns: minmax(330px, .88fr) minmax(0, 1.12fr);
+      gap: 72px;
+      align-items: start;
+    }
+
+    .story-portrait-wrap {
+      position: sticky;
+      top: 96px;
+    }
+
+    .story-portrait {
+      display: block;
+      width: 100%;
+      height: 680px;
+      object-fit: cover;
+      object-position: center 38%;
+      border-radius: 220px 220px 12px 12px;
+      box-shadow: 0 28px 70px rgba(0,0,0,.36);
+    }
+
+    .story-photo-caption {
+      margin-top: 18px;
+      color: var(--tone-champagne);
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-align: center;
+    }
+
+    .story-chapters {
+      border-top: 1px solid var(--tone-line);
+    }
+
+    .story-chapter {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 28px;
+      padding: 46px 0 50px;
+      border-bottom: 1px solid var(--tone-line);
+    }
+
+    .story-chapter-no {
+      color: rgba(216,183,119,.42);
+      font-size: 38px;
+      line-height: 1;
+    }
+
+    .story-chapter-label {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--tone-rose);
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .20em;
+      text-transform: uppercase;
+    }
+
+    .story-chapter h3 {
+      margin: 0 0 17px;
+      color: var(--tone-champagne-soft);
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 400;
+      line-height: 1.18;
+    }
+
+    .story-chapter p {
+      margin: 0;
+      color: var(--tone-muted);
+      font-size: 16px;
+      line-height: 1.86;
+    }
+
+    /* ---------------- Q&A ---------------- */
+    #questions.qa-refined {
+      max-width: 1120px;
+      padding-top: 110px;
+      padding-bottom: 118px;
+    }
+
+    .qa-refined-head {
+      max-width: 720px;
+      margin: 0 auto 54px;
+      text-align: center;
+    }
+
+    .qa-title {
+      margin: 0;
+      color: var(--tone-ivory);
+      font-size: clamp(48px, 6vw, 76px);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .qa-intro {
+      margin: 22px auto 0;
+      color: var(--tone-muted);
+      font-size: 16px;
+    }
+
+    .qa-accordion {
+      max-width: 900px;
+      margin: 0 auto;
+      border-top: 1px solid var(--tone-line);
+    }
+
+    .qa-panel {
+      border-bottom: 1px solid var(--tone-line);
+    }
+
+    .qa-panel summary {
+      position: relative;
+      padding: 26px 54px 26px 0;
+      list-style: none;
+      cursor: pointer;
+      color: var(--tone-champagne-soft);
+      font-size: 23px;
+      line-height: 1.35;
+    }
+
+    .qa-panel summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .qa-panel summary::after {
+      content: '+';
+      position: absolute;
+      top: 50%;
+      right: 2px;
+      transform: translateY(-50%);
+      color: var(--tone-rose);
+      font-size: 30px;
+      font-weight: 300;
+    }
+
+    .qa-panel[open] summary::after {
+      content: '−';
+    }
+
+    .qa-panel p {
+      max-width: 760px;
+      margin: -4px 0 0;
+      padding: 0 52px 28px 0;
+      color: var(--tone-muted);
+      font-size: 15px;
+      line-height: 1.82;
+    }
+
+    .qa-panel[open] {
+      background: linear-gradient(90deg, rgba(184,135,137,.055), transparent 62%);
+    }
+
+    /* Wedding Party / cards / thank-you blend with new tone */
+    .party-album-item,
+    .travel-card {
+      background: rgba(255,255,255,.025) !important;
+    }
+
+    .party-album-item::after {
+      border-color: rgba(216,183,119,.24) !important;
+    }
+
+    .thanks-photo {
+      box-shadow: 0 24px 60px rgba(0,0,0,.30);
+    }
+
+    @media (max-width: 820px) {
+      #story.story-editorial,
+      #questions.qa-refined {
+        padding-top: 76px;
+        padding-bottom: 82px;
+      }
+
+      .story-editorial-grid {
+        grid-template-columns: 1fr;
+        gap: 46px;
+      }
+
+      .story-portrait-wrap {
+        position: relative;
+        top: auto;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+
+      .story-portrait {
+        height: 560px;
+        border-radius: 180px 180px 10px 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .story-editorial-head {
+        margin-bottom: 42px;
+      }
+
+      .story-title {
+        font-size: 44px;
+      }
+
+      .story-deck {
+        font-size: 15px;
+      }
+
+      .story-portrait {
+        height: 430px;
+        border-radius: 140px 140px 8px 8px;
+      }
+
+      .story-chapter {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 16px;
+        padding: 34px 0 38px;
+      }
+
+      .story-chapter-no {
+        font-size: 28px;
+      }
+
+      .story-chapter h3 {
+        font-size: 27px;
+      }
+
+      .story-chapter p {
+        font-size: 15px;
+      }
+
+      .qa-title {
+        font-size: 48px;
+      }
+
+      .qa-panel summary {
+        padding: 22px 42px 22px 0;
+        font-size: 19px;
+      }
+
+      .qa-panel p {
+        padding: 0 0 24px;
+        font-size: 14px;
+      }
+    }
+
+
+    /* =====================================================
+       PINK WHITE WEDDING TONE + DATED STORY
+       Soft blush / ivory / dusty rose palette
+       ===================================================== */
+
+    :root {
+      --pw-white: #fffdfb;
+      --pw-ivory: #fff8f5;
+      --pw-blush: #f7e7e5;
+      --pw-blush-2: #efd8d6;
+      --pw-rose: #c98f93;
+      --pw-rose-deep: #9f656d;
+      --pw-wine: #70444d;
+      --pw-text: #4d3b3e;
+      --pw-muted: #7b686b;
+      --pw-line: rgba(159, 101, 109, .22);
+      --pw-shadow: 0 20px 55px rgba(132, 92, 99, .12);
+    }
+
+    body {
+      color: var(--pw-text) !important;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(201,143,147,.12), transparent 24%),
+        radial-gradient(circle at 88% 18%, rgba(239,216,214,.22), transparent 22%),
+        linear-gradient(180deg, #fffdfb 0%, #fff8f5 48%, #f8ece9 100%) !important;
+    }
+
+    main {
+      background:
+        radial-gradient(circle at 18% 24%, rgba(201,143,147,.06), transparent 24%),
+        radial-gradient(circle at 82% 74%, rgba(239,216,214,.12), transparent 22%),
+        linear-gradient(180deg, #fffdfb 0%, #fff8f5 54%, #fffdfb 100%) !important;
+    }
+
+    .section,
+    .section-wide {
+      color: var(--pw-text) !important;
+    }
+
+    .title,
+    .eyebrow,
+    .event h3,
+    .travel-item h3,
+    .person h3,
+    .thanks-sign {
+      color: var(--pw-wine) !important;
+    }
+
+    p,
+    li,
+    .meta,
+    .person p,
+    .travel-detail {
+      color: var(--pw-muted) !important;
+    }
+
+    .main-nav {
+      background: rgba(255, 253, 251, .90) !important;
+      border-bottom: 1px solid rgba(159,101,109,.12) !important;
+      box-shadow: 0 10px 30px rgba(132,92,99,.08);
+    }
+
+    .main-nav a {
+      color: var(--pw-wine) !important;
+    }
+
+    .main-nav a.active,
+    .main-nav a:hover {
+      color: #fff !important;
+      background: linear-gradient(180deg, #d4a0a3, #b97980) !important;
+      border-color: transparent !important;
+    }
+
+    .outline-btn {
+      color: var(--pw-rose-deep) !important;
+      border-color: rgba(159,101,109,.42) !important;
+    }
+
+    .outline-btn:hover {
+      color: #fff !important;
+      background: var(--pw-rose-deep) !important;
+    }
+
+    .timeline::before,
+    .event::before,
+    .travel-card,
+    .qa-panel,
+    .party-album-item::after {
+      border-color: var(--pw-line) !important;
+    }
+
+    .event::before {
+      background: var(--pw-white) !important;
+    }
+
+    .travel-card,
+    .qa-panel[open] {
+      background: rgba(247,231,229,.35) !important;
+    }
+
+    /* ---------------- DATED OUR STORY ---------------- */
+    #story.story-dated {
+      max-width: 1240px;
+      padding-top: 110px;
+      padding-bottom: 120px;
+    }
+
+    .story-editorial-head {
+      max-width: 860px;
+      margin: 0 auto 64px;
+      text-align: center;
+    }
+
+    .story-kicker {
+      margin: 0 0 16px;
+      color: var(--pw-rose-deep) !important;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .story-title {
+      margin: 0;
+      color: var(--pw-wine) !important;
+      font-size: clamp(50px, 6vw, 78px);
+      font-weight: 400;
+      line-height: .98;
+      letter-spacing: -.03em;
+    }
+
+    .story-deck {
+      max-width: 700px;
+      margin: 26px auto 0;
+      color: var(--pw-muted) !important;
+      font-size: 17px;
+      line-height: 1.82;
+    }
+
+    .story-date-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .story-date-card {
+      display: grid;
+      grid-template-columns: minmax(210px, .88fr) minmax(0, 1.12fr);
+      min-height: 430px;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.96), rgba(255,248,245,.94));
+      border: 1px solid rgba(159,101,109,.14);
+      box-shadow: var(--pw-shadow);
+    }
+
+    .story-date-card:nth-child(even) {
+      background:
+        linear-gradient(145deg, rgba(255,248,245,.98), rgba(247,231,229,.62));
+    }
+
+    .story-date-photo {
+      width: 100%;
+      height: 430px;
+      min-height: 430px;
+      max-height: 430px;
+      overflow: hidden;
+      background: var(--pw-blush);
+    }
+
+    .story-date-photo img {
+      display: block;
+      width: 100% !important;
+      height: 430px !important;
+      min-height: 430px !important;
+      max-height: 430px !important;
+      object-fit: cover !important;
+      object-position: center 36%;
+    }
+
+    .story-date-card:nth-child(2) .story-date-photo img { object-position: center 40%; }
+    .story-date-card:nth-child(3) .story-date-photo img { object-position: center 38%; }
+    .story-date-card:nth-child(4) .story-date-photo img { object-position: center 42%; }
+
+    .story-date-copy {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 38px 36px;
+    }
+
+    .story-date-index {
+      position: absolute;
+      right: 22px;
+      top: 16px;
+      color: rgba(201,143,147,.16);
+      font-size: 72px;
+      line-height: 1;
+    }
+
+    .story-date-label {
+      margin-bottom: 9px;
+      color: var(--pw-rose-deep);
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .story-date-value {
+      width: fit-content;
+      margin-bottom: 16px;
+      padding-bottom: 5px;
+      color: var(--pw-rose-deep);
+      border-bottom: 1px solid rgba(159,101,109,.24);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .story-date-copy h3 {
+      margin: 0 0 15px;
+      color: var(--pw-wine);
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 400;
+      line-height: 1.12;
+    }
+
+    .story-date-copy p {
+      margin: 0;
+      color: var(--pw-muted) !important;
+      font-size: 15px;
+      line-height: 1.82;
+    }
+
+    /* ---------------- Q&A pink-white ---------------- */
+    #questions.qa-refined {
+      background:
+        linear-gradient(180deg, rgba(255,253,251,.94), rgba(247,231,229,.42)) !important;
+    }
+
+    .qa-kicker {
+      color: var(--pw-rose-deep) !important;
+    }
+
+    .qa-title {
+      color: var(--pw-wine) !important;
+    }
+
+    .qa-intro,
+    .qa-panel p {
+      color: var(--pw-muted) !important;
+    }
+
+    .qa-panel summary {
+      color: var(--pw-wine) !important;
+    }
+
+    .qa-panel summary::after {
+      color: var(--pw-rose-deep) !important;
+    }
+
+    @media (max-width: 980px) {
+      .story-date-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-date-card {
+        grid-template-columns: minmax(260px, .9fr) minmax(0, 1.1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      #story.story-dated {
+        padding-top: 76px;
+        padding-bottom: 84px;
+      }
+
+      .story-editorial-head {
+        margin-bottom: 44px;
+      }
+
+      .story-title {
+        font-size: 44px;
+      }
+
+      .story-deck {
+        font-size: 15px;
+      }
+
+      .story-date-card {
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+
+      .story-date-photo,
+      .story-date-photo img {
+        height: 330px !important;
+        min-height: 330px !important;
+        max-height: 330px !important;
+      }
+
+      .story-date-copy {
+        padding: 30px 24px 34px;
+      }
+
+      .story-date-index {
+        font-size: 56px;
+      }
+
+      .story-date-copy h3 {
+        font-size: 30px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .story-date-photo,
+      .story-date-photo img {
+        height: 290px !important;
+        min-height: 290px !important;
+        max-height: 290px !important;
+      }
+    }
+
+
+    /* =====================================================
+       TWO HERO IMAGES + COUPLE INTRO
+       ===================================================== */
+
+    .hero-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      padding: 10px 10px 0 !important;
+      align-items: stretch !important;
+    }
+
+    .hero-grid img,
+    .hero-grid img:first-child,
+    .hero-grid img:last-child {
+      grid-column: auto !important;
+      width: 100% !important;
+      height: 620px !important;
+      min-height: 620px !important;
+      max-height: 620px !important;
+      aspect-ratio: auto !important;
+      object-fit: cover !important;
+      object-position: center 35% !important;
+      margin: 0 !important;
+    }
+
+    .hero-grid img:last-child {
+      object-position: center 32% !important;
+    }
+
+    /* ---------------- Bride & Groom Intro ---------------- */
+
+    .couple-introduction {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 50px 28px 10px;
+    }
+
+    .couple-intro-heading {
+      max-width: 720px;
+      margin: 0 auto 64px;
+      text-align: center;
+    }
+
+    .couple-intro-heading > span {
+      display: block;
+      margin-bottom: 14px;
+      color: #a66c74;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .couple-intro-heading h2 {
+      margin: 0;
+      color: #70444d;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(46px, 6vw, 72px);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .couple-intro-heading p {
+      max-width: 600px;
+      margin: 22px auto 0;
+      color: #806c70 !important;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .couple-intro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 70px;
+      align-items: start;
+    }
+
+    .couple-profile {
+      text-align: center;
+    }
+
+    .couple-profile-photo {
+      width: 100%;
+      height: 580px;
+      min-height: 580px;
+      max-height: 580px;
+      overflow: hidden;
+      background: #f5dfdd;
+      box-shadow: 0 24px 55px rgba(130, 88, 95, .13);
+    }
+
+    .couple-profile:first-child .couple-profile-photo {
+      border-radius: 240px 240px 12px 12px;
+    }
+
+    .couple-profile:last-child .couple-profile-photo {
+      border-radius: 12px 12px 240px 240px;
+    }
+
+    .couple-profile-photo img {
+      display: block;
+      width: 100% !important;
+      height: 580px !important;
+      min-height: 580px !important;
+      max-height: 580px !important;
+      object-fit: cover !important;
+      object-position: center 25% !important;
+    }
+
+    .couple-profile-copy {
+      max-width: 470px;
+      margin: 30px auto 0;
+    }
+
+    .couple-role {
+      color: #b97980;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .couple-profile h3 {
+      margin: 8px 0 15px;
+      color: #70444d;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 46px;
+      font-weight: 400;
+    }
+
+    .couple-profile p {
+      margin: 0;
+      color: #806c70 !important;
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid img,
+      .hero-grid img:first-child,
+      .hero-grid img:last-child {
+        height: 520px !important;
+        min-height: 520px !important;
+        max-height: 520px !important;
+      }
+
+      .couple-intro-grid {
+        gap: 36px;
+      }
+
+      .couple-profile-photo,
+      .couple-profile-photo img {
+        height: 500px !important;
+        min-height: 500px !important;
+        max-height: 500px !important;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero-grid {
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+        padding: 8px 8px 0 !important;
+      }
+
+      .hero-grid img,
+      .hero-grid img:first-child,
+      .hero-grid img:last-child {
+        grid-column: auto !important;
+        width: 100% !important;
+        height: 420px !important;
+        min-height: 420px !important;
+        max-height: 420px !important;
+        aspect-ratio: auto !important;
+        object-fit: cover !important;
+      }
+
+      .couple-introduction {
+        padding: 76px 18px 82px;
+      }
+
+      .couple-intro-heading {
+        margin-bottom: 44px;
+      }
+
+      .couple-intro-heading h2 {
+        font-size: 44px;
+      }
+
+      .couple-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 58px;
+      }
+
+      .couple-profile-photo,
+      .couple-profile-photo img {
+        height: 430px !important;
+        min-height: 430px !important;
+        max-height: 430px !important;
+      }
+
+      .couple-profile:first-child .couple-profile-photo,
+      .couple-profile:last-child .couple-profile-photo {
+        border-radius: 180px 180px 10px 10px;
+      }
+
+      .couple-profile h3 {
+        font-size: 38px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .hero-grid img,
+      .hero-grid img:first-child,
+      .hero-grid img:last-child {
+        height: 360px !important;
+        min-height: 360px !important;
+        max-height: 360px !important;
+      }
+
+      .couple-profile-photo,
+      .couple-profile-photo img {
+        height: 390px !important;
+        min-height: 390px !important;
+        max-height: 390px !important;
+      }
+    }
+
+    .site-header .brand-date {
+      color: rgba(255, 244, 223, .88) !important;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, .34);
+    }
+
+    .site-header .date-badge {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 820px) {
+      .main-nav {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      .site-header .brand-date {
+        color: rgba(255, 244, 223, .92) !important;
+      }
+
+      .site-header .date-badge {
+        display: inline-flex !important;
+        width: fit-content !important;
+        max-width: calc(100% - 96px) !important;
+        margin: 14px auto 0 !important;
+        padding: 8px 18px !important;
+        line-height: 1.25 !important;
+        white-space: nowrap !important;
+      }
+    }
+    /* REHEARSAL */
+#schedule .event:first-child {
+  position: relative !important;
+
+  /* BỎ CHIỀU CAO ÉP */
+  min-height: 0 !important;
+  height: auto !important;
+
+  /* Chừa chỗ bên phải cho hoa */
+  padding-right: 280px !important;
+
+  /* Không tạo khoảng trắng phía dưới */
+  padding-bottom: 0 !important;
+  margin-bottom: 48px !important;
+
+  overflow: visible !important;
+}
+
+
+/* HOA */
+#schedule .event:first-child > img {
+  position: absolute !important;
+    right: -114px !important;
+    top: -223px !important;
+    width: 481px !important;
+    height: auto !important;
+    margin: 0 !important;
+    object-fit: contain !important;
+    z-index: 2 !important
+}
+/* =====================================
+   TRAVEL - CHỪA CHỖ BÊN TRÁI CHO HỌA TIẾT
+===================================== */
+
+#travel {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Đẩy toàn bộ nội dung Travel vào phải */
+#travel .travel-layout {
+  position: relative !important;
+  z-index: 2 !important;
+
+  width: calc(100% - 150px) !important;
+  margin-left: 150px !important;
+
+  grid-template-columns: 220px 1fr !important;
+  gap: 30px 40px !important;
+}
+
+/* Hình trang trí nằm trong khoảng trống bên trái */
+#travel > img {
+ position: absolute !important;
+    left: -81px !important;
+    top: 4px !important;
+    width: 560px !important;
+    height: 597px !important;
+    object-fit: contain !important;
+    object-position: center top !important;
+    margin: 0 !important;
+    z-index: 1 !important;
+    opacity: 0.8 !important;
+}
+
+/* Tiêu đề Travel vẫn ở giữa */
+#travel > .title {
+  position: relative !important;
+  z-index: 2 !important;
+
+  text-align: center !important;
+}
+
+    /* ==============================================================
+       LARGE REPLACEABLE DECOR SLOTS — FINAL RESPONSIVE SYSTEM
+       Desktop: decorations are intentionally large and ornamental.
+       Mobile: keep them visible, smaller, and away from editable text.
+       ============================================================== */
+
+    .decor-slot-large {
+      position: absolute !important;
+      z-index: 2 !important;
+      display: block !important;
+
+      max-width: none !important;
+      object-fit: contain !important;
+      object-position: center !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      outline: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+
+      opacity: .88 !important;
+      cursor: pointer !important;
+      pointer-events: auto !important;
+    }
+
+    /* The real content stays above ornaments, so editable text remains clickable. */
+    #couple > :not(.decor-slot-large),
+    #story > :not(.decor-slot-large),
+    #schedule > :not(.decor-slot-large),
+    #travel > :not(.decor-slot-large),
+    #party > :not(.decor-slot-large),
+    #questions > :not(.decor-slot-large),
+    #thanks > :not(.decor-slot-large) {
+      position: relative !important;
+      z-index: 3 !important;
+    }
+
+    #couple,
+    #story,
+    #schedule,
+    #travel,
+    #party,
+    #questions,
+    #thanks {
+      position: relative !important;
+      overflow: visible !important;
+    }
+
+    /* ---------------- HEADER ---------------- */
+    .site-header .decor-header-left {
+      left: 18px !important;
+      bottom: 34px !important;
+      width: 270px !important;
+      height: 390px !important;
+    }
+
+    .site-header .decor-header-right {
+      right: 18px !important;
+      top: 32px !important;
+      width: 270px !important;
+      height: 390px !important;
+    }
+
+    .site-header .header-row {
+      z-index: 4 !important;
+    }
+
+    /* ---------------- COUPLE ---------------- */
+    #couple {
+      padding-left: 115px !important;
+      padding-right: 115px !important;
+    }
+
+    #couple .decor-couple-left {
+      left: -88px !important;
+      top: 260px !important;
+      width: 285px !important;
+      height: 430px !important;
+    }
+
+    #couple .decor-couple-right {
+      right: -88px !important;
+      bottom: 80px !important;
+      width: 285px !important;
+      height: 430px !important;
+    }
+
+    #couple .decor-couple-bow {
+     left: 50% !important;
+    top: 21px !important;
+    transform: translateX(-50%) !important;
+    width: 416px !important;
+    height: 316px !important;
+    }
+
+    /* ---------------- OUR STORY ---------------- */
+    #story {
+      padding-left: 105px !important;
+      padding-right: 105px !important;
+    }
+
+    #story .decor-story-top {
+      right: -56px !important;
+      top: 48px !important;
+      width: 300px !important;
+      height: 300px !important;
+    }
+
+    #story .decor-story-left {
+      left: -108px !important;
+      top: 32% !important;
+      width: 270px !important;
+      height: 430px !important;
+    }
+
+    #story .decor-story-right {
+      right: -108px !important;
+      top: 63% !important;
+      width: 270px !important;
+      height: 430px !important;
+    }
+
+    #story .decor-story-bottom {
+      left: 50% !important;
+      bottom: -52px !important;
+      transform: translateX(-50%) !important;
+      width: 410px !important;
+      height: 190px !important;
+    }
+
+    /* ---------------- SCHEDULE ---------------- */
+    #schedule {
+      padding-left: 115px !important;
+      padding-right: 115px !important;
+    }
+
+    #schedule .decor-schedule-top {
+      right: -82px !important;
+      top: 150px !important;
+      width: 300px !important;
+      height: 440px !important;
+    }
+
+    #schedule .decor-schedule-mid {
+      left: -92px !important;
+      top: 49% !important;
+      width: 275px !important;
+      height: 410px !important;
+    }
+
+    #schedule .decor-schedule-bottom {
+      right: 40px !important;
+      bottom: -58px !important;
+      width: 390px !important;
+      height: 185px !important;
+    }
+
+    /* ---------------- TRAVEL ---------------- */
+    #travel {
+      padding-left: 70px !important;
+      padding-right: 70px !important;
+      overflow: visible !important;
+    }
+
+    /* Override old generic #travel > img rule. */
+    #travel > .decor-slot-large {
+      position: absolute !important;
+      margin: 0 !important;
+      max-width: none !important;
+      object-fit: contain !important;
+    }
+
+    #travel .decor-travel-left {
+      left: -150px !important;
+      top: 150px !important;
+      width: 320px !important;
+      height: 500px !important;
+    }
+
+    #travel .decor-travel-top {
+      right: -86px !important;
+      top: 70px !important;
+      width: 390px !important;
+      height: 190px !important;
+    }
+
+    #travel .decor-travel-bottom {
+      right: -110px !important;
+      bottom: 40px !important;
+      width: 280px !important;
+      height: 420px !important;
+    }
+
+    /* Keep the existing travel content readable and centered. */
+    #travel .travel-layout {
+      position: relative !important;
+      z-index: 3 !important;
+      width: 100% !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+
+    /* ---------------- WEDDING PARTY ---------------- */
+    #party {
+      padding-left: 100px !important;
+      padding-right: 100px !important;
+    }
+
+    #party .decor-party-left {
+      left: -92px !important;
+      top: 180px !important;
+      width: 280px !important;
+      height: 430px !important;
+    }
+
+    #party .decor-party-right {
+      right: -92px !important;
+      top: 51% !important;
+      width: 280px !important;
+      height: 430px !important;
+    }
+
+    #party .decor-party-bottom {
+      left: 50% !important;
+    bottom: -190px !important;
+    transform: translateX(-50%) !important;
+    width: 425px !important;
+    height: 245px !important;
+    }
+
+    /* ---------------- Q&A ---------------- */
+    #questions {
+      padding-left: 110px !important;
+      padding-right: 110px !important;
+    }
+
+    #questions .decor-faq-left {
+      left: -98px !important;
+      top: 170px !important;
+      width: 275px !important;
+      height: 420px !important;
+    }
+
+    #questions .decor-faq-right {
+      right: -98px !important;
+      bottom: 50px !important;
+      width: 275px !important;
+      height: 420px !important;
+    }
+
+    /* ---------------- THANK YOU ---------------- */
+    #thanks {
+      position: relative !important;
+      padding-left: 150px !important;
+      padding-right: 150px !important;
+      overflow: visible !important;
+    }
+
+    #thanks .decor-thanks-left {
+      left: 5px !important;
+      top: 150px !important;
+      width: 285px !important;
+      height: 440px !important;
+    }
+
+    #thanks .decor-thanks-right {
+      right: 5px !important;
+      bottom: 40px !important;
+      width: 285px !important;
+      height: 440px !important;
+    }
+
+    #thanks .decor-thanks-top {
+      left: 50% !important;
+      top: 74px !important;
+      transform: translateX(-50%) !important;
+      width: 410px !important;
+      height: 185px !important;
+    }
+
+    /* ==============================================================
+       TABLET
+       ============================================================== */
+    @media (max-width: 1000px) and (min-width: 681px) {
+      .decor-slot-large {
+        opacity: .78 !important;
+      }
+
+      #couple,
+      #story,
+      #schedule,
+      #party,
+      #questions {
+        padding-left: 78px !important;
+        padding-right: 78px !important;
+      }
+
+      #couple .decor-couple-left,
+      #story .decor-story-left,
+      #schedule .decor-schedule-mid,
+      #party .decor-party-left,
+      #questions .decor-faq-left {
+        left: -54px !important;
+        width: 210px !important;
+        height: 330px !important;
+      }
+
+      #couple .decor-couple-right,
+      #story .decor-story-right,
+      #party .decor-party-right,
+      #questions .decor-faq-right {
+        right: -54px !important;
+        width: 210px !important;
+        height: 330px !important;
+      }
+
+      #travel .decor-travel-left {
+        left: -86px !important;
+        width: 235px !important;
+        height: 390px !important;
+      }
+
+      #travel .decor-travel-top {
+        right: -45px !important;
+        width: 300px !important;
+        height: 150px !important;
+      }
+    }
+
+    /* ==============================================================
+       MOBILE — all decoration slots stay visible, but are moved into
+       safe empty corners. Nothing is hidden.
+       ============================================================== */
+    @media (max-width: 680px) {
+
+      .decor-slot-large {
+        display: block !important;
+        opacity: .72 !important;
+        z-index: 2 !important;
+      }
+
+      #couple,
+      #story,
+      #schedule,
+      #travel,
+      #party,
+      #questions,
+      #thanks {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+      }
+
+      /* Header */
+      .site-header .decor-header-left {
+        left: -18px !important;
+        bottom: 8px !important;
+        width: 135px !important;
+        height: 210px !important;
+      }
+
+      .site-header .decor-header-right {
+        right: -18px !important;
+        top: 10px !important;
+        width: 135px !important;
+        height: 210px !important;
+      }
+
+      /* Couple */
+      #couple .decor-couple-left {
+        left: -26px !important;
+        top: 300px !important;
+        width: 125px !important;
+        height: 205px !important;
+      }
+
+      #couple .decor-couple-right {
+        right: -26px !important;
+        bottom: 90px !important;
+        width: 125px !important;
+        height: 205px !important;
+      }
+
+      #couple .decor-couple-bow {
+       top: -142px !important;
+        width: 185px !important;
+        height: 281px !important;
+      }
+
+      /* Story */
+      #story .decor-story-top {
+        right: -16px !important;
+        top: 20px !important;
+        width: 130px !important;
+        height: 130px !important;
+      }
+
+      #story .decor-story-left {
+        left: -30px !important;
+        top: 35% !important;
+        width: 120px !important;
+        height: 200px !important;
+      }
+
+      #story .decor-story-right {
+        right: -30px !important;
+        top: 68% !important;
+        width: 120px !important;
+        height: 200px !important;
+      }
+
+      #story .decor-story-bottom {
+        bottom: -24px !important;
+        width: 190px !important;
+        height: 90px !important;
+      }
+
+      /* Schedule */
+      #schedule .decor-schedule-top {
+        right: -28px !important;
+        top: 110px !important;
+        width: 135px !important;
+        height: 220px !important;
+      }
+
+      #schedule .decor-schedule-mid {
+        left: -28px !important;
+        top: 53% !important;
+        width: 125px !important;
+        height: 205px !important;
+      }
+
+      #schedule .decor-schedule-bottom {
+        right: -12px !important;
+        bottom: -20px !important;
+        width: 190px !important;
+        height: 88px !important;
+      }
+
+      /* Travel */
+      #travel {
+        overflow: visible !important;
+      }
+
+      #travel .decor-travel-left {
+        left: -28px !important;
+        top: 155px !important;
+        width: 135px !important;
+        height: 230px !important;
+      }
+
+      #travel .decor-travel-top {
+        right: -18px !important;
+        top: 40px !important;
+        width: 185px !important;
+        height: 92px !important;
+      }
+
+      #travel .decor-travel-bottom {
+        right: -26px !important;
+        bottom: 24px !important;
+        width: 125px !important;
+        height: 210px !important;
+      }
+
+      /* Party */
+      #party .decor-party-left {
+        left: -28px !important;
+        top: 120px !important;
+        width: 125px !important;
+        height: 205px !important;
+      }
+
+      #party .decor-party-right {
+        right: -28px !important;
+        top: 57% !important;
+        width: 125px !important;
+        height: 205px !important;
+      }
+
+      #party .decor-party-bottom {
+        bottom: -26px !important;
+        width: 190px !important;
+        height: 92px !important;
+      }
+
+      /* FAQ */
+      #questions .decor-faq-left {
+        left: -28px !important;
+        top: 150px !important;
+        width: 120px !important;
+        height: 200px !important;
+      }
+
+      #questions .decor-faq-right {
+        right: -28px !important;
+        bottom: 30px !important;
+        width: 120px !important;
+        height: 200px !important;
+      }
+
+      /* Thanks */
+      #thanks {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+      }
+
+      #thanks .decor-thanks-left {
+        left: -24px !important;
+        top: 150px !important;
+        width: 125px !important;
+        height: 210px !important;
+      }
+
+      #thanks .decor-thanks-right {
+        right: -24px !important;
+        bottom: 30px !important;
+        width: 125px !important;
+        height: 210px !important;
+      }
+
+      #thanks .decor-thanks-top {
+        top: 62px !important;
+        width: 190px !important;
+        height: 88px !important;
+      }
+    }
+
+    /* Smaller phones */
+    @media (max-width: 430px) {
+      .decor-slot-large {
+        opacity: .66 !important;
+      }
+
+      .site-header .decor-header-left,
+      .site-header .decor-header-right {
+        width: 110px !important;
+        height: 175px !important;
+      }
+
+      #couple .decor-couple-left,
+      #couple .decor-couple-right,
+      #story .decor-story-left,
+      #story .decor-story-right,
+      #schedule .decor-schedule-top,
+      #schedule .decor-schedule-mid,
+      #travel .decor-travel-left,
+      #travel .decor-travel-bottom,
+      #party .decor-party-left,
+      #party .decor-party-right,
+      #questions .decor-faq-left,
+      #questions .decor-faq-right,
+      #thanks .decor-thanks-left,
+      #thanks .decor-thanks-right {
+        width: 102px !important;
+        height: 175px !important;
+      }
+
+      #couple .decor-couple-bow,
+      #story .decor-story-bottom,
+      #schedule .decor-schedule-bottom,
+      #travel .decor-travel-top,
+      #party .decor-party-bottom,
+      #thanks .decor-thanks-top {
+        width: 155px !important;
+        height: 78px !important;
+      }
+
+      #story .decor-story-top {
+        width: 105px !important;
+        height: 105px !important;
+      }
+    }
+
+
+
+    /* FINAL SCHEDULE MOBILE BALANCE — FLOWER BEHIND TEXT */
+    @media (max-width: 820px) {
+      #schedule {
+        position: relative !important;
+        width: 100% !important;
+        max-width: none !important;
+        padding: 58px 22px 70px !important;
+        overflow: hidden !important;
+        background:
+          radial-gradient(circle at 92% 20%, rgba(201,143,147,.13), transparent 32%),
+          linear-gradient(180deg, #fff6f7 0%, #fce1e5 46%, #fff6f7 100%) !important;
+      }
+
+      #schedule > .title,
+      #schedule > .eyebrow,
+      #schedule > .timeline {
+        position: relative !important;
+        z-index: 4 !important;
+      }
+
+      #schedule > .decor-slot-large {
+        z-index: 0 !important;
+      }
+
+      #schedule .title {
+        width: 100% !important;
+        margin: 0 0 20px !important;
+        text-align: center !important;
+        font-size: clamp(34px, 10vw, 46px) !important;
+        line-height: 1 !important;
+      }
+
+      #schedule .eyebrow {
+        width: 100% !important;
+        margin: 0 0 42px !important;
+        text-align: center !important;
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        letter-spacing: .34em !important;
+      }
+
+      #schedule .timeline {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding-left: 30px !important;
+      }
+
+      #schedule .timeline::before { left: 5px !important; }
+      #schedule .event::before { left: -30px !important; }
+
+      #schedule .event:first-child {
+        position: relative !important;
+        width: 100% !important;
+        min-height: 390px !important;
+        height: auto !important;
+        padding: 18px 8px 40px 0 !important;
+        margin: 0 0 54px !important;
+        overflow: visible !important;
+        isolation: isolate !important;
+      }
+
+      #schedule .event:first-child > .schedule-rehearsal-flower {
+        position: absolute !important;
+        right: -72px !important;
+        top: 6px !important;
+        width: 330px !important;
+        max-width: none !important;
+        height: 390px !important;
+        margin: 0 !important;
+        object-fit: contain !important;
+        object-position: right top !important;
+        opacity: .28 !important;
+        z-index: 0 !important;
+      }
+
+      #schedule .event:first-child > h3,
+      #schedule .event:first-child > p,
+      #schedule .event:first-child > .event-links {
+        position: relative !important;
+        z-index: 3 !important;
+      }
+
+      #schedule .event:first-child > h3,
+      #schedule .event:first-child > p {
+        width: min(86%, 330px) !important;
+        max-width: 330px !important;
+      }
+
+      #schedule .event h3 {
+        margin: 0 0 14px !important;
+        font-size: 27px !important;
+        line-height: 1.15 !important;
+      }
+
+      #schedule .event p {
+        margin: 9px 0 !important;
+        font-size: 14.5px !important;
+        line-height: 1.62 !important;
+      }
+
+      #schedule .event .meta {
+        font-size: 13px !important;
+        line-height: 1.55 !important;
+      }
+
+      #schedule .event-links {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 5px 9px !important;
+        margin-top: 18px !important;
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        letter-spacing: .14em !important;
+      }
+
+      #schedule .event-links span { margin: 0 2px !important; }
+
+      #schedule .event:not(:first-child) {
+        position: relative !important;
+        z-index: 3 !important;
+        width: 100% !important;
+        padding-right: 0 !important;
+        margin-bottom: 46px !important;
+      }
+
+      #schedule .event:not(:first-child) > h3,
+      #schedule .event:not(:first-child) > p,
+      #schedule .event:not(:first-child) > .event-links {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      #schedule .map {
+        width: 100% !important;
+        height: 245px !important;
+        margin: 20px 0 12px !important;
+        border-radius: 12px !important;
+      }
+
+      #schedule .decor-schedule-mid {
+        left: auto !important;
+        right: -45px !important;
+        top: 48% !important;
+        width: 180px !important;
+        height: 290px !important;
+        opacity: .15 !important;
+        z-index: 0 !important;
+      }
+
+      #schedule .decor-schedule-bottom {
+        right: -18px !important;
+        bottom: 8px !important;
+        width: 205px !important;
+        height: 100px !important;
+        opacity: .42 !important;
+        z-index: 0 !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #schedule { padding: 48px 18px 62px !important; }
+      #schedule .title { margin-bottom: 16px !important; font-size: 36px !important; }
+      #schedule .eyebrow {
+        margin-bottom: 34px !important;
+        font-size: 11px !important;
+        letter-spacing: .29em !important;
+      }
+      #schedule .timeline { padding-left: 27px !important; }
+      #schedule .timeline::before { left: 4px !important; }
+      #schedule .event::before { left: -27px !important; }
+
+      #schedule .event:first-child {
+        min-height: 360px !important;
+        padding: 12px 4px 28px 0 !important;
+        margin-bottom: 46px !important;
+      }
+
+      #schedule .event:first-child > .schedule-rehearsal-flower {
+        right: -78px !important;
+        top: 4px !important;
+        width: 300px !important;
+        height: 350px !important;
+        opacity: .25 !important;
+      }
+
+      #schedule .event:first-child > h3,
+      #schedule .event:first-child > p {
+        width: 82% !important;
+        max-width: 285px !important;
+      }
+
+      #schedule .event h3 { font-size: 25px !important; }
+      #schedule .event p { font-size: 14px !important; line-height: 1.58 !important; }
+      #schedule .event .meta { font-size: 12.5px !important; }
+      #schedule .event-links { font-size: 9.5px !important; letter-spacing: .12em !important; }
+      #schedule .map { height: 220px !important; }
+
+      #schedule .decor-schedule-mid {
+        right: -55px !important;
+        width: 150px !important;
+        height: 245px !important;
+        opacity: .12 !important;
+      }
+
+      #schedule .decor-schedule-bottom {
+        right: -12px !important;
+        width: 170px !important;
+        height: 84px !important;
+        opacity: .36 !important;
+      }
+    }
+
+
+
+    /* ==========================================================
+       FINAL MOBILE COMPACT — SCHEDULE + TRAVEL
+       - Ceremony follows Rehearsal immediately
+       - Flower stays behind text
+       - Travel items are visually compact
+       ========================================================== */
+
+    @media (max-width: 820px) {
+
+      /* ---------- SCHEDULE ---------- */
+
+      #schedule .event:first-child {
+        min-height: 0 !important;
+        height: auto !important;
+
+        padding: 12px 6px 14px 0 !important;
+        margin: 0 0 22px !important;
+
+        overflow: visible !important;
+      }
+
+      /* Keep the flower large, but use it like background art.
+         It may continue visually behind the next event. */
+      #schedule .event:first-child > .schedule-rehearsal-flower {
+        right: -65px !important;
+        top: -8px !important;
+
+        width: 315px !important;
+        height: 330px !important;
+
+        opacity: .17 !important;
+        z-index: 0 !important;
+
+        pointer-events: auto !important;
+      }
+
+      #schedule .event:first-child > h3,
+      #schedule .event:first-child > p,
+      #schedule .event:first-child > .event-links {
+        position: relative !important;
+        z-index: 4 !important;
+      }
+
+      #schedule .event:first-child > h3,
+      #schedule .event:first-child > p {
+        width: 88% !important;
+        max-width: 330px !important;
+      }
+
+      /* Ceremony and the following events move upward */
+      #schedule .event:not(:first-child) {
+        margin-top: 0 !important;
+        margin-bottom: 30px !important;
+        padding-top: 0 !important;
+      }
+
+      /* Specifically keep Ceremony close to Rehearsal */
+      #schedule .event:nth-child(2) {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+
+      #schedule .event:nth-child(2) h3 {
+        margin-top: 0 !important;
+      }
+
+      #schedule .timeline {
+        padding-bottom: 0 !important;
+      }
+
+      /* ---------- TRAVEL ---------- */
+
+      #travel {
+        padding-top: 34px !important;
+        padding-bottom: 52px !important;
+      }
+
+      #travel .title {
+        margin-bottom: 24px !important;
+      }
+
+      #travel .travel-layout {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+      }
+
+      #travel .travel-item {
+        display: block !important;
+
+        margin: 0 0 16px !important;
+        padding: 0 0 14px !important;
+
+        border-bottom: 1px solid rgba(159, 101, 109, .12);
+      }
+
+      #travel .travel-item:last-child {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+        border-bottom: 0 !important;
+      }
+
+      #travel .travel-item h3 {
+        margin: 0 0 6px !important;
+
+        font-size: 21px !important;
+        line-height: 1.2 !important;
+      }
+
+      #travel .travel-detail {
+        padding-bottom: 0 !important;
+      }
+
+      #travel .travel-detail p {
+        margin: 0 !important;
+
+        font-size: 14px !important;
+        line-height: 1.55 !important;
+      }
+
+      #travel .travel-detail p + p {
+        margin-top: 10px !important;
+      }
+
+      #travel .travel-detail ul {
+        margin: 6px 0 0 !important;
+        padding-left: 17px !important;
+      }
+
+      #travel .travel-detail li {
+        margin-bottom: 2px !important;
+        font-size: 13.5px !important;
+        line-height: 1.5 !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      /* Schedule even tighter on iPhone width */
+      #schedule .event:first-child {
+        min-height: 0 !important;
+        padding: 8px 2px 10px 0 !important;
+        margin-bottom: 16px !important;
+      }
+
+      #schedule .event:first-child > .schedule-rehearsal-flower {
+        right: -72px !important;
+        top: -4px !important;
+
+        width: 285px !important;
+        height: 300px !important;
+
+        opacity: .16 !important;
+      }
+
+      #schedule .event:first-child > h3,
+      #schedule .event:first-child > p {
+        width: 86% !important;
+        max-width: 290px !important;
+      }
+
+      #schedule .event:not(:first-child) {
+        margin-bottom: 25px !important;
+      }
+
+      #schedule .event:nth-child(2) {
+        margin-top: 0 !important;
+      }
+
+      /* Travel: compact but still readable */
+      #travel {
+        padding-top: 28px !important;
+        padding-bottom: 44px !important;
+      }
+
+      #travel .title {
+        margin-bottom: 20px !important;
+      }
+
+      #travel .travel-item {
+        margin-bottom: 13px !important;
+        padding-bottom: 11px !important;
+      }
+
+      #travel .travel-item h3 {
+        margin-bottom: 5px !important;
+        font-size: 19px !important;
+      }
+
+      #travel .travel-detail p {
+        font-size: 13.5px !important;
+        line-height: 1.5 !important;
+      }
+
+      #travel .travel-detail li {
+        font-size: 13px !important;
+        line-height: 1.45 !important;
+      }
+    }
+
+</style>
+</head>
+
+<body>
+  
+  <header class="site-header" id="welcome">
+    <div class="header-bg-media">
+      <img class="header-bg-image"
+        data-image-editable="template95_header_bg"
+        src="https://tuart.net/wp-content/uploads/2023/07/359388744_6515041048554470_1949263714607489945_n-1.jpg"
+        alt="Wedding background">
+    </div>
+    <div class="header-corners" aria-hidden="true">
+      <span class="corner-tl"></span>
+      <span class="corner-tr"></span>
+      <span class="corner-bl"></span>
+      <span class="corner-br"></span>
+    </div>
+    <div class="header-row">
+      <div class="brand-kicker">Together with family</div>
+      <h1 class="brand">MAN &amp; JOLI</h1>
+      <div class="brand-ornament" aria-hidden="true"><span></span></div>
+      <div class="brand-subtitle">Wedding Celebration</div>
+
+      <p class="brand-date" data-editdate-trigger="data-date">
+        <span id="js-day" data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD"
+          data-editdate-value="21 · 01 · 2027">21</span>/<span id="js-month" data-editable="calendar-month"
+          data-editdate="data-date" data-editdate-format="MM" data-editdate-value="21 · 01 · 2027">01</span>/<span
+          id="js-year" data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY"
+          data-editdate-value="21 · 01 · 2027">2027</span>
+      </p>
+      <div class="date-badge">Save the date</div>
+    </div>
+  </header>
+  <nav class="main-nav" aria-label="Main navigation">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation"></button>
+    <div class="main-nav-links">
+      <a class="active" href="#welcome">Welcome</a>
+      <a href="#couple">Couple</a>
+      <a href="#story">Our Story</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#travel">Travel</a>
+      <a href="#party">Wedding Party</a>
+      <a href="#questions">Q&amp;A</a>
+      <a href="#thanks">Thank You</a>
+    </div>
+  </nav>
+
+  <main>
+    
+
+
+    <section class="couple-introduction" id="couple">
+      <img class="decor-slot-large decor-couple-left" data-image-editable="template95_decor_couple_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092256_12691df9d878.png" alt="Replace with large left floral decoration">
+      <img class="decor-slot-large decor-couple-right" data-image-editable="template95_decor_couple_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820135152_035db1cf64e8.png" alt="Replace with large right floral decoration">
+      <img class="decor-slot-large decor-couple-bow" data-image-editable="template95_decor_couple_bow" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820091457_dd8d902c4948.png" alt="Replace with bow, garland or horizontal decoration">
+      <div class="couple-intro-heading">
+        <span>Meet the Couple</span>
+        <h2>Two hearts, one story.</h2>
+        <p>
+          Before we tell you how our story began, meet the two people at the heart of it.
+        </p>
+      </div>
+
+      <div class="couple-intro-grid">
+
+        <article class="couple-profile">
+          <div class="couple-profile-photo">
+            <img
+              data-image-editable="template95_groom_intro"
+              src="https://tuart.net/wp-content/uploads/2023/07/360152752_6515052465219995_1116164649890751249_n.jpg"
+              alt="The Groom">
+          </div>
+
+          <div class="couple-profile-copy">
+            <span class="couple-role">The Groom</span>
+
+            <h3 data-editable="groom_name">Dũng</h3>
+
+            <p data-editable="groom_intro">
+              Calm, thoughtful, and quietly romantic, Dũng is happiest in the simple moments:
+              good food, long conversations, familiar places, and time spent with the people he loves.
+              He brings steadiness, humor, and a sense of home into every day they share.
+            </p>
+          </div>
+        </article>
+
+
+        <article class="couple-profile">
+          <div class="couple-profile-photo">
+            <img
+              data-image-editable="template95_bride_intro"
+              src="https://tuart.net/wp-content/uploads/2023/07/360152579_6515052628553312_4406235074035291809_n.jpg"
+              alt="The Bride">
+          </div>
+
+          <div class="couple-profile-copy">
+            <span class="couple-role">The Bride</span>
+
+            <h3 data-editable="bride_name">Lê</h3>
+
+            <p data-editable="bride_intro">
+              Warm, graceful, and endlessly curious, Lê notices the little details that make ordinary
+              days memorable. She brings softness, laughter, and a sense of adventure into every chapter
+              they create together.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+
+
+
+    <section class="section story-editorial story-dated" id="story">
+      <img class="decor-slot-large decor-story-top" data-image-editable="template95_decor_story_top" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820140013_5b1956eb4442.png" alt="Replace with story corner decoration">
+      <img class="decor-slot-large decor-story-left" data-image-editable="template95_decor_story_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820093852_5288c5e3e0b8.png" alt="Replace with tall story flower">
+      <img class="decor-slot-large decor-story-right" data-image-editable="template95_decor_story_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820091248_469d2d23b9f3.png" alt="Replace with tall story flower">
+      <img class="decor-slot-large decor-story-bottom" data-image-editable="template95_decor_story_bottom" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820140559_ea8b48559532.png" alt="Replace with story bow or garland">
+      <div class="story-editorial-head">
+        <p class="story-kicker">01 / Our Story</p>
+        <h2 class="story-title" data-editable="story_main_title">The little moments<br>that became us.</h2>
+        <p class="story-deck" data-editable="story_deck">
+          Our story was built slowly—one conversation, one date, one ordinary day at a time.
+          These are the moments we still return to when we think about how everything began.
+        </p>
+      </div>
+
+      <div class="story-date-grid">
+        <article class="story-date-card">
+          <div class="story-date-photo">
+            <img data-image-editable="template95_story_date_1"
+              src="https://tuart.net/wp-content/uploads/2023/07/360152752_6515052465219995_1116164649890751249_n.jpg"
+              alt="Getting to know each other">
+          </div>
+          <div class="story-date-copy">
+            <span class="story-date-index">01</span>
+            <span class="story-date-label">Getting to Know Each Other</span>
+            <time class="story-date-value" data-editable="story_date_1">August 12, 2022</time>
+            <h3 data-editable="story_date_title_1">The first conversations</h3>
+            <p data-editable="story_date_copy_1">
+              We started with easy conversations that somehow always lasted longer than expected.
+              There was no big moment, just a growing sense that we wanted to know more about each other.
+            </p>
+          </div>
+        </article>
+
+        <article class="story-date-card">
+          <div class="story-date-photo">
+            <img data-image-editable="template95_story_date_2"
+              src="https://tuart.net/wp-content/uploads/2023/07/359848100_6515041025221139_5786305791333524373_n.jpg"
+              alt="Our first date">
+          </div>
+          <div class="story-date-copy">
+            <span class="story-date-index">02</span>
+            <span class="story-date-label">Our First Date</span>
+            <time class="story-date-value" data-editable="story_date_2">September 24, 2022</time>
+            <h3 data-editable="story_date_title_2">The date that felt too short</h3>
+            <p data-editable="story_date_copy_2">
+              Our first date was simple: good food, a long walk, and the kind of conversation that made us forget the time.
+              By the end of the evening, we already knew we wanted another one.
+            </p>
+          </div>
+        </article>
+
+        <article class="story-date-card">
+          <div class="story-date-photo">
+            <img data-image-editable="template95_story_date_3"
+              src="https://tuart.net/wp-content/uploads/2023/07/360152579_6515052628553312_4406235074035291809_n.jpg"
+              alt="The day we fell in love">
+          </div>
+          <div class="story-date-copy">
+            <span class="story-date-index">03</span>
+            <span class="story-date-label">We Fell in Love</span>
+            <time class="story-date-value" data-editable="story_date_3">December 18, 2022</time>
+            <h3 data-editable="story_date_title_3">When it began to feel like home</h3>
+            <p data-editable="story_date_copy_3">
+              Somewhere between quiet weekends, spontaneous plans, and the little routines we created together,
+              being with each other stopped feeling new and started feeling like home.
+            </p>
+          </div>
+        </article>
+
+        <article class="story-date-card">
+          <div class="story-date-photo">
+            <img data-image-editable="template95_story_date_4"
+              src="https://tuart.net/wp-content/uploads/2023/07/359388744_6515041048554470_1949263714607489945_n-1.jpg"
+              alt="The proposal">
+          </div>
+          <div class="story-date-copy">
+            <span class="story-date-index">04</span>
+            <span class="story-date-label">The Proposal</span>
+            <time class="story-date-value" data-editable="story_date_4">February 14, 2026</time>
+            <h3 data-editable="story_date_title_4">The easiest yes</h3>
+            <p data-editable="story_date_copy_4">
+              The proposal was quiet, personal, and completely ours. One question turned all our “someday” plans
+              into something real—and the answer came before the question was even finished.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="section schedule" id="schedule">
+      <img class="decor-slot-large decor-schedule-mid" data-image-editable="template95_decor_schedule_mid" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092258_6c73ffbcdb2f.png" alt="Replace with second schedule flower">
+      <img class="decor-slot-large decor-schedule-bottom" data-image-editable="template95_decor_schedule_bottom" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820140612_284228b05cfe.png" alt="Replace with schedule bow or horizontal decoration">
+      <h2 class="title">Schedule</h2>
+      <p class="eyebrow" id="schedule-date">21 / 01 / 2027</p>
+      <div class="timeline">
+        <article class="event">
+          <h3>Rehearsal</h3>
+          <p class="meta">⌖ Seattle Japanese Garden, Lake Washington Boulevard East, Seattle, WA, USA</p>
+          <p class="meta">♙ Cocktail Attire</p>
+          <p>Please join us for the rehearsal so you'll know exactly what to do and where to be on the big day!</p>
+          <div class="event-links"><a href="#stay">Where to stay</a><span>|</span><a data-edit-map-href="map"
+              data-editable="map_link" href="https://www.google.com/maps/search/?api=1&query=Seattle+Japanese+Garden"
+              target="_blank" rel="noopener">Directions</a></div>
+              <img class="schedule-rehearsal-flower"
+            data-image-editable="template95_schedule_rehearsal_flower"
+            src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820082515_c7d2a37d22d6.png"
+            alt="Schedule floral decoration">
+        </article>
+        <article class="event">
+          <h3>Ceremony and Reception</h3>
+          <p class="meta">⌖ Seattle Japanese Garden, Lake Washington Boulevard East, Seattle, WA, USA</p>
+          <p class="meta">♙ Cocktail Attire</p>
+          <p>We're getting married! We'd love to share a few words with everyone. Dinner, drinks, and dancing to follow!
+          </p>
+          <iframe class="map" data-edit-map="map" title="Map of Seattle Japanese Garden" width="100%" height="288"
+            src="https://www.google.com/maps?q=Seattle%20Japanese%20Garden&output=embed" allowfullscreen=""
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="event-links"><a href="#stay">Where to stay</a><span>|</span><a data-edit-map-href="map"
+              data-editable="map_link" href="https://www.google.com/maps/search/?api=1&query=Seattle+Japanese+Garden"
+              target="_blank" rel="noopener">Directions</a></div>
+        </article>
+        <article class="event">
+          <h3>Shuttle Bus </h3>
+          <p class="meta">⌖ Seattle Japanese Garden, Lake Washington Boulevard East, Seattle, WA, USA</p>
+          <p>Shuttle buses will depart from The Edgewater Hotel and head straight to the wedding. Don't be late!</p>
+          <div class="event-links"><a href="#stay">Where to stay</a><span>|</span><a data-edit-map-href="map"
+              data-editable="map_link" href="https://www.google.com/maps/search/?api=1&query=Seattle+Japanese+Garden"
+              target="_blank" rel="noopener">Directions</a></div>
+        </article>
+        <article class="event">
+          <h3>Post-Wedding Brunch </h3>
+          <p>If you're staying an extra day, join us for breakfast! More details coming soon.</p>
+          <div class="event-links"><a href="#stay">Where to stay</a></div>
+        </article>
+        <article class="event">
+          <h3>Wedding Party Photoshoot </h3>
+          <p class="meta">⌖ Seattle Japanese Garden, Lake Washington Boulevard East, Seattle, WA, USA</p>
+          <p>We'll be taking photos before the ceremony starts at 2:30 pm sharp. Please arrive at the venue and be ready
+            for photos by then!</p>
+          <div class="event-links"><a href="#stay">Where to stay</a><span>|</span><a data-edit-map-href="map"
+              data-editable="map_link" href="https://www.google.com/maps/search/?api=1&query=Seattle+Japanese+Garden"
+              target="_blank" rel="noopener">Directions</a></div>
+        </article>
+        <article class="event">
+          <h3>Rehearsal Dinner</h3>
+          <p class="meta">⌖ Seattle Japanese Garden, Lake Washington Boulevard East, Seattle, WA, USA</p>
+          <p>Let's kick off the wedding festivities with some of our favorite dishes at the rehearsal dinner.</p>
+          <div class="event-links"><a href="#stay">Where to stay</a><span>|</span><a data-edit-map-href="map"
+              data-editable="map_link" href="https://www.google.com/maps/search/?api=1&query=Seattle+Japanese+Garden"
+              target="_blank" rel="noopener">Directions</a></div>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="section" id="travel">
+
+      <img class="decor-slot-large decor-travel-left" data-image-editable="template95_decor_travel_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820141528_8d75f725a812.png" alt="Replace with tall travel flower, ribbon, suitcase or decorative image">
+      <h2 class="title">Travel</h2>
+      <div class="travel-layout">
+        <article class="travel-item">
+          <h3> Getting Here</h3>
+          <div class="travel-detail">
+            <p>We recommend flying into Seattle-Tacoma International Airport!</p>
+          </div>
+        </article>
+        <article class="travel-item">
+          <h3> Getting Downtown</h3>
+          <div class="travel-detail">
+            <p>There are plenty of ways to get downtown! You'll find several car rental options, and Lyft and Uber are
+              both pretty affordable. If you're up for a little adventure, the light rail will take you right into
+              downtown Seattle for just a few bucks!</p>
+          </div>
+        </article>
+
+        <article class="travel-item">
+          <h3> High Season in Seattle</h3>
+          <div class="travel-detail">
+            <p>Summer is peak season in Seattle. Book your travel as soon as possible for the best rates and
+              availability.</p>
+          </div>
+        </article>
+        <article class="travel-item">
+          <h3>Complimentary Shuttle</h3>
+          <div class="travel-detail">
+            <p><strong>Nov 30 · 11:00 pm - 12:00 am</strong><br>Shuttles to the wedding leave from the locations above
+              every 30 minutes. They'll head out right on schedule—so don't be late!</p>
+            <p><strong>Dec 1 · 07:00 am - 09:00 am</strong><br>Enjoy the reception and after-party, then relax on our
+              free shuttles—they'll take you back to the locations above.</p>
+          </div>
+        </article>
+        <article class="travel-item">
+          <h3>Our Favorite Restaurants</h3>
+          <div class="travel-detail">
+            <ul>
+              <li>Walrus and Carpenter - great oysters</li>
+              <li>Cafe Turko - incredible Turkish food and atmosphere</li>
+              <li>Cafe Campagne - charming French bistro</li>
+              <li>Revel - unique Asian-French fusion spot</li>
+              <li>Taste of India</li>
+              <li>Mammoth - casual sandwiches and great beer</li>
+            </ul>
+          </div>
+        </article>
+        <article class="travel-item">
+          <h3>Things to Do in Seattle</h3>
+          <div class="travel-detail">
+            <ul>
+              <li>Alki Beach</li>
+              <li>Pike Place Market</li>
+              <li>Gas Works Park</li>
+              <li>Chihuly Garden and Glass</li>
+              <li>The Museum of Flight</li>
+              <li>Kerry Park</li>
+              <li>Take the ferry across Puget Sound to Bainbridge Island</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="party">
+      <img class="decor-slot-large decor-party-right" data-image-editable="template95_decor_party_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820141520_6d5186dbc6d7.png" alt="Replace with large Wedding Party flower">
+      <img class="decor-slot-large decor-party-bottom" data-image-editable="template95_decor_party_bottom" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820090625_a069a2f6f66f.png" alt="Replace with Wedding Party bow or garland">
+      <div class="wedding-party-album" aria-label="Wedding Party photo album">
+        <div class="party-album-item party-album-item--wide">
+          <img data-image-editable="template95_party_album_1"
+            src="https://tuart.net/wp-content/uploads/2026/01/496796272_1243260357804470_5679125718487968161_n.jpg"
+            alt="Wedding party album photo 1">
+        </div>
+
+        <div class="party-album-item">
+          <img data-image-editable="template95_party_album_2"
+            src="https://tuart.net/wp-content/uploads/2023/07/360152752_6515052465219995_1116164649890751249_n.jpg"
+            alt="Wedding party album photo 2">
+        </div>
+
+        <div class="party-album-item">
+          <img data-image-editable="template95_party_album_3"
+            src="https://tuart.net/wp-content/uploads/2023/07/359848100_6515041025221139_5786305791333524373_n.jpg"
+            alt="Wedding party album photo 3">
+        </div>
+
+        <div class="party-album-item">
+          <img data-image-editable="template95_party_album_4"
+            src="https://tuart.net/wp-content/uploads/2023/07/360152579_6515052628553312_4406235074035291809_n.jpg"
+            alt="Wedding party album photo 4">
+        </div>
+
+        <div class="party-album-item">
+          <img data-image-editable="template95_party_album_5"
+            src="https://tuart.net/wp-content/uploads/2023/07/359388744_6515041048554470_1949263714607489945_n-1.jpg"
+            alt="Wedding party album photo 5">
+        </div>
+
+        <div class="party-album-item party-album-item--wide">
+          <img data-image-editable="template95_party_album_6"
+            src="https://tuart.net/wp-content/uploads/2026/01/497876389_1243261167804389_3570861300019225421_n.jpg"
+            alt="Wedding party album photo 6">
+        </div>
+      </div>
+      <h2 class="title" style="margin-top:64px">Wedding Party</h2>
+      <div class="party-grid">
+        <article class="person"><img data-image-editable="template95_party_1"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwN78r_iTr7sN6F1Hts9DfHb7N0BdfRkoad6g9v8I8uQ&s=10"
+            alt="Marcel Bichon">
+          <h3>Marcel Bichon</h3>
+          <p>Maid of Honor</p>
+        </article>
+        <article class="person"><img data-image-editable="template95_party_2"
+            src="https://mimosawedding.vn/wp-content/uploads/2022/07/cach-chup-anh-chan-dung-9.jpg" alt="Johnny Fox">
+          <h3>Johnny Fox</h3>
+          <p>Best Man</p>
+        </article>
+        <article class="person"><img data-image-editable="template95_party_3"
+            src="https://mimosawedding.vn/wp-content/uploads/2022/07/cach-chup-anh-chan-dung-6.jpg" alt="Sam Terrier">
+          <h3>Sam Terrier</h3>
+          <p>Bridesmaid</p>
+        </article>
+        <article class="person"><img data-image-editable="template95_party_4"
+            src="https://bizweb.dktcdn.net/100/538/123/products/457806064-122173019696230306-2837135717024795157-n.jpg?v=1733727589500"
+            alt="Jamie Lee">
+          <h3>Jamie Lee</h3>
+          <p>Groomsman</p>
+        </article>
+        <article class="person"><img data-image-editable="template95_party_5"
+            src="https://htmediagroup.vn/wp-content/uploads/2022/07/Anh-doanh-nhan-nghe-thuat-1-min.jpg"
+            alt="Remy Johns">
+          <h3>Remy Johns</h3>
+          <p>Bridesman</p>
+        </article>
+        <article class="person"><img data-image-editable="template95_party_6"
+            src="https://www.lavender.com.vn/wp-content/uploads/bao-gia-chup-anh-chan-dung-nam-theo-concept-den-trang.jpg"
+            alt="Jeff Boxer">
+          <h3>Jeff Boxer</h3>
+          <p>Groomsman</p>
+        </article>
+        <article class="person"><img data-image-editable="template95_party_7"
+            src="https://www.minhtunailspa.com/wp-content/uploads/2025/09/hinh-anh-chan-dung-nu-luu-giu-thanh-xuan-lai-studio-1920px-1080px-full-hd-4.webp"
+            alt="Maia Raj">
+          <h3>Maia Raj</h3>
+          <p>Officiant</p>
+        </article>
+        <article class="person"><img data-image-editable="template95_party_8"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPszjD86Mb33SHEl9OgvS_ADzbJgwRHz8bryj5JvFdcNOlMW0qd2eDlCvO&s=10"
+            alt="Tucker">
+          <h3>Tucker</h3>
+          <p>Ring Bearer</p>
+        </article>
+        <article class="person"><img data-image-editable="template95_party_9"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGydBVaigg_5kQU77bOs04V-G3DxgtEMGbJT-6EjBLljfepmiwrFC7zC0&s=10"
+            alt="Tucker">
+          <h3>Tucker</h3>
+          <p>Ring Bearer</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section questions qa-refined" id="questions">
+      <img class="decor-slot-large decor-faq-left" data-image-editable="template95_decor_faq_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820141528_8d75f725a812.png" alt="Replace with FAQ floral decoration">
+      <img class="decor-slot-large decor-faq-right" data-image-editable="template95_decor_faq_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820140612_284228b05cfe.png" alt="Replace with FAQ floral decoration">
+      <div class="qa-refined-head">
+        <p class="qa-kicker">Questions & Details</p>
+        <h2 class="qa-title" data-editable="qa_title">Q&amp;A</h2>
+        <p class="qa-intro" data-editable="qa_intro">A few helpful details before the celebration. Tap a question to open the answer.</p>
+      </div>
+
+      <div class="qa-accordion">
+        <details class="qa-panel">
+          <summary data-editable="qa_q1">When should we RSVP?</summary>
+          <p data-editable="qa_a1">Please send your RSVP by December 20, 2026 so we can finalize seating, dinner, transportation, and the little details that make the day run smoothly.</p>
+        </details>
+
+        <details class="qa-panel">
+          <summary data-editable="qa_q2">What should we wear?</summary>
+          <p data-editable="qa_a2">Cocktail or semi-formal attire is perfect. Think polished and comfortable. Because part of the celebration is outdoors, we recommend shoes that are easy to walk in and a warm layer for the evening.</p>
+        </details>
+
+        <details class="qa-panel">
+          <summary data-editable="qa_q3">Can I bring a plus-one?</summary>
+          <p data-editable="qa_a3">If a plus-one has been reserved for you, their name or “Guest” will appear on your invitation. We are keeping the celebration intentionally intimate, so we kindly ask that only invited guests attend.</p>
+        </details>
+
+        <details class="qa-panel">
+          <summary data-editable="qa_q4">Are children invited?</summary>
+          <p data-editable="qa_a4">Children who are included on the invitation are warmly welcome. If only adult names appear, we hope you can enjoy the evening as a little night out with us.</p>
+        </details>
+
+        <details class="qa-panel">
+          <summary data-editable="qa_q5">What time should we arrive?</summary>
+          <p data-editable="qa_a5">Please arrive about 30 minutes before the ceremony. This gives you time to find your seat, say hello, and settle in before we begin.</p>
+        </details>
+
+        <details class="qa-panel">
+          <summary data-editable="qa_q6">Will parking or transportation be available?</summary>
+          <p data-editable="qa_a6">Parking is available near the venue, and shuttle information is included in the Schedule and Travel sections. We recommend checking those details again before leaving your hotel.</p>
+        </details>
+
+        <details class="qa-panel">
+          <summary data-editable="qa_q7">Can we take photos during the ceremony?</summary>
+          <p data-editable="qa_a7">We would love for you to take photos throughout the reception. During the ceremony, however, we invite everyone to keep phones and cameras away so we can share the moment together without screens.</p>
+        </details>
+
+        <details class="qa-panel">
+          <summary data-editable="qa_q8">What will the weather be like?</summary>
+          <p data-editable="qa_a8">January evenings can be cool and unpredictable, so a coat or warm layer is a good idea. We will keep the celebration comfortable, but it is always worth checking the forecast before you head out.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section-wide thanks" id="thanks">
+      <img class="decor-slot-large decor-thanks-left" data-image-editable="template95_decor_thanks_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820093852_5288c5e3e0b8.png" alt="Replace with large Thank You flower">
+      <img class="decor-slot-large decor-thanks-right" data-image-editable="template95_decor_thanks_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820140007_efb5d8db479a.png" alt="Replace with large Thank You flower">
+      <h2 class="title">Thank You</h2>
+      <div class="thanks-photo">
+        <img class="feature-image" data-image-editable="template95_thankyou"
+          src="https://tuart.net/wp-content/uploads/2026/01/497731383_1243264191137420_8645192184399704961_n.jpg"
+          alt="Couple in front of a bridge">
+      </div>
+
+      <p style="padding-top: 20px;">Thank you for taking the time to celebrate with us and witness this special moment.
+        Your presence, warm wishes,
+        and love are truly the greatest gifts we could ask for. We hope to create many beautiful memories together on
+        our special day.</p>
+      <div class="thanks-sign">With all our love,<span>LÊ &amp; DŨNG</span></div>
+    </section>
+  </main>
+
+
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.main-nav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      nav.addEventListener('click', event => {
+        const target = event.target;
+        if (target && target.matches('.main-nav a')) {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+    const links = [...document.querySelectorAll('.main-nav a')];
+    const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(section => observer.observe(section));
+
+    function syncScheduleDate() {
+      const target = document.getElementById('schedule-date');
+      const day = document.getElementById('js-day');
+      const month = document.getElementById('js-month');
+      const year = document.getElementById('js-year');
+      if (!target || !day || !month || !year) return;
+      target.textContent = `${day.textContent.trim()} / ${month.textContent.trim()} / ${year.textContent.trim()}`;
+    }
+    syncScheduleDate();
+    ['js-day', 'js-month', 'js-year'].forEach(id => {
+      const field = document.getElementById(id);
+      if (!field) return;
+      field.addEventListener('input', syncScheduleDate);
+      field.addEventListener('blur', syncScheduleDate);
+    });
+    window.addEventListener('message', event => {
+      const data = event && event.data;
+      if (data && ['GUINE_DATE_UPDATED', 'UPDATE_DATE_FIELD', 'template-field-update'].includes(data.type)) {
+        setTimeout(syncScheduleDate, 60);
+      }
+    });
+
+    function buildMapEmbedUrl(address) {
+      return 'https://www.google.com/maps?q=' + encodeURIComponent(address) + '&output=embed';
+    }
+
+    function buildMapSearchUrl(address) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
+    }
+
+    function updateMapFromAddress(address) {
+      const cleanAddress = String(address || '').replace(/\s+/g, ' ').trim();
+      if (!cleanAddress) return;
+      const mapIframe = document.querySelector('iframe[data-edit-map="map"]');
+      const mapLinks = document.querySelectorAll('[data-edit-map-href="map"]');
+      const embedUrl = buildMapEmbedUrl(cleanAddress);
+      const searchUrl = buildMapSearchUrl(cleanAddress);
+      if (mapIframe) {
+        mapIframe.removeAttribute('srcdoc');
+        mapIframe.setAttribute('src', embedUrl);
+      }
+      mapLinks.forEach(link => {
+        if (link.getAttribute('href') !== searchUrl) link.setAttribute('href', searchUrl);
+      });
+    }
+
+    function readAddressFromDirectionsLink() {
+      const link = document.querySelector('[data-edit-map-href="map"]');
+      if (!link) return '';
+      try {
+        const href = link.getAttribute('href') || '';
+        const url = new URL(href, window.location.href);
+        return url.searchParams.get('query') || url.searchParams.get('q') || '';
+      } catch (error) {
+        return '';
+      }
+    }
+
+    const savedMapAddress = readAddressFromDirectionsLink();
+    if (savedMapAddress) updateMapFromAddress(savedMapAddress);
+
+    window.addEventListener('message', event => {
+      const data = event && event.data;
+      if (!data || data.type !== 'map:update') return;
+      const payload = data.payload || {};
+      const mapIframe = document.querySelector('iframe[data-edit-map="map"]');
+      if (mapIframe && payload.embedUrl) {
+        mapIframe.removeAttribute('srcdoc');
+        mapIframe.setAttribute('src', payload.embedUrl);
+      } else if (payload.address) {
+        updateMapFromAddress(payload.address);
+      } else if (payload.lat !== undefined && payload.lng !== undefined && mapIframe) {
+        const zoom = payload.zoom !== undefined ? payload.zoom : 15;
+        mapIframe.removeAttribute('srcdoc');
+        mapIframe.setAttribute('src', 'https://www.google.com/maps?q=' + payload.lat + ',' + payload.lng + '&z=' + zoom + '&output=embed');
+      }
+    });
+
+    (function syncMapFromEditorPanel() {
+      let lastAddress = '';
+
+      function normalizeText(value) {
+        return String(value || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function foldVietnamese(value) {
+        return normalizeText(value)
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd');
+      }
+
+      function readEditorMapAddress() {
+        try {
+          if (!window.parent || window.parent === window || !window.parent.document) return '';
+          const inputs = Array.from(window.parent.document.querySelectorAll('input, textarea'));
+          for (const input of inputs) {
+            const value = normalizeText(input.value);
+            if (!value) continue;
+            const wrapper = input.closest('label, div, section, aside, form');
+            const labelText = foldVietnamese((wrapper && wrapper.textContent) || '');
+            const placeholder = foldVietnamese(input.getAttribute('placeholder') || '');
+            if (
+              placeholder.includes('dia chi') ||
+              labelText.includes('dia chi hien thi') ||
+              labelText.includes('dia chi')
+            ) {
+              return value;
+            }
+          }
+        } catch (error) { }
+        return '';
+      }
+
+      function sync() {
+        const address = readEditorMapAddress();
+        if (!address || address === lastAddress) return;
+        lastAddress = address;
+        updateMapFromAddress(address);
+      }
+
+      setInterval(sync, 400);
+      window.addEventListener('focus', sync);
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#eee9df">
+    <title>Menu Exhibition</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        :root {
+            --ratio: .707;
+            --red: #b52a24;
+            --ink: #151617;
+            --paper: #eee9df
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden
+        }
+
+        body {
+            height: 100dvh;
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--paper)
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background: radial-gradient(circle at 18% 24%, rgba(255, 255, 255, .8), transparent 22%), radial-gradient(circle at 78% 72%, rgba(255, 255, 255, .55), transparent 27%), repeating-linear-gradient(6deg, transparent 0 6px, rgba(28, 24, 20, .018) 7px 8px), #eee9df
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background: linear-gradient(90deg, rgba(31, 27, 23, .035) 1px, transparent 1px), linear-gradient(rgba(31, 27, 23, .025) 1px, transparent 1px);
+            background-size: 64px 64px
+        }
+
+        .app {
+            position: relative;
+            width: 100%;
+            height: 100dvh;
+            display: grid;
+            grid-template-columns: minmax(270px, 32vw) 1fr;
+            overflow: hidden
+        }
+
+        .red-bar {
+            position: absolute;
+            z-index: 0;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 9px;
+            background: var(--red)
+        }
+
+        .editorial {
+            position: relative;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: clamp(32px, 5vw, 78px)
+        }
+
+        .issue {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--red);
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase
+        }
+
+        .issue::before {
+            content: "";
+            width: 34px;
+            height: 2px;
+            background: var(--red)
+        }
+
+        .brand {
+            position: relative;
+            margin-top: 22px
+        }
+
+        .brand::before {
+            content: "食";
+            position: absolute;
+            left: -34px;
+            top: -54px;
+            color: rgba(181, 42, 36, .07);
+            font-family: serif;
+            font-size: 210px;
+            line-height: 1;
+            pointer-events: none
+        }
+
+        #logo {
+            display: none;
+            max-width: 100px;
+            max-height: 60px;
+            margin-bottom: 16px;
+            object-fit: contain;
+            filter: grayscale(1) contrast(1.2)
+        }
+
+        h1 {
+            position: relative;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(42px, 5.6vw, 82px);
+            font-weight: 400;
+            line-height: .92;
+            letter-spacing: -2px
+        }
+
+        #subtitle {
+            margin-top: 18px;
+            max-width: 330px;
+            color: #5b5b59;
+            font-size: 10px;
+            line-height: 1.7;
+            letter-spacing: 1.4px;
+            text-transform: uppercase
+        }
+
+        .vertical-word {
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(21, 22, 23, .2);
+            font-family: Georgia, serif;
+            font-size: 11px;
+            letter-spacing: 8px;
+            writing-mode: vertical-rl;
+            text-transform: uppercase
+        }
+
+        .details {
+            margin-top: auto;
+            padding-top: 25px;
+            border-top: 1px solid rgba(21, 22, 23, .2)
+        }
+
+        .details b {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--red);
+            font-family: Georgia, serif;
+            font-size: 15px;
+            font-weight: 400
+        }
+
+        .details p {
+            max-width: 310px;
+            color: #66645f;
+            font-size: 8px;
+            font-weight: 600;
+            line-height: 1.6;
+            letter-spacing: 1.2px;
+            text-transform: uppercase
+        }
+
+        main {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            padding: clamp(25px, 4vw, 65px)
+        }
+
+        .circle {
+            position: absolute;
+            right: -18vmin;
+            top: 50%;
+            width: 62vmin;
+            height: 62vmin;
+            border: 1px solid rgba(181, 42, 36, .16);
+            border-radius: 50%;
+            transform: translateY(-50%)
+        }
+
+        .circle::before,
+        .circle::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(21, 22, 23, .1);
+            border-radius: 50%
+        }
+
+        .circle::before {
+            inset: 9%
+        }
+
+        .circle::after {
+            inset: 24%
+        }
+
+        .gallery {
+            position: relative;
+            width: min(46vw, calc(73dvh * var(--ratio)), 590px);
+            display: flex;
+            flex-direction: column;
+            align-items: center
+        }
+
+        .gallery::before {
+            content: "MENU / 料理";
+            position: absolute;
+            z-index: -1;
+            left: -82px;
+            top: 38px;
+            color: rgba(21, 22, 23, .08);
+            font-family: Georgia, serif;
+            font-size: 74px;
+            letter-spacing: 4px;
+            writing-mode: vertical-rl
+        }
+
+        .stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: var(--ratio);
+            perspective: 2200px
+        }
+
+        .card {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid rgba(21, 22, 23, .24);
+            box-shadow: 18px 24px 50px rgba(31, 28, 23, .22);
+            opacity: 0;
+            transform: translateX(45px) rotate(2.5deg) scale(.965);
+            transition: opacity .45s, transform .6s cubic-bezier(.22, .75, .25, 1);
+            pointer-events: none
+        }
+
+        .card.active {
+            z-index: 5;
+            opacity: 1;
+            transform: translateX(0) rotate(-1deg) scale(1);
+            pointer-events: auto
+        }
+
+        .card.before {
+            opacity: 0;
+            transform: translateX(-55px) rotate(-4deg) scale(.95)
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(181, 42, 36, .35);
+            pointer-events: none
+        }
+
+        .card canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: #fff
+        }
+
+        .nav {
+            display: grid;
+            grid-template-columns: 44px auto 44px;
+            align-items: center;
+            gap: 16px;
+            margin-top: 18px
+        }
+
+        .nav button {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--ink);
+            border-radius: 0;
+            background: transparent;
+            color: var(--ink);
+            font-size: 20px;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .nav button:hover:not(:disabled) {
+            color: #fff;
+            background: var(--red);
+            border-color: var(--red)
+        }
+
+        .nav button:disabled {
+            opacity: .2
+        }
+
+        .counter {
+            min-width: 120px;
+            text-align: center;
+            font-family: Georgia, serif;
+            font-size: 12px;
+            letter-spacing: 3px
+        }
+
+        .counter em {
+            color: var(--red);
+            font-size: 18px;
+            font-style: normal
+        }
+
+        .seal {
+            position: absolute;
+            right: -21px;
+            bottom: 90px;
+            z-index: 8;
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border: 2px solid var(--red);
+            color: var(--red);
+            font-family: serif;
+            font-size: 23px;
+            line-height: 1;
+            transform: rotate(5deg);
+            background: rgba(238, 233, 223, .88)
+        }
+
+        #loading,
+        #error {
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            display: grid;
+            place-items: center;
+            background: var(--paper);
+            color: var(--red);
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 5px;
+            text-align: center;
+            text-transform: uppercase
+        }
+
+        #loading.hidden {
+            display: none
+        }
+
+        #error {
+            display: none;
+            line-height: 1.8
+        }
+
+        .mobile-meta {
+            display: none
+        }
+
+        @media(max-width:720px) {
+            .app {
+                display: flex;
+                flex-direction: column;
+                padding: max(14px, env(safe-area-inset-top)) 13px max(14px, env(safe-area-inset-bottom))
+            }
+
+            .red-bar {
+                width: 5px
+            }
+
+            .editorial {
+                flex: 0 0 auto;
+                align-items: center;
+                justify-content: flex-start;
+                padding: 0 6px;
+                text-align: center
+            }
+
+            .issue {
+                font-size: 6px;
+                letter-spacing: 3px
+            }
+
+            .issue::before {
+                width: 23px
+            }
+
+            .brand {
+                margin-top: 8px
+            }
+
+            .brand::before {
+                display: none
+            }
+
+            #logo {
+                max-width: 110px;
+                max-height: 58px;
+                margin: 0 auto 7px;
+                padding: 6px 9px;
+                border-left: 3px solid var(--red);
+                background: #1d1e1d;
+                filter: none;
+                box-shadow: 0 7px 18px rgba(28, 25, 21, .14)
+            }
+
+            h1 {
+                font-size: clamp(30px, 9.3vw, 38px);
+                line-height: 1;
+                letter-spacing: -.5px;
+                white-space: nowrap
+            }
+
+            #subtitle {
+                margin-top: 6px;
+                max-width: 88vw;
+                font-size: 7px;
+                line-height: 1.4;
+                letter-spacing: 2px
+            }
+
+            .vertical-word {
+                display: none
+            }
+
+            .details {
+                display: none
+            }
+
+            main {
+                flex: 1 1 auto;
+                min-height: 0;
+                width: 100%;
+                padding: 12px 0 0;
+                align-items: center
+            }
+
+            .gallery {
+                width: 100%
+            }
+
+            .gallery::before {
+                display: none
+            }
+
+            .stage {
+                width: min(91vw, calc(58dvh * var(--ratio)), 430px)
+            }
+
+            .card {
+                box-shadow: 12px 17px 30px rgba(31, 28, 23, .2)
+            }
+
+            .nav {
+                gap: 12px;
+                margin-top: 11px
+            }
+
+            .nav button {
+                width: 42px;
+                height: 42px
+            }
+
+            .counter {
+                min-width: 104px;
+                font-size: 11px
+            }
+
+            .counter em {
+                font-size: 16px
+            }
+
+            .seal {
+                right: -2px;
+                bottom: 64px;
+                width: 46px;
+                height: 46px;
+                font-size: 18px
+            }
+
+            .circle {
+                right: -45vmin;
+                width: 82vmin;
+                height: 82vmin;
+                opacity: .55
+            }
+
+            .mobile-address {
+                display: block;
+                flex: 0 0 auto;
+                width: min(90vw, 430px);
+                margin: 0 auto 12px;
+                padding: 9px 10px 8px;
+                border-top: 1px solid rgba(21, 22, 23, .18);
+                color: #66645f;
+                font-size: 7px;
+                font-weight: 700;
+                line-height: 1.45;
+                letter-spacing: 1.1px;
+                text-align: center;
+                text-transform: uppercase
+            }
+
+            .mobile-meta {
+                flex: 0 0 auto;
+                width: min(90vw, 430px);
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                margin: 8px auto 0;
+                border-top: 1px solid rgba(21, 22, 23, .16);
+                border-bottom: 1px solid rgba(21, 22, 23, .16)
+            }
+
+            .meta-item {
+                position: relative;
+                padding: 10px 4px 9px;
+                text-align: center
+            }
+
+            .meta-item + .meta-item::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 24%;
+                bottom: 24%;
+                width: 1px;
+                background: rgba(21, 22, 23, .14)
+            }
+
+            .meta-item b {
+                display: block;
+                margin-bottom: 4px;
+                color: var(--red);
+                font-family: Georgia, serif;
+                font-size: 12px;
+                font-weight: 400
+            }
+
+            .meta-item span {
+                color: #66645f;
+                font-size: 5px;
+                font-weight: 800;
+                letter-spacing: 1px;
+                text-transform: uppercase
+            }
+        }
+
+        @media(min-width:721px) {
+            .mobile-address {
+                display: none
+            }
+        }
+
+        @media(max-width:720px) and (max-height:680px) {
+            .issue {
+                display: none
+            }
+
+            .brand {
+                margin-top: 0
+            }
+
+            h1 {
+                font-size: 27px
+            }
+
+            #subtitle {
+                font-size: 6px
+            }
+
+            .stage {
+                width: min(76vw, calc(47dvh * var(--ratio)))
+            }
+
+            .nav {
+                margin-top: 9px
+            }
+
+            .seal {
+                display: none
+            }
+
+            .mobile-address {
+                margin-bottom: 5px;
+                padding: 6px;
+                font-size: 6px
+            }
+
+            .mobile-meta {
+                margin-top: 5px
+            }
+
+            .meta-item {
+                padding: 6px 3px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .card {
+                transition: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loading">Curating your menu</div>
+    <div id="error">Không thể tải nội dung menu.<br>Vui lòng thử lại sau.</div>
+    <div class="app"><i class="red-bar"></i>
+        <aside class="editorial">
+            <div class="issue">Restaurant edition</div>
+            <div class="brand"><img id="logo" alt="Logo">
+                <h1 id="title">The Menu</h1>
+                <p id="subtitle">A contemporary dining collection</p>
+            </div><span class="vertical-word">Taste · Craft · Season</span>
+            <div class="details"><b>今日の献立</b>
+                <p id="desktop-address">Welcome to our restaurant</p>
+            </div>
+        </aside>
+        <main><i class="circle"></i>
+            <section class="gallery" id="viewer">
+                <div class="stage" id="stage"></div>
+                <nav class="nav" aria-label="Điều hướng trang"><button id="prev"
+                        aria-label="Trang trước">←</button><span class="counter"><em id="current">01</em> / <span
+                            id="total">01</span></span><button id="next" aria-label="Trang sau">→</button></nav>
+                <div class="seal">味</div>
+            </section>
+        </main>
+        <div class="mobile-meta">
+            <div class="meta-item"><b>Seasonal</b><span>Fresh selection</span></div>
+            <div class="meta-item"><b>Crafted</b><span>Chef's vision</span></div>
+            <div class="meta-item"><b>Distinctive</b><span>Dining culture</span></div>
+        </div>
+        <div class="mobile-address" id="mobile-address">Welcome to our restaurant</div>
+    </div>
+    <script type="module">
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        const $ = id => document.getElementById(id), loading = $("loading"), error = $("error"), viewer = $("viewer"), stage = $("stage"), prev = $("prev"), next = $("next"), cards = [], canvases = [], images = [], rendered = new Set(); let config, pdf, total = 0, index = 0;
+        try { const host = location.hostname, uuid = host.endsWith(".qr.guine.vn") ? host.replace(".qr.guine.vn", "") : (window.__MENU__?.menu_uuid || "1124"), res = await fetch(`https://api.guine.vn/api/v1/qr/guine_menu_online?menu_uuid=${encodeURIComponent(uuid)}`), json = await res.json(); if (!json.status) throw Error("Menu not found"); config = json.data; if (config.type === "pdf") { pdf = await pdfjsLib.getDocument(config.files[0] + "?v=" + config.version).promise; total = pdf.numPages; const p = await pdf.getPage(1), v = p.getViewport({ scale: 1 }); document.documentElement.style.setProperty("--ratio", v.width / v.height) } else { total = config.files.length; for (const file of config.files) { const img = new Image(); img.src = file + "?v=" + config.version; await img.decode(); images.push(img) } if (images[0]) document.documentElement.style.setProperty("--ratio", images[0].naturalWidth / images[0].naturalHeight) } } catch (e) { loading.style.display = "none"; viewer.style.display = "none"; error.style.display = "grid"; console.error(e) }
+        if (config) { for (let i = 0; i < total; i++) { const card = document.createElement("div"), canvas = document.createElement("canvas"); card.className = "card"; card.append(canvas); stage.append(card); cards.push(card); canvases.push(canvas) } applyConfig(); show(0); loading.classList.add("hidden") }
+        async function render(i) { if (i < 0 || i >= total || rendered.has(i)) return; rendered.add(i); const c = canvases[i], ctx = c.getContext("2d"); if (config.type === "images") { const img = images[i]; c.width = img.naturalWidth; c.height = img.naturalHeight; ctx.drawImage(img, 0, 0) } else { const p = await pdf.getPage(i + 1), v = p.getViewport({ scale: 1.5 }); c.width = v.width; c.height = v.height; await p.render({ canvasContext: ctx, viewport: v }).promise } }
+        async function show(n) { index = Math.max(0, Math.min(total - 1, n)); await Promise.all([render(index), render(index + 1), render(index - 1)]); cards.forEach((c, i) => c.className = `card${i === index ? " active" : i < index ? " before" : ""}`); $("current").textContent = String(index + 1).padStart(2, "0"); $("total").textContent = String(total).padStart(2, "0"); prev.disabled = index === 0; next.disabled = index === total - 1 }
+        const goNext = () => show(index + 1), goPrev = () => show(index - 1); next.onclick = goNext; prev.onclick = goPrev; document.onkeydown = e => { if (e.key === "ArrowRight") goNext(); if (e.key === "ArrowLeft") goPrev() }; let sx = 0, sy = 0; stage.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY }, { passive: true }); stage.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > Math.abs(dy) * .7 && Math.abs(dx) > 40) (dx < 0 ? goNext : goPrev)() }, { passive: true });
+        function applyConfig() { const title = config.title || "The Menu", desc = config.description || "A contemporary dining collection", address = config.footer || "Welcome to our restaurant"; document.title = title; $("title").textContent = title; $("subtitle").textContent = desc; $("desktop-address").textContent = address; $("mobile-address").textContent = address; if (config.logo) { $("logo").src = config.logo; $("logo").style.display = "block" } }
+    </script>
+</body>
+
+</html>

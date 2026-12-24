@@ -1,0 +1,3445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf2f8">
+  <title>Amelia & Theodore — Wedding Invitation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Italiana&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #102b46;
+      --navy-2: #183d61;
+      --ink: #142334;
+      --blue: #587fa5;
+      --sky: #b9d1e5;
+      --mist: #eaf2f8;
+      --ice: #f5f9fc;
+      --paper: #fffefd;
+      --silver: #aebbc7;
+      --line: #d9e3eb;
+      --muted: #71808d;
+      --white: #ffffff;
+      --shadow: 0 30px 90px rgba(20, 43, 68, .16);
+      --soft-shadow: 0 14px 44px rgba(20, 43, 68, .10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+      background: var(--ice);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -5;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(185, 209, 229, .42), transparent 28%),
+        radial-gradient(circle at 8% 78%, rgba(88, 127, 165, .10), transparent 25%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 44px));
+      margin: auto
+    }
+
+    .section {
+      padding: 50px 0;
+      scroll-margin-top: 78px
+    }
+
+    .eyebrow {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: .30em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .eyebrow .hoa-ngang{
+      width: 400px;
+    }
+
+    @media (max-width: 450px) {
+      .eyebrow .hoa-ngang{
+      width: 300px;
+    }
+    }
+    .serif {
+      font-family: "Cormorant Garamond", serif
+    }
+
+    .display {
+      font-family: "Italiana", serif;
+      font-weight: 400
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    /* Always visible inside editors */
+    .reveal,
+    .reveal.show {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+    }
+
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 249, 252, .92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(16, 43, 70, .10);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--navy);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      letter-spacing: .06em;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(16, 43, 70, .22);
+      display: grid;
+      place-items: center;
+      transform: rotate(45deg);
+      background: rgba(255, 255, 255, .55);
+    }
+
+    .brand-mark-inner {
+      transform: rotate(-45deg);
+      white-space: nowrap;
+      font-size: 17px;
+      letter-spacing: .02em;
+    }
+
+    /* [ ] {
+      outline: none;
+      cursor: text;
+      border-radius: 3px;
+    }
+
+    [ ]:focus {
+      background: rgba(185, 209, 229, .30);
+      box-shadow: 0 0 0 2px rgba(88, 127, 165, .20);
+    } */
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: #596b7a;
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: .11em;
+    }
+
+    .nav-links a {
+      transition: .2s
+    }
+
+    .nav-links a:hover {
+      color: var(--navy)
+    }
+
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-size: 25px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: calc(100vh - 76px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      position: relative;
+      min-height: 760px;
+      background: #dbe6ef;
+    }
+
+    .hero-photo img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      filter: saturate(.92) contrast(1.02);
+    }
+
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(13, 38, 62, .11), transparent 45%, rgba(13, 38, 62, .05));
+      pointer-events: none;
+    }
+
+    .hero-stamp {
+      position: absolute;
+      left: 36px;
+      bottom: 32px;
+      z-index: 2;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, .28);
+    }
+
+    .hero-panel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      background:
+        linear-gradient(rgba(255, 254, 253, .98), rgba(255, 254, 253, .98)),
+        linear-gradient(135deg, rgba(185, 209, 229, .10), transparent 60%);
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      width: 370px;
+      height: 370px;
+      border: 1px solid rgba(88, 127, 165, .14);
+      border-radius: 50%;
+      right: -210px;
+      top: 80px;
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border: 1px solid rgba(16, 43, 70, .12);
+      transform: rotate(45deg);
+      left: -120px;
+      bottom: 80px;
+    }
+
+    .hero-content {
+      width: min(100%, 540px);
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .hero-monogram {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 28px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-monogram span {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .hero-kicker {
+      margin-bottom: 26px;
+      color: var(--navy-2);
+    }
+
+    .hero-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(66px, 7vw, 104px);
+      font-weight: 400;
+      line-height: .78;
+      letter-spacing: -.045em;
+      color: var(--navy);
+    }
+
+    .hero-name .amp {
+      display: block;
+      color: var(--blue);
+      font-size: .68em;
+      font-style: italic;
+      line-height: .9;
+      margin: 10px 0 7px;
+    }
+
+    .fine-rule {
+      width: 78px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+      margin: 15px auto 15px;
+    }
+
+    .hero-date {
+      font-family: "Italiana", serif;
+      color: var(--ink);
+      font-size: clamp(40px, 2vw, 28px);
+      letter-spacing: .13em;
+      white-space: nowrap;
+    }
+
+    .hero-place {
+      margin-top: 11px;
+      color: var(--muted);
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 11px;
+      flex-wrap: wrap;
+      margin-top: 31px;
+    }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 23px;
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(16, 43, 70, .16);
+    }
+
+    .btn.outline {
+      background: transparent;
+      color: var(--navy);
+      border-color: var(--line);
+    }
+
+    .btn.outline:hover {
+      border-color: var(--blue);
+      color: var(--blue)
+    }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 42px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .count-box {
+      padding: 18px 8px 17px;
+      position: relative;
+    }
+
+    .count-box:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 22%;
+      bottom: 22%;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .count-box strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 40px;
+      font-weight: 500;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .count-box span {
+      display: block;
+      margin-top: 6px;
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: var(--muted);
+    }
+
+
+    /* Bride & Groom introduction */
+    .couple-intro {
+      position: relative;
+      padding: 112px 0 104px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 8% 16%, rgba(185, 209, 229, .34), transparent 27%),
+        radial-gradient(circle at 92% 84%, rgba(88, 127, 165, .10), transparent 26%),
+        linear-gradient(180deg, #f8fbfd 0%, #eef5fa 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .couple-intro .intro-img{
+      position: absolute;
+      bottom: 0px;
+      right: -10px;
+      width: 300px;
+      z-index: 5;
+    }
+    @media (max-width: 450px) {
+      .couple-intro .intro-img{
+        width: 200px;
+      }
+    }
+
+    .couple-intro::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 205px;
+      bottom: 76px;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(88, 127, 165, .28) 16%,
+        rgba(88, 127, 165, .28) 84%,
+        transparent
+      );
+      pointer-events: none;
+    }
+
+    .couple-intro-head {
+      position: relative;
+      z-index: 2;
+      width: min(760px, 100%);
+      margin: 0 auto 58px;
+      text-align: center;
+    }
+
+    .couple-intro-head h2 {
+      margin-top: 13px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(48px, 5vw, 70px);
+      font-weight: 400;
+      line-height: .98;
+      color: var(--navy);
+    }
+
+    .couple-intro-head p {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      max-width: 620px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .couple-intro-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 74px;
+      align-items: start;
+    }
+
+    .couple-person {
+      min-width: 0;
+      position: relative;
+    }
+
+    .couple-person-card {
+      overflow: hidden;
+      background: rgba(255, 254, 253, .94);
+      border: 1px solid rgba(16, 43, 70, .10);
+      box-shadow: 0 24px 70px rgba(20, 43, 68, .10);
+    }
+
+    .couple-person.groom .couple-person-card {
+      border-radius: 34px 118px 34px 34px;
+    }
+
+    .couple-person.bride .couple-person-card {
+      border-radius: 118px 34px 34px 34px;
+    }
+
+    .couple-person-photo {
+      position: relative;
+      height: 500px;
+      overflow: hidden;
+      background: var(--mist);
+    }
+
+    .couple-person-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 24%;
+      filter: saturate(.92) contrast(1.01);
+      transition: transform .4s ease;
+    }
+
+    .couple-person:hover .couple-person-photo img {
+      transform: scale(1.012);
+    }
+
+    .couple-person-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 60%, rgba(16, 43, 70, .14));
+    }
+
+    .couple-person-copy {
+      padding: 38px 42px 42px;
+      text-align: center;
+    }
+
+    .couple-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 13px;
+      color: var(--blue);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .couple-role::before,
+    .couple-role::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--sky);
+    }
+
+    .couple-person-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(42px, 4.5vw, 58px);
+      font-weight: 400;
+      line-height: .95;
+      color: var(--navy);
+    }
+
+    .couple-person-subtitle {
+      margin-top: 10px;
+      color: var(--blue);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 24px;
+      font-style: italic;
+      line-height: 1.2;
+    }
+
+    .couple-person-copy p {
+      max-width: 480px;
+      margin: 20px auto 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.82;
+    }
+
+    .couple-person-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 25px;
+    }
+
+    .couple-person-meta span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--navy-2);
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .couple-ampersand {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      top: 54%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 36px rgba(20, 43, 68, .12);
+      color: var(--blue);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 31px;
+      font-style: italic;
+    }
+
+    /* Intro */
+    .intro {
+      background: var(--navy);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 50%;
+      left: -300px;
+      top: -120px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: .46fr 1.54fr;
+      gap: 70px;
+      align-items: start;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro .eyebrow {
+      color: var(--sky)
+    }
+
+    .intro h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(48px, 6vw, 82px);
+      font-weight: 400;
+      line-height: .98;
+      max-width: 900px;
+    }
+
+    .intro h2 em {
+      font-weight: 400;
+      color: var(--sky)
+    }
+
+    .intro-note {
+      max-width: 760px;
+      margin-top: 26px;
+      color: #cbd9e5;
+      font-size: 17px;
+    }
+
+    /* Our Story */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 82px;
+      align-items: center;
+    }
+
+    .story-photos {
+      position: relative;
+      min-height: 690px;
+    }
+
+    .story-main {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 78%;
+      height: 610px;
+      box-shadow: var(--shadow);
+    }
+
+    .story-small {
+      position: absolute;
+      width: 48%;
+      height: 310px;
+      right: 0;
+      bottom: 0;
+      border: 12px solid var(--ice);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .story-copy h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(48px, 5vw, 76px);
+      font-weight: 400;
+      line-height: .98;
+      color: var(--navy);
+      margin: 16px 0 28px;
+    }
+
+    .story-copy p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      max-width: 590px;
+    }
+
+    .story-sign {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      color: var(--blue);
+      font-size: 34px;
+      margin-top: 26px;
+    }
+
+
+    /* Love Journey Milestones */
+    .love-journey {
+      margin-top: 118px;
+      padding-top: 72px;
+      border-top: 1px solid var(--line);
+      position: relative;
+    }
+
+    .love-journey-head {
+      width: min(760px, 100%);
+      margin: 0 auto 70px;
+      text-align: center;
+    }
+
+    .love-journey-head h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(44px, 5vw, 68px);
+      font-weight: 400;
+      line-height: .98;
+      color: var(--navy);
+      margin-top: 14px;
+    }
+
+    .love-journey-head p {
+      max-width: 620px;
+      margin: 20px auto 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .love-journey-list {
+      display: grid;
+      gap: 34px;
+    }
+
+    .love-milestone {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+      min-height: 420px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 55px rgba(20, 43, 68, .07);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .love-milestone:nth-child(even) .love-milestone-photo {
+      order: 2;
+    }
+
+    .love-milestone:nth-child(even) .love-milestone-copy {
+      order: 1;
+    }
+
+    .love-milestone-photo {
+      position: relative;
+      min-height: 420px;
+      overflow: hidden;
+      background: var(--mist);
+    }
+
+    .love-milestone-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease;
+      filter: saturate(.94) contrast(1.01);
+    }
+
+    .love-milestone:hover .love-milestone-photo img {
+      transform: scale(1.018);
+    }
+
+    .love-milestone-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 60%, rgba(16, 43, 70, .11));
+    }
+
+    .love-milestone-copy {
+      min-height: 420px;
+      padding: 54px 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      background:
+        radial-gradient(circle at 92% 8%, rgba(185, 209, 229, .28), transparent 24%),
+        rgba(255, 254, 253, .90);
+    }
+
+    .love-milestone:nth-child(even) .love-milestone-copy {
+      background:
+        radial-gradient(circle at 8% 8%, rgba(185, 209, 229, .28), transparent 24%),
+        rgba(255, 254, 253, .90);
+    }
+
+    .love-milestone-index {
+      position: absolute;
+      right: 30px;
+      top: 18px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 74px;
+      line-height: 1;
+      color: rgba(88, 127, 165, .09);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .love-milestone:nth-child(even) .love-milestone-index {
+      right: auto;
+      left: 30px;
+    }
+
+    .love-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: max-content;
+      max-width: 100%;
+      color: var(--blue);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      margin-bottom: 17px;
+    }
+
+    .love-date::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--blue);
+      flex: 0 0 auto;
+    }
+
+    .love-milestone h4 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(34px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1;
+      color: var(--navy);
+      margin-bottom: 17px;
+    }
+
+    .love-milestone-copy p {
+      max-width: 480px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .love-milestone-note {
+      margin-top: 25px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      color: var(--blue);
+      font-size: 20px;
+    }
+
+    /* Date Ribbon */
+    .date-ribbon {
+      background: var(--mist);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 36px 0;
+    }
+
+    .date-ribbon-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .date-ribbon-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--silver))
+    }
+
+    .date-ribbon-line:last-child {
+      background: linear-gradient(90deg, var(--silver), transparent)
+    }
+
+    .date-ribbon-center {
+      text-align: center
+    }
+
+    .date-ribbon-center strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 33px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .date-ribbon-center span {
+      display: block;
+      font-size: 17px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .date-ribbon-center img{
+      width: 300px;
+    }
+    @media (max-width: 450px) {
+    .date-ribbon-center img {
+        width: 200px;
+    }
+}
+
+    /* Wedding Day */
+    .wedding-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 35px;
+      margin-bottom: 54px;
+    }
+
+    .wedding-head h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(52px, 6vw, 82px);
+      font-weight: 400;
+      color: var(--navy);
+      line-height: .95;
+      margin-top: 14px;
+    }
+
+    .wedding-date-card {
+      min-width: 255px;
+      padding: 20px 24px;
+      border-left: 1px solid var(--blue);
+    }
+
+    .wedding-date-card strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .wedding-date-card span {
+      font-size: 17px;
+      color: var(--muted)
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-item {
+      padding: 31px 26px 32px;
+      min-height: 255px;
+      position: relative;
+      background: rgba(255, 255, 255, .42);
+    }
+
+    .timeline-item:not(:last-child) {
+      border-right: 1px solid var(--line)
+    }
+
+    .timeline-time {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 34px;
+      color: var(--blue);
+      line-height: 1;
+    }
+
+    .timeline-item small {
+      display: block;
+      margin: 14px 0 16px;
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: .19em;
+      color: var(--muted);
+    }
+
+    .timeline-item h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--navy);
+      line-height: 1.05;
+    }
+
+    .timeline-item p {
+      margin-top: 11px;
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Venue */
+    .venue-section {
+      background: linear-gradient(135deg, #f6faff 0%, #e8f1f8 100%);
+    }
+    .venue-section-img{
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    
+    .venue-section .venue-section-img img{
+      width: 400px;
+    }
+@media (max-width: 450px) {
+  .venue-section .venue-section-img img{
+      width: 250px;
+    }
+}
+    .venue-grid {
+      display: grid;
+      grid-template-columns: .88fr 1.12fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .venue-card {
+      background: var(--paper);
+      padding: 48px;
+      box-shadow: var(--soft-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .venue-card::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border: 1px solid rgba(88, 127, 165, .13);
+      border-radius: 50%;
+      right: -90px;
+      top: -90px;
+    }
+
+    .venue-card h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(46px, 5vw, 68px);
+      font-weight: 400;
+      color: var(--navy);
+      line-height: .98;
+      margin: 14px 0 22px;
+    }
+
+    .venue-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 27px;
+      color: var(--navy-2);
+      margin-top: 26px;
+    }
+
+    .venue-address {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .venue-note {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .venue-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 28px
+    }
+
+    .map-wrap {
+      background: #dbe6ee;
+      min-height: 520px;
+      box-shadow: var(--soft-shadow);
+    }
+@media (max-width: 450px) {
+  .map-wrap {height: 320px;}
+}
+    .map {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      border: 0;
+      display: block;
+    }
+
+    /* Gallery */
+    .gallery-head {
+      text-align: center;
+      margin-bottom: 52px
+    }
+
+    .gallery-head h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(52px, 6vw, 82px);
+      font-weight: 400;
+      color: var(--navy);
+      margin-top: 13px;
+      line-height: .98;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      grid-auto-rows: 235px;
+      gap: 13px;
+    }
+
+    .gallery-grid img {
+      height: 100%;
+      cursor: pointer;
+      transition: transform .3s ease, filter .3s ease;
+      filter: saturate(.92);
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.012);
+      filter: saturate(1)
+    }
+
+    .gallery-grid .g-main {
+      grid-row: span 2
+    }
+
+    .gallery-grid .g-tall {
+      grid-row: span 2
+    }
+
+    .gallery-caption {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 21px;
+    }
+
+    /* Dress Code */
+    .dress {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .dress-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .dress .eyebrow {
+      color: var(--sky)
+    }
+
+    .dress h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(50px, 6vw, 82px);
+      font-weight: 400;
+      line-height: .98;
+      margin: 13px 0 24px;
+    }
+
+    .dress p {
+      color: #c9d8e5;
+      max-width: 560px
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .swatch {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 7px solid rgba(255, 255, 255, .07);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, .12);
+    }
+
+    .swatch:nth-child(1) {
+      background: #f7f4ef
+    }
+
+    .swatch:nth-child(2) {
+      background: #cadcec
+    }
+
+    .swatch:nth-child(3) {
+      background: #7fa0be
+    }
+
+    .swatch:nth-child(4) {
+      background: #3d6489
+    }
+
+    .swatch:nth-child(5) {
+      background: #162f49
+    }
+
+    .palette-note {
+      text-align: center;
+      grid-column: 1/-1;
+      color: #9fb7cb;
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: .20em;
+      margin-top: 4px;
+    }
+
+    /* FAQ */
+        /* FAQ */
+    .faq-wrap {
+      max-width: 860px;
+      margin: auto
+    }
+
+    .faq-head {
+      text-align: center;
+      margin-bottom: 45px
+    }
+
+    .faq-head h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(50px, 5vw, 74px);
+      font-weight: 400;
+      color: var(--navy);
+      margin-top: 12px;
+    }
+
+    /* FAQ Container - thêm background và shadow */
+    .faq-container {
+      background: var(--paper);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(16, 43, 70, .10);
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    /* Mỗi item FAQ */
+    .faq-item {
+      background: rgba(255, 255, 255, .80);
+      border-radius: 16px;
+      margin: 6px 0;
+      padding: 0;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .faq-item:hover {
+      border-color: rgba(88, 127, 165, .20);
+      background: rgba(255, 255, 255, .95);
+    }
+
+    .faq-item:last-child {
+      margin-bottom: 0;
+    }
+
+    details {
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    details:last-child {
+      border-bottom: none;
+    }
+
+    /* Summary - phần tiêu đề câu hỏi */
+    summary {
+      cursor: pointer;
+      list-style: none;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--navy);
+      position: relative;
+      padding: 20px 55px 20px 28px;
+      border-radius: 16px;
+      transition: all 0.3s ease;
+      background: transparent;
+      letter-spacing: .02em;
+    }
+
+    summary::-webkit-details-marker {
+      display: none
+    }
+
+    summary:hover {
+      background: rgba(88, 127, 165, .06);
+    }
+
+    details[open] summary {
+      background: rgba(88, 127, 165, .08);
+      border-radius: 16px 16px 0 0;
+      padding-bottom: 16px;
+    }
+
+    /* Icon + và - */
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: "Inter", sans-serif;
+      font-size: 24px;
+      color: var(--blue);
+      font-weight: 300;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(88, 127, 165, .10);
+      transition: all 0.3s ease;
+      line-height: 1;
+    }
+
+    details[open] summary::after {
+      content: "−";
+      background: var(--blue);
+      color: #fff;
+      transform: translateY(-50%) rotate(0deg);
+    }
+
+    summary:hover::after {
+      background: rgba(88, 127, 165, .20);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    details[open] summary:hover::after {
+      background: var(--blue);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    /* Nội dung câu trả lời */
+    details p {
+      padding: 4px 55px 24px 28px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      border-top: 1px solid var(--line);
+      animation: faqFadeIn 0.3s ease both;
+    }
+
+    @keyframes faqFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive cho mobile */
+    @media (max-width: 760px) {
+      .faq-container {
+        border-radius: 16px;
+        padding: 4px;
+      }
+
+      summary {
+        font-size: 19px;
+        padding: 16px 50px 16px 20px;
+      }
+
+      summary::after {
+        width: 30px;
+        height: 30px;
+        font-size: 20px;
+        right: 16px;
+      }
+
+      details p {
+        padding: 4px 20px 20px 20px;
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .faq-container {
+        border-radius: 12px;
+        padding: 2px;
+      }
+
+      summary {
+        font-size: 17px;
+        padding: 14px 44px 14px 16px;
+      }
+
+      summary::after {
+        width: 26px;
+        height: 26px;
+        font-size: 18px;
+        right: 12px;
+      }
+
+      details p {
+        padding: 4px 16px 18px 16px;
+        font-size: 14px;
+      }
+    }
+
+    /* Closing */
+    .closing {
+      position: relative;
+      min-height: 580px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .closing img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .closing::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(rgba(10, 31, 50, .58), rgba(10, 31, 50, .72));
+      pointer-events: none;
+    }
+
+    .closing-content {
+      position: relative;
+      z-index: 2;
+      padding: 90px 22px;
+      max-width: 760px
+    }
+
+    .closing .eyebrow {
+      color: #d6e7f3
+    }
+
+    .closing h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(65px, 9vw, 118px);
+      font-weight: 400;
+      line-height: .84;
+      margin: 22px 0 28px;
+    }
+
+    .closing p {
+      color: #dce7ef;
+      max-width: 600px;
+      margin: 0 auto
+    }
+
+    .closing-sign {
+      margin-top: 28px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      font-style: italic;
+    }
+
+    /* Lightbox */
+        /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(5, 19, 31, .94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      cursor: pointer;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: lightboxFadeIn 0.25s ease both;
+    }
+
+    @keyframes lightboxFadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: min(1050px, 94vw);
+      max-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+    }
+
+    .lightbox-content img {
+      max-width: min(1050px, 94vw);
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -52px;
+      right: -8px;
+      border: 0;
+      background: rgba(255, 255, 255, .12);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 28px;
+      font-weight: 300;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, .15);
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, .25);
+      transform: rotate(90deg);
+    }
+
+    /* Responsive cho mobile */
+    @media (max-width: 760px) {
+      .lightbox {
+        padding: 16px;
+      }
+
+      .lightbox-content {
+        max-width: 98vw;
+        max-height: 92vh;
+      }
+
+      .lightbox-content img {
+        max-width: 98vw;
+        max-height: 92vh;
+        border-radius: 6px;
+      }
+
+      .lightbox-close {
+        top: -44px;
+        right: 0px;
+        width: 38px;
+        height: 38px;
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .lightbox {
+        padding: 12px;
+      }
+
+      .lightbox-content {
+        max-width: 100vw;
+        max-height: 94vh;
+      }
+
+      .lightbox-content img {
+        max-width: 100vw;
+        max-height: 94vh;
+        border-radius: 4px;
+      }
+
+      .lightbox-close {
+        top: -38px;
+        right: 2px;
+        width: 34px;
+        height: 34px;
+        font-size: 20px;
+      }
+    }
+
+    /* Mobile */
+    @media(max-width:950px) {
+
+      .couple-intro {
+        padding: 92px 0 86px;
+      }
+
+      .couple-intro-grid {
+        gap: 36px;
+      }
+
+      .couple-person-photo {
+        height: 430px;
+      }
+
+      .couple-person-copy {
+        padding: 34px 30px 36px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      .hero-photo {
+        min-height: 620px
+      }
+
+      .hero-panel {
+        padding: 70px 24px
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 24px
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 55px
+      }
+
+      .story-photos {
+        min-height: 640px
+      }
+
+      .love-journey {
+        margin-top: 90px;
+        padding-top: 60px;
+      }
+
+      .love-milestone-copy {
+        padding: 44px 38px;
+      }
+
+
+      .timeline {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .timeline-item:nth-child(2) {
+        border-right: 0
+      }
+
+      .timeline-item:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line)
+      }
+
+      .venue-grid {
+        grid-template-columns: 1fr
+      }
+
+      .dress-grid {
+        grid-template-columns: 1fr;
+        gap: 40px
+      }
+    }
+
+    @media (min-width: 701px) and (max-width: 950px) {
+  
+  /* Hero - giữ nguyên layout 2 cột */
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 76px);
+  }
+
+  /* Cột ảnh */
+  .hero-photo {
+    min-height: 540px;
+    position: relative;
+  }
+
+  .hero-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-stamp {
+    left: 22px;
+    bottom: 22px;
+    font-size: 14px;
+    letter-spacing: .20em;
+  }
+
+  /* Cột nội dung */
+  .hero-panel {
+    padding: 30px 24px;
+    position: relative;
+  }
+
+  .hero-panel::before {
+    width: 220px;
+    height: 220px;
+    right: -110px;
+    top: 50px;
+  }
+
+  .hero-panel::after {
+    width: 120px;
+    height: 120px;
+    left: -70px;
+    bottom: 50px;
+  }
+
+  .hero-content {
+    width: min(100%, 400px);
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-monogram {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 20px;
+  }
+
+  .hero-monogram img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .hero-kicker {
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+
+  /* Tên cô dâu chú rể */
+  .hero-name {
+    font-size: clamp(50px, 5.5vw, 68px);
+  }
+
+  .hero-name .amp {
+    font-size: .7em;
+    margin: 5px 0 3px;
+  }
+
+  .fine-rule {
+    width: 54px;
+    margin: 12px auto 12px;
+  }
+
+  /* Ngày tháng */
+  .hero-date {
+    font-size: clamp(30px, 3vw, 38px);
+    white-space: nowrap;
+  }
+
+  /* Địa điểm */
+  .hero-place {
+    font-size: 14px;
+    margin-top: 8px;
+    letter-spacing: .18em;
+  }
+
+  /* Nút bấm */
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .btn {
+    min-height: 40px;
+    padding: 0 18px;
+    font-size: 14px;
+    letter-spacing: .14em;
+  }
+
+  /* Countdown */
+  .countdown {
+    margin-top: 30px;
+  }
+
+  .count-box {
+    padding: 12px 4px 11px;
+  }
+
+  .count-box strong {
+    font-size: 30px;
+  }
+
+  .count-box span {
+    font-size: 14px;
+    margin-top: 4px;
+    letter-spacing: .12em;
+  }
+
+  .count-box:not(:last-child)::after {
+    top: 16%;
+    bottom: 16%;
+  }
+
+  /* Couple Intro - vẫn giữ 2 cột trên tablet */
+  .couple-intro {
+    padding: 80px 0 72px;
+  }
+
+  .couple-intro-grid {
+    gap: 40px;
+  }
+
+  .couple-person-photo {
+    height: 420px;
+  }
+
+  .couple-person-copy {
+    padding: 32px 28px 34px;
+  }
+
+  .couple-person-name {
+    font-size: clamp(36px, 4vw, 48px);
+  }
+
+  .couple-ampersand {
+    width: 56px;
+    height: 56px;
+    font-size: 28px;
+  }
+
+  /* Story */
+  .story-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+  }
+
+  .story-photos {
+    min-height: 550px;
+  }
+
+  .story-main {
+    height: 480px;
+    width: 78%;
+  }
+
+  .story-small {
+    height: 240px;
+    width: 50%;
+    border-width: 10px;
+  }
+
+  .story-copy h2 {
+    font-size: clamp(38px, 4vw, 52px);
+  }
+
+  /* Love Journey */
+  .love-journey {
+    margin-top: 80px;
+    padding-top: 56px;
+  }
+
+  .love-milestone {
+    min-height: 360px;
+  }
+
+  .love-milestone-photo {
+    min-height: 360px;
+  }
+
+  .love-milestone-copy {
+    padding: 40px 36px;
+    min-height: 360px;
+  }
+
+  .love-milestone h4 {
+    font-size: clamp(28px, 3vw, 38px);
+  }
+
+  /* Timeline */
+  .timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .timeline-item:nth-child(2) {
+    border-right: 0;
+  }
+
+  .timeline-item:nth-child(-n+2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Venue */
+  .venue-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .venue-card {
+    padding: 36px 30px;
+  }
+
+  .venue-card h2 {
+    font-size: clamp(38px, 4vw, 50px);
+  }
+
+  .map-wrap {
+    min-height: 400px;
+  }
+
+  .map {
+    min-height: 400px;
+  }
+
+  /* Gallery */
+  .gallery-grid {
+    grid-template-columns: 1.2fr .8fr .8fr;
+    grid-auto-rows: 180px;
+    gap: 10px;
+  }
+
+  /* Intro section */
+  .intro-grid {
+    grid-template-columns: .5fr 1.5fr;
+    gap: 40px;
+  }
+
+  .intro h2 {
+    font-size: clamp(38px, 4.5vw, 52px);
+  }
+
+  /* Date Ribbon */
+  .date-ribbon-inner {
+    gap: 20px;
+  }
+
+  .date-ribbon-center strong {
+    font-size: 28px;
+  }
+
+  /* Wedding Day */
+  .wedding-head {
+    gap: 24px;
+  }
+
+  .wedding-head h2 {
+    font-size: clamp(42px, 5vw, 58px);
+  }
+
+  .wedding-date-card {
+    min-width: 200px;
+    padding: 16px 20px;
+  }
+
+  .wedding-date-card strong {
+    font-size: 20px;
+  }
+
+  /* Dress Code */
+  .dress-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .dress h2 {
+    font-size: clamp(38px, 4vw, 52px);
+  }
+
+  /* FAQ */
+  .faq-head h2 {
+    font-size: clamp(38px, 4vw, 52px);
+  }
+
+   /* Navigation - thu nhỏ text */
+  .nav-inner {
+    min-height: 64px;
+  }
+
+  .brand {
+    font-size: 22px;
+    gap: 7px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-mark-inner {
+    font-size: 14px;
+  }
+
+  .nav-links {
+    gap: 18px;
+    font-size: 14px;
+    letter-spacing: .09em;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+  .menu-btn {
+    font-size: 22px;
+  }
+
+  /* Closing */
+  .closing {
+    min-height: 480px;
+  }
+
+  .closing h2 {
+    font-size: clamp(52px, 6vw, 72px);
+  }
+}
+
+    @media(max-width:760px) {
+
+      .couple-intro {
+        padding: 76px 0 72px;
+      }
+
+      .couple-intro::before {
+        display: none;
+      }
+
+      .couple-intro-head {
+        margin-bottom: 40px;
+      }
+
+      .couple-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .couple-person.groom .couple-person-card,
+      .couple-person.bride .couple-person-card {
+        border-radius: 30px 78px 30px 30px;
+      }
+
+      .couple-person-photo {
+        height: 390px;
+      }
+
+      .couple-ampersand {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: 54px;
+        height: 54px;
+        margin: -6px auto;
+      }
+
+      .container {
+        width: min(100% - 28px, 620px)
+      }
+
+      .section {
+        padding: 30px 0
+      }
+
+      .menu-btn {
+        display: block
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: rgba(245, 249, 252, .98);
+        padding: 12px 18px 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.open {
+        display: flex
+      }
+
+      .nav-links a {
+        padding: 12px 8px;
+        border-bottom: 1px solid rgba(16, 43, 70, .08)
+      }
+
+      .hero-photo {
+        min-height: 520px
+      }
+
+      .hero-panel {
+        padding: 58px 20px
+      }
+
+      .hero-name {
+        font-size: 68px
+      }
+
+      .hero-date {
+        font-size: 40px
+      }
+
+      .count-box strong {
+        font-size: 40px
+      }
+
+      .story-photos {
+        min-height: 570px
+      }
+
+      .story-main {
+        width: 84%;
+        height: 500px
+      }
+
+      .story-small {
+        width: 50%;
+        height: 250px;
+        border-width: 8px
+      }
+
+      .love-journey {
+        margin-top: 72px;
+        padding-top: 50px;
+      }
+
+      .love-journey-head {
+        margin-bottom: 44px;
+      }
+
+      .love-journey-list {
+        gap: 22px;
+      }
+
+      .love-milestone,
+      .love-milestone:nth-child(even) {
+        grid-template-columns: 1fr;
+      }
+
+      .love-milestone:nth-child(even) .love-milestone-photo,
+      .love-milestone:nth-child(even) .love-milestone-copy {
+        order: initial;
+      }
+
+      .love-milestone-photo {
+        min-height: 360px;
+      }
+
+      .love-milestone-copy {
+        min-height: auto;
+        padding: 38px 28px 42px;
+      }
+
+      .love-milestone-index,
+      .love-milestone:nth-child(even) .love-milestone-index {
+        left: auto;
+        right: 22px;
+        top: 14px;
+        font-size: 60px;
+      }
+
+
+      .date-ribbon-inner {
+        grid-template-columns: 1fr;
+        gap: 12px
+      }
+
+      .date-ribbon-line {
+        display: none
+      }
+
+      .wedding-head {
+        display: block
+      }
+
+      .wedding-date-card {
+        margin-top: 25px
+      }
+
+      .timeline {
+        grid-template-columns: 1fr
+      }
+
+      .timeline-item {
+        border-right: 0 !important;
+        border-bottom: 1px solid var(--line) !important;
+        min-height: auto
+      }
+
+      .timeline-item:last-child {
+        border-bottom: 0 !important
+      }
+
+      .venue-card {
+        padding: 34px 26px
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 185px;
+      }
+
+      .gallery-grid .g-main {
+        grid-column: span 2;
+        grid-row: span 2
+      }
+
+      .gallery-grid .g-tall {
+        grid-row: span 2
+      }
+
+      .palette {
+        gap: 8px
+      }
+
+      .swatch {
+        border-width: 4px
+      }
+    }
+
+    @media(max-width:430px) {
+
+      .couple-intro {
+        padding: 62px 0 58px;
+      }
+
+      .couple-intro-head h2 {
+        font-size: 42px;
+      }
+
+      .couple-person-photo {
+        height: 320px;
+      }
+
+      .couple-person-copy {
+        padding: 29px 21px 31px;
+      }
+
+      .couple-person-name {
+        font-size: 40px;
+      }
+
+      .couple-person-subtitle {
+        font-size: 22px;
+      }
+
+      .hero-photo {
+        min-height: 450px
+      }
+
+      .hero-name {
+        font-size: 58px
+      }
+
+      .hero-monogram {
+        width: 130px;
+        height: 130px
+      }
+
+      .countdown {
+        margin-top: 34px
+      }
+
+      .count-box {
+        padding-left: 3px;
+        padding-right: 3px
+      }
+
+      .count-box strong {
+        font-size: 40px
+      }
+
+      .count-box span {
+        font-size: 15px;
+        letter-spacing: .10em
+      }
+
+      .story-photos {
+        min-height: 490px
+      }
+
+      .story-main {
+        height: 425px
+      }
+
+      .story-small {
+        height: 205px
+      }
+
+      .love-journey {
+        margin-top: 60px;
+      }
+
+      .love-journey-head h3 {
+        font-size: 42px;
+      }
+
+      .love-milestone-photo {
+        min-height: 300px;
+      }
+
+      .love-milestone-copy {
+        padding: 32px 22px 36px;
+      }
+
+      .love-date {
+        font-size: 17px;
+        letter-spacing: .16em;
+      }
+
+
+      .gallery-grid {
+        grid-auto-rows: 150px;
+        gap: 8px
+      }
+
+      .closing {
+        min-height: 500px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" aria-label="Wedding home">
+        <span class="serif">Our Wedding</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#couple">Couple</a>
+        <a href="#story">Our Story</a>
+        <a href="#wedding">Wedding Day</a>
+        <a href="#venue">Venue</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="home">
+
+    <section class="hero">
+      <div class="hero-photo">
+        <img data-image-editable="template100-hero-background"
+          src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283806585545_201dcd4c354ff0abfe783bf8734b513b.jpg"
+          alt="Bride and groom">
+        <div class="hero-stamp">A celebration of love · family · forever</div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-content">
+          <div class="hero-monogram">
+            <img src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/a2a79f48-e7bf-11f0-87d7-fa163e603871/Guine/ThiepCuoi/20260817131023_c1e4e5f06c47.jpg">
+          </div>
+
+          <div class="eyebrow hero-kicker">Together with our families</div>
+
+          <h1 class="hero-name">
+            <span id="heroFirstName" data-editable="couple-first-name" >Amelia</span>
+            <span class="amp">&</span>
+            <span id="heroSecondName" data-editable="couple-second-name" >Theodore</span>
+          </h1>
+
+          <div class="fine-rule"></div>
+
+          <p class="hero-date" data-editdate-trigger="data-date">
+            <span id="js-day" data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD"
+              data-editdate-value="20 / 06 / 2027">20</span>
+            ·
+            <span id="js-month" data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM"
+              data-editdate-value="20 / 06 / 2027">06</span>
+            ·
+            <span id="js-year" data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY"
+              data-editdate-value="20 / 06 / 2027">2027</span>
+          </p>
+
+          <p class="hero-place">
+            <span id="heroVenueText">The Willow Estate · California</span>
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn" href="#wedding">Wedding Details</a>
+            <a class="btn outline" href="#venue">View Venue</a>
+          </div>
+
+          <div class="countdown" id="countdown">
+            <div class="count-box"><strong id="days">00</strong><span>Days</span></div>
+            <div class="count-box"><strong id="hours">00</strong><span>Hours</span></div>
+            <div class="count-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+            <div class="count-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="couple-intro" id="couple">
+      <div class="container">
+        <div class="couple-intro-head">
+          <div class="eyebrow">
+            <p><img class="hoa-ngang" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/a2a79f48-e7bf-11f0-87d7-fa163e603871/Guine/ThiepCuoi/20260817132454_3fefba7dc372.jpg"></p>
+            <p>Meet the couple</p></div>
+          <h2>Two hearts,<br>one beautiful beginning.</h2>
+          <p>
+            Before we tell you the story that brought us here, meet the two people
+            who are about to begin their forever together.
+          </p>
+        </div>
+
+        <div class="couple-intro-grid">
+          <!-- Groom — left -->
+          <article class="couple-person groom">
+            <div class="couple-person-card">
+              <div class="couple-person-photo">
+                <img data-image-editable="template100-groom-portrait"
+                  src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283807524622_7dc72049644f176b8c87d28ad1f80010.jpg"
+                  alt="Portrait of the groom">
+              </div>
+              <div class="couple-person-copy">
+                <div class="couple-role">The Groom</div>
+                <h3 class="couple-person-name" data-editable="couple-second-name">Theodore</h3>
+                <div class="couple-person-subtitle">steady heart, quiet strength</div>
+                <p>
+                  Thoughtful, grounded and always ready with a warm smile, Theodore
+                  believes the best moments are the simple ones — good conversations,
+                  familiar places and time spent with the people he loves most.
+                </p>
+                <div class="couple-person-meta">
+                  <span>Long drives</span>
+                  <span>Ocean mornings</span>
+                  <span>Family first</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="couple-ampersand" aria-hidden="true">&amp;</div>
+
+          <!-- Bride — right -->
+          <article class="couple-person bride">
+            <div class="couple-person-card">
+              <div class="couple-person-photo">
+                <img data-image-editable="template100-bride-portrait"
+                  src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283806981984_a1368a260c01e2dab3f10185237fb778.jpg"
+                  alt="Portrait of the bride">
+              </div>
+              <div class="couple-person-copy">
+                <div class="couple-role">The Bride</div>
+                <h3 class="couple-person-name" data-editable="couple-first-name">Amelia</h3>
+                <div class="couple-person-subtitle">warm soul, joyful spirit</div>
+                <p>
+                  Warm, curious and full of heart, Amelia finds beauty in thoughtful
+                  details, meaningful conversations and the little moments that turn
+                  an ordinary day into a memory worth keeping.
+                </p>
+                <div class="couple-person-meta">
+                  <span>Fresh flowers</span>
+                  <span>Slow Sundays</span>
+                  <span>Little adventures</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <img class="intro-img" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/a2a79f48-e7bf-11f0-87d7-fa163e603871/Guine/ThiepCuoi/20260817131029_624af8c30e58.jpg">
+    </section>
+
+    <section class="section intro">
+      <div class="container intro-grid">
+        <div>
+          <div class="eyebrow">
+            <p><img src=""></p>
+            <p>Save the date</p>
+          </div>
+        </div>
+        <div>
+          <h2>We found home in each other, and now we invite you to witness the beginning of our <em>forever.</em></h2>
+          <p class="intro-note">
+            Please join us for an intimate day of vows, dinner, music and celebration surrounded by the people who have
+            made our story so meaningful.
+          </p>
+        </div>
+      </div>
+      
+    </section>
+
+    <section class="section" id="story">
+      <div class="container story-grid">
+        <div class="story-photos">
+          <img class="story-main"
+            src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283807524622_7dc72049644f176b8c87d28ad1f80010.jpg"
+            alt="Wedding couple portrait">
+          <img class="story-small"
+            src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283804947204_924db0d3b44dc4bd2acf627a2908a39c-scaled.jpg"
+            alt="Romantic couple moment">
+        </div>
+
+        <div class="story-copy">
+          <div class="eyebrow">01 / Our Story</div>
+          <h2>It began quietly,<br>then became everything.</h2>
+          <p>
+            What started as a simple conversation became long evenings, shared dreams, spontaneous adventures and the
+            comforting certainty that life felt better together.
+          </p>
+          <p>
+            Through every season, we discovered that love is not only found in grand gestures. It lives in ordinary
+            mornings, patient understanding, laughter at the wrong moment and choosing one another again and again.
+          </p>
+          <p>
+            We are so grateful to celebrate this next chapter with the family and friends who have loved us along the
+            way.
+          </p>
+          <div class="story-sign">
+            With love,
+            <span id="signatureFirstName">Amelia</span>
+            &
+            <span id="signatureSecondName">Theodore</span>
+          </div>
+        </div>
+      </div>
+    
+      <div class="container love-journey">
+        <div class="love-journey-head">
+          <div class="eyebrow">Our little timeline</div>
+          <h3>Four dates that changed<br>our whole story.</h3>
+          <p>
+            From the first conversations to the question that led us here, these are a few of the moments
+            we will always keep close to our hearts.
+          </p>
+        </div>
+
+        <div class="love-journey-list">
+
+          <article class="love-milestone">
+            <div class="love-milestone-photo">
+              <img data-image-editable="story-milestone-getting-to-know"
+                src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283806981984_a1368a260c01e2dab3f10185237fb778.jpg"
+                alt="The beginning of our story">
+            </div>
+            <div class="love-milestone-copy">
+              <span class="love-milestone-index">01</span>
+              <div class="love-date"   data-editable="story-date-getting-to-know">
+                August 12, 2022
+              </div>
+              <h4   data-editable="story-title-getting-to-know">Getting to Know Each Other</h4>
+              <p   data-editable="story-copy-getting-to-know">
+                It began with simple conversations that somehow never felt long enough. Little by little, curiosity
+                became comfort, and two separate lives started making room for one another.
+              </p>
+              <div class="love-milestone-note"  >
+                The quiet beginning of something beautiful.
+              </div>
+              <div class="love-milestone-note-1" style="width: 200px;" >
+                <img src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/a2a79f48-e7bf-11f0-87d7-fa163e603871/Guine/20260817151433_0ba8f4ef9c03.jpg">
+              </div>
+            </div>
+          </article>
+
+          <article class="love-milestone">
+            <div class="love-milestone-photo">
+              <img data-image-editable="story-milestone-first-date"
+                src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283806545728_c66120ee442aad8dc26de3adf413f6e3.jpg"
+                alt="Our first date">
+            </div>
+            <div class="love-milestone-copy">
+              <span class="love-milestone-index">02</span>
+              <div class="love-date"   data-editable="story-date-first-date">
+                September 24, 2022
+              </div>
+              <h4   data-editable="story-title-first-date">Our First Date</h4>
+              <p   data-editable="story-copy-first-date">
+                What was meant to be one evening became the kind of memory we replayed for days. We laughed,
+                talked about everything and nothing, and both left hoping there would be a next time.
+              </p>
+              <div class="love-milestone-note"  >
+                One date, and suddenly there was a “next time.”
+              </div>
+              <div class="love-milestone-note-1" style="width: 200px;" >
+                <img src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/a2a79f48-e7bf-11f0-87d7-fa163e603871/Guine/20260817151433_0ba8f4ef9c03.jpg">
+              </div>
+            </div>
+          </article>
+
+          <article class="love-milestone">
+            <div class="love-milestone-photo">
+              <img data-image-editable="story-milestone-in-love"
+                src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283807472930_248ecf94788225aee17c78fb832227dd.jpg"
+                alt="The day we chose love">
+            </div>
+            <div class="love-milestone-copy">
+              <span class="love-milestone-index">03</span>
+              <div class="love-date"   data-editable="story-date-in-love">
+                December 18, 2022
+              </div>
+              <h4   data-editable="story-title-in-love">We Fell in Love</h4>
+              <p   data-editable="story-copy-in-love">
+                Somewhere between ordinary mornings, long drives and all the small ways we cared for each other,
+                we stopped wondering what this could become. We knew we had found home in one another.
+              </p>
+              <div class="love-milestone-note"  >
+                The moment “you and me” became “us.”
+              </div>
+              <div class="love-milestone-note-1" style="width: 200px;" >
+                <img src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/a2a79f48-e7bf-11f0-87d7-fa163e603871/Guine/20260817151433_0ba8f4ef9c03.jpg">
+              </div>
+            </div>
+          </article>
+
+          <article class="love-milestone">
+            <div class="love-milestone-photo">
+              <img data-image-editable="story-milestone-proposal"
+                src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283806840418_4361fcf528ce498d604e023be091e995.jpg"
+                alt="Our proposal">
+            </div>
+            <div class="love-milestone-copy">
+              <span class="love-milestone-index">04</span>
+              <div class="love-date"   data-editable="story-date-proposal">
+                February 14, 2026
+              </div>
+              <h4   data-editable="story-title-proposal">The Proposal</h4>
+              <p   data-editable="story-copy-proposal">
+                With a full heart, a trembling question and the easiest answer, our favorite chapter began.
+                We said yes to a lifetime of choosing each other — and to every adventure still ahead.
+              </p>
+              <div class="love-milestone-note"  >
+                The easiest “yes” of our lives.
+              </div>
+              <div class="love-milestone-note-1" style="width: 200px;" >
+                <img src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/a2a79f48-e7bf-11f0-87d7-fa163e603871/Guine/20260817151433_0ba8f4ef9c03.jpg">
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+</section>
+
+    <div class="date-ribbon">
+      <div class="container date-ribbon-inner">
+        <div class="date-ribbon-line"></div>
+        <div class="date-ribbon-center">
+          <strong id="ribbonDate">Sunday, June 20, 2027</strong>
+          <span>Save our date</span>
+          <span style="display: flex;
+    flex-wrap: wrap;
+    gap: 15px;     justify-content: center;"><img src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/a2a79f48-e7bf-11f0-87d7-fa163e603871/Guine/ThiepCuoi/20260817132456_9c8d08e77e12.jpg"></span>
+        </div>
+        <div class="date-ribbon-line"></div>
+      </div>
+    </div>
+
+    <section class="section" id="wedding">
+      <div class="container">
+        <div class="wedding-head">
+          <div>
+            <div class="eyebrow">02 / Wedding Day</div>
+            <h2>A beautiful day,<br>made to remember.</h2>
+          </div>
+
+          <div class="wedding-date-card">
+            <strong id="weddingDateLong">Sunday, June 20, 2027</strong>
+            <span>
+              Celebration begins at
+              <span id="weddingTime" data-editable="wedding-time"  >0:00 AM</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-time">4:45</div>
+            <small>Arrival</small>
+            <h3>Welcome</h3>
+            <p>Arrive, settle in and enjoy a quiet welcome drink before the ceremony begins.</p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-time">5:30</div>
+            <small>Ceremony</small>
+            <h3>Exchange of Vows</h3>
+            <p>Join us as we exchange vows surrounded by our favorite people.</p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-time">6:30</div>
+            <small>Dinner</small>
+            <h3>Reception Dinner</h3>
+            <p>Raise a glass, share a beautiful meal and celebrate the beginning of our marriage.</p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-time">8:00</div>
+            <small>Celebration</small>
+            <h3>Dancing Under the Stars</h3>
+            <p>Music, dancing, laughter and a night we hope none of us will ever forget.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section venue-section" id="venue">
+      <div class="venue-section-img"><img src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/a2a79f48-e7bf-11f0-87d7-fa163e603871/Guine/ThiepCuoi/20260817132454_3fefba7dc372.jpg"></div>
+      <div class="container venue-grid">
+        <div class="venue-card">
+          <div class="eyebrow">03 / The Venue</div>
+          <h2>Meet us somewhere<br>beautiful.</h2>
+
+          <div class="venue-name" id="venueDisplayName">The Willow Estate</div>
+          <div class="venue-address" id="venueDisplayAddress">Napa Valley, California</div>
+
+          <p class="venue-note">
+            Surrounded by gardens and open sky, our venue is designed for a relaxed ceremony and an elegant evening
+            celebration. We recommend arriving 20–30 minutes early.
+          </p>
+
+          <div class="venue-actions">
+            <a data-edit-map-href="map" data-editable="map_link" class="btn" target="_blank" rel="noopener"
+              href="https://www.google.com/maps/search/?api=1&query=Napa+Valley+California">Open in Maps</a>
+          </div>
+        </div>
+
+        <div class="map-wrap">
+          <iframe class="map" data-edit-map="map" title="Wedding venue map"
+            src="https://www.google.com/maps?q=Napa%20Valley%20California&output=embed" allowfullscreen=""
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="gallery-head">
+          <div class="eyebrow">04 / Our Gallery</div>
+          <h2>Moments we never<br>want to forget.</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <img class="gallery-img g-main"
+            src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283806981984_a1368a260c01e2dab3f10185237fb778.jpg"
+            alt="Wedding gallery photo">
+          <img class="gallery-img g-tall"
+            src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283806545728_c66120ee442aad8dc26de3adf413f6e3.jpg"
+            alt="Wedding portrait">
+          <img class="gallery-img"
+            src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283807472930_248ecf94788225aee17c78fb832227dd.jpg"
+            alt="Wedding table flowers">
+          <img class="gallery-img"
+            src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283806840418_4361fcf528ce498d604e023be091e995.jpg"
+            alt="Romantic wedding couple">
+          <img class="gallery-img"
+            src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283806802617_3e59de5d49dfaae2beb34f3a2f3d83c0.jpg"
+            alt="Wedding floral detail">
+          <img class="gallery-img"
+            src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283807745715_534455d7abfd27a641113b8f0f21ad2f.jpg"
+            alt="Wedding rings">
+          <img class="gallery-img"
+            src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283806637307_e6de32848eb569472a8b90d1f874d312.jpg"
+            alt="Wedding s">
+            <img class="gallery-img"
+            src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283806545728_c66120ee442aad8dc26de3adf413f6e3.jpg"
+            alt="Wedding portrait">
+          <img class="gallery-img"
+            src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283807472930_248ecf94788225aee17c78fb832227dd.jpg"
+            alt="Wedding table flowers">
+          <img class="gallery-img"
+            src="https://tonywedding.vn/wp-content/uploads/2025/12/z7283806840418_4361fcf528ce498d604e023be091e995.jpg"
+            alt="Romantic wedding couple">
+        </div>
+
+        <p class="gallery-caption">A small collection of moments before our favorite chapter begins.</p>
+      </div>
+    </section>
+
+  
+
+    <section class="section" id="faq">
+     <div class="container faq-wrap">
+  <div class="faq-head">
+    <div class="eyebrow">06 / Details</div>
+    <h2>A few helpful notes.</h2>
+  </div>
+
+  <div class="faq-container">
+    <div class="faq-item">
+      <details>
+        <summary>Can I bring a guest?</summary>
+        <p>The number of guests reserved for you is indicated on your invitation. Please contact us if you have any
+          questions.</p>
+      </details>
+    </div>
+
+    <div class="faq-item">
+      <details>
+        <summary>What time should I arrive?</summary>
+        <p>We recommend arriving approximately 20–30 minutes before the ceremony so you have time to settle in
+          comfortably.</p>
+      </details>
+    </div>
+
+    <div class="faq-item">
+      <details>
+        <summary>Is the celebration indoors or outdoors?</summary>
+        <p>The ceremony is planned outdoors, followed by dinner and celebration in a covered reception space.</p>
+      </details>
+    </div>
+
+    <div class="faq-item">
+      <details>
+        <summary>Is parking available?</summary>
+        <p>Yes. Parking is available near the venue. You can also use the map above for directions.</p>
+      </details>
+    </div>
+
+    <div class="faq-item">
+      <details>
+        <summary>Can we take photos?</summary>
+        <p>Absolutely. We would love for you to capture beautiful memories. During the vows, please keep phones on
+          silent.</p>
+      </details>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <footer class="closing">
+      <img data-image-editable="template100-footer-background"
+        src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1800&q=88"
+        alt="Wedding celebration">
+      <div class="closing-content">
+        <div class="eyebrow">Thank you for being part of our story</div>
+        <h2>See you<br>there.</h2>
+        <p>
+          Your presence means more to us than we can say. We cannot wait to celebrate this beautiful day with the people
+          we love most.
+        </p>
+        <div class="closing-sign">
+          <span id="closingFirstName">Amelia</span>
+          &
+          <span id="closingSecondName">Theodore</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+    <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close image">✕</button>
+      <img id="lightboxImg" src="" alt="Wedding gallery preview">
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================
+       EDITOR-SAFE WEDDING INVITATION
+       - No opening/cover screen
+       - No opacity-based reveal observer
+       - Editable couple names + initials
+       - Guine date attributes preserved
+       - Countdown reads selected date + editable wedding time
+       - Google Map editor sync preserved
+       ===================================================== */
+
+    /* Mobile navigation */
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuBtn && navLinks) {
+      menuBtn.addEventListener("click", function () {
+        navLinks.classList.toggle("open");
+      });
+
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          navLinks.classList.remove("open");
+        });
+      });
+    }
+
+    /* -----------------------------------------------------
+       Couple name syncing
+       ----------------------------------------------------- */
+    function cleanText(value) {
+      return String(value || "").replace(/\s+/g, " ").trim();
+    }
+
+    function firstLetter(value, fallback) {
+      const text = cleanText(value);
+      return text ? text.charAt(0).toUpperCase() : fallback;
+    }
+
+    function syncCoupleNames() {
+      const firstNameEl = document.getElementById("heroFirstName");
+      const secondNameEl = document.getElementById("heroSecondName");
+
+      const firstName = cleanText(firstNameEl && firstNameEl.textContent) || "Amelia";
+      const secondName = cleanText(secondNameEl && secondNameEl.textContent) || "Theodore";
+
+      const firstInitial = firstLetter(firstName, "A");
+      const secondInitial = firstLetter(secondName, "T");
+
+      const targets = {
+        brandFirstInitial: firstInitial,
+        brandSecondInitial: secondInitial,
+        monoFirstInitial: firstInitial,
+        monoSecondInitial: secondInitial,
+        signatureFirstName: firstName,
+        signatureSecondName: secondName,
+        closingFirstName: firstName,
+        closingSecondName: secondName
+      };
+
+      Object.keys(targets).forEach(function (id) {
+        const node = document.getElementById(id);
+        if (!node) return;
+
+        /* Brand initials remain directly editable, so only auto-sync them
+           when they are not currently focused. */
+        if ((id === "brandFirstInitial" || id === "brandSecondInitial") &&
+          document.activeElement === node) {
+          return;
+        }
+
+        if (node.textContent !== targets[id]) {
+          node.textContent = targets[id];
+        }
+      });
+
+      document.title = firstName + " & " + secondName + " — Wedding Invitation";
+    }
+
+    ["heroFirstName", "heroSecondName"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", syncCoupleNames);
+      el.addEventListener("blur", syncCoupleNames);
+    });
+
+    syncCoupleNames();
+
+    /* -----------------------------------------------------
+       Date helpers
+       ----------------------------------------------------- */
+    function pad(n) {
+      return n < 10 ? "0" + n : String(n);
+    }
+
+    function extractNumbers(raw) {
+      const parts = String(raw || "").match(/\d+/g);
+      if (!parts) return [];
+      return parts
+        .map(function (v) { return parseInt(v, 10); })
+        .filter(function (v) { return !isNaN(v); });
+    }
+
+    function readSingleDateValue(node) {
+      if (!node) return null;
+
+      const live = extractNumbers(node.textContent);
+      if (live.length >= 1) return live[0];
+
+      const fallback = extractNumbers(node.getAttribute("data-editdate-value"));
+      return fallback.length >= 1 ? fallback[0] : null;
+    }
+
+    function readDateParts() {
+      const root = document.querySelector('[data-editdate-trigger="data-date"]');
+      const dayNode = root && root.querySelector('[data-editable="calendar-day"]');
+      const monthNode = root && root.querySelector('[data-editable="calendar-month"]');
+      const yearNode = root && root.querySelector('[data-editable="calendar-year"]');
+
+      const day = readSingleDateValue(dayNode);
+      const month = readSingleDateValue(monthNode);
+      const year = readSingleDateValue(yearNode);
+
+      if (!day || !month || !year) return null;
+
+      return {
+        day: parseInt(day, 10),
+        month: parseInt(month, 10),
+        year: parseInt(year, 10)
+      };
+    }
+
+    function parseWeddingTime() {
+      const node = document.getElementById("weddingTime");
+      const raw = cleanText(node && node.textContent).toUpperCase();
+
+      if (!raw) return { hour: 17, minute: 30 };
+
+      /* Supports: 17:30, 5:30 PM, 5 PM */
+      let match = raw.match(/^(\d{1,2})(?::(\d{1,2}))?\s*(AM|PM)?$/);
+      if (!match) return { hour: 17, minute: 30 };
+
+      let hour = parseInt(match[1], 10);
+      let minute = match[2] ? parseInt(match[2], 10) : 0;
+      const meridiem = match[3] || "";
+
+      if (meridiem === "PM" && hour < 12) hour += 12;
+      if (meridiem === "AM" && hour === 12) hour = 0;
+
+      if (hour < 0 || hour > 23 || minute < 0 || minute > 59) {
+        return { hour: 17, minute: 30 };
+      }
+
+      return { hour: hour, minute: minute };
+    }
+
+    function resolveTargetDate() {
+      const parts = readDateParts();
+      if (!parts) return null;
+
+      const time = parseWeddingTime();
+
+      return new Date(
+        parts.year,
+        parts.month - 1,
+        parts.day,
+        time.hour,
+        time.minute,
+        0,
+        0
+      );
+    }
+
+    function formatLongDate(date) {
+      if (!date || isNaN(date.getTime())) return "";
+      try {
+        return new Intl.DateTimeFormat("en-US", {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        }).format(date);
+      } catch (error) {
+        return "";
+      }
+    }
+
+    function updateDisplayedDates() {
+      const parts = readDateParts();
+      if (!parts) return;
+
+      const date = new Date(parts.year, parts.month - 1, parts.day, 0, 0, 0, 0);
+      if (isNaN(date.getTime())) return;
+
+      const longDate = formatLongDate(date);
+
+      ["ribbonDate", "weddingDateLong"].forEach(function (id) {
+        const node = document.getElementById(id);
+        if (node && node.textContent !== longDate) {
+          node.textContent = longDate;
+        }
+      });
+    }
+
+    function updateCountdown() {
+      const d = document.getElementById("days");
+      const h = document.getElementById("hours");
+      const m = document.getElementById("minutes");
+      const s = document.getElementById("seconds");
+
+      if (!d || !h || !m || !s) return;
+
+      const target = resolveTargetDate();
+      if (!target || isNaN(target.getTime())) return;
+
+      const diff = Math.max(0, target.getTime() - Date.now());
+      const total = Math.floor(diff / 1000);
+
+      d.textContent = pad(Math.floor(total / 86400));
+      h.textContent = pad(Math.floor((total % 86400) / 3600));
+      m.textContent = pad(Math.floor((total % 3600) / 60));
+      s.textContent = pad(total % 60);
+    }
+
+    function updateAllDateUI() {
+      updateDisplayedDates();
+      updateCountdown();
+    }
+
+    updateAllDateUI();
+    window.clearInterval(window.__blueWeddingCountdown);
+    window.__blueWeddingCountdown = window.setInterval(updateAllDateUI, 1000);
+
+    const weddingTimeEl = document.getElementById("weddingTime");
+    if (weddingTimeEl) {
+      weddingTimeEl.addEventListener("input", updateCountdown);
+      weddingTimeEl.addEventListener("blur", updateCountdown);
+    }
+
+    /* Observe editor changes to date text/attributes */
+    const dateRoot = document.querySelector('[data-editdate-trigger="data-date"]');
+    if (dateRoot && window.MutationObserver) {
+      new MutationObserver(function () {
+        updateAllDateUI();
+      }).observe(dateRoot, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["data-editdate-value"]
+      });
+    }
+
+    /* -----------------------------------------------------
+       Map functions
+       ----------------------------------------------------- */
+    function buildMapEmbedUrl(address) {
+      return "https://www.google.com/maps?q=" +
+        encodeURIComponent(address) +
+        "&output=embed";
+    }
+
+    function buildMapSearchUrl(address) {
+      return "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(address);
+    }
+
+    function prettifyVenueName(address) {
+      const clean = cleanText(address);
+      if (!clean) return "";
+
+      /* Keep the first meaningful segment as a compact venue/location title. */
+      return clean.split(",")[0].trim() || clean;
+    }
+
+    function updateMapFromAddress(address) {
+      const cleanAddress = cleanText(address);
+      if (!cleanAddress) return;
+
+      const mapIframe = document.querySelector('iframe[data-edit-map="map"]');
+      const mapLinks = document.querySelectorAll('[data-edit-map-href="map"]');
+
+      const embedUrl = buildMapEmbedUrl(cleanAddress);
+      const searchUrl = buildMapSearchUrl(cleanAddress);
+
+      if (mapIframe) {
+        mapIframe.removeAttribute("srcdoc");
+        if (mapIframe.getAttribute("src") !== embedUrl) {
+          mapIframe.setAttribute("src", embedUrl);
+        }
+      }
+
+      mapLinks.forEach(function (link) {
+        if (link.getAttribute("href") !== searchUrl) {
+          link.setAttribute("href", searchUrl);
+        }
+      });
+
+      const addressNode = document.getElementById("venueDisplayAddress");
+      const heroVenueNode = document.getElementById("heroVenueText");
+
+      if (addressNode) addressNode.textContent = cleanAddress;
+      if (heroVenueNode) heroVenueNode.textContent = cleanAddress;
+    }
+
+    function readAddressFromDirectionsLink() {
+      const link = document.querySelector('[data-edit-map-href="map"]');
+      if (!link) return "";
+
+      try {
+        const href = link.getAttribute("href") || "";
+        const url = new URL(href, window.location.href);
+        return url.searchParams.get("query") || url.searchParams.get("q") || "";
+      } catch (error) {
+        return "";
+      }
+    }
+
+    const initialMapAddress = readAddressFromDirectionsLink();
+    if (initialMapAddress) {
+      updateMapFromAddress(initialMapAddress);
+    }
+
+    window.addEventListener("message", function (event) {
+      const data = event && event.data;
+      if (!data || data.type !== "map:update") return;
+
+      const payload = data.payload || {};
+      const mapIframe = document.querySelector('iframe[data-edit-map="map"]');
+
+      if (mapIframe && payload.embedUrl) {
+        mapIframe.removeAttribute("srcdoc");
+        mapIframe.setAttribute("src", payload.embedUrl);
+      } else if (payload.address) {
+        updateMapFromAddress(payload.address);
+      } else if (
+        payload.lat !== undefined &&
+        payload.lng !== undefined &&
+        mapIframe
+      ) {
+        const zoom = payload.zoom !== undefined ? payload.zoom : 15;
+        const coords = payload.lat + "," + payload.lng;
+
+        mapIframe.removeAttribute("srcdoc");
+        mapIframe.setAttribute(
+          "src",
+          "https://www.google.com/maps?q=" +
+          coords +
+          "&z=" +
+          zoom +
+          "&output=embed"
+        );
+
+        const mapLinks = document.querySelectorAll('[data-edit-map-href="map"]');
+        const searchUrl = buildMapSearchUrl(coords);
+        mapLinks.forEach(function (link) {
+          link.setAttribute("href", searchUrl);
+        });
+      }
+    });
+
+    /* Guine/editor parent panel address syncing */
+    (function syncMapFromEditorPanel() {
+      let lastAddress = "";
+
+      function normalizeText(value) {
+        return String(value || "").replace(/\s+/g, " ").trim();
+      }
+
+      function foldVietnamese(value) {
+        return normalizeText(value)
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/\u0111/g, "d");
+      }
+
+      function readEditorMapAddress() {
+        try {
+          if (!window.parent || window.parent === window || !window.parent.document) {
+            return "";
+          }
+
+          const inputs = Array.from(
+            window.parent.document.querySelectorAll("input, textarea")
+          );
+
+          for (const input of inputs) {
+            const value = normalizeText(input.value);
+            if (!value) continue;
+
+            const wrapper = input.closest("label, div, section, aside, form");
+            const labelText = foldVietnamese(
+              (wrapper && wrapper.textContent) || ""
+            );
+            const placeholder = foldVietnamese(
+              input.getAttribute("placeholder") || ""
+            );
+
+            if (
+              placeholder.includes("dia chi") ||
+              labelText.includes("dia chi hien thi") ||
+              labelText.includes("dia chi")
+            ) {
+              return value;
+            }
+          }
+        } catch (error) { }
+
+        return "";
+      }
+
+      function sync() {
+        const address = readEditorMapAddress();
+        if (!address) return;
+
+        const mapIframe = document.querySelector(
+          'iframe[data-edit-map="map"]'
+        );
+        const expectedUrl = buildMapEmbedUrl(address);
+        const currentUrl = mapIframe
+          ? mapIframe.getAttribute("src") || ""
+          : "";
+        const hasPlaceholder = Boolean(
+          mapIframe && mapIframe.hasAttribute("srcdoc")
+        );
+
+        if (
+          address === lastAddress &&
+          currentUrl === expectedUrl &&
+          !hasPlaceholder
+        ) {
+          return;
+        }
+
+        lastAddress = address;
+        updateMapFromAddress(address);
+      }
+
+      window.clearInterval(window.__blueWeddingMapSync);
+      window.__blueWeddingMapSync = window.setInterval(sync, 400);
+      window.addEventListener("focus", sync);
+
+      const mapIframe = document.querySelector(
+        'iframe[data-edit-map="map"]'
+      );
+
+      if (mapIframe && window.MutationObserver) {
+        new MutationObserver(sync).observe(mapIframe, {
+          attributes: true,
+          attributeFilter: ["src", "srcdoc"]
+        });
+      }
+    })();
+
+    /* -----------------------------------------------------
+       Gallery lightbox
+       ----------------------------------------------------- */
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".gallery-img").forEach(function (img) {
+      img.addEventListener("click", function () {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = img.src;
+        lightbox.classList.add("open");
+      });
+    });
+
+    function closeLightbox() {
+      if (lightbox) lightbox.classList.remove("open");
+    }
+
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+
+    if (lightbox) {
+      lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) closeLightbox();
+      });
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title></title>
+
+<!-- Font gốc từ ZenLove, giữ nguyên -->
+<link id="font-css-link-1ftv-hf-gesco" rel="stylesheet" href="https://cdn-resource.zenlove.me/fonts/webfonts/1ftv-hf-gesco/font.css">
+<link id="font-css-link-baskervillebook" rel="stylesheet" href="https://cdn-resource.zenlove.me/fonts/webfonts/baskervillebook/font.css">
+<link id="font-css-link-le-petit-cochon" rel="stylesheet" href="https://cdn-resource.zenlove.me/fonts/webfonts/le-petit-cochon/font.css">
+<link id="font-css-link-siyuansongtichanggui" rel="stylesheet" href="https://cdn-resource.zenlove.me/fonts/webfonts/siyuansongtichanggui/font.css">
+<link id="font-css-link-chubby" rel="stylesheet" href="https://cdn-resource.zenlove.me/fonts/webfonts/chubby/font.css">
+
+<style>
+  /* ===== CSS reset co ban (thieu trong file goc) ===== */
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:#e9e9e9;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+  }
+
+  /* ===== Cac utility class Tailwind bi thieu (do file css hash goc khong load duoc) ===== */
+  .relative{position:relative;}
+  .overflow-x-hidden{overflow-x:hidden;}
+  .overflow-hidden{overflow:hidden;}
+  .w-full{width:100%;}
+  .h-full{height:100%;}
+  .custom-scrollbar{scrollbar-width:thin;}
+  .custom-scrollbar::-webkit-scrollbar{width:6px;}
+  .custom-scrollbar::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.15);border-radius:3px;}
+
+  /* Khung app: co dinh 500px va can giua man hinh */
+  #zen-app-view{
+    height:100%;
+    margin:0 auto;
+    box-shadow:0 0 24px rgba(0,0,0,0.12);
+  }
+  #zen-app-view.mobile{min-height:100vh!important;}
+  #zen-app-view.desktop{overflow:hidden!important;max-width:500px!important;}
+  /* ── Calendar Grid ── */
+  .sn-cal-wrap{text-align:center;padding:20px 16px;background:rgba(253,99,127,.06);border-radius:12px;margin:0 18px;}
+  .sn-cal-wrap .title{font-family:'Le Petit Cochon',serif;font-size:22px;color:#fd637f;margin-bottom:4px;letter-spacing:2px;font-style:italic;}
+  .sn-cal-wrap .sub{font-family:BaskervilleBook,serif;font-size:13px;color:#666;margin-bottom:10px;}
+  .sn-month{display:block;font-family:BaskervilleBook,serif;font-size:15px;letter-spacing:2px;color:#fd637f;margin:10px 0 8px;font-weight:600;}
+  .sn-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;max-width:320px;margin:0 auto;}
+  .sn-grid span{font-family:BaskervilleBook,serif;font-size:13px;padding:5px 0;color:#555;}
+  .sn-grid span:empty{visibility:hidden;}
+  .sn-grid .hd{font-weight:700;color:#fd637f;font-size:11px;padding:4px 0;}
+  .sn-grid .hl{background:#fd637f;color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;position:relative;}
+  .sn-grid .hl::after{content:'♥';position:absolute;top:-5px;right:-4px;font-size:9px;color:#fd637f;animation:beat 1.2s ease-in-out infinite;}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+  .sn-date-box{display:inline-block;background:#fd637f;color:#fff;padding:6px 20px;border-radius:8px;font-family:BaskervilleBook,serif;font-size:18px;letter-spacing:1px;}
+  .sn-date-box span{color:#fff;}
+  [data-editdate-trigger="data-date"]{cursor:pointer;}
+  /* ── Countdown (rieng) ── */
+  .sn-cd-wrap{text-align:center;padding:20px 16px;background:rgba(253,99,127,.06);border-radius:12px;margin:0 18px;}
+  .sn-cd-wrap .title{font-family:'Le Petit Cochon',serif;font-size:22px;color:#fd637f;margin-bottom:8px;letter-spacing:2px;font-style:italic;}
+  .sn-cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:320px;margin:0 auto;}
+  .sn-cd div{background:#fff;border-radius:8px;padding:8px 4px;box-shadow:0 2px 8px rgba(253,99,127,.12);}
+  .sn-cd .num{font-family:BaskervilleBook,serif;font-size:28px;color:#fd637f;font-weight:700;line-height:1;}
+  .sn-cd .lbl{font-family:BaskervilleBook,serif;font-size:10px;color:#999;margin-top:3px;letter-spacing:1px;text-transform:uppercase;}
+  /* ── Map ── */
+  .sn-map{text-align:center;padding:0 18px;}
+  .sn-map .map-box{border-radius:10px;overflow:hidden;border:1px solid rgba(253,99,127,.15);box-shadow:0 2px 8px rgba(253,99,127,.08);}
+  .sn-map iframe{width:100%;height:150px;border:0;display:block;}
+  .sn-map .map-btn{display:inline-block;margin-top:6px;padding:5px 16px;background:#fd637f;color:#fff;border:none;border-radius:6px;font-family:BaskervilleBook,serif;font-size:12px;cursor:pointer;text-decoration:none;letter-spacing:1px;}
+
+  /* text-box-component: giu nguyen nhu file goc */
+  .text-box-component{height:auto!important;position:relative;}
+
+  /* ===== Keyframes bi thieu (goi boi animation-name trong inline style) ===== */
+  @keyframes slideInUp{
+    from{opacity:0; transform:translateY(60px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes slideInRight{
+    from{opacity:0; transform:translateX(60px);}
+    to{opacity:1; transform:translateX(0);}
+  }
+  @keyframes slideInLeft{
+    from{opacity:0; transform:translateX(-60px);}
+    to{opacity:1; transform:translateX(0);}
+  }
+</style>
+</head>
+<body>
+
+<div id="zen-app-view" data-menu-open="true" class="mobile">
+<div class="relative overflow-x-hidden custom-scrollbar h-full" style="background-color: rgb(255, 255, 255);">
+<div id="page-root-container" style="height: 5800px; width: 500px; position: relative; overflow: hidden; opacity: 1; background-color: rgb(255, 255, 255); background-image: none; background-size: cover;">
+<div class="w-full h-full overflow-hidden">
+
+<div data-node-id="vVuBMRecNR" style="position: absolute; top: 5863.23px; left: 18px; width: 462.667px; height: 1168px; z-index: 0; cursor: default; transform: rotate(0deg); display: none;"></div>
+
+<div data-node-id="CbAzj483sp" style="position: absolute; top: 4887.23px; left: 18px; width: 462.667px; height: 1168px; z-index: 1; cursor: default; transform: rotate(0deg); display: none;"></div>
+
+<div data-node-id="AQXnbtONRv" style="position: absolute; top: 3920.56px; left: 18px; width: 462.667px; height: 1168px; z-index: 2; cursor: default; transform: rotate(0deg); display: none;"></div>
+
+<div data-node-id="4-OQEALDFs" style="position: absolute; top: 2964.56px; left: 18px; width: 462.667px; height: 1168px; z-index: 3; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="4-OQEALDFs-slide-up-1.3-0.3-false" data-node-id="4-OQEALDFs" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMF8xNzc1NjQxODIyX3J4dw.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="PWGlS4f8lZ" style="position: absolute; top: 2009.89px; left: 18px; width: 462.667px; height: 1168px; z-index: 4; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="PWGlS4f8lZ-slide-up-1.3-0.3-false" data-node-id="PWGlS4f8lZ" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMF8xNzc1NjQxODIyX3J4dw.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="IcTcfTf3QD" style="position: absolute; top: 1041.9px; left: 18px; width: 462.667px; height: 1168px; z-index: 5; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="IcTcfTf3QD-slide-up-1.3-0.3-false" data-node-id="IcTcfTf3QD" style="width: 100%; height: 100%; animation-name: slideInUp; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMF8xNzc1NjQxODIyX3J4dw.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="j3vZxMPGJy" style="position: absolute; top: 25.896px; left: 18px; width: 462.667px; height: 1168px; z-index: 0; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="j3vZxMPGJy-slide-up-1.3-0.3-false" data-node-id="j3vZxMPGJy" style="width: 100%; height: 100%; animation-name: slideInUp; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMF8xNzc1NjQxODIyX3J4dw.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="sbW6xKbQKN" style="position: absolute; top: 142.9px; left: 28.667px; width: 444px; height: 540px; z-index: 7; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="sbW6xKbQKN-slide-up-1.3-0.3-false" data-node-id="sbW6xKbQKN" style="width: 100%; height: 100%; animation-name: slideInUp; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap custom-cursor-default-hover" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMzBfMTc3NTY0MTgyMl9jNjk.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="XP_G7q79oD" style="position: absolute; top: 206.691px; left: 93.248px; width: 313.333px; height: 340px; z-index: 8; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="XP_G7q79oD-slide-up-1.3-0.3-false" data-node-id="XP_G7q79oD" style="width: 100%; height: 100%; animation-name: slideInUp; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtOF8xNzc1NjQxODIyX215dg.jpg?crop=129,99,718,752&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="b3vylCs7Jb" style="position: absolute; top: 89.155px; left: 174.309px; width: 144px; height: 58.667px; z-index: 9; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="b3vylCs7Jb-slide-up-1.3-0.3-false" data-node-id="b3vylCs7Jb" style="width: 100%; height: 100%; animation-name: slideInUp; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtOV8xNzc1NjQxODIyX3V5bQ.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="2INYQdg1vS" class="text-box-component" style="position: absolute; top: 96.488px; left: 194.457px; width: 66.667px; height: auto; z-index: 10; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="2INYQdg1vS-slide-up-1.3-0.3-false" data-node-id="2INYQdg1vS" style="width: 100%; height: 100%; animation-name: slideInUp; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div style="height: auto; width: 100%; min-width: 20px; color: rgb(0, 0, 0); font-size: 30.667px; text-shadow: none; font-weight: normal; font-family: &quot;1FTV HF Gesco&quot;; text-align: right; line-height: 1; letter-spacing: 3px; text-transform: none; text-decoration: none; font-style: normal; pointer-events: none; word-break: break-word; outline: none;">18</div>
+</div></div></div>
+
+<div data-node-id="P73NcfWVNz" class="text-box-component" style="position: absolute; top: 104px; left: 248px; width: 66.667px; height: auto; z-index: 11; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="P73NcfWVNz-slide-up-1.3-0.3-false" data-node-id="P73NcfWVNz" style="width: 100%; height: 100%; animation-name: slideInUp; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: flex-start; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div style="height: auto; width: 100%; min-width: 20px; color: rgb(0, 0, 0); font-size: 21.333px; text-shadow: none; font-weight: normal; font-family: &quot;1FTV HF Gesco&quot;; text-align: left; line-height: 1; letter-spacing: 0px; text-transform: none; text-decoration: none; font-style: normal; pointer-events: none; word-break: break-word; outline: none;">th</div>
+</div></div></div>
+
+<div data-node-id="KCthOad3VC" style="position: absolute; top: 1858.79px; left: 211.333px; width: 77.333px; height: 81.333px; z-index: 15; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="KCthOad3VC-slide-up-1.3-0.3-false" data-node-id="KCthOad3VC" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMTVfMTc3NTY0MTgyMl81Nzg.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="AXe53PcZs5" style="position: absolute; top: 1960.57px; left: 129.333px; width: 241.333px; height: 126.667px; z-index: 16; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="AXe53PcZs5-slide-up-1.3-0.3-false" data-node-id="AXe53PcZs5" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 5px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: url(&quot;https://cdn-resource.zenlove.me/resources/crop-shapes/067.png&quot;); -webkit-mask-box-image-slice: 0 fill; mask-image: url(&quot;https://cdn-resource.zenlove.me/resources/crop-shapes/067.png&quot;); mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMTZfMTc3NTY0MTgyMl9lZXM.jpg?crop=219,201,643,335&quot;); border-radius: 5px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="L8wWoNO_IV" style="position: absolute; top: 2107.52px; left: 84.667px; width: 330.667px; height: 170.667px; z-index: 17; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="L8wWoNO_IV-slide-up-1.3-0.3-false" data-node-id="L8wWoNO_IV" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 5px;">
+<div class="photo-component" style="-webkit-mask-box-image-slice: 0 fill; mask-image: url(&quot;https://cdn-resource.zenlove.me/resources/crop-shapes/015.png&quot;); mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMTZfMTc3NTY0MTgyMl9lZXM.jpg?crop=93,461,864,678&quot;); border-radius: 5px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="hpSsebz0Kr" style="position: absolute; top: 1057.05px; left: 0px; width: 500px; height: 474.667px; z-index: 20; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="hpSsebz0Kr-slide-up-1.3-0.3-false" data-node-id="hpSsebz0Kr" style="width: 100%; height: 100%; animation-name: slideInUp; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-slice: 0 fill; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMjBfMTc3NTY0MTgyMl8xZWE.jpg&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="DyV9b14iSN" style="position: absolute; top: 1444px; left: 338.667px; width: 154.667px; height: 154.667px; z-index: 22; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="DyV9b14iSN-slide-left-1.3-0.3-false" data-node-id="DyV9b14iSN" style="width: 100%; height: 100%; animation-name: slideInRight; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMjJfMTc3NTY0MTgyMl9sN3g.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="-ORk2G8cd7" style="position: absolute; top: 3186.57px; left: 158.667px; width: 298.667px; height: 362.667px; z-index: 25; cursor: default; transform: rotate(357deg);">
+<div data-transition-key="-ORk2G8cd7-slide-left-1.3-0.3-false" data-node-id="-ORk2G8cd7" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtN18xNzc1NjQxODIyX3RjYw.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="vXgHbUq25d" style="position: absolute; top: 3417.33px; left: 105.431px; width: 161.333px; height: 161.333px; z-index: 26; cursor: default; transform: rotate(356deg);">
+<div data-transition-key="vXgHbUq25d-slide-right-1.3-0.3-false" data-node-id="vXgHbUq25d" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMjZfMTc3NTY0MTgyMl94aTk.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="pstIgrbRbW" style="position: absolute; top: 3180px; left: 358.109px; width: 88px; height: 88px; z-index: 27; cursor: default; transform: rotate(18deg);">
+<div data-transition-key="pstIgrbRbW-slide-left-1.3-0.3-false" data-node-id="pstIgrbRbW" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMjdfMTc3NTY0MTgyMl8zeWE.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="93GSx6EsfO" style="position: absolute; top: 2748.56px; left: 56px; width: 297.333px; height: 410.667px; z-index: 29; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="93GSx6EsfO-slide-up-1.3-0.3-false" data-node-id="93GSx6EsfO" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-slice: 0 fill; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMjlfMTc3NTY0MTgyMl84aGU.jpg&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="_TR8HuXIak" style="position: absolute; top: 4312px; left: 45.333px; width: 409.333px; height: 437.333px; z-index: 30; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="_TR8HuXIak-slide-up-1.3-0.3-false" data-node-id="_TR8HuXIak" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMzBfMTc3NTY0MTgyMl9jNjk.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="2r_q_EFMGm" style="position: absolute; top: 4321.08px; left: 353.081px; width: 93.333px; height: 93.333px; z-index: 32; cursor: default; transform: rotate(30deg);">
+<div data-transition-key="2r_q_EFMGm-slide-left-1.3-0.3-false" data-node-id="2r_q_EFMGm" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMjdfMTc3NTY0MTgyMl8zeWE.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="8GJrXtVd4j" style="position: absolute; top: 3704px; left: 0px; width: 500px; height: 353.333px; z-index: 36; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="8GJrXtVd4j-slide-up-1.3-0.3-false" data-node-id="8GJrXtVd4j" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMzZfMTc3NTY0MTgyMl9sMmM.jpg?crop=0,149,1080,720&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="YMuU2yTzsh" style="position: absolute; top: 6348.33px; left: 54.033px; width: 409.333px; height: 437.333px; z-index: 41; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="YMuU2yTzsh-slide-up-1.3-0.3-false" data-node-id="YMuU2yTzsh" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtMzBfMTc3NTY0MTgyMl9jNjk.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="jnLcXzvkpl" style="position: absolute; top: 6404.33px; left: 112.7px; width: 292px; height: 264px; z-index: 46; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="jnLcXzvkpl-slide-up-1.3-0.3-false" data-node-id="jnLcXzvkpl" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtNDZfMTc3NTY0MTgyMl93dDE.jpg?crop=51,286,649,649&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="oHb5eUT1zg" style="position: absolute; top: 5140px; left: 0px; width: 500px; height: 630.667px; z-index: 47; cursor: default; transform: rotate(0deg); display: none;"></div>
+
+<div data-node-id="IuACrb-9v3" style="position: absolute; top: 2682.67px; left: 301.955px; width: 121.333px; height: 106.667px; z-index: 52; cursor: default; transform: rotate(6deg);">
+<div data-transition-key="IuACrb-9v3-slide-left-1.3-0.3-false" data-node-id="IuACrb-9v3" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtNTJfMTc3NTY0MTgyNl9kb2g.png?crop=1209,264,509,509&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="pik0EWST3X" style="position: absolute; top: 3300px; left: 80px; width: 60px; height: 60px; z-index: 53; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="pik0EWST3X-slide-right-1.3-0.3-false" data-node-id="pik0EWST3X" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtNTJfMTc3NTY0MTgyNl9kb2g.png?crop=673,1308,348,348&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="Uxw5o_A5xV" style="position: absolute; top: 3429.33px; left: 50.667px; width: 45.333px; height: 45.333px; z-index: 54; cursor: default; transform: rotate(348deg);">
+<div data-transition-key="Uxw5o_A5xV-slide-right-1.3-0.3-false" data-node-id="Uxw5o_A5xV" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtNTJfMTc3NTY0MTgyNl9kb2g.png?crop=673,1308,348,348&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="MIJzXC22Kl" style="position: absolute; top: 719.337px; left: 104px; width: 310.667px; height: 98.667px; z-index: 55; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="MIJzXC22Kl-slide-up-1.3-0.3-false" data-node-id="MIJzXC22Kl" style="width: 100%; height: 100%; animation-name: slideInUp; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; opacity: 1; box-shadow: none; border: 0px solid rgb(153, 153, 153); border-radius: 0px;">
+<div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat; width: 100%; height: 100%;">
+<div class="photo-bg-wrap" style="background-image: url(&quot;https://cdn.zenlove.me/templates/24e7fca6-b3c1-4089-96d4-c6afc95ea57b/images/aW1hZ2UtNTVfMTc3NTY0MTgyMl8wazg.png&quot;); border-radius: 0px; width: 100%; height: 100%; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-clip: border-box;"></div>
+</div></div></div></div>
+
+<div data-node-id="ydWwvkB6aD" class="text-box-component" style="position: absolute; top: 43.815px; left: 46px; width: 408px; height: auto; z-index: 12; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="ydWwvkB6aD-slide-up-1.3-0.3-false" data-node-id="ydWwvkB6aD" style="width: 100%; height: 100%; animation-name: slideInUp; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div style="height: auto; width: 100%; min-width: 20px; color: rgb(0, 0, 0); font-size: 16px; text-shadow: none; font-weight: normal; font-family: BaskervilleBook; text-align: center; line-height: 1; letter-spacing: 2px; text-transform: none; text-decoration: none; font-style: normal; pointer-events: none; word-break: break-word; outline: none;">Cheers to my elegant eighteen</div>
+</div></div></div>
+
+<div data-node-id="nZQXV-h2fu" class="text-box-component" style="position: absolute; top: 551.167px; left: 77.383px; width: 337.3px; height: auto; z-index: 13; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="nZQXV-h2fu-slide-up-1.3-0.3-false" data-node-id="nZQXV-h2fu" style="width: 100%; height: 100%; animation-name: slideInUp; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div style="height: auto; width: 100%; min-width: 20px; color: rgb(0, 0, 0); font-size: 20px; text-shadow: none; font-weight: normal; font-family: BaskervilleBook; text-align: center; line-height: 1.4; letter-spacing: 0px; text-transform: none; text-decoration: none; font-style: normal; pointer-events: none; word-break: break-word; outline: none;"># Hãy tận hưởng mỗi ngày trong cuộc sống của bạn</div>
+</div></div></div>
+
+<div data-node-id="wCo4x9cQV4" class="text-box-component" style="position: absolute; top: 679.924px; left: 10.667px; width: 480px; height: auto; z-index: 14; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="wCo4x9cQV4-slide-up-1.3-0.3-false" data-node-id="wCo4x9cQV4" style="width: 100%; height: 100%; animation-name: slideInUp; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div style="height: auto; width: 100%; min-width: 20px; color: rgb(0, 0, 0); font-size: 22.667px; text-shadow: none; font-weight: normal; font-family: BaskervilleBook; text-align: center; line-height: 1; letter-spacing: 0px; text-transform: none; text-decoration: none; font-style: normal; pointer-events: none; word-break: break-word; outline: none;">Lễ trưởng thành của Mei Xiaomei</div>
+</div></div></div>
+
+<div data-node-id="rsqJ4Yvh8-" class="text-box-component" style="position: absolute; top: 854.44px; left: 10.333px; width: 480px; height: auto; z-index: 18; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="rsqJ4Yvh8--slide-up-1.3-0.3-false" data-node-id="rsqJ4Yvh8-" style="width: 100%; height: 100%; animation-name: slideInUp; animation-duration: 1.3s; animation-delay: 0.3s; animation-timing-function: ease-out; animation-fill-mode: both; animation-iteration-count: 1;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div style="height: auto; width: 100%; min-width: 20px; color: rgb(0, 0, 0); font-size: 18px; text-shadow: none; font-weight: normal; font-family: BaskervilleBook; text-align: center; line-height: 1.6; letter-spacing: 0px; text-transform: none; text-decoration: none; font-style: normal; pointer-events: none; word-break: break-word; outline: none;">Bước ngoặt từ tuổi thiếu niên sang tuổi trưởng thành mở ra một chương mới trong cuộc đời. Với ánh sao và sự háo hức, lễ kỷ niệm sinh nhật lần thứ 18 của chúng tôi đang chờ đón bạn.</div>
+</div></div></div>
+
+<div data-node-id="BSG1foWt5i" class="text-box-component" style="position: absolute; top: 1609.33px; left: 9.333px; width: 480px; height: auto; z-index: 19; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="BSG1foWt5i-slide-up-1.3-0.3-false" data-node-id="BSG1foWt5i" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div style="height: auto; width: 100%; min-width: 20px; color: rgb(253, 99, 127); font-size: 34.667px; text-shadow: none; font-weight: normal; font-family: &quot;Le Petit Cochon&quot;; text-align: center; line-height: 1; letter-spacing: 3px; text-transform: none; text-decoration: none; font-style: oblique; pointer-events: none; word-break: break-word; outline: none;">18th birthday</div>
+</div></div></div>
+
+<div data-node-id="Kuj_ndLoo5" class="text-box-component" style="position: absolute; top: 4204.53px; left: 9.3px; width: 480px; height: auto; z-index: 21; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="Kuj_ndLoo5-slide-up-1.3-0.3-false" data-node-id="Kuj_ndLoo5" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div data-editable="event-date" data-editdate-trigger="data-date" data-editdate-value="20 · 05 · 2050" style="height: auto; width: 100%; min-width: 20px; color: rgb(0, 0, 0); font-size: 16px; text-shadow: none; font-weight: normal; font-family: BaskervilleBook; text-align: center; line-height: 2; letter-spacing: 1px; text-transform: none; text-decoration: none; font-style: normal; word-break: break-word; outline: none; cursor: pointer;">Thứ Bảy, ngày 20 tháng 5 năm 2050.</div>
+</div></div></div>
+
+<div data-node-id="UkDHmtkGRy" class="text-box-component" style="position: absolute; top: 4743.4px; left: 9.333px; width: 480px; height: auto; z-index: 24; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="UkDHmtkGRy-slide-up-1.3-0.3-false" data-node-id="UkDHmtkGRy" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+</div></div></div>
+
+<div data-node-id="hHJOGsftsG" class="text-box-component" style="position: absolute; top: 3235.67px; left: 193.528px; width: 230.667px; height: auto; z-index: 28; cursor: default; transform: rotate(357deg);">
+<div data-transition-key="hHJOGsftsG-slide-left-1.3-0.3-false" data-node-id="hHJOGsftsG" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div style="height: auto; width: 100%; min-width: 20px; color: rgb(0, 0, 0); font-size: 16px; text-shadow: none; font-weight: normal; font-family: BaskervilleBook; text-align: center; line-height: 2.4; letter-spacing: 0px; text-transform: none; text-decoration: none; font-style: normal; pointer-events: none; word-break: break-word; outline: none;">Mong rằng hạnh phúc của bạn sẽ mãi bền vững theo năm tháng. Vào ngày trọng đại này, tôi muốn chia sẻ niềm vui "trưởng thành" với những người thân yêu nhất trong cuộc đời mình.</div>
+</div></div></div>
+
+<div data-node-id="2BMHDBGLVS" class="text-box-component" style="position: absolute; top: 1687.33px; left: 9.333px; width: 480px; height: auto; z-index: 33; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="2BMHDBGLVS-slide-up-1.3-0.3-false" data-node-id="2BMHDBGLVS" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div style="height: auto; width: 100%; min-width: 20px; color: rgb(0, 0, 0); font-size: 17px; text-shadow: none; font-weight: normal; font-family: BaskervilleBook; text-align: center; line-height: 1.8; letter-spacing: 1px; text-transform: none; text-decoration: none; font-style: normal; pointer-events: none; word-break: break-word; outline: none;">Đây là sinh nhật thứ mười tám rạng rỡ, khởi đầu của mọi câu chuyện đẹp. Đứng tại điểm bắt đầu của những giấc mơ, hãy cùng sải bước hướng tới một khởi đầu mới.</div>
+</div></div></div>
+
+<div data-node-id="Q0dnF0cXEq" class="text-box-component" style="position: absolute; top: 2319.33px; left: 9.333px; width: 480px; height: auto; z-index: 34; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="Q0dnF0cXEq-slide-up-1.3-0.3-false" data-node-id="Q0dnF0cXEq" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div style="height: auto; width: 100%; min-width: 20px; color: rgb(253, 99, 127); font-size: 19.333px; text-shadow: none; font-weight: normal; font-family: &quot;Le Petit Cochon&quot;; text-align: center; line-height: 1; letter-spacing: 2px; text-transform: none; text-decoration: none; font-style: normal; pointer-events: none; word-break: break-word; outline: none;">Forever young,always cheerful.</div>
+</div></div></div>
+
+<div data-node-id="O2f5VDt9Z2" class="text-box-component" style="position: absolute; top: 2357.78px; left: 30.667px; width: 436px; height: auto; z-index: 35; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="O2f5VDt9Z2-slide-up-1.3-0.3-false" data-node-id="O2f5VDt9Z2" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: flex-start; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div style="height: auto; width: 100%; min-width: 20px; color: rgb(0, 0, 0); font-size: 17px; text-shadow: none; font-weight: normal; font-family: BaskervilleBook; text-align: left; line-height: 2; letter-spacing: 1px; text-transform: none; text-decoration: none; font-style: normal; pointer-events: none; word-break: break-word; outline: none;">Tuổi 18 là thời điểm của hoài bão, là đỉnh cao của tuổi trẻ.
+
+Từ ngây thơ đến trưởng thành, từ phụ thuộc đến độc lập,
+Lễ trưởng thành của tôi là một cột mốc quan trọng trong quá trình phát triển.
+
+Cảm ơn gia đình và bạn bè đã luôn bên cạnh tôi trên chặng đường này.
+
+Trong tương lai, cầu mong trái tim tôi bừng cháy đam mê, đôi mắt tôi rạng rỡ ánh sáng, và con đường tôi đi sẽ rõ ràng dưới chân, để tôi có thể sống trọn vẹn tuổi trẻ và dũng cảm theo đuổi ước mơ của mình.</div>
+</div></div></div>
+
+<div data-node-id="j5QqppRKXZ" class="text-box-component" style="position: absolute; top: 3629.33px; left: 40px; width: 372px; height: auto; z-index: 37; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="j5QqppRKXZ-slide-up-1.3-0.3-false" data-node-id="j5QqppRKXZ" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: flex-start; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div style="height: auto; width: 100%; min-width: 20px; color: rgb(253, 99, 127); font-size: 26.667px; text-shadow: none; font-weight: normal; font-family: &quot;Le Petit Cochon&quot;; text-align: left; line-height: 1; letter-spacing: 3px; text-transform: none; text-decoration: none; font-style: oblique; pointer-events: none; word-break: break-word; outline: none;">Information</div>
+</div></div></div>
+
+<div data-node-id="20swxHRW5m" class="text-box-component" style="position: absolute; top: 2952px; left: 265.333px; width: 188px; height: auto; z-index: 39; cursor: default; transform: rotate(0deg);">
+<div data-transition-key="20swxHRW5m-slide-left-1.3-0.3-false" data-node-id="20swxHRW5m" style="opacity: 1; width: 100%; height: 100%;">
+<div style="position: relative; width: 100%; height: 100%; padding: 5px; border-radius: 0px; box-shadow: none; background-color: transparent; display: flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: 1; border: 0px solid rgb(153, 153, 153);">
+<div style="height: auto; width: 100%; min-width: 20px; color: rgb(253, 99, 127); font-size: 33.333px; text-shadow: none; font-weight: normal; font-family: Chubby; text-align: center; line-height: 1.6; letter-spacing: 3px; text-transform: none; text-decoration: none; font-style: oblique; pointer-events: none; word-break: break-word; outline: none;">HBD<br>TO<br>ME</div>
+</div></div></div>
+
+<!-- ============ CALENDAR GRID ============ -->
+<div data-node-id="sn-calendar" style="position: absolute; top: 4750px; left: 0px; width: 500px; height: auto; z-index: 60;">
+<div class="sn-cal-wrap" data-editdate-trigger="data-date">
+<div class="title" data-editable="section-title" style="font-family:'Le Petit Cochon',serif;font-size:22px;color:#fd637f;margin-bottom:4px;letter-spacing:2px;font-style:italic;">Lịch</div>
+<div class="sn-date-box" data-editdate-trigger="data-date">
+<span data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD" data-editdate-value="20 · 05 · 2050">20</span>
+<span> . </span>
+<span data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM" data-editdate-value="20 · 05 · 2050">05</span>
+<span> . </span>
+<span data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY" data-editdate-value="20 · 05 · 2050">2050</span>
+</div>
+<span class="sn-month" data-editdate="data-date" data-editdate-trigger="data-date" data-editdate-format="MONTH_EN YYYY" data-editdate-value="20 · 05 · 2050">May 2050</span>
+<div class="sn-grid" data-editdate-trigger="data-date"></div>
+</div>
+</div>
+
+<!-- ============ MAP ============ -->
+<div data-node-id="sn-map" style="position: absolute; top: 5100px; left: 0px; width: 500px; height: auto; z-index: 61;">
+    <div class="title" data-editable="section-title" style="font-family:'Le Petit Cochon',serif;font-size:22px;color:#fd637f;margin-bottom:4px;letter-spacing:2px;font-style:italic;text-align:center;width:100%;">Địa chỉ</div>
+<div class="sn-map">
+<div class="map-box" style="position:relative;overflow:hidden;border-radius:10px;">
+<iframe title="Google Map preview" class="map-display-frame" src="https://maps.google.com/maps?q=122%20phan%20thanh&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:150px;border:0;display:block;"></iframe>
+<iframe title="Google Map editor" src="https://maps.google.com/maps?q=122%20phan%20thanh&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-edit-map="true" data-editable="map-iframe" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;"></iframe>
+</div>
+<a href="https://www.google.com/maps/search/?api=1&query=122%20phan%20thanh" target="_blank" rel="noopener" class="map-btn" data-edit-map-href="true" data-editable="map-cta">Chỉ Đường</a>
+<div data-editable="location-data-addr" style="height:auto;width:100%;color:#000;font-size:16px;font-family:siyuansongtichanggui;text-align:center;line-height:2.4;letter-spacing:1px;word-break:break-word;outline:none;margin-top:8px;">122 phan thanh</div>
+</div>
+</div>
+
+<!-- ============ COUNTDOWN ============ -->
+<div data-node-id="sn-countdown" style="position: absolute; top: 5440px; left: 0px; width: 500px; height: auto; z-index: 62;">
+<div class="sn-cd-wrap">
+<div class="title" data-editable="cd-title">Countdown</div>
+<div class="sn-cd" id="snCoundown">
+<div><div class="num" id="sn-days">--</div><div class="lbl">Ngày</div></div>
+<div><div class="num" id="sn-hours">--</div><div class="lbl">Giờ</div></div>
+<div><div class="num" id="sn-mins">--</div><div class="lbl">Phút</div></div>
+<div><div class="num" id="sn-secs">--</div><div class="lbl">Giây</div></div>
+</div>
+</div>
+</div>
+
+<!-- ============ Rất mong chờ + Thanks ============ -->
+<div data-node-id="sn-closing" style="position: absolute; top: 5650px; left: 0px; width: 500px; height: auto; z-index: 63; text-align:center;">
+<div style="padding:8px 18px;">
+    <div style="height:auto;width:100%;color:#000;font-size:16px;font-family:siyuansongtichanggui;text-align:center;line-height:1.6;letter-spacing:0;font-style:oblique;pointer-events:none;word-break:break-word;outline:none;margin-top:10px;"># Mười tám tuổi và tràn đầy hoài bão, tuổi trẻ đang ở thời kỳ đỉnh cao</div>
+<div style="color:#000;font-size:22.667px;font-family:BaskervilleBook;line-height:1;letter-spacing:1px;pointer-events:none;word-break:break-word;outline:none;">Rất mong chờ sự đến của bạn</div>
+<div style="color:#fd637f;font-size:26.667px;font-family:'Le Petit Cochon';line-height:1;letter-spacing:3px;font-style:oblique;pointer-events:none;word-break:break-word;outline:none;margin-top:10px;">Thanks</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+  var timer=null;
+  function pad(v){return String(v).padStart(2,'0')}
+  function dateValueStr(wd){
+    return pad(wd.getDate())+' · '+pad(wd.getMonth()+1)+' · '+wd.getFullYear();
+  }
+  function gd(){
+    var d=document.querySelector('[data-editable="calendar-day"]');
+    var m=document.querySelector('[data-editable="calendar-month"]');
+    var y=document.querySelector('[data-editable="calendar-year"]');
+    if(!d||!m||!y)return null;
+    var dd=parseInt(d.textContent.trim(),10);
+    var mm=parseInt(m.textContent.trim(),10);
+    var yy=parseInt(y.textContent.trim(),10);
+    if(isNaN(dd)||isNaN(mm)||isNaN(yy)){
+      var value=d.getAttribute('data-editdate-value')||m.getAttribute('data-editdate-value')||y.getAttribute('data-editdate-value')||'';
+      var parts=value.match(/\d+/g)||[];
+      dd=parseInt(parts[0],10);
+      mm=parseInt(parts[1],10);
+      yy=parseInt(parts[2],10);
+    }
+    if(isNaN(dd)||isNaN(mm)||isNaN(yy))return null;
+    return new Date(yy,mm-1,dd,12,0,0,0);
+  }
+  function syncDateAttrs(wd){
+    var value=dateValueStr(wd);
+    document.querySelectorAll('[data-editdate="data-date"],[data-editable="event-date"]').forEach(function(node){
+      if(node.getAttribute('data-editdate-value')!==value){
+        node.setAttribute('data-editdate-value',value);
+      }
+    });
+  }
+  function upEventDate(){
+    var wd=gd();
+    if(!wd)return;
+    var el=document.querySelector('[data-editable="event-date"]');
+    if(!el)return;
+    var weekdayNames=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+    el.textContent=weekdayNames[wd.getDay()]+', ngày '+wd.getDate()+' tháng '+(wd.getMonth()+1)+' năm '+wd.getFullYear()+'.';
+  }
+  function upCal(){
+    var wd=gd();
+    if(!wd)return;
+    var me=document.querySelector('.sn-month');
+    var ge=document.querySelector('.sn-grid');
+    if(!me||!ge)return;
+    var y=wd.getFullYear(),m=wd.getMonth();
+    var ms=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    me.textContent=ms[m]+' '+y;
+    var fd=new Date(y,m,1).getDay();
+    var dim=new Date(y,m+1,0).getDate();
+    var wd_day=wd.getDate();
+    var h='<span class="hd">CN</span><span class="hd">T2</span><span class="hd">T3</span><span class="hd">T4</span><span class="hd">T5</span><span class="hd">T6</span><span class="hd">T7</span>';
+    for(var i=0;i<fd;i++)h+='<span></span>';
+    for(var day=1;day<=dim;day++){
+      if(day===wd_day)h+='<span class="hl">'+day+'</span>';
+      else h+='<span>'+day+'</span>';
+    }
+    ge.innerHTML=h;
+  }
+  function upCd(){
+    var wd=gd();
+    if(!wd)return;
+    var n=Date.now(),dist=Math.max(0,wd.getTime()-n);
+    var f=function(v){return String(Math.floor(v)).padStart(2,'0')};
+    var d=document.getElementById('sn-days');
+    var h=document.getElementById('sn-hours');
+    var m=document.getElementById('sn-mins');
+    var s=document.getElementById('sn-secs');
+    if(d)d.textContent=f(dist/86400000);
+    if(h)h.textContent=f((dist%86400000)/3600000);
+    if(m)m.textContent=f((dist%3600000)/60000);
+    if(s)s.textContent=f((dist%60000)/1000);
+  }
+  function refreshDateBlocks(){
+    var wd=gd();
+    if(wd)syncDateAttrs(wd);
+    upEventDate();
+    upCal();
+    upCd();
+  }
+  function scheduleRefresh(){
+    clearTimeout(timer);
+    timer=setTimeout(refreshDateBlocks,80);
+  }
+  refreshDateBlocks();setInterval(refreshDateBlocks,1000);
+  var dateNodes=[
+    document.querySelector('[data-editable="calendar-day"]'),
+    document.querySelector('[data-editable="calendar-month"]'),
+    document.querySelector('[data-editable="calendar-year"]')
+  ].filter(Boolean);
+  if(window.MutationObserver){
+    var observer=new MutationObserver(scheduleRefresh);
+    dateNodes.forEach(function(node){
+      observer.observe(node,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['data-editdate-value']});
+    });
+  }
+  document.querySelectorAll('[data-editdate-trigger="data-date"]').forEach(function(node){
+    node.addEventListener('click',function(){setTimeout(refreshDateBlocks,150);});
+  });
+
+  function decodeMapQuery(value){
+    if(!value)return '';
+    try{
+      var decoded=decodeURIComponent(String(value).replace(/\+/g,' '));
+      var match=decoded.match(/[?&](?:q|query)=([^&]+)/i);
+      if(match)return match[1].replace(/\+/g,' ').trim();
+    }catch(e){}
+    return '';
+  }
+  function mapEmbedSrc(query){
+    return 'https://maps.google.com/maps?q='+encodeURIComponent(query)+'&t=&z=16&ie=UTF8&iwloc=&output=embed';
+  }
+  function syncMapAddress(){
+    var addressEl=document.querySelector('[data-editable="location-data-addr"]');
+    var iframe=document.querySelector('[data-editable="map-iframe"]');
+    var displayFrame=document.querySelector('.map-display-frame');
+    var link=document.querySelector('[data-edit-map-href="true"]');
+    if(!addressEl)return;
+    var query=decodeMapQuery((iframe&&iframe.getAttribute('src'))||(link&&link.getAttribute('href'))||'');
+    if(displayFrame){
+      var src=(iframe&&iframe.getAttribute('src'))||(query&&mapEmbedSrc(query))||'';
+      if(src&&displayFrame.getAttribute('src')!==src){
+        displayFrame.setAttribute('src',src);
+      }
+    }
+    var current=addressEl.textContent.trim();
+    if(query&&(!current||current==='Khách sạn Wedding Bay, Tòa nhà A, Tầng 9, Sảnh tiệc Happiness'||current==='122 phan thanh')){
+      addressEl.textContent=query;
+    }
+  }
+  syncMapAddress();
+  if(window.MutationObserver){
+    var mapObserver=new MutationObserver(syncMapAddress);
+    var mapIframe=document.querySelector('[data-editable="map-iframe"]');
+    var mapLink=document.querySelector('[data-edit-map-href="true"]');
+    if(mapIframe)mapObserver.observe(mapIframe,{attributes:true,attributeFilter:['src']});
+    if(mapLink)mapObserver.observe(mapLink,{attributes:true,attributeFilter:['href']});
+  }
+})();
+</script>
+</body>
+</html>

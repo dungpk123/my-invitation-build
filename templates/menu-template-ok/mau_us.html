@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>King's Breakfast & Burgers</title>
+    <meta id="restaurant-description" name="description" content="">
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: visible;
+            /* để body không tạo scroll container riêng */
+        }
+
+        #mqe-viewer {
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+        }
+
+        body>header {
+            position: -webkit-sticky !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 50 !important;
+        }
+
+        main {
+            overflow: visible !important;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        #category-navigation-bar {
+            position: -webkit-sticky !important;
+            position: sticky !important;
+            top: 128px !important;
+            z-index: 40 !important;
+            display: block !important;
+            flex-shrink: 0;
+            width: 100%;
+            max-width: 100vw;
+            background: #fff !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .restaurant-header-copy {
+            min-width: 0;
+            max-width: min(42vw, 320px);
+            text-align: left;
+            line-height: 1.25;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .restaurant-header-copy h1 {
+            margin: 0;
+            color: #fff;
+            font-size: clamp(0.8rem, 1.8vw, 1.25rem);
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .restaurant-header-copy p,
+        .restaurant-header-copy address {
+            margin: 3px 0 0;
+            color: #d1d5db;
+            font-size: clamp(0.6rem, 1.2vw, 0.75rem);
+            font-style: normal;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 640px) {
+            #category-navigation-bar {
+                top: 96px !important;
+            }
+
+            .restaurant-header-copy {
+                max-width: 40vw;
+            }
+        }
+
+        /* Menu item card - mobile friendly */
+        .menu-item-card {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 0;
+            padding: 0;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            background: #fff;
+            transition: box-shadow 0.2s;
+            cursor: pointer;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .menu-item-card .card-image {
+            flex: 0 0 100px;
+            width: 100px;
+            height: 100px;
+            border-radius: 0.5rem 0 0 0.5rem;
+            overflow: hidden;
+            background: #f3f4f6;
+            flex-shrink: 0;
+        }
+
+        .menu-item-card .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .menu-item-card .card-body {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 0.75rem;
+        }
+
+        .menu-item-card .card-body h3 {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #111827;
+            margin-bottom: 0.15rem;
+            line-height: 1.3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .menu-item-card .card-body .desc {
+            font-size: 0.7rem;
+            color: #6b7280;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+            flex: 1;
+        }
+
+        .menu-item-card .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-top: auto;
+            flex-wrap: wrap;
+        }
+
+        .menu-item-card .card-footer .price {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #111827;
+        }
+
+        .menu-item-card .card-footer .qty-wrap {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 9999px;
+            border: 1px solid #e5e7eb;
+            background: #f9fafb;
+            flex-shrink: 0;
+        }
+
+        .menu-item-card .card-footer .qty-wrap button {
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b5563;
+            font-weight: 700;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .menu-item-card .card-footer .qty-wrap button:hover {
+            color: #dc2626;
+        }
+
+        .menu-item-card .card-footer .qty-wrap .qty-num {
+            min-width: 1.5rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #111827;
+        }
+
+        @media (min-width: 640px) {
+            .menu-item-card {
+                flex-direction: column;
+                padding: 0;
+            }
+
+            .menu-item-card .card-image {
+                flex: 0 0 auto;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 4/3;
+                border-radius: 0.5rem 0.5rem 0 0;
+            }
+
+            .menu-item-card .card-body {
+                padding: 0.75rem 0.75rem 0.9rem;
+            }
+
+            .menu-item-card .card-body h3 {
+                font-size: 1rem;
+                white-space: normal;
+            }
+
+            .menu-item-card .card-body .desc {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-item-card .card-image {
+                flex: 0 0 80px;
+                width: 80px;
+                height: 80px;
+            }
+
+            .menu-item-card .card-body h3 {
+                font-size: 0.85rem;
+            }
+
+            .menu-item-card .card-body .desc {
+                font-size: 0.65rem;
+                -webkit-line-clamp: 1;
+            }
+
+            .menu-item-card .card-footer .price {
+                font-size: 0.8rem;
+            }
+
+            .menu-item-card .card-footer .qty-wrap button {
+                width: 1.6rem;
+                height: 1.6rem;
+                font-size: 0.65rem;
+            }
+
+            .menu-item-card .card-footer .qty-wrap .qty-num {
+                font-size: 0.75rem;
+                min-width: 1.2rem;
+            }
+        }
+
+        /* Cart item - image style */
+        .cart-item-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+            width: 100%;
+        }
+
+        .cart-item-row .ci-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-row .ci-info .ci-name {
+            font-weight: 700;
+            color: #111827;
+            font-size: 0.95rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .cart-item-row .ci-info .ci-price {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        .cart-item-row .ci-qty {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f3f4f6;
+            border-radius: 9999px;
+            padding: 0.15rem 0.4rem;
+            border: 1px solid #e5e7eb;
+            flex-shrink: 0;
+        }
+
+        .cart-item-row .ci-qty button {
+            width: 1.8rem;
+            height: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            font-weight: 700;
+            color: #4b5563;
+            cursor: pointer;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        .cart-item-row .ci-qty button:hover {
+            color: #dc2626;
+        }
+
+        .cart-item-row .ci-qty .ci-qty-num {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #111827;
+            min-width: 1.2rem;
+            text-align: center;
+        }
+
+        .cart-item-row .ci-total {
+            font-weight: 700;
+            color: #111827;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .cart-item-row .ci-remove {
+            color: #9ca3af;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.25rem;
+            flex-shrink: 0;
+            transition: color 0.2s;
+        }
+
+        .cart-item-row .ci-remove:hover {
+            color: #dc2626;
+        }
+
+        @media (max-width: 480px) {
+            .cart-item-row {
+                gap: 0.6rem;
+                padding: 0.5rem 0;
+            }
+
+            .cart-item-row .ci-info .ci-name {
+                font-size: 0.85rem;
+            }
+
+            .cart-item-row .ci-info .ci-price {
+                font-size: 0.75rem;
+            }
+
+            .cart-item-row .ci-qty button {
+                width: 1.5rem;
+                height: 1.5rem;
+                font-size: 0.6rem;
+            }
+
+            .cart-item-row .ci-qty .ci-qty-num {
+                font-size: 0.8rem;
+                min-width: 1rem;
+            }
+
+            .cart-item-row .ci-total {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Modal backdrop click */
+        .modal-backdrop {
+            cursor: pointer;
+        }
+
+        .modal-backdrop .modal-content {
+            cursor: default;
+        }
+
+        /* Cart header clear all */
+        .cart-header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .clear-all-btn {
+            color: #dc2626;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            transition: background 0.2s;
+        }
+
+        .clear-all-btn:hover {
+            background: #fef2f2;
+        }
+
+        /* Mobile bottom bar */
+        .mobile-order-bar {
+            position: fixed;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            z-index: 40;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mobile-order-bar button {
+            background: #b94a48;
+            color: #fff;
+            font-weight: 600;
+            padding: 0.75rem 1.25rem;
+            border-radius: 9999px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 20rem;
+            border: none;
+            transition: transform 0.15s, background 0.2s;
+            cursor: pointer;
+        }
+
+        .mobile-order-bar button:active {
+            transform: scale(0.96);
+        }
+
+        .mobile-order-bar button .left {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mobile-order-bar button .left .icon-wrap {
+            background: #fff;
+            color: #b94a48;
+            padding: 0.25rem 0.4rem;
+            border-radius: 9999px;
+            font-size: 0.6rem;
+        }
+
+        .mobile-order-bar button .left span {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .mobile-order-bar button .total {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        @media (min-width: 640px) {
+            .mobile-order-bar {
+                display: none !important;
+            }
+        }
+
+        /* Fix category tabs overflow */
+        #category-tabs-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            overflow-x: auto;
+            flex: 1;
+            padding: 0 0.5rem;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+
+        #category-tabs-container .category-tab {
+            flex-shrink: 0;
+            font-weight: 500;
+            color: #6b7280;
+            white-space: nowrap;
+            padding-bottom: 0.25rem;
+            font-size: 0.85rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        #category-tabs-container .category-tab:hover {
+            color: #111827;
+        }
+
+        #category-tabs-container .category-tab.active {
+            font-weight: 700;
+            color: #111827;
+            border-bottom-color: #111827;
+        }
+
+        @media (max-width: 480px) {
+            #category-tabs-container .category-tab {
+                font-size: 0.75rem;
+                gap: 0.6rem;
+            }
+        }
+
+        /* Fix dropdown */
+        #category-dropdown-box {
+            min-width: 200px;
+        }
+
+        /* Sticky bar fixes */
+        #sticky-normal-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+        }
+
+        /* Fix search overlay */
+        #sticky-search-overlay {
+            width: 100%;
+        }
+
+        #sticky-search-overlay .search-wrap {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            background: #f9fafb;
+            border: 1px solid #d1d5db;
+            border-radius: 0.75rem;
+            padding: 0.25rem 0.75rem;
+        }
+
+        #sticky-search-overlay .search-wrap i {
+            color: #9ca3af;
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        #sticky-search-overlay .search-wrap input {
+            width: 100%;
+            font-size: 0.85rem;
+            outline: none;
+            color: #1f2937;
+            background: transparent;
+            border: none;
+            padding: 0.4rem 0;
+        }
+
+        /* scroll-margin for sections */
+        .menu-section {
+            scroll-margin-top: 140px;
+        }
+
+        @media (max-width: 640px) {
+            .menu-section {
+                scroll-margin-top: 100px;
+            }
+        }
+
+        /* Modal fixes */
+        .modal-content-wrapper {
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-scroll-body {
+            overflow-y: auto;
+            flex: 1;
+            padding: 1.25rem 1.5rem;
+        }
+
+        @media (max-width: 480px) {
+            .modal-scroll-body {
+                padding: 0.75rem 1rem;
+            }
+        }
+
+        /* Cart modal - no logo */
+        .cart-modal-header-no-logo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1.25rem;
+            border-bottom: 1px solid #e5e7eb;
+            background: #f9fafb;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        /* Fix grid for menu items on mobile */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 480px) {
+            .menu-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900 antialiased min-h-screen flex flex-col justify-between">
+
+    <header class="bg-black text-white sticky top-0 z-50 shadow-md w-full">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-24 sm:h-32 flex items-center justify-between w-full">
+            <div class="flex-1 min-w-0 pr-2">
+                <div class="restaurant-header-copy">
+                    <h1 id="restaurant-title-header">King's Breakfast &amp; Burgers</h1>
+                    <p id="restaurant-description-header"></p>
+                </div>
+            </div>
+
+            <!-- Logo Center -->
+            <div class="absolute left-1/2 transform -translate-x-1/2">
+                <div
+                    class="w-14 h-14 sm:w-20 sm:h-20 bg-black rounded-full border-2 border-red-600 flex items-center justify-center shadow-lg overflow-hidden">
+                    <img id="restaurant-logo" src="https://placehold.co/100x100/111111/ff3333?text=King's" alt="Logo"
+                        class="w-full h-full object-cover"
+                        onerror="this.src='https://placehold.co/100x100/111111/ff3333?text=King\'s'">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end space-x-2 sm:space-x-4 flex-1 min-w-0">
+                <button id="order-now-btn" type="button"
+                    class="hidden sm:inline-block border border-red-500 text-white hover:bg-red-600 px-4 py-2 rounded-full font-semibold transition text-sm">
+                    Order now
+                </button>
+                <button id="cart-icon-btn"
+                    class="relative text-white text-xl hover:text-red-500 transition focus:outline-none flex items-center cursor-pointer flex-shrink-0">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count"
+                        class="absolute -top-2 -right-3 bg-red-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 w-full">
+
+        <!-- Sticky Category Navigation Bar -->
+        <div id="category-navigation-bar"
+            class="sticky top-[96px] sm:top-[128px] bg-white z-40 border-b border-gray-200 py-3 mb-6 shadow-sm relative w-full">
+
+            <!-- Default Normal Mode Row -->
+            <div id="sticky-normal-bar" class="flex items-center justify-between space-x-2 w-full">
+                <div class="flex items-center flex-shrink-0">
+                    <button id="toggle-search-btn"
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-700 transition focus:outline-none"
+                        title="Tìm kiếm món ăn">
+                        <i class="fa-solid fa-magnifying-glass text-sm sm:text-base"></i>
+                    </button>
+                </div>
+
+                <div id="category-tabs-container"
+                    class="flex items-center space-x-4 sm:space-x-6 overflow-x-auto no-scrollbar flex-1 px-1">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <div class="relative flex-shrink-0">
+                    <button id="dropdown-toggle-btn"
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-700 transition focus:outline-none"
+                        title="Chọn danh mục">
+                        <i class="fa-solid fa-caret-down text-sm sm:text-base"></i>
+                    </button>
+
+                    <div id="category-dropdown-box"
+                        class="hidden absolute right-0 top-11 sm:top-12 w-56 sm:w-64 bg-white border border-gray-200 rounded-xl shadow-xl z-50 py-2 max-h-80 overflow-y-auto custom-scroll">
+                        <div
+                            class="px-4 py-2 border-b border-gray-100 text-xs font-bold text-gray-400 uppercase tracking-wider">
+                            Food categories
+                        </div>
+                        <div id="dropdown-items-list" class="divide-y divide-gray-50">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expandable Search Input Overlay -->
+            <div id="sticky-search-overlay" class="hidden flex items-center w-full px-1">
+                <div class="search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Tìm kiếm món ăn trong menu..."
+                        class="w-full text-sm outline-none text-gray-800 bg-transparent">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Dynamic Menu List container -->
+        <div id="menu-sections-container">
+            <!-- Rendered by JS -->
+        </div>
+    </main>
+
+    <!-- Item Modal (dùng khi mở từ trang menu) -->
+    <div id="item-modal"
+        class="fixed inset-0 z-[1100] flex items-center justify-center bg-black bg-opacity-50 hidden p-3 sm:p-4 modal-backdrop"
+        onclick="if(event.target===this) closeModal('item-modal')">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg lg:max-w-2xl max-h-[90vh] overflow-hidden flex flex-col modal-content"
+            onclick="event.stopPropagation()">
+            <div class="relative h-44 sm:h-56 lg:h-72 bg-gray-100 flex-shrink-0">
+                <img id="modal-item-image" src="" alt="Item Image" class="w-full h-full object-cover">
+                <button id="close-modal-btn"
+                    class="absolute top-3 right-3 bg-black bg-opacity-60 text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-opacity-80 transition border-none">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 sm:p-6 overflow-y-auto custom-scroll flex-grow modal-scroll-body">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between sm:gap-4 mb-2">
+                    <h2 id="modal-item-name" class="text-xl sm:text-2xl font-bold text-gray-900"></h2>
+                    <p id="modal-item-desc" class="text-sm text-gray-600 sm:text-right sm:max-w-xs sm:flex-shrink-0">
+                    </p>
+                </div>
+                <div class="text-lg font-bold text-red-600 mb-5" id="modal-item-price"></div>
+
+                <!-- Quantity Selector -->
+                <div class="flex items-center justify-between mb-5 border-t border-gray-100 pt-4">
+                    <span class="font-bold text-gray-900 text-sm">Quantity</span>
+                    <div class="flex items-center space-x-3 bg-gray-100 rounded-full px-3 py-1 border border-gray-200">
+                        <button id="modal-decrease-qty"
+                            class="text-gray-600 hover:text-black w-6 h-6 flex items-center justify-center font-bold focus:outline-none border-none bg-transparent">
+                            <i class="fa-solid fa-minus text-xs"></i>
+                        </button>
+                        <span id="modal-qty-display" class="font-bold text-sm text-gray-900 w-6 text-center">1</span>
+                        <button id="modal-increase-qty"
+                            class="text-gray-600 hover:text-black w-6 h-6 flex items-center justify-center font-bold focus:outline-none border-none bg-transparent">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="modal-options-container">
+                    <!-- Dynamic options injected here -->
+                </div>
+
+                <div class="mt-5 border-t border-gray-100 pt-4">
+                    <label for="item-note-input" class="block font-bold text-gray-900 mb-2 text-sm">Order note</label>
+                    <textarea id="item-note-input" rows="2" placeholder="Example: No onions, less spicy, extra sauce..."
+                        class="w-full border border-gray-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 bg-gray-50"></textarea>
+                </div>
+            </div>
+            <div class="p-3 sm:p-4 border-t border-gray-200 bg-gray-50 flex items-center justify-between flex-shrink-0">
+                <div>
+                    <span class="text-xs text-gray-500 block">Tổng cộng</span>
+                    <span id="modal-total-price" class="text-lg font-bold text-gray-900">0,00 $</span>
+                </div>
+                <button id="add-to-cart-btn"
+                    class="bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl transition shadow-md border-none">
+                    Add to cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Item Cart Modal (dùng khi chỉnh sửa từ cart-modal) -->
+    <div id="item-cart-modal"
+        class="fixed inset-0 z-[1100] flex items-center justify-center bg-black bg-opacity-50 hidden p-3 sm:p-4 modal-backdrop"
+        onclick="if(event.target===this) closeModal('item-cart-modal')">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-hidden flex flex-col modal-content"
+            onclick="event.stopPropagation()">
+            <div class="relative h-44 bg-gray-100 flex-shrink-0">
+                <img id="cart-modal-item-image" src="" alt="Item Image" class="w-full h-full object-cover">
+                <button id="close-cart-modal-btn"
+                    class="absolute top-3 right-3 bg-black bg-opacity-60 text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-opacity-80 transition border-none">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 sm:p-6 overflow-y-auto custom-scroll flex-grow modal-scroll-body">
+                <h2 id="cart-modal-item-name" class="text-xl sm:text-2xl font-bold text-gray-900 mb-2"></h2>
+                <p id="cart-modal-item-desc" class="text-sm text-gray-600 mb-4"></p>
+                <div class="text-lg font-bold text-red-600 mb-5" id="cart-modal-item-price"></div>
+
+                <!-- Quantity Selector -->
+                <div class="flex items-center justify-between mb-5 border-t border-gray-100 pt-4">
+                    <span class="font-bold text-gray-900 text-sm">Quantity</span>
+                    <div class="flex items-center space-x-3 bg-gray-100 rounded-full px-3 py-1 border border-gray-200">
+                        <button id="cart-modal-decrease-qty"
+                            class="text-gray-600 hover:text-black w-6 h-6 flex items-center justify-center font-bold focus:outline-none border-none bg-transparent">
+                            <i class="fa-solid fa-minus text-xs"></i>
+                        </button>
+                        <span id="cart-modal-qty-display"
+                            class="font-bold text-sm text-gray-900 w-6 text-center">1</span>
+                        <button id="cart-modal-increase-qty"
+                            class="text-gray-600 hover:text-black w-6 h-6 flex items-center justify-center font-bold focus:outline-none border-none bg-transparent">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="cart-modal-options-container">
+                    <!-- Dynamic options injected here -->
+                </div>
+
+                <div class="mt-5 border-t border-gray-100 pt-4">
+                    <label for="cart-item-note-input" class="block font-bold text-gray-900 mb-2 text-sm">Order
+                        note</label>
+                    <textarea id="cart-item-note-input" rows="2"
+                        placeholder="Example: No onions, less spicy, extra sauce..."
+                        class="w-full border border-gray-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 bg-gray-50"></textarea>
+                </div>
+            </div>
+            <div class="p-3 sm:p-4 border-t border-gray-200 bg-gray-50 flex items-center justify-between flex-shrink-0">
+                <div>
+                    <span class="text-xs text-gray-500 block">Tổng cộng</span>
+                    <span id="cart-modal-total-price" class="text-lg font-bold text-gray-900">0,00 $</span>
+                </div>
+                <button id="add-to-cart-cart-btn"
+                    class="bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl transition shadow-md border-none">
+                    Update cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal"
+        class="fixed inset-0 z-[1000] flex items-center justify-center bg-black bg-opacity-50 hidden p-0 sm:p-4 overflow-y-auto modal-backdrop"
+        onclick="if(event.target===this) closeModal('cart-modal')">
+        <div class="bg-white rounded-none sm:rounded-2xl shadow-2xl w-full h-full sm:h-auto max-w-none sm:max-w-7xl sm:max-h-[98vh] overflow-y-auto custom-scroll flex flex-col my-0 sm:my-auto modal-content"
+            onclick="event.stopPropagation()">
+
+            <!-- Cart Header - NO LOGO -->
+            <div class="cart-modal-header-no-logo">
+                <!-- <button id="cart-continue-shopping"
+                    class="text-red-600 hover:text-red-700 font-semibold text-sm flex items-center space-x-1 border-none bg-transparent">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                    <span>Continue Shopping</span>
+                </button> -->
+                <div class="cart-header-actions">
+                    <span class="text-lg font-bold text-gray-900">Your cart</span>
+                    <button id="clear-all-cart-btn" class="clear-all-btn border-none bg-transparent">
+                        <i class="fa-regular fa-trash-can mr-1"></i> Clear all
+                    </button>
+                </div>
+                <button id="cart-modal-close"
+                    class="text-gray-400 hover:text-gray-600 p-2 rounded-full border-none bg-transparent">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Cart Body Content -->
+            <div class="p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+                <!-- Left Column: Cart Items -->
+                <div class="lg:col-span-7 space-y-3">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <p id="cart-item-count-text" class="text-sm text-gray-600 font-medium">Your order (0 items)</p>
+                    </div>
+
+                    <div id="cart-items-container"
+                        class="divide-y divide-gray-200 border-t border-b border-gray-200 py-2 space-y-1">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <div class="pt-3">
+                        <button id="cart-add-more-btn"
+                            class="w-full border-2 border-red-500 text-red-600 hover:bg-red-50 font-bold py-3 px-6 rounded-xl transition text-center shadow-sm border-none bg-transparent">
+                            Add more items
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Checkout Summary -->
+                <div class="lg:col-span-5 bg-gray-50 p-5 rounded-2xl border border-gray-200 space-y-5">
+
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between text-gray-700">
+                            <span>Subtotal</span>
+                            <span id="summary-subtotal" class="font-semibold text-gray-900">$0.00</span>
+                        </div>
+                    </div>
+
+                    <hr class="border-gray-200 border-dashed">
+
+                    <div class="flex justify-between items-center text-base font-bold text-gray-900">
+                        <span>Order total</span>
+                        <span id="summary-total" class="text-lg text-red-600">$0.00</span>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-4 space-y-3">
+                        <input id="order-customer-name" type="text" placeholder="Full name"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500">
+                        <input id="order-customer-phone" type="tel" placeholder="Phone number"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500">
+                        <input id="order-customer-address" type="text" placeholder="Address"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500">
+                        <textarea id="order-customer-note" rows="2" placeholder="Order note (optional)"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500"></textarea>
+                    </div>
+                    <button id="submit-order-btn"
+                        class="w-full bg-[#8c3230] hover:bg-[#742725] text-white font-bold py-3.5 px-6 rounded-xl transition shadow-lg text-center text-base border-none">
+                        Continue to payment
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Floating Order Bar -->
+    <div class="mobile-order-bar">
+        <button id="mobile-view-order-btn">
+            <span class="left">
+                <span class="icon-wrap"><i class="fa-solid fa-cart-shopping"></i></span>
+                <span>View order</span>
+            </span>
+            <span id="mobile-cart-total" class="total">$0.00</span>
+        </button>
+    </div>
+
+    <footer class="bg-gray-100 border-t border-gray-200 py-5 text-center text-xs text-gray-500 mt-10">
+        <p>&copy; 2026 All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

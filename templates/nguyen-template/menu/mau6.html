@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fdf8f0">
+<link rel="shortcut icon" href="https://s3.vn-hcm-1.vietnix.cloud/webhome/icon/khach1.png" type="image/x-icon" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title id="titlea"></title>
+<meta name="description" content="" />
+  <!-- Open Graph -->
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content=""/>
+  <meta property="og:description" content="" />
+  <meta property="og:url" content="" />
+  <meta property="og:site_name" content="" />
+
+   
+  <meta property="og:image" content="" />
+  <meta property="og:image:secure_url" content="" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="" />
+  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script id="menu-data" type="application/json">{{menu}}</script>
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+  /*
+    Bright theme — warm ivory paper + honey-gold foil.
+    Same structural rules as before, only the palette and a few
+    surface/shadow treatments changed to read light instead of dark.
+  */
+  :root{
+    --paper:#fffdf9;
+    --paper-warm:#fbf2e2;
+    --cream:#fdf6ee;
+    --honey:#c9973a;
+    --honey-deep:#a97a26;
+    --honey-light:#f0c878;
+    --ink:#5c4530;
+    --ink-soft:#8a7562;
+    --radius:12px;
+    --transition:.75s cubic-bezier(.22,.61,.36,1);
+    --page-w:min(92vw,420px);
+    --page-h:min(88dvh,520px);
+  }
+
+html{
+    width:100%;
+    height:100%;
+}
+
+body{
+    width:100%;
+    min-height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    background: radial-gradient(ellipse at top, #fffdf9 0%, #fbf2e2 35%, #f5e4c4 65%, #edd7a8 100%);
+}
+
+  /* ── Header ── */
+  #header{
+    display:flex;flex-direction:column;
+    align-items:center;
+    gap:4px;
+    padding-top:env(safe-area-inset-top,0px);
+	    padding-right: 10px;
+    padding-left: 10px;
+	padding-top: 10px;
+  }
+
+  #header .logo-line{
+    display:flex;align-items:center;gap-10px;
+    gap:10px;
+  }
+
+  #header .deco{
+    width:28px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--honey));
+  }
+  #header .deco.right{
+    background:linear-gradient(90deg,var(--honey),transparent);
+  }
+
+  #header h1{
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:clamp(17px,4.5vw,22px);
+    font-weight:700;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--honey-deep);
+    text-shadow:0 1px 6px rgba(201,151,58,.15);
+    white-space:nowrap;
+	
+		    white-space:normal;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    text-align:center;
+    max-width:320px;
+    line-height:1.5;
+	
+  }
+
+  #header .subtitle{
+    font-size:10px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:rgba(169,122,38,.65);
+	
+		    white-space:normal;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    text-align:center;
+    max-width:320px;
+    line-height:1.5;
+  }
+
+  /* ── Footer ── */
+  #footer{
+    display:flex;align-items:center;gap:8px;
+ 
+	    padding-right: 10px;
+    padding-left: 10px;
+	padding-bottom: 10px;
+  }
+  #footer .foot-line{
+    width:20px;height:1px;
+    background:rgba(169,122,38,.35);
+  }
+  #footer span{
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:rgba(169,122,38,.5);
+	
+	    white-space:normal;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    text-align:center;
+    max-width:320px;
+    line-height:1.5;
+  }
+
+  /* ── Book wrapper ── */
+  #book-wrap{
+    position:relative;
+    display:flex;flex-direction:column;
+    align-items:center;
+    gap:14px;
+  }
+
+  /* ── Book ── */
+  #book{
+    position:relative;
+    width:var(--page-w);
+    height:var(--page-h);
+    perspective:3500px;
+    border-radius:var(--radius);
+    box-shadow:0 18px 45px rgba(169,122,38,.18), 0 2px 10px rgba(169,122,38,.12);
+  }
+
+  /* ── Pages ── */
+.page{
+    position:absolute;
+    inset:0;
+    transform-origin:left center;
+    transform-style:preserve-3d;
+    transition:transform var(--transition);
+    cursor:pointer;
+
+    will-change:transform;
+    transform:translateZ(0);
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+  .face{
+    position:absolute;inset:0;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    overflow:hidden;
+    border-radius:var(--radius);
+  
+  }
+  .face.back{transform:rotateY(180deg);display: none;}
+
+  .face img{
+    width:100%;height:100%;
+    object-fit:contain;
+    display:block;
+    background:var(--paper);
+  }
+
+  /* Page curl shadow */
+  .shadow-front,.shadow-back{
+    position:absolute;inset:0;
+    border-radius:var(--radius);
+    pointer-events:none;
+    transition:opacity var(--transition);
+    opacity:0;
+  }
+  .shadow-front{background:linear-gradient(to right,rgba(169,122,38,.18) 0%,transparent 40%)}
+  .shadow-back{background:linear-gradient(to left,rgba(169,122,38,.14) 0%,transparent 40%)}
+
+  /* Page number badge on face */
+  .page-badge{
+    position:absolute;
+    bottom:8px;right:10px;
+    font-size:10px;
+    color:rgba(92,69,48,.35);
+    font-family:Georgia,serif;
+    pointer-events:none;
+    backface-visibility:hidden;
+	display: none;
+  }
+
+  /* ── Navigation ── */
+  #nav{
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+
+  .nav-btn{
+    width:44px;height:44px;
+    border:1.5px solid rgba(169,122,38,.35);
+    border-radius:50%;
+    background:#fff;
+    color:var(--honey-deep);
+    font-size:18px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(169,122,38,.15);
+    transition:background .2s,border-color .2s,transform .15s;
+    touch-action:manipulation;
+    flex-shrink:0;
+  }
+  .nav-btn:active{transform:scale(.92);background:rgba(240,200,120,.35)}
+  .nav-btn:disabled{opacity:.3;cursor:default;box-shadow:none}
+
+  #page-counter{
+    color:var(--honey-deep);
+    font-size:13px;
+    letter-spacing:.5px;
+    min-width:64px;
+    text-align:center;
+    font-variant-numeric:tabular-nums;
+  }
+
+
+
+  /* ── Error state ── */
+  #error{
+    display:none;
+    flex-direction:column;align-items:center;gap:12px;
+    color:var(--honey-deep);
+    text-align:center;
+    padding:24px;
+  }
+  #error .err-icon{font-size:40px}
+  #error p{font-size:14px;opacity:.75;max-width:260px;line-height:1.5;color:var(--ink)}
+
+  @media(prefers-reduced-motion:reduce){
+    .page{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Error -->
+<div id="error">
+  <div class="err-icon">📄</div>
+  <p>File not found<strong> File</strong>.<br>Please place the file in the same directory as this page..</p>
+</div>
+
+<!-- Header -->
+<header id="header">
+<img id="logo" width="99" src="" style="display:none">
+  <div class="logo-line">
+  
+    <div class="deco"></div>
+    <h1 id="title"></h1>
+    <div class="deco right"></div>
+  </div>
+  <div class="subtitle" id="subtitle"></div>
+</header>
+
+<!-- Book -->
+<div id="book-wrap">
+  <div id="book"></div>
+  <nav id="nav">
+    <button class="nav-btn" id="btn-prev" aria-label="Trang trước" disabled>‹</button>
+    <span id="page-counter">— / —</span>
+    <button class="nav-btn" id="btn-next" aria-label="Trang sau">›</button>
+  </nav>
+</div>
+
+<!-- Footer -->
+<footer id="footer">
+  <div class="foot-line"></div>
+  <span id="footerin"></span>
+  <div class="foot-line"></div>
+</footer>
+
+<script type="module">
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  const book    = document.getElementById("book");
+  const counter = document.getElementById("page-counter");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const errEl   = document.getElementById("error");
+
+  const SCALE      = 1.5;          // cố định — đủ nét, nhẹ hơn devicePixelRatio*1.5
+  const PRELOAD    = 2;            // render trước N trang tiếp theo
+  const rendered   = new Set();    // trang đã render xong
+  const canvases   = [];           // canvas[i] = canvas của trang i (0-based)
+  let images=[];
+  const pageEls    = [];           // DOM .page elements
+  let   pdf, total, index = 0;
+  let config;
+
+  // ── Load config: injected data first, API fallback ───────────
+  function getFileType(file) {
+    const name = String(file?.name || file?.url || "").toLowerCase();
+    if (/\.(png|jpg|jpeg|webp|gif)$/i.test(name)) return "image";
+    if (name.endsWith(".pdf")) return "pdf";
+    const t = String(file?.type || "").toLowerCase();
+    if (t.startsWith("image")) return "image";
+    if (t === "pdf") return "pdf";
+    return "image";
+  }
+
+  async function loadInjectedData() {
+    const el = document.getElementById("menu-data");
+    if (!el) return null;
+    const raw = (el.textContent || "").trim();
+    if (!raw || raw === "{{menu}}") return null;
+    try { return JSON.parse(raw); } catch { return null; }
+  }
+
+  async function loadConfigFromApi() {
+    let menu_uuid = "";
+    const host = location.hostname;
+    if (host.endsWith(".qr.guine.vn")) {
+      menu_uuid = host.replace(".qr.guine.vn", "");
+    } else {
+      menu_uuid = window.__MENU__?.menu_uuid || "";
+    }
+    if (!menu_uuid) return null;
+    const res = await fetch(
+      "https://api.guine.vn/api/v1/qr/guine_menu_online?menu_uuid=21b19fc6e9af"
+    );
+    const json = await res.json();
+    if (!json.status || !json.data) return null;
+    return json.data;
+  }
+
+  try {
+    config = await loadInjectedData() || await loadConfigFromApi();
+    if (!config || !Array.isArray(config.files) || config.files.length === 0) {
+      throw new Error("Menu not found");
+    }
+
+    // Normalize files to objects with url
+    config.files = config.files.map(f => typeof f === 'string' ? { url: f } : f);
+
+    total = config.files.length;
+
+    // Check if single PDF — load multi-page
+    if (total === 1 && getFileType(config.files[0]) === "pdf") {
+      pdf = await pdfjsLib.getDocument(
+        config.files[0].url + "?v=" + (config.version || "")
+      ).promise;
+      total = pdf.numPages;
+    }
+  } catch (e) {
+    errEl.style.display = "flex";
+    document.getElementById("book-wrap").style.display = "none";
+    throw e;
+  }
+
+  // Tạo canvas placeholder cho mỗi trang
+  for (let i = 0; i < total; i++) {
+    const c = document.createElement("canvas");
+    c.style.cssText = "width:100%;  display:block;background:#fdf6ee";
+    canvases.push(c);
+  }
+
+if(!pdf){
+  for(const file of config.files){
+    try {
+      const url = file?.url;
+      if (!url) { images.push(null); continue; }
+      const type = getFileType(file);
+      if (type === "pdf") {
+        const pdfDoc = await pdfjsLib.getDocument(
+          url + "?v=" + (config.version || "")
+        ).promise;
+        const page = await pdfDoc.getPage(1);
+        const viewport = page.getViewport({ scale: SCALE });
+        const c = document.createElement("canvas");
+        c.width = viewport.width;
+        c.height = viewport.height;
+        await page.render({ canvasContext: c.getContext("2d"), viewport }).promise;
+        const img = new Image();
+        img.src = c.toDataURL();
+        await img.decode();
+        images.push(img);
+      } else {
+        const img = new Image();
+        img.src = url + "?v=" + (config.version || "");
+        await img.decode();
+        images.push(img);
+      }
+    } catch {
+      images.push(null);
+    }
+  }
+}
+
+  // Build DOM pages (front = trang i, back = trang i+1)
+  for (let i = 0; i < total; i++) {
+    const p = document.createElement("div");
+    p.className  = "page";
+    p.style.zIndex = total - i;
+
+    const front = document.createElement("div");
+    front.className = "face";
+    front.appendChild(canvases[i]);
+    front.insertAdjacentHTML("beforeend",
+      `<span class="page-badge">${i + 1}</span><div class="shadow-front"></div>`);
+
+    const back = document.createElement("div");
+    back.className = "face back";
+    if (i + 1 < total) back.appendChild(canvases[i + 1]);
+    back.insertAdjacentHTML("beforeend", `<div class="shadow-back"></div>`);
+
+    p.appendChild(front);
+    p.appendChild(back);
+    book.appendChild(p);
+    pageEls.push(p);
+  }
+
+  // ── Render một trang vào canvas (gọi 1 lần duy nhất) ─────────────────
+  async function renderPage(i) {
+    if (images.length > 0 && i < images.length && images[i]) {
+      const canvas = canvases[i];
+      const img = images[i];
+      canvas.width = img.width;
+      canvas.height = img.height;
+      canvas.getContext("2d").drawImage(img, 0, 0);
+      rendered.add(i);
+      return;
+    }
+    if (rendered.has(i) || i < 0 || i >= total) return;
+    rendered.add(i);
+    if (!pdf) return;
+    const page = await pdf.getPage(i + 1);
+    const viewport = page.getViewport({ scale: SCALE });
+    const canvas = canvases[i];
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+  }
+
+  // ── Preload: render trang hiện tại + PRELOAD trang xung quanh ─────────
+  async function preload() {
+    const targets = [];
+    for (let d = 0; d <= PRELOAD; d++) {
+      targets.push(index + d, index - d);
+    }
+    // render tuần tự để không spike CPU
+    for (const i of targets) await renderPage(i);
+  }
+
+  // ── Redraw trạng thái lật ─────────────────────────────────────────────
+function applyPage(el, angle) {
+
+    requestAnimationFrame(()=>{
+
+        el.style.transform = `rotateY(${angle}deg)`;
+
+    });
+
+    const t = Math.sin(Math.abs(angle) * Math.PI / 180);
+
+    el.querySelector(".shadow-front").style.opacity = t * .9;
+    el.querySelector(".shadow-back").style.opacity  = t * .6;
+}
+
+  function redraw() {
+    pageEls.forEach((p, i) => applyPage(p, i < index ? -180 : 0));
+    counter.textContent = `${index + 1} / ${total}`;
+    btnPrev.disabled = index === 0;
+    btnNext.disabled = index >= total - 1;
+    preload(); // render lazy sau mỗi lần lật
+  }
+
+  redraw(); // khởi động — chỉ render trang 0 + 1 + 2
+
+  // ── Navigate ──────────────────────────────────────────────────────────
+  function next() { if (index < total - 1) { index++; redraw(); } }
+  function prev() { if (index > 0)         { index--; redraw(); } }
+
+  btnNext.addEventListener("click", next);
+  btnPrev.addEventListener("click", prev);
+
+  book.addEventListener("click", e => {
+    const x = e.clientX - book.getBoundingClientRect().left;
+    x > book.clientWidth / 2 ? next() : prev();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next();
+    if (e.key === "ArrowLeft"  || e.key === "ArrowUp")   prev();
+  });
+
+  let sx = 0, sy = 0;
+  book.addEventListener("touchstart", e => {
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+
+  book.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) < Math.abs(dy) * 0.7) return;
+    if (dx < -40) next();
+    if (dx >  40) prev();
+  }, { passive: true });
+  
+  
+  
+  document.title = config.title || "Menu";
+
+document.getElementById("title").textContent =
+    config.title || "";
+
+document.getElementById("titlea").textContent =
+    config.title || "";
+
+document.getElementById("subtitle").textContent =
+    config.description || "";
+	
+document.getElementById("footerin").textContent =
+    config.footer || "";
+	
+// Description
+document.querySelector('meta[name="description"]').content =
+    config.description || "";
+
+// Open Graph
+document.querySelector('meta[property="og:title"]').content =
+    config.title || "";
+
+document.querySelector('meta[property="og:description"]').content =
+    config.description || "";
+
+document.querySelector('meta[property="og:url"]').content =
+    window.location.href;
+
+document.querySelector('meta[property="og:site_name"]').content =
+    config.title || "";
+
+document.querySelector('meta[property="og:image"]').content =
+    config.image || "";
+
+document.querySelector('meta[property="og:image:secure_url"]').content =
+    config.image || "";
+
+document.querySelector('meta[property="og:image:alt"]').content =
+    config.title || "";
+	
+	
+const logo = document.getElementById("logo");
+
+if(config.logo){
+
+    logo.src = config.logo;
+    logo.style.display = "block";
+
+}else{
+
+    logo.style.display = "none";
+
+}
+
+
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"f164f47ce2d84d74b32404c3008f0a31","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

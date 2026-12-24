@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#071b18">
+    <title>Signature Menu</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        :root {
+            --ratio: .707;
+            --gold: #d8bd7b;
+            --pearl: #fff5dd;
+            --green: #071b18
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden
+        }
+
+        body {
+            height: 100dvh;
+            color: var(--pearl);
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--green)
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background: radial-gradient(circle at 50% 18%, rgba(44, 112, 91, .32), transparent 31%), radial-gradient(circle at 20% 88%, rgba(31, 90, 73, .22), transparent 24%), radial-gradient(circle at 88% 73%, rgba(188, 151, 71, .1), transparent 22%), linear-gradient(135deg, #061512, #0a2a24 48%, #051613)
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background: repeating-linear-gradient(105deg, transparent 0 24px, rgba(255, 255, 255, .009) 25px 26px), radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, .55))
+        }
+
+        .app {
+            position: relative;
+            width: 100%;
+            height: 100dvh;
+            display: grid;
+            grid-template-columns: minmax(360px, 430px) auto;
+            justify-content: center;
+            column-gap: 28px;
+            overflow: hidden
+        }
+
+        .gold-frame {
+            position: absolute;
+            inset: 16px;
+            z-index: 1;
+            border: 1px solid rgba(216, 189, 123, .22);
+            border-radius: 34px 34px 4px 4px;
+            pointer-events: none
+        }
+
+        .gold-frame::before {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border: 1px solid rgba(216, 189, 123, .08);
+            border-radius: 27px 27px 3px 3px
+        }
+
+        .botanical {
+            position: absolute;
+            z-index: 0;
+            width: 310px;
+            height: 430px;
+            opacity: .2;
+            pointer-events: none
+        }
+
+        .botanical.left {
+            left: -90px;
+            bottom: -100px;
+            transform: rotate(13deg)
+        }
+
+        .botanical.right {
+            right: -95px;
+            top: -80px;
+            transform: scale(-1, 1) rotate(18deg)
+        }
+
+        .stem {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(216, 189, 123, .7));
+            transform: rotate(21deg)
+        }
+
+        .leaf {
+            position: absolute;
+            width: 95px;
+            height: 42px;
+            border: 1px solid var(--gold);
+            border-radius: 90% 10% 90% 10%
+        }
+
+        .leaf:nth-child(2) {
+            left: 55px;
+            bottom: 65px;
+            transform: rotate(38deg)
+        }
+
+        .leaf:nth-child(3) {
+            left: 130px;
+            bottom: 130px;
+            transform: rotate(-30deg)
+        }
+
+        .leaf:nth-child(4) {
+            left: 75px;
+            bottom: 210px;
+            transform: rotate(45deg)
+        }
+
+        .leaf:nth-child(5) {
+            left: 150px;
+            bottom: 285px;
+            transform: rotate(-28deg)
+        }
+
+        .intro {
+            position: relative;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: clamp(32px, 3vw, 52px)
+        }
+
+        .monogram {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 23px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            color: var(--gold);
+            font-family: Georgia, serif;
+            font-size: 20px;
+            box-shadow: 0 0 0 6px rgba(216, 189, 123, .05)
+        }
+
+        #logo {
+            display: none;
+            max-width: 112px;
+            max-height: 66px;
+            margin-bottom: 20px;
+            object-fit: contain
+        }
+
+        .kicker {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            color: var(--gold);
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase
+        }
+
+        .kicker::before {
+            content: "";
+            width: 32px;
+            height: 1px;
+            background: var(--gold)
+        }
+
+        h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(40px, 5vw, 72px);
+            font-weight: 400;
+            line-height: .98;
+            color: var(--pearl);
+            letter-spacing: -1px;
+            text-shadow: 0 7px 30px rgba(0, 0, 0, .3)
+        }
+
+        #subtitle {
+            margin-top: 18px;
+            max-width: 320px;
+            color: rgba(255, 245, 221, .55);
+            font-size: 9px;
+            line-height: 1.75;
+            letter-spacing: 1.5px;
+            text-transform: uppercase
+        }
+
+        .intro-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(216, 189, 123, .2);
+            color: rgba(255, 245, 221, .5);
+            font-size: 8px;
+            font-weight: 600;
+            line-height: 1.7;
+            letter-spacing: 1.3px;
+            text-transform: uppercase
+        }
+
+        main {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            min-width: 0;
+            padding: 22px 0
+        }
+
+        .halo {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: min(63vw, 760px);
+            height: min(83vh, 760px);
+            border: 1px solid rgba(216, 189, 123, .1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%)
+        }
+
+        .halo::before,
+        .halo::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(216, 189, 123, .07);
+            border-radius: 50%
+        }
+
+        .halo::before {
+            inset: 8%
+        }
+
+        .halo::after {
+            inset: 18%
+        }
+
+        .viewer {
+            position: relative;
+            width: min(42vw, calc(72dvh * var(--ratio)), 540px);
+            display: flex;
+            flex-direction: column;
+            align-items: center
+        }
+
+        .menu-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--gold);
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase
+        }
+
+        .menu-label i {
+            width: 6px;
+            height: 6px;
+            border: 1px solid var(--gold);
+            transform: rotate(45deg)
+        }
+
+        .arch {
+            position: relative;
+            width: 100%;
+            aspect-ratio: var(--ratio);
+            padding: 8px;
+            border: 1px solid rgba(216, 189, 123, .62);
+            clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px);
+            background: linear-gradient(135deg, rgba(255, 239, 193, .16), rgba(216, 189, 123, .035) 38%, rgba(255, 255, 255, .08) 64%, rgba(216, 189, 123, .025));
+            box-shadow: 0 28px 60px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(8, 34, 28, .85), inset 0 0 26px rgba(216, 189, 123, .08);
+            backdrop-filter: blur(8px)
+        }
+
+        .arch::before,
+        .arch::after {
+            content: "";
+            position: absolute;
+            z-index: 25;
+            width: 34px;
+            height: 34px;
+            pointer-events: none
+        }
+
+        .arch::before {
+            left: 3px;
+            top: 3px;
+            border-left: 2px solid var(--gold);
+            border-top: 2px solid var(--gold)
+        }
+
+        .arch::after {
+            right: 3px;
+            bottom: 3px;
+            border-right: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold)
+        }
+
+        .stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+            background: #07100f
+        }
+
+        .stage::after {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            z-index: 20;
+            border: 1px solid rgba(255, 229, 170, .24);
+            pointer-events: none
+        }
+
+        .page {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: translateY(32px) scale(.98);
+            transition: opacity .42s, transform .58s cubic-bezier(.2, .75, .25, 1);
+            pointer-events: none
+        }
+
+        .page.active {
+            z-index: 4;
+            opacity: 1;
+            transform: none;
+            pointer-events: auto
+        }
+
+        .page.before {
+            transform: translateY(-34px) scale(.98)
+        }
+
+        .page canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: #101614
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            padding: 5px;
+            border: 1px solid rgba(216, 189, 123, .26);
+            border-radius: 999px;
+            background: rgba(3, 15, 12, .7);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .38);
+            backdrop-filter: blur(10px)
+        }
+
+        .nav button {
+            width: 43px;
+            height: 43px;
+            border: 1px solid rgba(216, 189, 123, .35);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--gold);
+            font-size: 21px;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .nav button:hover:not(:disabled) {
+            color: #092019;
+            background: var(--gold)
+        }
+
+        .nav button:disabled {
+            opacity: .22
+        }
+
+        .counter {
+            min-width: 102px;
+            color: var(--pearl);
+            font-family: Georgia, serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-align: center
+        }
+
+        .mobile-benefits,
+        .mobile-address {
+            display: none
+        }
+
+        #loading,
+        #error {
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            display: grid;
+            place-items: center;
+            background: var(--green);
+            color: var(--gold);
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-align: center;
+            text-transform: uppercase
+        }
+
+        #loading.hidden {
+            display: none
+        }
+
+        #error {
+            display: none;
+            line-height: 1.8
+        }
+
+        @media(max-width:720px) {
+            .app {
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: max(14px, env(safe-area-inset-top)) 13px max(14px, env(safe-area-inset-bottom))
+            }
+
+            .gold-frame {
+                inset: 5px;
+                border-radius: 22px 22px 4px 4px
+            }
+
+            .botanical {
+                width: 180px;
+                height: 250px;
+                opacity: .12
+            }
+
+            .botanical.left {
+                left: -85px;
+                bottom: -35px
+            }
+
+            .botanical.right {
+                right: -90px;
+                top: -40px
+            }
+
+            .intro {
+                flex: 0 0 auto;
+                align-items: center;
+                justify-content: flex-start;
+                padding: 0;
+                text-align: center
+            }
+
+            .monogram {
+                display: none
+            }
+
+            #logo {
+                max-width: 104px;
+                max-height: 56px;
+                margin: 0 auto 7px
+            }
+
+            .kicker {
+                margin-bottom: 7px;
+                font-size: 6px;
+                letter-spacing: 3.3px
+            }
+
+            .kicker::before {
+                width: 24px
+            }
+
+            h1 {
+                font-size: clamp(29px, 9vw, 37px);
+                line-height: 1;
+                white-space: nowrap
+            }
+
+            #subtitle {
+                margin-top: 7px;
+                max-width: 88vw;
+                font-size: 7px;
+                line-height: 1.45;
+                letter-spacing: 2px
+            }
+
+            .intro-footer {
+                display: none
+            }
+
+            main {
+                flex: 1 1 auto;
+                min-height: 0;
+                width: 100%;
+                padding: 0;
+                align-items: center;
+                justify-content: center
+            }
+
+            .halo {
+                width: 105vw;
+                height: 105vw
+            }
+
+            .viewer {
+                width: 100%
+            }
+
+            .menu-label {
+                margin-bottom: 8px;
+                font-size: 7px
+            }
+
+            .arch {
+                width: min(87vw, calc(53dvh * var(--ratio)), 420px);
+                padding: 6px;
+                clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 15px)
+            }
+
+            .arch::before,
+            .arch::after {
+                width: 25px;
+                height: 25px
+            }
+
+            .stage {
+                clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px)
+            }
+
+            .stage::after {
+                inset: 4px
+            }
+
+            .nav {
+                margin-top: 11px
+            }
+
+            .nav button {
+                width: 42px;
+                height: 42px
+            }
+
+            .counter {
+                min-width: 94px;
+                font-size: 12px
+            }
+
+            .mobile-benefits {
+                flex: 0 0 auto;
+                width: min(90vw, 430px);
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                margin: 0 auto;
+                border-top: 1px solid rgba(216, 189, 123, .18);
+                border-bottom: 1px solid rgba(216, 189, 123, .18);
+                background: rgba(255, 255, 255, .025)
+            }
+
+            .benefit {
+                position: relative;
+                padding: 9px 4px;
+                text-align: center
+            }
+
+            .benefit+.benefit::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 24%;
+                bottom: 24%;
+                width: 1px;
+                background: rgba(216, 189, 123, .17)
+            }
+
+            .benefit b {
+                display: block;
+                margin-bottom: 3px;
+                color: var(--gold);
+                font-family: Georgia, serif;
+                font-size: 11px;
+                font-weight: 400
+            }
+
+            .benefit span {
+                color: rgba(255, 245, 221, .43);
+                font-size: 5px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase
+            }
+
+            .mobile-address {
+                display: block;
+                flex: 0 0 auto;
+                width: min(90vw, 430px);
+                margin: 0 auto 5px;
+                padding: 8px 10px;
+                color: rgba(255, 245, 221, .48);
+                font-size: 7px;
+                font-weight: 600;
+                line-height: 1.5;
+                letter-spacing: 1.1px;
+                text-align: center;
+                text-transform: uppercase
+            }
+        }
+
+        @media(max-width:720px) and (max-height:680px) {
+            #logo {
+                max-width: 74px;
+                max-height: 38px
+            }
+
+            .kicker {
+                display: none
+            }
+
+            h1 {
+                font-size: 26px
+            }
+
+            #subtitle {
+                margin-top: 4px;
+                font-size: 6px
+            }
+
+            .arch {
+                width: min(76vw, calc(46dvh * var(--ratio)))
+            }
+
+            .menu-label {
+                margin-bottom: 5px
+            }
+
+            .nav {
+                margin-top: 8px
+            }
+
+            .benefit {
+                padding: 6px 3px
+            }
+
+            .mobile-address {
+                padding: 5px;
+                font-size: 6px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .page {
+                transition: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loading">Preparing signature menu</div>
+    <div id="error">Không thể tải nội dung menu.<br>Vui lòng thử lại sau.</div>
+    <div class="app">
+        <div class="gold-frame"></div>
+        <div class="botanical left"><i class="stem"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i
+                class="leaf"></i></div>
+        <div class="botanical right"><i class="stem"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i
+                class="leaf"></i></div>
+        <aside class="intro">
+            <div class="monogram">M</div><img id="logo" alt="Logo">
+            <div class="kicker">Signature collection</div>
+            <h1 id="title">Maison Menu</h1>
+            <p id="subtitle">A refined expression of taste</p>
+            <div class="intro-footer" id="desktop-address">Welcome to our restaurant</div>
+        </aside>
+        <main><i class="halo"></i>
+            <section class="viewer" id="viewer">
+                <div class="menu-label"><span>Chef's presentation</span><i></i></div>
+                <div class="arch">
+                    <div class="stage" id="stage"></div>
+                </div>
+                <nav class="nav" aria-label="Điều hướng trang"><button id="prev"
+                        aria-label="Trang trước">‹</button><span class="counter" id="counter">01 / 01</span><button
+                        id="next" aria-label="Trang sau">›</button></nav>
+            </section>
+        </main>
+        <div class="mobile-benefits">
+            <div class="benefit"><b>Seasonal</b><span>Selected daily</span></div>
+            <div class="benefit"><b>Artisanal</b><span>Chef crafted</span></div>
+            <div class="benefit"><b>Memorable</b><span>Fine experience</span></div>
+        </div>
+        <div class="mobile-address" id="mobile-address">Welcome to our restaurant</div>
+    </div>
+    <script type="module">
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        const $ = id => document.getElementById(id), loading = $("loading"), error = $("error"), viewer = $("viewer"), stage = $("stage"), counter = $("counter"), prev = $("prev"), next = $("next"), pages = [], canvases = [], images = [], rendered = new Set(); let config, pdf, total = 0, index = 0;
+        try { const host = location.hostname, uuid = host.endsWith(".qr.guine.vn") ? host.replace(".qr.guine.vn", "") : (window.__MENU__?.menu_uuid || "1124"), res = await fetch(`https://api.guine.vn/api/v1/qr/guine_menu_online?menu_uuid=${encodeURIComponent(uuid)}`), json = await res.json(); if (!json.status) throw Error("Menu not found"); config = json.data; if (config.type === "pdf") { pdf = await pdfjsLib.getDocument(config.files[0] + "?v=" + config.version).promise; total = pdf.numPages; const p = await pdf.getPage(1), v = p.getViewport({ scale: 1 }); document.documentElement.style.setProperty("--ratio", v.width / v.height) } else { total = config.files.length; for (const file of config.files) { const img = new Image(); img.src = file + "?v=" + config.version; await img.decode(); images.push(img) } if (images[0]) document.documentElement.style.setProperty("--ratio", images[0].naturalWidth / images[0].naturalHeight) } } catch (e) { loading.style.display = "none"; viewer.style.display = "none"; error.style.display = "grid"; console.error(e) }
+        if (config) { for (let i = 0; i < total; i++) { const page = document.createElement("div"), canvas = document.createElement("canvas"); page.className = "page"; page.append(canvas); stage.append(page); pages.push(page); canvases.push(canvas) } applyConfig(); show(0); loading.classList.add("hidden") }
+        async function render(i) { if (i < 0 || i >= total || rendered.has(i)) return; rendered.add(i); const c = canvases[i], ctx = c.getContext("2d"); if (config.type === "images") { const img = images[i]; c.width = img.naturalWidth; c.height = img.naturalHeight; ctx.drawImage(img, 0, 0) } else { const p = await pdf.getPage(i + 1), v = p.getViewport({ scale: 1.5 }); c.width = v.width; c.height = v.height; await p.render({ canvasContext: ctx, viewport: v }).promise } }
+        async function show(n) { index = Math.max(0, Math.min(total - 1, n)); await Promise.all([render(index), render(index + 1), render(index - 1)]); pages.forEach((p, i) => p.className = `page${i === index ? " active" : i < index ? " before" : ""}`); counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`; prev.disabled = index === 0; next.disabled = index === total - 1 }
+        const goNext = () => show(index + 1), goPrev = () => show(index - 1); next.onclick = goNext; prev.onclick = goPrev; document.onkeydown = e => { if (e.key === "ArrowRight") goNext(); if (e.key === "ArrowLeft") goPrev() }; let sx = 0, sy = 0; stage.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY }, { passive: true }); stage.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > Math.abs(dy) * .7 && Math.abs(dx) > 40) (dx < 0 ? goNext : goPrev)() }, { passive: true });
+        function applyConfig() { const title = config.title || "Maison Menu", desc = config.description || "A refined expression of taste", address = config.footer || "Welcome to our restaurant"; document.title = title; $("title").textContent = title; $("subtitle").textContent = desc; $("desktop-address").textContent = address; $("mobile-address").textContent = address; if (config.logo) { $("logo").src = config.logo; $("logo").style.display = "block" } }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,3949 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171112">
+    <title>MAN &amp; JOLI | Wedding Invitation</title>
+    <style>
+        :root {
+            --ink: #1b1415;
+            --ink-soft: #443335;
+            --paper: #fff8f2;
+            --cream: #f4ebe3;
+            --rose: #c86e66;
+            --rose-deep: #8f3f3a;
+            --amber: #c79a60;
+            --sage: #7c8c7a;
+            --line: rgba(27, 20, 21, .12);
+            --line-strong: rgba(27, 20, 21, .2);
+            --shadow: 0 24px 70px rgba(18, 12, 13, .16);
+            --content: 1180px;
+            --radius-xl: 34px;
+            --radius-lg: 24px;
+            --radius-md: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(200, 110, 102, .06), transparent 30%),
+                radial-gradient(circle at top right, rgba(199, 154, 96, .08), transparent 34%),
+                linear-gradient(180deg, #fbf3ec 0%, #f7ede4 44%, #f3e7da 100%);
+            font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .site-header {
+            position: relative;
+            min-height: auto;
+            overflow: hidden;
+            color: #fff;
+            background: linear-gradient(180deg, #6a5d56 0%, #5d504a 52%, #51443f 100%);
+            padding: 18px 0 22px;
+        }
+
+        .site-header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(115deg, rgba(72, 60, 55, .42) 0%, rgba(72, 60, 55, .2) 45%, rgba(72, 60, 55, .3) 100%),
+                url("https://images.unsplash.com/photo-1523438097201-512ae7d59c1e?auto=format&fit=crop&w=1800&q=85") center center / cover no-repeat;
+            transform: scale(1.02);
+            filter: saturate(.8) brightness(.98) contrast(.95);
+        }
+
+        .site-header::after {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            pointer-events: none;
+        }
+
+        .hero-shell {
+            position: relative;
+            z-index: 1;
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 26px 0 28px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, .98fr) minmax(0, .9fr);
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .hero-card,
+        .glass-card,
+        .schedule-card,
+        .faq-card,
+        .travel-card,
+        .task-card,
+        .person {
+            border: 1px solid var(--line);
+            border-radius: var(--radius-xl);
+            background: rgba(255, 250, 246, .92);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-card {
+            padding: 28px 26px 24px;
+            background: linear-gradient(180deg, rgba(255, 248, 242, .84), rgba(245, 235, 225, .78));
+            border-color: rgba(255, 255, 255, .24);
+            box-shadow: 0 18px 46px rgba(18, 12, 13, .12);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+        }
+
+        .section-heading,
+        .hero-card,
+        .story-panel,
+        .travel-copy,
+        .schedule-card,
+        .faq-card,
+        .task-card,
+        .person div,
+        .thanks-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-visual,
+        .story-visual,
+        .thanks-media,
+        .hero-photo,
+        .story-image-wrap,
+        .story-image-card {
+            z-index: 0;
+        }
+
+        .eyebrow,
+        .hero-kicker,
+        .section-kicker,
+        .task-tag,
+        .event-time,
+        .date-chip {
+            text-transform: uppercase;
+            letter-spacing: .2em;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .hero-kicker {
+            color: var(--rose-deep);
+        }
+
+        .hero-title {
+            margin: 12px 0 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(42px, 6vw, 74px);
+            line-height: .84;
+            font-weight: 400;
+            letter-spacing: -.02em;
+            color: var(--ink);
+            text-shadow: none;
+        }
+
+        .hero-title .name {
+            display: block;
+            margin: 0 auto;
+            color: var(--ink);
+        }
+
+        .hero-title .amp {
+            display: inline-block;
+            color: var(--rose);
+            transform: translateY(-.04em);
+            padding: 0 .08em;
+        }
+
+        .hero-subtitle {
+            max-width: 42ch;
+            margin: 14px auto 0;
+            color: var(--ink-soft);
+            font-size: 17px;
+            line-height: 1.72;
+        }
+
+        .hero-meta {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 16px;
+            width: 100%;
+            justify-items: center;
+        }
+
+        .hero-meta span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .56);
+            border: 1px solid rgba(143, 63, 58, .12);
+            color: var(--ink-soft);
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.35;
+        }
+
+        .brand-date {
+            margin: 18px auto 0;
+            display: grid;
+            gap: 10px;
+            justify-items: center;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(18px, 2.2vw, 26px);
+            letter-spacing: .06em;
+            color: #fff;
+        }
+
+        .date-label {
+            display: inline-block;
+            color: var(--rose-deep);
+            font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+        }
+
+        .date-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 272px;
+            padding: 13px 24px;
+            border-radius: 22px;
+            background: linear-gradient(180deg, rgba(255, 252, 248, .98), rgba(246, 236, 228, .94));
+            border: 1px solid rgba(143, 63, 58, .16);
+            color: var(--rose-deep);
+            box-shadow: 0 12px 28px rgba(18, 12, 13, .09);
+            text-shadow: none;
+            letter-spacing: .08em;
+        }
+
+        .date-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            align-self: center;
+            min-width: 330px;
+            margin-top: 12px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(143, 63, 58, .12), rgba(255, 248, 242, .96));
+            border: 1px solid rgba(143, 63, 58, .16);
+            color: var(--rose-deep);
+            box-shadow: 0 10px 24px rgba(18, 12, 13, .07);
+            text-align: center;
+            letter-spacing: .24em;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+            justify-content: center;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-1px);
+        }
+
+        .button.primary {
+            color: #fff;
+            background: linear-gradient(180deg, var(--rose), var(--rose-deep));
+            box-shadow: 0 12px 24px rgba(143, 63, 58, .2);
+        }
+
+        .button.secondary {
+            color: var(--ink);
+            border: 1px solid rgba(27, 20, 21, .12);
+            background: rgba(255, 248, 242, .74);
+        }
+
+        .hero-notes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+            width: 100%;
+        }
+
+        .hero-note {
+            min-height: 74px;
+            padding: 10px 10px 9px;
+            border-radius: var(--radius-lg);
+            background: rgba(255, 255, 255, .52);
+            border: 1px solid rgba(143, 63, 58, .1);
+            text-align: center;
+        }
+
+        .hero-note strong {
+            display: block;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 17px;
+            font-weight: 400;
+            margin-top: 4px;
+            color: var(--ink);
+        }
+
+        .hero-note span {
+            display: block;
+            margin-top: 8px;
+            color: var(--ink-soft);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .hero-visual {
+            position: relative;
+            min-height: 100%;
+            display: grid;
+            align-items: end;
+            justify-items: end;
+        }
+
+        .hero-art {
+            position: relative;
+            min-height: 100%;
+            width: min(100%, 390px);
+            margin: 0 auto;
+        }
+
+        .hero-photo {
+            position: absolute;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-photo.primary img {
+            object-position: center 12%;
+        }
+
+        .hero-photo.secondary-left img,
+        .hero-photo.secondary-right img {
+            object-position: center center;
+        }
+
+        .hero-photo.primary {
+            inset: 14px 0 74px 0;
+            border-radius: 30px;
+        }
+
+        .hero-photo.secondary-left {
+            left: 0;
+            bottom: 0;
+            width: 34%;
+            height: 172px;
+            border-radius: 28px;
+            border: 8px solid rgba(248, 242, 234, .96);
+        }
+
+        .hero-photo.secondary-right {
+            right: 0;
+            top: 26px;
+            width: 27%;
+            height: 188px;
+            border-radius: 28px;
+            border: 8px solid rgba(248, 242, 234, .86);
+        }
+
+        .hero-badge {
+            position: absolute;
+            left: 50%;
+            bottom: 8px;
+            transform: translateX(-50%);
+            padding: 10px 12px;
+            max-width: 210px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255, 248, 242, .96), rgba(245, 233, 223, .94));
+            border: 1px solid rgba(143, 63, 58, .12);
+            color: var(--ink);
+        }
+
+        .hero-badge small {
+            display: block;
+            color: var(--rose-deep);
+            text-transform: uppercase;
+            letter-spacing: .18em;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .hero-badge strong {
+            display: block;
+            margin-top: 6px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 17px;
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--rose-deep);
+        }
+
+        .main-nav {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: rgba(28, 18, 19, .58);
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .nav-bar {
+            width: min(var(--content), calc(100% - 24px));
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 12px 0;
+        }
+
+        .nav-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .main-nav-links {
+            display: flex;
+            gap: 8px;
+            margin-left: 0;
+            margin-right: 0;
+            flex: 0 1 auto;
+            justify-content: center;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .main-nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .main-nav a {
+            flex: 0 0 auto;
+            padding: 10px 15px;
+            border-radius: 999px;
+            color: rgba(255, 255, 255, .82);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .main-nav a.active,
+        .main-nav a:hover {
+            color: #181112;
+            background: #fff;
+        }
+
+
+        /* Bride & Groom introduction */
+        .couple-intro {
+            position: relative;
+            width: 100%;
+            padding: 96px 0 100px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 8% 16%, rgba(200, 110, 102, .10), transparent 28%),
+                radial-gradient(circle at 92% 84%, rgba(199, 154, 96, .11), transparent 28%),
+                linear-gradient(180deg, rgba(255, 248, 242, .96), rgba(244, 235, 227, .92));
+            border-bottom: 1px solid var(--line);
+        }
+
+        .couple-intro::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 220px;
+            bottom: 72px;
+            width: 1px;
+            transform: translateX(-50%);
+            background: linear-gradient(
+                180deg,
+                transparent,
+                rgba(143, 63, 58, .22) 15%,
+                rgba(199, 154, 96, .24) 85%,
+                transparent
+            );
+            pointer-events: none;
+        }
+
+        .couple-intro-inner {
+            width: min(var(--content), calc(100% - 40px));
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .couple-intro-head {
+            width: min(760px, 100%);
+            margin: 0 auto 52px;
+            text-align: center;
+        }
+
+        .couple-intro-head .couple-script {
+            margin-bottom: 8px;
+            color: var(--rose-deep);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 18px;
+            font-style: italic;
+            letter-spacing: .04em;
+        }
+
+        .couple-intro-head h2 {
+            margin: 0;
+            color: var(--rose-deep);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(40px, 5vw, 66px);
+            font-weight: 400;
+            line-height: 1.02;
+        }
+
+        .couple-intro-head p {
+            max-width: 620px;
+            margin: 16px auto 0;
+            color: var(--ink-soft);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .couple-intro-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 70px;
+            align-items: start;
+        }
+
+        .couple-profile {
+            min-width: 0;
+        }
+
+        .couple-profile-card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: rgba(255, 250, 246, .94);
+            box-shadow: 0 22px 58px rgba(18, 12, 13, .10);
+        }
+
+        .couple-profile.groom .couple-profile-card {
+            border-radius: 30px 96px 30px 30px;
+        }
+
+        .couple-profile.bride .couple-profile-card {
+            border-radius: 96px 30px 30px 30px;
+        }
+
+        .couple-profile-photo {
+            position: relative;
+            height: 470px;
+            overflow: hidden;
+            background: var(--cream);
+        }
+
+        .couple-profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            filter: saturate(.9) contrast(.99);
+            transition: transform .38s ease;
+        }
+
+        .couple-profile:hover .couple-profile-photo img {
+            transform: scale(1.012);
+        }
+
+        .couple-profile-photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(180deg, transparent 62%, rgba(27, 20, 21, .12));
+        }
+
+        .couple-profile-copy {
+            padding: 34px 38px 38px;
+            text-align: center;
+        }
+
+        .couple-profile-role {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--amber);
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+        }
+
+        .couple-profile-role::before,
+        .couple-profile-role::after {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: rgba(199, 154, 96, .55);
+        }
+
+        .couple-profile-name {
+            margin: 0;
+            color: var(--rose-deep);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(38px, 4.5vw, 54px);
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .couple-profile-tagline {
+            margin-top: 9px;
+            color: var(--rose);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 19px;
+            font-style: italic;
+        }
+
+        .couple-profile-copy p {
+            max-width: 460px;
+            margin: 18px auto 0;
+            color: var(--ink-soft);
+            font-size: 17px;
+            line-height: 1.82;
+        }
+
+        .couple-profile-meta {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 23px;
+        }
+
+        .couple-profile-meta span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 34px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--rose-deep);
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .couple-intro-amp {
+            position: absolute;
+            z-index: 3;
+            left: 50%;
+            top: 54%;
+            transform: translate(-50%, -50%);
+            width: 62px;
+            height: 62px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            border: 1px solid rgba(143, 63, 58, .16);
+            background: var(--paper);
+            box-shadow: 0 12px 30px rgba(18, 12, 13, .10);
+            color: var(--rose-deep);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 28px;
+            font-style: italic;
+        }
+
+        main {
+            overflow: hidden;
+        }
+
+        .section {
+            width: min(var(--content), calc(100% - 40px));
+            margin: 0 auto;
+            padding: 92px 0;
+            scroll-margin-top: 92px;
+        }
+
+        .section-wide {
+            padding: 92px 0;
+            scroll-margin-top: 92px;
+        }
+
+        .section-heading {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .section-kicker {
+            color: var(--amber);
+        }
+
+        .section-title {
+            margin: 0;
+            color: var(--rose-deep);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(38px, 5vw, 74px);
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .section-lead {
+            max-width: 1200px;
+            margin: 0;
+            color: var(--ink-soft);
+            font-size: 18px;
+        }
+
+        .split-layout,
+        .travel-layout {
+            display: grid;
+            grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+            gap: 52px;
+            align-items: center;
+        }
+
+        .story-panel,
+        .travel-copy {
+            display: grid;
+            gap: 18px;
+        }
+
+        .story-panel p,
+        .travel-copy p,
+        .faq-card p,
+        .task-card p,
+        .schedule-card p {
+            margin: 0;
+            color: var(--ink-soft);
+        }
+
+        .story-quote {
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--line);
+            background: linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(244, 235, 227, .86));
+        }
+
+        .story-quote strong {
+            display: block;
+            color: var(--rose-deep);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 28px;
+            font-weight: 400;
+            line-height: 1.25;
+        }
+
+        .story-quote span {
+            display: block;
+            margin-top: 12px;
+            color: var(--ink-soft);
+        }
+
+        .story-facts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .fact {
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .72);
+        }
+
+        .fact small {
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: .18em;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--amber);
+        }
+
+        .fact strong {
+            display: block;
+            margin-top: 10px;
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 22px;
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .story-visual {
+            position: relative;
+            min-height: 660px;
+        }
+
+        .story-image,
+        .travel-image,
+        .thanks-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .travel-image {
+            justify-self: center;
+            width: min(100%, 430px);
+            height: 620px;
+        }
+
+        .story-image-wrap {
+            position: absolute;
+            inset: 0 78px 0 0;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .story-image-card {
+            position: absolute;
+            right: 0;
+            bottom: 46px;
+            width: 42%;
+            height: 260px;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 10px solid var(--paper);
+            box-shadow: var(--shadow);
+        }
+
+        .story-vertical {
+            position: absolute;
+            left: 0;
+            top: 28px;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            color: var(--rose-deep);
+            text-transform: uppercase;
+            letter-spacing: .34em;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+
+        /* =========================================================
+           OUR STORY — RELATIONSHIP MILESTONES
+           Full-width timeline below the original two-column intro.
+           ========================================================= */
+        .love-journey {
+            width: 100%;
+            margin-top: 86px;
+            display: grid;
+            gap: 24px;
+        }
+
+        .love-journey-head {
+            width: min(760px, 100%);
+            margin: 0 auto 24px;
+            text-align: center;
+        }
+
+        .love-journey-head .journey-script {
+            margin-bottom: 8px;
+            color: var(--rose-deep);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 18px;
+            font-style: italic;
+            letter-spacing: .04em;
+        }
+
+        .love-journey-head h3 {
+            margin: 0;
+            color: var(--rose-deep);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(38px, 5vw, 62px);
+            font-weight: 400;
+            line-height: 1.02;
+        }
+
+        .love-journey-head p {
+            max-width: 640px;
+            margin: 16px auto 0;
+            color: var(--ink-soft);
+            font-size: 17px;
+        }
+
+        .love-milestone {
+            display: grid;
+            grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+            width: 100%;
+            min-height: 390px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            background: rgba(255, 250, 246, .94);
+            box-shadow: 0 18px 52px rgba(18, 12, 13, .09);
+        }
+
+        .love-milestone:nth-child(even) .love-milestone-media {
+            order: 2;
+        }
+
+        .love-milestone:nth-child(even) .love-milestone-copy {
+            order: 1;
+        }
+
+        .love-milestone-media {
+            position: relative;
+            min-height: 390px;
+            overflow: hidden;
+            background: var(--cream);
+        }
+
+        .love-milestone-media img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform .35s ease;
+        }
+
+        .love-milestone:hover .love-milestone-media img {
+            transform: scale(1.015);
+        }
+
+        .love-milestone-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(180deg, transparent 64%, rgba(27, 20, 21, .10));
+        }
+
+        .love-milestone-copy {
+            position: relative;
+            min-height: 390px;
+            padding: 48px 54px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 92% 8%, rgba(200, 110, 102, .10), transparent 26%),
+                rgba(255, 250, 246, .98);
+        }
+
+        .love-milestone:nth-child(even) .love-milestone-copy {
+            background:
+                radial-gradient(circle at 8% 8%, rgba(199, 154, 96, .12), transparent 26%),
+                rgba(255, 250, 246, .98);
+        }
+
+        .love-milestone-index {
+            position: absolute;
+            top: 18px;
+            right: 26px;
+            color: rgba(143, 63, 58, .08);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 72px;
+            line-height: 1;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .love-milestone:nth-child(even) .love-milestone-index {
+            right: auto;
+            left: 26px;
+        }
+
+        .love-milestone-label {
+            display: block;
+            margin-bottom: 11px;
+            color: var(--amber);
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+        }
+
+        .love-milestone-copy h4 {
+            max-width: 520px;
+            margin: 0 0 15px;
+            color: var(--rose-deep);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 400;
+            line-height: 1.06;
+            overflow-wrap: normal;
+            word-break: normal;
+            hyphens: none;
+        }
+
+        .love-milestone-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            width: max-content;
+            max-width: 100%;
+            min-height: 36px;
+            margin-bottom: 17px;
+            padding: 0 13px;
+            border: 1px solid rgba(143, 63, 58, .14);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--rose-deep);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: .05em;
+            white-space: nowrap;
+        }
+
+        .love-milestone-date::before {
+            content: "♡";
+            color: var(--rose);
+            font-size: 16px;
+        }
+
+        .love-milestone-copy p {
+            max-width: 520px;
+            margin: 0;
+            color: var(--ink-soft);
+            font-size: 17px;
+            line-height: 1.8;
+            overflow-wrap: normal;
+            word-break: normal;
+            hyphens: none;
+        }
+
+        .love-milestone-note {
+            max-width: 520px;
+            margin-top: 22px;
+            padding-top: 15px;
+            border-top: 1px solid var(--line);
+            color: var(--rose-deep);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 19px;
+            font-style: italic;
+            line-height: 1.45;
+        }
+
+        /* [ ] {
+            outline: none;
+        }
+
+        [ ]:focus {
+            border-radius: 6px;
+            background: rgba(200, 110, 102, .08);
+            box-shadow: 0 0 0 2px rgba(200, 110, 102, .12);
+        } */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr 1fr;
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-hero {
+            min-height: 560px;
+        }
+
+        .gallery-stack {
+            display: grid;
+            gap: 16px;
+        }
+
+        .gallery-stack img {
+            min-height: 272px;
+        }
+
+        .gallery-tall {
+            min-height: 560px;
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 34px;
+        }
+
+        .schedule-card {
+            padding: 24px;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, .88), rgba(244, 235, 227, .84));
+        }
+
+        .schedule-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .event-time {
+            color: var(--amber);
+            line-height: 1.45;
+        }
+
+        .event-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(200, 110, 102, .1);
+            color: var(--rose-deep);
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .schedule-card h3,
+        .faq-card h3,
+        .travel-card h3,
+        .task-card h3,
+        .person h3 {
+            margin: 0;
+            color: var(--rose-deep);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 28px;
+            font-weight: 400;
+            line-height: 1.18;
+        }
+
+        .schedule-card .meta {
+            margin-top: 10px;
+            color: var(--ink-soft);
+            font-size: 17px;
+        }
+
+        .schedule-card-image {
+            display: block;
+            width: 100%;
+            height: 400px;
+            margin-top: 18px;
+            border-radius: 22px;
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        .event-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .event-links a {
+            color: var(--rose-deep);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .event-links span {
+            color: rgba(143, 63, 58, .36);
+        }
+
+        .map {
+            width: 100%;
+            height: 310px;
+            margin-top: 18px;
+            border: 0;
+            border-radius: 22px;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 34px;
+        }
+
+        .faq-card {
+            padding: 12px 20px;
+        }
+
+        .faq-card summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 14px 0;
+            color: var(--ink);
+            font-weight: 800;
+            letter-spacing: .01em;
+        }
+
+        .faq-card summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-card summary::after {
+            content: "+";
+            float: right;
+            color: var(--rose-deep);
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .faq-card[open] summary::after {
+            content: "-";
+        }
+
+        .faq-card p {
+            padding: 0 0 18px;
+        }
+
+        .travel-card {
+            padding: 22px;
+        }
+
+        .travel-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .travel-detail ul {
+            margin: 10px 0 0;
+            padding-left: 18px;
+            color: var(--ink-soft);
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 34px;
+        }
+
+        .task-card {
+            padding: 24px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(244, 235, 227, .9));
+        }
+
+        .task-tag {
+            display: inline-flex;
+            margin-bottom: 14px;
+            color: var(--amber);
+        }
+
+        .party-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 34px;
+        }
+
+        .person {
+            overflow: hidden;
+            background: rgba(255, 255, 255, .82);
+        }
+
+        .person img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+        }
+
+        .person div {
+            padding: 18px;
+        }
+
+        .person p {
+            margin: 6px 0 0;
+            color: var(--ink-soft);
+        }
+
+        .thanks {
+            position: relative;
+            text-align: center;
+            color: var(--ink);
+            overflow: hidden;
+        }
+
+        .thanks-media {
+            position: absolute;
+            inset: 0;
+        }
+
+        .thanks-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        .thanks-media img {
+            position: relative;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: auto;
+        }
+
+        .thanks-inner {
+            position: relative;
+            z-index: 1;
+            width: min(760px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: 72px 0 78px;
+        }
+
+        .thanks-card {
+            padding: 26px 24px 24px;
+            border-radius: 30px;
+            background: rgba(255, 250, 246, 1);
+            border: 1px solid rgba(143, 63, 58, .12);
+            box-shadow: 0 18px 44px rgba(18, 12, 13, .08);
+        }
+
+        .thanks-card .section-title {
+            color: var(--rose-deep);
+            font-size: clamp(30px, 4.4vw, 58px);
+            line-height: 1.02;
+        }
+
+        .thanks-card p {
+            max-width: 620px;
+            margin: 16px auto 0;
+            color: var(--ink-soft);
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .thanks-sign {
+            margin-top: 22px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 28px;
+            font-style: italic;
+            line-height: 1.38;
+            color: var(--rose-deep);
+        }
+
+        .thanks-sign span {
+            display: block;
+            margin-top: 6px;
+            font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 800;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+
+        .site-footer {
+            padding: 0 24px 58px;
+            text-align: center;
+            color: rgba(27, 20, 21, .72);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+        }
+
+        .chat {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 20;
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: #fff;
+            background: linear-gradient(180deg, var(--rose), var(--rose-deep));
+            box-shadow: 0 14px 30px rgba(143, 63, 58, .32);
+            text-decoration: none;
+            font-size: 22px;
+        }
+
+
+        /* =========================================================
+           ELEGANT / LESS-BOXED VISUAL REFINEMENT
+           Reduce card-heavy visuals and let spacing, imagery and type lead.
+           ========================================================= */
+
+        /* ---------- HERO ---------- */
+        .hero-card {
+            padding: 34px 28px 30px;
+            border: 0;
+            border-radius: 0;
+            background: rgba(255, 248, 242, .76);
+            box-shadow: none;
+        }
+
+        .hero-title {
+            margin-top: 14px;
+            line-height: .90;
+        }
+
+        .hero-subtitle {
+            max-width: 40ch;
+            margin-top: 18px;
+        }
+
+        /* Date becomes editorial instead of a floating card */
+        .brand-date {
+            margin-top: 24px;
+            gap: 8px;
+        }
+
+        .date-number {
+            min-width: 0;
+            padding: 7px 0 9px;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            border-bottom: 1px solid rgba(143, 63, 58, .26);
+            font-size: clamp(20px, 2.3vw, 29px);
+        }
+
+        .date-chip {
+            min-width: 0;
+            width: auto;
+            margin-top: 5px;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            color: var(--amber);
+        }
+
+        /* Highlights: use dividers instead of pills */
+        .hero-meta {
+            margin-top: 24px;
+            gap: 0;
+            border-top: 1px solid rgba(143, 63, 58, .13);
+            border-bottom: 1px solid rgba(143, 63, 58, .13);
+        }
+
+        .hero-meta span {
+            min-height: 52px;
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            font-size: 15px;
+            letter-spacing: .05em;
+        }
+
+        .hero-meta span:not(:last-child) {
+            border-right: 1px solid rgba(143, 63, 58, .13);
+        }
+
+        .hero-actions {
+            margin-top: 24px;
+        }
+
+        .button {
+            min-height: 44px;
+            padding: 0 18px;
+        }
+
+        .button.secondary {
+            border: 0;
+            background: transparent;
+            color: var(--rose-deep);
+            border-bottom: 1px solid rgba(143, 63, 58, .35);
+            border-radius: 0;
+            padding-left: 6px;
+            padding-right: 6px;
+        }
+
+        /* Three hero notes: flatten into a slim information row */
+        .hero-notes {
+            gap: 0;
+            margin-top: 28px;
+            border-top: 1px solid rgba(143, 63, 58, .14);
+        }
+
+        .hero-note {
+            min-height: auto;
+            padding: 16px 14px 8px;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .hero-note:not(:last-child) {
+            border-right: 1px solid rgba(143, 63, 58, .12);
+        }
+
+        .hero-note strong {
+            font-size: 17px;
+        }
+
+        .hero-note span {
+            margin-top: 6px;
+            font-size: 16px;
+        }
+
+        /* Keep the photo composition elegant but lighter */
+        .hero-photo {
+            box-shadow: 0 16px 40px rgba(18, 12, 13, .11);
+        }
+
+        .hero-photo.secondary-left,
+        .hero-photo.secondary-right {
+            border-width: 5px;
+        }
+
+        .hero-badge {
+            border: 0;
+            border-radius: 0;
+            background: rgba(255, 248, 242, .90);
+            box-shadow: none;
+            border-top: 1px solid rgba(143, 63, 58, .18);
+            border-bottom: 1px solid rgba(143, 63, 58, .18);
+        }
+
+        /* ---------- COUPLE ---------- */
+        .couple-intro {
+            padding-top: 88px;
+            padding-bottom: 88px;
+        }
+
+        .couple-profile-card {
+            overflow: visible;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .couple-profile.groom .couple-profile-card,
+        .couple-profile.bride .couple-profile-card {
+            border-radius: 0;
+        }
+
+        .couple-profile-photo {
+            height: 455px;
+            border-radius: 26px;
+            box-shadow: 0 18px 44px rgba(18, 12, 13, .10);
+        }
+
+        .couple-profile-copy {
+            padding: 28px 18px 0;
+            background: transparent;
+        }
+
+        .couple-profile-meta {
+            margin-top: 21px;
+            gap: 16px;
+        }
+
+        .couple-profile-meta span {
+            min-height: auto;
+            padding: 0 0 4px;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            border-bottom: 1px solid rgba(143, 63, 58, .20);
+            font-size: 15px;
+        }
+
+        .couple-intro-amp {
+            width: 52px;
+            height: 52px;
+            border: 0;
+            background: rgba(255, 248, 242, .92);
+            box-shadow: none;
+            font-size: 26px;
+        }
+
+        /* ---------- STORY ---------- */
+        .story-quote {
+            margin-top: 8px;
+            padding: 10px 0 10px 24px;
+            border: 0;
+            border-left: 2px solid var(--rose);
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .story-quote strong {
+            font-size: clamp(26px, 3vw, 34px);
+            line-height: 1.28;
+        }
+
+        .story-facts {
+            gap: 0;
+            margin-top: 26px;
+            border-top: 1px solid var(--line);
+        }
+
+        .fact {
+            padding: 18px 18px 4px;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .fact:first-child {
+            padding-left: 0;
+        }
+
+        .fact:last-child {
+            padding-right: 0;
+        }
+
+        .fact:not(:last-child) {
+            border-right: 1px solid var(--line);
+        }
+
+        .fact strong {
+            margin-top: 8px;
+            font-size: 21px;
+            line-height: 1.2;
+        }
+
+        /* ---------- LOVE JOURNEY ---------- */
+        .love-milestone {
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            border-top: 1px solid var(--line);
+            padding-top: 26px;
+            gap: 34px;
+            overflow: visible;
+        }
+
+        .love-milestone-media {
+            min-height: 360px;
+            border-radius: 24px;
+            box-shadow: 0 16px 40px rgba(18, 12, 13, .08);
+        }
+
+        .love-milestone-copy,
+        .love-milestone:nth-child(even) .love-milestone-copy {
+            min-height: 360px;
+            padding: 36px 24px;
+            background: transparent;
+        }
+
+        .love-milestone-index {
+            top: 28px;
+            opacity: .7;
+        }
+
+        .love-milestone-date {
+            padding-left: 0;
+            padding-right: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            border-bottom: 1px solid rgba(143, 63, 58, .16);
+        }
+
+        .love-milestone-note {
+            border-top-color: rgba(27, 20, 21, .10);
+        }
+
+        /* ---------- OTHER SECTIONS ---------- */
+        /* Keep functional content readable, but soften the dashboard/card feeling. */
+        .schedule-card,
+        .faq-card,
+        .travel-card,
+        .task-card,
+        .person {
+            box-shadow: none;
+            border-color: rgba(27, 20, 21, .10);
+            background: rgba(255, 250, 246, .56);
+        }
+
+        .schedule-card {
+            border-radius: 20px;
+        }
+
+        .faq-card,
+        .travel-card,
+        .task-card {
+            border-radius: 18px;
+        }
+
+        .event-badge {
+            border-radius: 0;
+            background: transparent;
+            padding-left: 0;
+            padding-right: 0;
+            border-bottom: 1px solid rgba(143, 63, 58, .18);
+        }
+
+        .gallery-grid img {
+            box-shadow: 0 14px 36px rgba(18, 12, 13, .08);
+        }
+
+        .thanks-card {
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            background: rgba(255, 250, 246, .94);
+            border-top: 1px solid rgba(143, 63, 58, .18);
+            border-bottom: 1px solid rgba(143, 63, 58, .18);
+        }
+
+        @media (max-width: 760px) {
+            .hero-card {
+                padding: 24px 16px 22px;
+                border-radius: 0;
+                box-shadow: none;
+                background: rgba(255, 248, 242, .80);
+            }
+
+            .hero-meta {
+                grid-template-columns: 1fr;
+                border-bottom: 0;
+            }
+
+            .hero-meta span,
+            .hero-meta span:last-child {
+                grid-column: auto;
+                min-height: 40px;
+                border-right: 0 !important;
+                border-bottom: 1px solid rgba(143, 63, 58, .12);
+            }
+
+            .hero-notes {
+                grid-template-columns: 1fr;
+                border-top: 1px solid rgba(143, 63, 58, .14);
+            }
+
+            .hero-note {
+                padding: 13px 0;
+                border-right: 0 !important;
+                border-bottom: 1px solid rgba(143, 63, 58, .10);
+                border-radius: 0;
+            }
+
+            .hero-note:last-child {
+                border-bottom: 0;
+            }
+
+            .couple-profile-photo {
+                height: 340px;
+                border-radius: 22px;
+            }
+
+            .couple-profile-copy {
+                padding: 24px 8px 0;
+            }
+
+            .story-facts {
+                border-top: 0;
+            }
+
+            .fact,
+            .fact:first-child,
+            .fact:last-child {
+                padding: 15px 0;
+                border-right: 0;
+                border-top: 1px solid var(--line);
+            }
+
+            .love-milestone {
+                gap: 14px;
+                padding-top: 20px;
+            }
+
+            .love-milestone-media {
+                min-height: 280px;
+            }
+
+            .love-milestone-copy,
+            .love-milestone:nth-child(even) .love-milestone-copy {
+                min-height: auto;
+                padding: 24px 4px 28px;
+            }
+
+            .thanks-card {
+                border-radius: 0;
+            }
+        }
+
+        @media (max-width: 980px) {
+
+            .couple-intro {
+                padding: 82px 0 78px;
+            }
+
+            .couple-intro-grid {
+                gap: 36px;
+            }
+
+            .couple-profile-photo {
+                height: 410px;
+            }
+
+            .couple-profile-copy {
+                padding: 31px 28px 34px;
+            }
+
+
+            .hero-grid,
+            .split-layout,
+            .travel-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual,
+            .story-visual {
+                min-height: 560px;
+            }
+
+            .story-image-wrap {
+                inset: 0 42px 0 0;
+            }
+
+            .story-image-card {
+                width: 46%;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-hero {
+                grid-column: span 2;
+                min-height: 420px;
+            }
+
+            .gallery-tall {
+                min-height: 380px;
+            }
+
+            .timeline-grid,
+            .faq-grid,
+            .task-grid,
+            .party-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+
+            .couple-intro {
+                padding: 64px 0 60px;
+            }
+
+            .couple-intro::before {
+                display: none;
+            }
+
+            .couple-intro-inner {
+                width: min(100% - 24px, var(--content));
+            }
+
+            .couple-intro-head {
+                margin-bottom: 34px;
+            }
+
+            .couple-intro-head h2 {
+                font-size: 38px;
+            }
+
+            .couple-intro-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .couple-profile.groom .couple-profile-card,
+            .couple-profile.bride .couple-profile-card {
+                border-radius: 24px;
+            }
+
+            .couple-profile-photo {
+                height: 350px;
+            }
+
+            .couple-intro-amp {
+                position: relative;
+                left: auto;
+                top: auto;
+                transform: none;
+                width: 52px;
+                height: 52px;
+                margin: -4px auto;
+            }
+
+            body {
+                background:
+                    radial-gradient(circle at top, rgba(255, 255, 255, .92), transparent 42%),
+                    linear-gradient(180deg, #f7efe8 0%, #f2e6db 42%, #eaddce 100%);
+            }
+
+            .site-header {
+                padding: 12px 0 16px;
+                background: linear-gradient(180deg, rgba(84, 68, 62, .96) 0%, rgba(103, 90, 84, .94) 48%, rgba(121, 107, 101, .9) 100%);
+            }
+
+            .site-header::after {
+                inset: 10px;
+            }
+
+            .site-header::before {
+                transform: scale(1.06);
+                filter: saturate(.72) brightness(.92) contrast(.92);
+            }
+
+            .hero-shell {
+                width: min(100% - 20px, var(--content));
+                padding: 56px 0 28px;
+            }
+
+            .hero-card {
+                padding: 22px 16px 20px;
+                border-radius: 28px;
+                text-align: center;
+                background: linear-gradient(180deg, rgba(255, 250, 246, .96), rgba(244, 235, 228, .92));
+                box-shadow: 0 18px 40px rgba(31, 21, 22, .14);
+            }
+
+            .hero-title {
+                font-size: clamp(38px, 12.5vw, 58px);
+                line-height: .86;
+                margin-top: 8px;
+            }
+
+            .hero-subtitle {
+                font-size: 17px;
+                line-height: 1.7;
+                max-width: 31ch;
+                margin-top: 10px;
+            }
+
+            .hero-meta {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                justify-items: stretch;
+                gap: 8px;
+                margin-top: 12px;
+            }
+
+            .hero-meta span:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .date-number,
+            .date-chip {
+                min-width: 0;
+                width: 100%;
+            }
+
+            .date-label {
+                font-size: 15px;
+                letter-spacing: .2em;
+            }
+
+            .brand-date {
+                margin-top: 12px;
+            }
+
+            .hero-notes {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+                margin-top: 12px;
+            }
+
+            .hero-note {
+                min-height: 58px;
+                padding: 8px 6px 7px;
+                border-radius: 16px;
+            }
+
+            .hero-note small {
+                font-size: 15px;
+                letter-spacing: .16em;
+            }
+
+            .hero-note strong {
+                font-size: 15px;
+                line-height: 1.2;
+                margin-top: 4px;
+            }
+
+            .hero-note span {
+                display: none;
+            }
+
+            .hero-visual,
+            .story-visual {
+                min-height: 0;
+            }
+
+            .hero-art {
+                min-height: 0;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+                width: 100%;
+                align-items: start;
+                margin-top: 12px;
+            }
+
+            .hero-photo {
+                position: relative;
+                inset: auto;
+            }
+
+            .hero-photo.primary {
+                grid-column: 1 / -1;
+            }
+
+            .love-journey-head h3 {
+                font-size: 36px;
+            }
+
+            .love-journey-head p {
+                font-size: 17px;
+            }
+
+            .love-milestone {
+                border-radius: 22px;
+            }
+
+            .love-milestone-media {
+                min-height: 250px;
+            }
+
+            .love-milestone-copy {
+                padding: 30px 20px 32px;
+            }
+
+            .love-milestone-copy h4 {
+                font-size: 30px;
+            }
+
+            .love-milestone-date {
+                font-size: 15px;
+            }
+
+            .hero-photo.primary,
+            .hero-photo.secondary-left,
+            .hero-photo.secondary-right {
+                width: 100%;
+                border-radius: 22px;
+                border-width: 6px;
+                object-fit: cover;
+            }
+
+            .hero-photo.primary img,
+            .hero-photo.secondary-left img,
+            .hero-photo.secondary-right img {
+                object-fit: cover;
+            }
+
+            .hero-photo.primary {
+                height: 200px;
+                object-position: center 18%;
+            }
+
+            .hero-photo.secondary-left,
+            .hero-photo.secondary-right {
+                height: 150px;
+                object-position: center 22%;
+            }
+
+            .hero-photo.primary img {
+                object-position: center 18% !important;
+            }
+
+            .hero-photo.secondary-left img {
+                object-position: center 22% !important;
+            }
+
+            .hero-photo.secondary-right img {
+                object-position: center 18% !important;
+            }
+
+            .travel-image {
+                width: 100%;
+                max-width: 330px;
+                height: 300px;
+                margin: 0 auto;
+                display: block;
+                object-fit: contain;
+                display: block;
+                object-position: center center;
+            }
+
+            .hero-badge {
+                position: relative;
+                grid-column: 1 / -1;
+                right: auto;
+                bottom: auto;
+                max-width: none;
+                margin-top: 0;
+                transform: none;
+                left: auto;
+                padding: 10px 12px;
+                border-radius: 16px;
+            }
+
+            .nav-bar {
+                position: fixed;
+                top: 10px;
+                right: 10px;
+                left: auto;
+
+                width: 200px;
+                padding: 8px;
+
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                z-index: 1000;
+                border-radius: 16px;
+
+                box-sizing: border-box;
+            }
+
+            .nav-toggle {
+                display: inline-flex;
+                margin-left: auto;
+            }
+
+            .main-nav-links {
+                display: none;
+                width: 100%;
+                margin-left: 0;
+                flex-direction: column;
+                gap: 8px;
+                padding-top: 10px;
+            }
+
+            .main-nav.open .main-nav-links {
+                display: flex;
+            }
+
+            .main-nav a {
+                width: 100%;
+                text-align: left;
+                color: var(--ink);
+                background: rgba(255, 255, 255, .72);
+                border: 1px solid rgba(27, 20, 21, .08);
+            }
+
+            .section,
+            .section-wide {
+                width: min(100% - 24px, var(--content));
+                padding: 52px 0;
+                scroll-margin-top: 76px;
+            }
+
+            .section-heading {
+                margin-bottom: 18px;
+                justify-items: center;
+                text-align: center;
+            }
+
+            .section-kicker {
+                font-size: 15px;
+            }
+
+            .section-title {
+                font-size: clamp(30px, 8.6vw, 42px);
+                line-height: 1.02;
+                max-width: 12ch;
+            }
+
+            .section-lead {
+                font-size: 17px;
+                max-width: 34ch;
+            }
+
+            .love-journey {
+                margin-top: 58px;
+                gap: 18px;
+            }
+
+            .love-journey-head {
+                margin-bottom: 12px;
+            }
+
+            .love-milestone,
+            .love-milestone:nth-child(even) {
+                grid-template-columns: 1fr;
+            }
+
+            .love-milestone:nth-child(even) .love-milestone-media,
+            .love-milestone:nth-child(even) .love-milestone-copy {
+                order: initial;
+            }
+
+            .love-milestone-media {
+                min-height: 300px;
+            }
+
+            .love-milestone-copy {
+                min-height: auto;
+                padding: 34px 26px 38px;
+            }
+
+            .love-milestone-index,
+            .love-milestone:nth-child(even) .love-milestone-index {
+                left: auto;
+                right: 20px;
+                top: 14px;
+                font-size: 58px;
+            }
+
+            .story-facts,
+            .timeline-grid,
+            .faq-grid,
+            .task-grid,
+            .party-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-image-wrap {
+                position: relative;
+                inset: auto;
+                height: 280px;
+            }
+
+            .story-image-card {
+                position: relative;
+                right: auto;
+                bottom: auto;
+                width: 100%;
+                height: 190px;
+                margin-top: 10px;
+            }
+
+            .story-vertical {
+                position: relative;
+                left: auto;
+                top: auto;
+                writing-mode: horizontal-tb;
+                transform: none;
+                letter-spacing: .24em;
+                margin-bottom: 8px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .gallery-hero,
+            .gallery-tall,
+            .gallery-stack img {
+                min-height: 220px;
+            }
+
+            .gallery-hero {
+                grid-column: auto;
+            }
+
+            .timeline-grid {
+                gap: 12px;
+                margin-top: 18px;
+            }
+
+            .schedule-card,
+            .faq-card,
+            .travel-card,
+            .task-card {
+                padding: 18px 16px;
+                border-radius: 24px;
+            }
+
+            .schedule-card h3,
+            .faq-card h3,
+            .travel-card h3,
+            .task-card h3,
+            .person h3 {
+                font-size: 22px;
+            }
+
+            .map {
+                height: 210px;
+            }
+
+            .thanks-inner {
+                width: min(100% - 24px, 900px);
+                padding: 56px 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 520px;
+            }
+
+            .thanks-card {
+                width: 100%;
+                max-width: 360px;
+                padding: 22px 16px;
+                border-radius: 26px;
+                margin: 0 auto;
+            }
+
+            .thanks-card .section-title {
+                font-size: clamp(30px, 9vw, 40px);
+                margin-left: 20px;
+            }
+
+            .thanks-card p {
+                max-width: 28ch;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .thanks-sign {
+                font-size: 22px;
+            }
+
+            .site-footer {
+                padding: 0 18px 46px;
+            }
+
+            .chat {
+                right: 14px;
+                bottom: 14px;
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        @media (max-width: 520px) {
+
+            .couple-intro {
+                padding: 54px 0 50px;
+            }
+
+            .couple-intro-head h2 {
+                font-size: 34px;
+            }
+
+            .couple-profile-photo {
+                height: 285px;
+            }
+
+            .couple-profile-copy {
+                padding: 27px 19px 30px;
+            }
+
+            .couple-profile-name {
+                font-size: 38px;
+            }
+
+            .couple-profile-tagline {
+                font-size: 17px;
+            }
+
+            .hero-shell {
+                width: min(100% - 18px, var(--content));
+                padding: 52px 0 28px;
+            }
+
+            .hero-card {
+                padding: 18px 14px 16px;
+                border-radius: 24px;
+            }
+
+            .hero-title {
+                font-size: clamp(34px, 14vw, 50px);
+            }
+
+            .hero-meta span,
+            .hero-note span,
+            .section-kicker,
+            .date-chip,
+            .event-time {
+                letter-spacing: .12em;
+            }
+
+            .hero-photo.primary,
+            .hero-photo.secondary-left,
+            .hero-photo.secondary-right,
+            .story-image-wrap,
+            .story-image-card,
+            .travel-image,
+            .gallery-hero,
+            .gallery-tall,
+            .gallery-stack img {
+                height: 200px;
+            }
+
+            .hero-photo.primary {
+                object-position: center 18%;
+            }
+
+            .hero-photo.secondary-left,
+            .hero-photo.secondary-right {
+                object-position: center 22%;
+            }
+
+            .travel-image {
+                max-width: 100%;
+                height: 240px;
+            }
+
+            .hero-photo.secondary-left,
+            .hero-photo.secondary-right {
+                height: 124px;
+            }
+
+            .hero-badge strong {
+                font-size: 17px;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            .timeline-grid,
+            .faq-grid,
+            .task-grid,
+            .party-grid,
+            .story-facts {
+                gap: 12px;
+            }
+
+            .story-facts {
+                margin-top: 4px;
+            }
+
+            .schedule-top {
+                flex-direction: column;
+            }
+
+            .event-links {
+                font-size: 16px;
+            }
+
+            .thanks-card p {
+                font-size: 17px;
+            }
+
+            .footer-links {
+                gap: 12px;
+                font-size: 16px;
+            }
+        }
+    
+
+        /* ==========================================================
+           FINAL LARGE DECOR PLACEHOLDERS — PC + MOBILE
+           Large on desktop, still visible and balanced on mobile.
+           ========================================================== */
+
+        .decor-ready {
+            position: absolute !important;
+            z-index: 1 !important;
+
+            display: block !important;
+            max-width: none !important;
+
+            margin: 0 !important;
+            padding: 0 !important;
+
+            object-fit: contain !important;
+            object-position: center !important;
+
+            background: transparent !important;
+            border: 0 !important;
+            outline: 0 !important;
+            box-shadow: none !important;
+
+            opacity: .90 !important;
+
+            cursor: pointer !important;
+            pointer-events: auto !important;
+        }
+
+        /* Content stays above decoration so editable text remains usable. */
+        #couple > :not(.decor-ready),
+        #story > :not(.decor-ready),
+        #photos > :not(.decor-ready),
+        #wedding > :not(.decor-ready),
+        #questions > :not(.decor-ready),
+        #travel > :not(.decor-ready),
+        #todo > :not(.decor-ready),
+        #party > :not(.decor-ready),
+        #thanks > :not(.decor-ready) {
+            position: relative !important;
+            z-index: 3 !important;
+        }
+
+        #couple,
+        #story,
+        #photos,
+        #wedding,
+        #questions,
+        #travel,
+        #todo,
+        #party,
+        #thanks {
+            position: relative !important;
+        }
+
+        /* ---------------- HEADER ---------------- */
+        .site-header .decor-header-left {
+            left: 12px !important;
+            bottom: 18px !important;
+            width: 300px !important;
+            height: 470px !important;
+            opacity: .68 !important;
+        }
+
+        .site-header .decor-header-right {
+            right: 12px !important;
+            top: 10px !important;
+            width: 300px !important;
+            height: 470px !important;
+            opacity: .68 !important;
+        }
+
+        .site-header .hero-shell {
+            position: relative !important;
+            z-index: 3 !important;
+        }
+
+        /* ---------------- COUPLE ---------------- */
+        #couple {
+            padding-left: 96px !important;
+            padding-right: 96px !important;
+        }
+
+        #couple .decor-couple-left {
+            left: -78px !important;
+            top: 250px !important;
+            width: 330px !important;
+            height: 500px !important;
+            opacity: .72 !important;
+        }
+
+        #couple .decor-couple-right {
+            right: -78px !important;
+            bottom: 72px !important;
+            width: 330px !important;
+            height: 500px !important;
+            opacity: .72 !important;
+        }
+
+        #couple .decor-couple-bow {
+            left: 50% !important;
+            top: 106px !important;
+            transform: translateX(-50%) !important;
+            width: 420px !important;
+            height: 180px !important;
+            opacity: .80 !important;
+        }
+
+        /* ---------------- OUR STORY ---------------- */
+        #story {
+            padding-left: 86px !important;
+            padding-right: 86px !important;
+            overflow: visible !important;
+        }
+
+        #story .decor-story-left {
+            left: -90px !important;
+            top: 250px !important;
+            width: 310px !important;
+            height: 480px !important;
+            opacity: .58 !important;
+        }
+
+        #story .decor-story-right {
+            right: -90px !important;
+            top: 58% !important;
+            width: 310px !important;
+            height: 480px !important;
+            opacity: .58 !important;
+        }
+
+        #story .decor-story-bow {
+            left: 50% !important;
+            bottom: -70px !important;
+            transform: translateX(-50%) !important;
+            width: 420px !important;
+            height: 180px !important;
+            opacity: .76 !important;
+        }
+
+        /* ---------------- PHOTOS ---------------- */
+        #photos {
+            overflow: visible !important;
+        }
+
+        #photos .decor-photos-left {
+            left: -45px !important;
+            top: 65px !important;
+            width: 270px !important;
+            height: 270px !important;
+            opacity: .55 !important;
+        }
+
+        #photos .decor-photos-right {
+            right: -45px !important;
+            bottom: 50px !important;
+            width: 270px !important;
+            height: 270px !important;
+            opacity: .55 !important;
+        }
+
+        /* ---------------- WEDDING DETAILS ---------------- */
+        #wedding {
+            padding-left: 88px !important;
+            padding-right: 88px !important;
+            overflow: visible !important;
+        }
+
+        #wedding .decor-wedding-left {
+            left: -86px !important;
+            top: 170px !important;
+            width: 320px !important;
+            height: 500px !important;
+            opacity: .55 !important;
+        }
+
+        #wedding .decor-wedding-right {
+            right: -86px !important;
+            top: 51% !important;
+            width: 320px !important;
+            height: 500px !important;
+            opacity: .55 !important;
+        }
+
+        #wedding .decor-wedding-bow {
+            right: 28px !important;
+            bottom: -52px !important;
+            width: 400px !important;
+            height: 170px !important;
+            opacity: .78 !important;
+        }
+
+        /* ---------------- FAQ ---------------- */
+        #questions {
+            padding-left: 86px !important;
+            padding-right: 86px !important;
+            overflow: visible !important;
+        }
+
+        #questions .decor-faq-left {
+            left: -92px !important;
+            top: 150px !important;
+            width: 315px !important;
+            height: 480px !important;
+            opacity: .50 !important;
+        }
+
+        #questions .decor-faq-right {
+            right: -92px !important;
+            bottom: 20px !important;
+            width: 315px !important;
+            height: 480px !important;
+            opacity: .50 !important;
+        }
+
+        /* ---------------- TRAVEL ---------------- */
+        #travel {
+            padding-left: 78px !important;
+            padding-right: 78px !important;
+            overflow: visible !important;
+        }
+
+        #travel .decor-travel-left {
+            left: -105px !important;
+            top: 170px !important;
+            width: 330px !important;
+            height: 510px !important;
+            opacity: .60 !important;
+        }
+
+        #travel .decor-travel-top {
+            right: -48px !important;
+            top: 54px !important;
+            width: 420px !important;
+            height: 180px !important;
+            opacity: .78 !important;
+        }
+
+        /* ---------------- TO-DO ---------------- */
+        #todo {
+            padding-left: 80px !important;
+            padding-right: 80px !important;
+            overflow: visible !important;
+        }
+
+        #todo .decor-todo-left {
+            left: -86px !important;
+            top: 145px !important;
+            width: 305px !important;
+            height: 470px !important;
+            opacity: .52 !important;
+        }
+
+        #todo .decor-todo-right {
+            right: -40px !important;
+            bottom: 20px !important;
+            width: 260px !important;
+            height: 260px !important;
+            opacity: .58 !important;
+        }
+
+        /* ---------------- PARTY ---------------- */
+        #party {
+            padding-left: 84px !important;
+            padding-right: 84px !important;
+            overflow: visible !important;
+        }
+
+        #party .decor-party-left {
+            left: -88px !important;
+            top: 150px !important;
+            width: 310px !important;
+            height: 480px !important;
+            opacity: .48 !important;
+        }
+
+        #party .decor-party-right {
+            right: -88px !important;
+            bottom: 75px !important;
+            width: 310px !important;
+            height: 480px !important;
+            opacity: .48 !important;
+        }
+
+        /* ---------------- THANK YOU ---------------- */
+        #thanks {
+            overflow: hidden !important;
+        }
+
+        #thanks .decor-thanks-left {
+            left: 8px !important;
+            bottom: 8px !important;
+            width: 320px !important;
+            height: 500px !important;
+            opacity: .68 !important;
+        }
+
+        #thanks .decor-thanks-right {
+            right: 8px !important;
+            top: 24px !important;
+            width: 320px !important;
+            height: 500px !important;
+            opacity: .68 !important;
+        }
+
+        #thanks .decor-thanks-bow {
+            left: 50% !important;
+            top: 26px !important;
+            transform: translateX(-50%) !important;
+            width: 420px !important;
+            height: 180px !important;
+            opacity: .76 !important;
+        }
+
+        #thanks .thanks-media {
+            z-index: 0 !important;
+        }
+
+        #thanks .thanks-inner {
+            z-index: 3 !important;
+        }
+
+        /* ==========================================================
+           TABLET
+           ========================================================== */
+        @media (max-width: 980px) and (min-width: 681px) {
+            .decor-ready {
+                opacity: .58 !important;
+            }
+
+            #couple,
+            #story,
+            #wedding,
+            #questions,
+            #travel,
+            #todo,
+            #party {
+                padding-left: 58px !important;
+                padding-right: 58px !important;
+            }
+
+            #couple .decor-couple-left,
+            #story .decor-story-left,
+            #wedding .decor-wedding-left,
+            #questions .decor-faq-left,
+            #travel .decor-travel-left,
+            #todo .decor-todo-left,
+            #party .decor-party-left {
+                left: -48px !important;
+                width: 235px !important;
+                height: 370px !important;
+            }
+
+            #couple .decor-couple-right,
+            #story .decor-story-right,
+            #wedding .decor-wedding-right,
+            #questions .decor-faq-right,
+            #party .decor-party-right {
+                right: -48px !important;
+                width: 235px !important;
+                height: 370px !important;
+            }
+
+            #couple .decor-couple-bow,
+            #story .decor-story-bow,
+            #wedding .decor-wedding-bow,
+            #travel .decor-travel-top,
+            #thanks .decor-thanks-bow {
+                width: 310px !important;
+                height: 135px !important;
+            }
+        }
+
+        /* ==========================================================
+           MOBILE
+           Keep ornaments visible, larger than the old version,
+           but move them behind content so text stays readable.
+           ========================================================== */
+        @media (max-width: 680px) {
+
+            .decor-ready {
+                display: block !important;
+                z-index: 0 !important;
+                opacity: .28 !important;
+            }
+
+            #couple,
+            #story,
+            #photos,
+            #wedding,
+            #questions,
+            #travel,
+            #todo,
+            #party,
+            #thanks {
+                padding-left: 18px !important;
+                padding-right: 18px !important;
+            }
+
+            /* Header ornaments remain decorative and large */
+            .site-header .decor-header-left {
+                left: -30px !important;
+                bottom: 4px !important;
+                width: 155px !important;
+                height: 245px !important;
+                opacity: .30 !important;
+            }
+
+            .site-header .decor-header-right {
+                right: -30px !important;
+                top: 4px !important;
+                width: 155px !important;
+                height: 245px !important;
+                opacity: .30 !important;
+            }
+
+            /* Couple */
+            #couple .decor-couple-left {
+                left: -34px !important;
+                top: 280px !important;
+                width: 150px !important;
+                height: 245px !important;
+            }
+
+            #couple .decor-couple-right {
+                right: -34px !important;
+                bottom: 76px !important;
+                width: 150px !important;
+                height: 245px !important;
+            }
+
+            #couple .decor-couple-bow {
+                top: 72px !important;
+                width: 205px !important;
+                height: 92px !important;
+                opacity: .38 !important;
+            }
+
+            /* Story */
+            #story .decor-story-left {
+                left: -34px !important;
+                top: 25% !important;
+                width: 145px !important;
+                height: 240px !important;
+            }
+
+            #story .decor-story-right {
+                right: -34px !important;
+                top: 66% !important;
+                width: 145px !important;
+                height: 240px !important;
+            }
+
+            #story .decor-story-bow {
+                bottom: -24px !important;
+                width: 205px !important;
+                height: 90px !important;
+                opacity: .36 !important;
+            }
+
+            /* Gallery */
+            #photos .decor-photos-left {
+                left: -20px !important;
+                top: 24px !important;
+                width: 125px !important;
+                height: 125px !important;
+            }
+
+            #photos .decor-photos-right {
+                right: -20px !important;
+                bottom: 20px !important;
+                width: 125px !important;
+                height: 125px !important;
+            }
+
+            /* Wedding details */
+            #wedding .decor-wedding-left {
+                left: -36px !important;
+                top: 150px !important;
+                width: 145px !important;
+                height: 245px !important;
+            }
+
+            #wedding .decor-wedding-right {
+                right: -36px !important;
+                top: 58% !important;
+                width: 145px !important;
+                height: 245px !important;
+            }
+
+            #wedding .decor-wedding-bow {
+                right: -14px !important;
+                bottom: -20px !important;
+                width: 205px !important;
+                height: 92px !important;
+                opacity: .38 !important;
+            }
+
+            /* FAQ */
+            #questions .decor-faq-left {
+                left: -34px !important;
+                top: 135px !important;
+                width: 140px !important;
+                height: 235px !important;
+            }
+
+            #questions .decor-faq-right {
+                right: -34px !important;
+                bottom: 15px !important;
+                width: 140px !important;
+                height: 235px !important;
+            }
+
+            /* Travel */
+            #travel .decor-travel-left {
+                left: -36px !important;
+                top: 160px !important;
+                width: 150px !important;
+                height: 250px !important;
+            }
+
+            #travel .decor-travel-top {
+                right: -18px !important;
+                top: 32px !important;
+                width: 210px !important;
+                height: 94px !important;
+                opacity: .38 !important;
+            }
+
+            /* To-do */
+            #todo .decor-todo-left {
+                left: -34px !important;
+                top: 130px !important;
+                width: 145px !important;
+                height: 240px !important;
+            }
+
+            #todo .decor-todo-right {
+                right: -18px !important;
+                bottom: 10px !important;
+                width: 125px !important;
+                height: 125px !important;
+            }
+
+            /* Party */
+            #party .decor-party-left {
+                left: -34px !important;
+                top: 140px !important;
+                width: 145px !important;
+                height: 240px !important;
+            }
+
+            #party .decor-party-right {
+                right: -34px !important;
+                bottom: 62px !important;
+                width: 145px !important;
+                height: 240px !important;
+            }
+
+            /* Thank you */
+            #thanks .decor-thanks-left {
+                left: -26px !important;
+                bottom: -4px !important;
+                width: 150px !important;
+                height: 245px !important;
+            }
+
+            #thanks .decor-thanks-right {
+                right: -26px !important;
+                top: 18px !important;
+                width: 150px !important;
+                height: 245px !important;
+            }
+
+            #thanks .decor-thanks-bow {
+                top: 18px !important;
+                width: 200px !important;
+                height: 88px !important;
+                opacity: .34 !important;
+            }
+
+            /* Make sure real content sits above all mobile ornaments. */
+            #couple > :not(.decor-ready),
+            #story > :not(.decor-ready),
+            #photos > :not(.decor-ready),
+            #wedding > :not(.decor-ready),
+            #questions > :not(.decor-ready),
+            #travel > :not(.decor-ready),
+            #todo > :not(.decor-ready),
+            #party > :not(.decor-ready),
+            #thanks > :not(.decor-ready) {
+                position: relative !important;
+                z-index: 3 !important;
+            }
+        }
+
+        /* Small phones: still visible, but slightly smaller */
+        @media (max-width: 430px) {
+            .decor-ready {
+                opacity: .24 !important;
+            }
+
+            #couple .decor-couple-left,
+            #couple .decor-couple-right,
+            #story .decor-story-left,
+            #story .decor-story-right,
+            #wedding .decor-wedding-left,
+            #wedding .decor-wedding-right,
+            #questions .decor-faq-left,
+            #questions .decor-faq-right,
+            #travel .decor-travel-left,
+            #todo .decor-todo-left,
+            #party .decor-party-left,
+            #party .decor-party-right,
+            #thanks .decor-thanks-left,
+            #thanks .decor-thanks-right {
+                width: 125px !important;
+                height: 210px !important;
+            }
+
+            #couple .decor-couple-bow,
+            #story .decor-story-bow,
+            #wedding .decor-wedding-bow,
+            #travel .decor-travel-top,
+            #thanks .decor-thanks-bow {
+                width: 175px !important;
+                height: 80px !important;
+            }
+
+            #photos .decor-photos-left,
+            #photos .decor-photos-right,
+            #todo .decor-todo-right {
+                width: 105px !important;
+                height: 105px !important;
+            }
+        }
+
+</style>
+</head>
+
+<body>
+    <header class="site-header" id="home">
+            <img class="decor-ready decor-header-left" data-image-editable="template97_decor_header_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820141528_8d75f725a812.png" alt="Large left header floral decoration">
+            <img class="decor-ready decor-header-right" data-image-editable="template97_decor_header_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092256_12691df9d878.png" alt="Large right header floral decoration">
+        <div class="hero-shell">
+            <div class="hero-grid">
+                <div class="hero-card">
+                    <div class="hero-kicker">Wedding Invitation</div>
+                    <h1 class="hero-title"><span class="name">MAN</span><span class="amp">&amp;</span><span
+                            class="name">JOLI</span></h1>
+                    <p class="hero-subtitle">A modern, intimate celebration of love, family, and the start of our next
+                        chapter together.</p>
+                    <span class="date-label">Wedding Date</span>
+                    <p class="brand-date" data-editdate-trigger="data-date">
+
+                        <span class="date-number"><span id="js-day" data-editable="calendar-day"
+                                data-editdate="data-date" data-editdate-format="DD"
+                                data-editdate-value="21 · 01 · 2027">21</span>/<span id="js-month"
+                                data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM"
+                                data-editdate-value="21 · 01 · 2027">01</span>/<span id="js-year"
+                                data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY"
+                                data-editdate-value="21 · 01 · 2027">2027</span></span>
+                    </p>
+                    <div class="date-chip">Save the Date</div>
+                    <div class="hero-meta" aria-label="Wedding highlights">
+                        <span>Seattle Japanese Garden</span>
+                        <span>5:30 PM Ceremony</span>
+                        <span>Pastels &amp; neutrals</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a class="button primary" href="#wedding">View Schedule</a>
+                        <a class="button secondary" href="#questions">Read FAQ</a>
+                    </div>
+                    <div class="hero-notes">
+                        <div class="hero-note">
+                            <small data-editable="hero-note-1-label">01</small>
+                            <strong data-editable="hero-note-1-title">Garden Vows</strong>
+                            <span data-editable="hero-note-1-text">A heartfelt ceremony under open skies and soft
+                                light.</span>
+                        </div>
+                        <div class="hero-note">
+                            <small data-editable="hero-note-2-label">02</small>
+                            <strong data-editable="hero-note-2-title">Shared Dinner</strong>
+                            <span data-editable="hero-note-2-text">An intimate meal, music, and plenty of toasts.</span>
+                        </div>
+                        <div class="hero-note">
+                            <small data-editable="hero-note-3-label">03</small>
+                            <strong data-editable="hero-note-3-title">Late Dancing</strong>
+                            <span data-editable="hero-note-3-text">A warm ending with candles, laughter, and
+                                movement.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-art" aria-label="Wedding photography collage">
+                        <div class="hero-photo primary">
+                            <img data-image-editable="template97_hero_1"
+                                src="https://mimosawedding.vn/wp-content/uploads/2023/08/chup-anh-cuoi-phong-tron-1.jpg"
+                                alt="The bride and groom in an editorial portrait">
+                        </div>
+                        <div class="hero-photo secondary-left">
+                            <img data-image-editable="template97_hero_2"
+                                src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-22.jpg"
+                                alt="The couple walking hand in hand">
+                        </div>
+                        <div class="hero-photo secondary-right">
+                            <img data-image-editable="template97_hero_3"
+                                src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-1.jpg"
+                                alt="The couple framed in a romantic studio scene">
+                        </div>
+                        <div class="hero-badge">
+                            <small>Venue note</small>
+                            <strong>By the water, at golden hour</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Wedding invitation navigation">
+        <div class="nav-bar">
+            <button class="nav-toggle" type="button" aria-expanded="false">☰</button>
+            <div class="main-nav-links">
+                <a class="active" href="#home">Home</a>
+                <a href="#couple">Couple</a>
+                <a href="#story">Our Story</a>
+                <a href="#photos">Photos</a>
+                <a href="#wedding">Wedding Details</a>
+                <a href="#questions">FAQ</a>
+                <a href="#travel">Travel</a>
+                <a href="#todo">To-Do</a>
+                <a href="#party">Our People</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="couple-intro" id="couple">
+            <img class="decor-ready decor-couple-left" data-image-editable="template97_decor_couple_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092253_e59e4efedcba.png" alt="Large left couple floral decoration">
+            <img class="decor-ready decor-couple-right" data-image-editable="template97_decor_couple_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820082515_c7d2a37d22d6.png" alt="Large right couple floral decoration">
+            <div class="couple-intro-inner">
+                <div class="couple-intro-head">
+                    <div class="couple-script">Meet the couple</div>
+                    <h2>Two hearts,<br>one beautiful beginning.</h2>
+                    <p>
+                        Before we share the story that brought us here, meet the two people
+                        who are about to begin their forever side by side.
+                    </p>
+                </div>
+
+                <div class="couple-intro-grid">
+                    <!-- Groom — left -->
+                    <article class="couple-profile groom">
+                        <div class="couple-profile-card">
+                            <div class="couple-profile-photo">
+                                <img data-image-editable="template97-groom-portrait"
+                                    src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-51.jpg"
+                                    alt="Portrait of the groom">
+                            </div>
+                            <div class="couple-profile-copy">
+                                <div class="couple-profile-role">The Groom</div>
+                                <h3 class="couple-profile-name">MAN</h3>
+                                <div class="couple-profile-tagline">steady heart, quiet strength</div>
+                                <p>
+                                    Calm, thoughtful and quietly funny, Man values meaningful conversations,
+                                    simple moments and being close to the people who matter most.
+                                </p>
+                                <div class="couple-profile-meta">
+                                    <span>Good coffee</span>
+                                    <span>Long drives</span>
+                                    <span>Family first</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <div class="couple-intro-amp" aria-hidden="true">&amp;</div>
+
+                    <!-- Bride — right -->
+                    <article class="couple-profile bride">
+                        <div class="couple-profile-card">
+                            <div class="couple-profile-photo">
+                                <img data-image-editable="template97-bride-portrait"
+                                    src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-17.jpg"
+                                    alt="Portrait of the bride">
+                            </div>
+                            <div class="couple-profile-copy">
+                                <div class="couple-profile-role">The Bride</div>
+                                <h3 class="couple-profile-name">JOLI</h3>
+                                <div class="couple-profile-tagline">warm soul, joyful spirit</div>
+                                <p>
+                                    Warm, expressive and full of heart, Joli loves thoughtful details,
+                                    beautiful flowers and the little moments that make an ordinary day unforgettable.
+                                </p>
+                                <div class="couple-profile-meta">
+                                    <span>Fresh flowers</span>
+                                    <span>Slow Sundays</span>
+                                    <span>Little adventures</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="story">
+            <img class="decor-ready decor-story-left" data-image-editable="template97_decor_story_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820141520_6d5186dbc6d7.png" alt="Large left story floral decoration">
+            <img class="decor-ready decor-story-right" data-image-editable="template97_decor_story_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820141523_d00459e210a7.png" alt="Large right story floral decoration">
+            <img class="decor-ready decor-story-bow" data-image-editable="template97_decor_story_bow" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820140559_ea8b48559532.png" alt="Large story bow decoration">
+            <div class="section-heading">
+                <div class="section-kicker">01 / Our Story</div>
+                <h2 class="section-title">How It All Began</h2>
+                <p class="section-lead">A little love story that started quietly, grew steadily, and arrived here with a
+                    lot of laughter, care, and beautiful memories.</p>
+            </div>
+            <div class="split-layout">
+                <div class="story-panel">
+                    <p style="font-size: 20px;">We met on an ordinary afternoon, yet the first conversation felt
+                        unexpectedly easy. What followed
+                        were simple dates, late messages, small adventures, and a growing sense that life felt better
+                        when
+                        shared.</p>
+                    <p style="font-size: 20px;">Now we are inviting the people we love most to witness the moment we
+                        promise forever to one
+                        another.</p>
+                    <div class="story-quote">
+                        <strong data-editable="story-quote-title">Love grows best when it is tended with kindness,
+                            patience, and a little wonder.</strong>
+                        <span data-editable="story-quote-text">That is the feeling we hope to bring into every part of
+                            the day.</span>
+                    </div>
+                    <div class="story-facts">
+                        <div class="fact">
+                            <small>First meet</small>
+                            <strong>Ordinary day, unforgettable glance</strong>
+                        </div>
+                        <div class="fact">
+                            <small>Favorite thing</small>
+                            <strong>Long talks and quiet drives</strong>
+                        </div>
+                        <div class="fact">
+                            <small>What matters most</small>
+                            <strong>Family, warmth, and shared joy</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-visual">
+                    <div class="story-vertical">Our Story</div>
+                    <div class="story-image-wrap">
+                        <img class="story-image" data-image-editable="template97_schedule_banner"
+                            src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-71.jpg"
+                            alt="The couple in a refined wedding portrait">
+                    </div>
+                    <div class="story-image-card">
+                        <img data-image-editable="template97_party_hero"
+                            src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-93.jpg"
+                            alt="The couple looking over the city skyline">
+                    </div>
+                </div>
+            </div>
+
+            <div class="love-journey" aria-label="Our relationship milestones">
+                <div class="love-journey-head">
+                    <div class="journey-script">Our little timeline</div>
+                    <h3>Four moments that<br>changed everything.</h3>
+                    <p>
+                        From the first conversations to the question that led us here,
+                        these are a few dates we will always keep close to our hearts.
+                    </p>
+                </div>
+
+                <article class="love-milestone">
+                    <div class="love-milestone-media">
+                        <img data-image-editable="story-milestone-image-1"
+                            src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-9.jpg"
+                            alt="Couple getting to know each other">
+                    </div>
+                    <div class="love-milestone-copy">
+                        <span class="love-milestone-index">01</span>
+                        <span class="love-milestone-label">Getting to Know Each Other</span>
+                        <h4   data-editable="story-getting-to-know-title">We Started Talking</h4>
+                        <div class="love-milestone-date"  
+                            data-editable="story-getting-to-know-date">February 14, 2023</div>
+                        <p   data-editable="story-getting-to-know-copy">
+                            It began with simple conversations that somehow never felt long enough.
+                            Little by little, curiosity became comfort, and two separate lives
+                            started making room for one another.
+                        </p>
+                        <div class="love-milestone-note"  
+                            data-editable="story-getting-to-know-note">
+                            The quiet beginning of something beautiful.
+                        </div>
+                    </div>
+                </article>
+
+                <article class="love-milestone">
+                    <div class="love-milestone-media">
+                        <img data-image-editable="story-milestone-image-2"
+                            src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-24.jpg"
+                            alt="Couple on their first date">
+                    </div>
+                    <div class="love-milestone-copy">
+                        <span class="love-milestone-index">02</span>
+                        <span class="love-milestone-label">Dating</span>
+                        <h4   data-editable="story-dating-title">Our First Date</h4>
+                        <div class="love-milestone-date"  
+                            data-editable="story-dating-date">March 10, 2023</div>
+                        <p   data-editable="story-dating-copy">
+                            Our first dates became long conversations, little adventures and
+                            countless reasons to see each other again. Somewhere in those
+                            ordinary days, something special began.
+                        </p>
+                        <div class="love-milestone-note"  
+                            data-editable="story-dating-note">
+                            One date, and suddenly there was a next time.
+                        </div>
+                    </div>
+                </article>
+
+                <article class="love-milestone">
+                    <div class="love-milestone-media">
+                        <img data-image-editable="story-milestone-image-3"
+                            src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-86.jpg"
+                            alt="Couple falling in love">
+                    </div>
+                    <div class="love-milestone-copy">
+                        <span class="love-milestone-index">03</span>
+                        <span class="love-milestone-label">Falling in Love</span>
+                        <h4   data-editable="story-love-title">We Fell in Love</h4>
+                        <div class="love-milestone-date"  
+                            data-editable="story-love-date">June 20, 2023</div>
+                        <p   data-editable="story-love-copy">
+                            Somewhere between ordinary mornings, long drives and all the small
+                            ways we cared for one another, being together stopped feeling new
+                            and started feeling like home.
+                        </p>
+                        <div class="love-milestone-note"  
+                            data-editable="story-love-note">
+                            The moment “you and me” became “us.”
+                        </div>
+                    </div>
+                </article>
+
+                <article class="love-milestone">
+                    <div class="love-milestone-media">
+                        <img data-image-editable="story-milestone-image-4"
+                            src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-65.jpg"
+                            alt="Marriage proposal moment">
+                    </div>
+                    <div class="love-milestone-copy">
+                        <span class="love-milestone-index">04</span>
+                        <span class="love-milestone-label">The Proposal</span>
+                        <h4   data-editable="story-proposal-title">The Easiest Yes</h4>
+                        <div class="love-milestone-date"  
+                            data-editable="story-proposal-date">December 25, 2025</div>
+                        <p   data-editable="story-proposal-copy">
+                            One question, one joyful yes, and a promise to keep choosing each
+                            other for a lifetime. That moment became the beginning of our forever.
+                        </p>
+                        <div class="love-milestone-note"  
+                            data-editable="story-proposal-note">
+                            And just like that, forever had a date.
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="photos">
+            <img class="decor-ready decor-photos-left" data-image-editable="template97_decor_photos_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092258_6c73ffbcdb2f.png" alt="Large gallery corner decoration">
+            <div class="section-heading">
+                <div class="section-kicker">02 / Gallery</div>
+                <h2 class="section-title">Moments We Love</h2>
+                <p class="section-lead">A small collection of warm frames, soft light, and the kind of images that feel
+                    calm even before the day arrives.</p>
+            </div>
+            <div class="gallery-grid">
+                <img class="gallery-hero" data-image-editable="template97_questions"
+                    src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-18.jpg"
+                    alt="The couple together in a relaxed portrait">
+                <div class="gallery-stack">
+                    <img data-image-editable="template97_party_1"
+                        src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-76.jpg"
+                        alt="A portrait with a soft wedding mood">
+                    <img data-image-editable="template97_party_2"
+                        src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-35.jpg"
+                        alt="An elegant bridal party portrait">
+                </div>
+                <img class="gallery-tall" data-image-editable="template97_party_3"
+                    src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-1.jpg"
+                    alt="A poised and cinematic portrait">
+            </div>
+        </section>
+
+        <section class="section" id="wedding">
+            <img class="decor-ready decor-wedding-left" data-image-editable="template97_decor_wedding_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820095433_0ae4cd0cde02.png" alt="Large wedding details floral decoration">
+            <img class="decor-ready decor-wedding-right" data-image-editable="template97_decor_wedding_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820091248_469d2d23b9f3.png" alt="Large wedding details floral decoration">
+            <img class="decor-ready decor-wedding-bow" data-image-editable="template97_decor_wedding_bow" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820095036_f617abd1b0ae.png" alt="Large wedding details bow decoration">
+            <div class="section-heading">
+                <div class="section-kicker" id="schedule-date">21 / 01 / 2027</div>
+                <div class="section-kicker">03 / Schedule</div>
+                <h2 class="section-title">Wedding Details</h2>
+                <p class="section-lead">A beautifully paced day with a garden ceremony, dinner, music, and enough room
+                    for everyone to breathe, laugh, and celebrate.</p>
+            </div>
+            <div class="timeline-grid">
+                <article class="schedule-card">
+                    <div class="schedule-top">
+                        <div class="event-time">09:00<br>Guest Arrival</div>
+                        <span class="event-badge">Welcome</span>
+                    </div>
+                    <h3>Family Ceremony</h3>
+                    <p class="meta">Location: At the family home</p>
+                    <p>Both families gather to witness the traditional ceremony in a warm and intimate setting.</p>
+                    <img class="schedule-card-image" data-image-editable="template97_schedule_detail"
+                        src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-83.jpg"
+                        alt="The couple in a refined wedding portrait">
+                </article>
+                <article class="schedule-card">
+                    <div class="schedule-top">
+                        <div class="event-time">17:30<br>Ceremony</div>
+                        <span class="event-badge">Main Event</span>
+                    </div>
+                    <h3>Wedding Vows</h3>
+                    <p class="meta">Location: Seattle Japanese Garden, Lake Washington Boulevard East, Seattle, WA, USA
+                    </p>
+                    <p class="meta">Dress code: Smart attire in pastel or neutral tones.</p>
+                    <p>We'll exchange our vows in front of the people who have carried us through every chapter.</p>
+                    <iframe class="map" data-edit-map="map" title="Wedding venue map" width="100%" height="310"
+                        src="https://www.google.com/maps?q=Seattle%20Japanese%20Garden&output=embed" allowfullscreen=""
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <div class="event-links">
+                        <a data-edit-map-href="map" data-editable="map_link"
+                            href="https://www.google.com/maps/search/?api=1&query=Seattle+Japanese+Garden"
+                            target="_blank" rel="noopener">Directions</a>
+                        <span>|</span>
+                        <a href="#travel">Travel info</a>
+                    </div>
+                </article>
+                <article class="schedule-card">
+                    <div class="schedule-top">
+                        <div class="event-time">18:30<br>Dinner</div>
+                        <span class="event-badge">Celebrate</span>
+                    </div>
+                    <h3>Evening Dinner</h3>
+                    <p>Enjoy the meal, raise a glass, and take in a room full of people who are happy to be here.</p>
+                </article>
+                <article class="schedule-card">
+                    <div class="schedule-top">
+                        <div class="event-time">20:00<br>Dance</div>
+                        <span class="event-badge">Nightcap</span>
+                    </div>
+                    <h3>Music &amp; Dancing</h3>
+                    <p>We'll end the night with music, candlelight, and the kind of dancing that makes memories last.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="questions">
+            <img class="decor-ready decor-faq-left" data-image-editable="template97_decor_faq_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820141526_4168ffcf992d.png" alt="Large FAQ floral decoration">
+            <img class="decor-ready decor-faq-right" data-image-editable="template97_decor_faq_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820135149_0d89d2ee087c.png" alt="Large FAQ floral decoration">
+            <div class="section-heading">
+                <div class="section-kicker">04 / FAQ</div>
+                <h2 class="section-title">A Few Helpful Answers</h2>
+                <p class="section-lead">Just enough information to make planning easy and the day feel relaxed.</p>
+            </div>
+            <div class="faq-grid">
+                <details class="faq-card">
+                    <summary data-editable="faq-1-question">When should I RSVP?</summary>
+                    <p data-editable="faq-1-answer">Please respond by April 15 so we can finalize seating and catering.
+                    </p>
+                </details>
+                <details class="faq-card">
+                    <summary data-editable="faq-2-question">Can I bring a guest?</summary>
+                    <p data-editable="faq-2-answer">Guest details will be noted on your personal invitation.</p>
+                </details>
+                <details class="faq-card">
+                    <summary data-editable="faq-3-question">Is the wedding indoors or outdoors?</summary>
+                    <p data-editable="faq-3-answer">The ceremony will take place in the garden, while dinner will be
+                        held in a covered venue.</p>
+                </details>
+                <details class="faq-card">
+                    <summary data-editable="faq-4-question">What should I wear?</summary>
+                    <p data-editable="faq-4-answer">Smart, elegant attire works best. Soft pink, cream, beige, and olive
+                        tones will fit the setting
+                        beautifully.</p>
+                </details>
+                <details class="faq-card">
+                    <summary data-editable="faq-5-question">Is parking available?</summary>
+                    <p data-editable="faq-5-answer">Yes, there is parking near the venue. You can also open the map in
+                        Wedding Details for
+                        directions.</p>
+                </details>
+                <details class="faq-card">
+                    <summary data-editable="faq-6-question">May I take photos?</summary>
+                    <p data-editable="faq-6-answer">Absolutely. During the ceremony, please keep your phone on silent so
+                        the moment stays fully
+                        present.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="section" id="travel">
+            <img class="decor-ready decor-travel-left" data-image-editable="template97_decor_travel_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092253_e59e4efedcba.png" alt="Large travel floral or luggage decoration">
+            <img class="decor-ready decor-travel-top" data-image-editable="template97_decor_travel_top" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820140607_2f6ba25f9e7c.png" alt="Large travel bow or car decoration">
+            <div class="section-heading">
+                <div class="section-kicker">05 / Travel</div>
+                <h2 class="section-title">Getting There &amp; Staying Nearby</h2>
+                <p class="section-lead">A few simple tips for guests traveling from out of town, plus some easy ideas
+                    for
+                    places to enjoy before or after the celebration.</p>
+            </div>
+            <div class="travel-layout">
+                <div class="travel-copy">
+                    <article class="travel-card">
+                        <h3>Getting There</h3>
+                        <div class="travel-detail">
+                            <p>You can take a rideshare or taxi directly to the venue. Please arrive about 20 minutes
+                                before the ceremony starts.</p>
+                        </div>
+                    </article>
+                    <article class="travel-card">
+                        <h3>Accommodation</h3>
+                        <div class="travel-detail">
+                            <p>The city center has many convenient hotels. Booking early is recommended for the best
+                                options.</p>
+                        </div>
+                    </article>
+                    <article class="travel-card">
+                        <h3>Places to Visit</h3>
+                        <div class="travel-detail">
+                            <ul>
+                                <li>Japanese garden</li>
+                                <li>Lakeside cafe</li>
+                                <li>City sunset spots</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+                <img class="travel-image"
+                    src="https://mimosawedding.vn/wp-content/uploads/2023/08/chup-anh-cuoi-phong-tron-1.jpg"
+                    alt="The bride and groom in an editorial portrait">
+            </div>
+        </section>
+
+        <section class="section" id="todo">
+            <img class="decor-ready decor-todo-left" data-image-editable="template97_decor_todo_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820091248_469d2d23b9f3.png" alt="Large checklist floral decoration">
+            <img class="decor-ready decor-todo-right" data-image-editable="template97_decor_todo_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092304_b7ceb15488cc.png" alt="Large checklist corner decoration">
+            <div class="section-heading">
+                <div class="section-kicker">06 / Checklist</div>
+                <h2 class="section-title">Little Things to Keep in Mind</h2>
+                <p class="section-lead">A short list to make the day flow easily, from first arrival to the last dance.
+                </p>
+            </div>
+            <div class="task-grid">
+                <article class="task-card">
+                    <span class="task-tag">01</span>
+                    <h3>RSVP</h3>
+                    <p>Please confirm your number of guests by the deadline so we can prepare seating.</p>
+                </article>
+                <article class="task-card">
+                    <span class="task-tag">02</span>
+                    <h3>Save the Map</h3>
+                    <p>Open the directions and save the location before you leave.</p>
+                </article>
+                <article class="task-card">
+                    <span class="task-tag">03</span>
+                    <h3>Bring Your Wishes</h3>
+                    <p>Come with a kind wish, a warm smile, and plenty of love.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="party">
+            <img class="decor-ready decor-party-left" data-image-editable="template97_decor_party_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820090625_a069a2f6f66f.png" alt="Large wedding party floral decoration">
+            <img class="decor-ready decor-party-right" data-image-editable="template97_decor_party_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820082515_c7d2a37d22d6.png" alt="Large wedding party floral decoration">
+            <div class="section-heading">
+                <div class="section-kicker">07 / People</div>
+                <h2 class="section-title">Our Inner Circle</h2>
+                <p class="section-lead">The beloved people who stand beside us, support us, and make the day feel even
+                    more
+                    complete.</p>
+            </div>
+            <div class="party-grid">
+                <article class="person">
+                    <img data-image-editable="template97_party_5"
+                        src="https://htmediagroup.vn/wp-content/uploads/2022/07/Anh-doanh-nhan-nghe-thuat-1-min.jpg"
+                        alt="Close friend portrait">
+                    <div>
+                        <h3>Minh Anh</h3>
+                        <p>Maid of Honor</p>
+                    </div>
+                </article>
+                <article class="person">
+                    <img data-image-editable="template97_party_6"
+                        src="https://www.lavender.com.vn/wp-content/uploads/bao-gia-chup-anh-chan-dung-nam-theo-concept-den-trang.jpg"
+                        alt="Best man portrait">
+                    <div>
+                        <h3>Hoang Nam</h3>
+                        <p>Best Man</p>
+                    </div>
+                </article>
+                <article class="person">
+                    <img data-image-editable="template97_party_7"
+                        src="https://www.minhtunailspa.com/wp-content/uploads/2025/09/hinh-anh-chan-dung-nu-luu-giu-thanh-xuan-lai-studio-1920px-1080px-full-hd-4.webp"
+                        alt="Bridal party portrait">
+                    <div>
+                        <h3>Ngoc Linh</h3>
+                        <p>Maid of Honor</p>
+                    </div>
+                </article>
+                <article class="person">
+                    <img data-image-editable="template97_party_1"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwN78r_iTr7sN6F1Hts9DfHb7N0BdfRkoad6g9v8I8uQ&s=10"
+                        alt="Family portrait">
+                    <div>
+                        <h3>Family</h3>
+                        <p>Our loved ones</p>
+                    </div>
+                </article>
+                <article class="person">
+                    <img data-image-editable="template97_party_2"
+                        src="https://mimosawedding.vn/wp-content/uploads/2022/07/cach-chup-anh-chan-dung-9.jpg"
+                        alt="Friend portrait">
+                    <div>
+                        <h3>Tuan Khoi</h3>
+                        <p>Best Man</p>
+                    </div>
+                </article>
+                <article class="person">
+                    <img data-image-editable="template97_party_3"
+                        src="https://mimosawedding.vn/wp-content/uploads/2022/07/cach-chup-anh-chan-dung-6.jpg"
+                        alt="Supportive portrait">
+                    <div>
+                        <h3>Best Friend</h3>
+                        <p>Companion</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-wide thanks" id="thanks">
+            <img class="decor-ready decor-thanks-left" data-image-editable="template97_decor_thanks_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820140007_efb5d8db479a.png" alt="Large thank you floral decoration">
+            <img class="decor-ready decor-thanks-bow" data-image-editable="template97_decor_thanks_bow" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820140559_ea8b48559532.png" alt="Large thank you bow decoration">
+            <div class="thanks-media">
+                <img data-image-editable="template97_thankyou"
+                    src="https://mimosawedding.vn/wp-content/uploads/2024/07/album-xoai-non-lou-hoang-83.jpg"
+                    alt="The couple thanking their guests">
+            </div>
+            <div class="thanks-inner">
+                <div class="thanks-card">
+                    <div class="section-kicker" style="color:#f0c98e">08 / Thank You</div>
+                    <h2 class="section-title">We're So Grateful You're Coming</h2>
+                    <p>Thank you for taking the time to celebrate with us and witness this special moment in our lives.
+                        We hope the day becomes a beautiful memory for all of us.</p>
+                    <div class="thanks-sign">With all our love,<span>MAN &amp; JOLI</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <script>
+        const toggle = document.querySelector('.nav-toggle');
+        const nav = document.querySelector('.main-nav');
+        if (toggle && nav) {
+            toggle.addEventListener('click', () => {
+                const open = nav.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', String(open));
+            });
+            nav.addEventListener('click', event => {
+                const target = event.target;
+                if (target && target.matches('.main-nav a')) {
+                    nav.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        const links = [...document.querySelectorAll('.main-nav a')];
+        const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+            });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+        sections.forEach(section => observer.observe(section));
+
+        function syncScheduleDate() {
+            const target = document.getElementById('schedule-date');
+            const day = document.getElementById('js-day');
+            const month = document.getElementById('js-month');
+            const year = document.getElementById('js-year');
+            if (!target || !day || !month || !year) return;
+            const dayText = day.textContent.trim();
+            const monthText = month.textContent.trim();
+            const yearText = year.textContent.trim();
+            target.textContent = `${dayText} / ${monthText} / ${yearText}`;
+            const countDay = document.getElementById('count-day');
+            const countMonth = document.getElementById('count-month');
+            const countYear = document.getElementById('count-year');
+            if (countDay) countDay.textContent = dayText;
+            if (countMonth) countMonth.textContent = monthText;
+            if (countYear) countYear.textContent = yearText;
+        }
+        syncScheduleDate();
+        ['js-day', 'js-month', 'js-year'].forEach(id => {
+            const field = document.getElementById(id);
+            if (!field) return;
+            field.addEventListener('input', syncScheduleDate);
+            field.addEventListener('blur', syncScheduleDate);
+        });
+        window.addEventListener('message', event => {
+            const data = event && event.data;
+            if (data && ['GUINE_DATE_UPDATED', 'UPDATE_DATE_FIELD', 'template-field-update'].includes(data.type)) {
+                setTimeout(syncScheduleDate, 60);
+            }
+        });
+
+        function buildMapEmbedUrl(address) {
+            return 'https://www.google.com/maps?q=' + encodeURIComponent(address) + '&output=embed';
+        }
+
+        function buildMapSearchUrl(address) {
+            return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
+        }
+
+        function updateMapFromAddress(address) {
+            const cleanAddress = String(address || '').replace(/\s+/g, ' ').trim();
+            if (!cleanAddress) return;
+            const mapIframe = document.querySelector('iframe[data-edit-map="map"]');
+            const mapLinks = document.querySelectorAll('[data-edit-map-href="map"]');
+            const embedUrl = buildMapEmbedUrl(cleanAddress);
+            const searchUrl = buildMapSearchUrl(cleanAddress);
+            if (mapIframe) {
+                mapIframe.removeAttribute('srcdoc');
+                mapIframe.setAttribute('src', embedUrl);
+            }
+            mapLinks.forEach(link => {
+                if (link.getAttribute('href') !== searchUrl) link.setAttribute('href', searchUrl);
+            });
+        }
+
+        function readAddressFromDirectionsLink() {
+            const link = document.querySelector('[data-edit-map-href="map"]');
+            if (!link) return '';
+            try {
+                const href = link.getAttribute('href') || '';
+                const url = new URL(href, window.location.href);
+                return url.searchParams.get('query') || url.searchParams.get('q') || '';
+            } catch (error) {
+                return '';
+            }
+        }
+
+        const savedMapAddress = readAddressFromDirectionsLink();
+        if (savedMapAddress) updateMapFromAddress(savedMapAddress);
+
+        window.addEventListener('message', event => {
+            const data = event && event.data;
+            if (!data || data.type !== 'map:update') return;
+            const payload = data.payload || {};
+            const mapIframe = document.querySelector('iframe[data-edit-map="map"]');
+            if (mapIframe && payload.embedUrl) {
+                mapIframe.removeAttribute('srcdoc');
+                mapIframe.setAttribute('src', payload.embedUrl);
+            } else if (payload.address) {
+                updateMapFromAddress(payload.address);
+            } else if (payload.lat !== undefined && payload.lng !== undefined && mapIframe) {
+                const zoom = payload.zoom !== undefined ? payload.zoom : 15;
+                mapIframe.removeAttribute('srcdoc');
+                mapIframe.setAttribute('src', 'https://www.google.com/maps?q=' + payload.lat + ',' + payload.lng + '&z=' + zoom + '&output=embed');
+            }
+        });
+
+        (function syncMapFromEditorPanel() {
+            let lastAddress = '';
+
+            function normalizeText(value) {
+                return String(value || '').replace(/\s+/g, ' ').trim();
+            }
+
+            function foldVietnamese(value) {
+                return normalizeText(value)
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/\u0111/g, 'd');
+            }
+
+            function readEditorMapAddress() {
+                try {
+                    if (!window.parent || window.parent === window || !window.parent.document) return '';
+                    const inputs = Array.from(window.parent.document.querySelectorAll('input, textarea'));
+                    for (const input of inputs) {
+                        const value = normalizeText(input.value);
+                        if (!value) continue;
+                        const wrapper = input.closest('label, div, section, aside, form');
+                        const labelText = foldVietnamese((wrapper && wrapper.textContent) || '');
+                        const placeholder = foldVietnamese(input.getAttribute('placeholder') || '');
+                        if (
+                            placeholder.includes('dia chi') ||
+                            labelText.includes('dia chi hien thi') ||
+                            labelText.includes('dia chi')
+                        ) {
+                            return value;
+                        }
+                    }
+                } catch (error) { }
+                return '';
+            }
+
+            function sync() {
+                const address = readEditorMapAddress();
+                if (!address || address === lastAddress) return;
+                lastAddress = address;
+                updateMapFromAddress(address);
+            }
+
+            setInterval(sync, 400);
+            window.addEventListener('focus', sync);
+        })();
+    </script>
+</body>
+
+</html>

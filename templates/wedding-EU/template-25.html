@@ -1,0 +1,1902 @@
+<!doctype html>
+<html lang="en">
+  <style>html { overflow-x: hidden; max-width: 100vw; } body { overflow-x: hidden; max-width: 100vw; margin: 0; }</style>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      :root {
+        --cream: #faf7f2;
+        --paper: #f3efe8;
+        --ink: #2a2622;
+        --ink-soft: #5a544b;
+        --ink-faint: #9a9287;
+        --warm: #b58a6b;
+        --warm-deep: #8f6a4f;
+        --sage: #7f8c7a;
+        --sage-light: #dde3d8;
+        --shadow-soft: 0 12px 40px rgba(42, 38, 34, 0.08);
+        --shadow-hover: 0 20px 50px rgba(42, 38, 34, 0.14);
+        --radius: 12px;
+        --radius-full: 999px;
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+        --font-serif: 'Fraunces', serif;
+        --font-sans: 'Inter', sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      img { max-width: 100%; display: block; }
+      body {
+        background: var(--cream);
+        font-family: var(--font-sans);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrapper {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      @media (max-width: 640px) { .wrapper { padding: 0 16px; } }
+
+      .section-pad {
+        padding: 80px 0;
+      }
+      @media (max-width: 768px) { .section-pad { padding: 56px 0; } }
+
+      .eyebrow {
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--warm-deep);
+      }
+
+      .heading {
+        font-family: var(--font-serif);
+        font-weight: 500;
+        font-size: clamp(2.2rem, 4vw, 3.4rem);
+        line-height: 1.15;
+        color: var(--ink);
+      }
+
+      .heading-serif {
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-style: italic;
+      }
+
+      /* AOS */
+      [data-aos] { opacity: 0; transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+      [data-aos="fade-up"] { transform: translateY(30px); }
+      [data-aos="fade-down"] { transform: translateY(-30px); }
+      [data-aos="fade-left"] { transform: translateX(30px); }
+      [data-aos="fade-right"] { transform: translateX(-30px); }
+      [data-aos="zoom-in"] { transform: scale(0.94); }
+      .aos-animate { opacity: 1 !important; transform: translate(0) scale(1) !important; }
+
+      /* scroll-top */
+      .scroll-top {
+        position: fixed; bottom: 24px; right: 24px;
+        width: 44px; height: 44px;
+        border-radius: 50%;
+        background: white;
+        border: 1px solid rgba(0,0,0,0.08);
+        box-shadow: var(--shadow-soft);
+        color: var(--ink);
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        opacity: 0; visibility: hidden;
+        transition: all 0.3s var(--ease);
+        z-index: 999;
+      }
+      .scroll-top.visible { opacity: 1; visibility: visible; }
+      .scroll-top:hover { background: var(--warm-deep); color: white; transform: translateY(-3px); }
+
+      /* toast */
+      .toast {
+        position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+        background: var(--ink); color: white; padding: 12px 28px; border-radius: 8px;
+        font-size: 0.9rem; opacity: 0; visibility: hidden;
+        transition: all 0.4s var(--ease); z-index: 9999;
+        box-shadow: var(--shadow-soft);
+      }
+      .toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+      /* lightbox */
+      .lightbox {
+        display: none;
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(20, 18, 16, 0.95);
+        z-index: 10000;
+        flex-direction: column;
+      }
+      .lightbox.active { display: flex; }
+      .lightbox-header {
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        display: flex; justify-content: flex-end; align-items: center;
+        padding: 16px 20px;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent);
+        z-index: 10;
+        gap: 8px;
+      }
+      .lightbox-close {
+        width: 42px; height: 42px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.1);
+        border: none;
+        color: white;
+        font-size: 26px;
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: 0.3s;
+      }
+      .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+      .lightbox-prev, .lightbox-next {
+        position: absolute;
+        top: 50%; transform: translateY(-50%);
+        width: 46px; height: 46px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.08);
+        border: none;
+        color: white;
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: 0.3s;
+        z-index: 10;
+      }
+      .lightbox-prev { left: 20px; }
+      .lightbox-next { right: 20px; }
+      .lightbox-prev:hover, .lightbox-next:hover { background: rgba(255,255,255,0.2); transform: translateY(-50%) scale(1.06); }
+      .lightbox-content {
+        flex: 1;
+        display: flex; align-items: center; justify-content: center;
+        padding: 80px 60px;
+        overflow: auto;
+      }
+      .lightbox-content img {
+        max-width: 100%; max-height: 100%;
+        object-fit: contain;
+        border-radius: 4px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      }
+      .lightbox-footer {
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        display: flex; justify-content: center; align-items: center;
+        padding: 20px;
+        background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+      }
+      .lightbox-counter {
+        color: rgba(255,255,255,0.8);
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+      }
+      @media (max-width: 500px) {
+        .lightbox-content { padding: 60px 20px; }
+        .lightbox-prev, .lightbox-next { width: 38px; height: 38px; }
+      }
+
+      .slideshow-progress {
+        position: absolute;
+        top: 68px; left: 20px; right: 20px;
+        height: 2px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 2px;
+        overflow: hidden;
+        opacity: 0;
+        z-index: 1;
+        transition: opacity 0.3s;
+      }
+      .slideshow-progress.active { opacity: 1; }
+      .progress-bar {
+        height: 100%;
+        background: var(--warm);
+        width: 0%;
+        transition: width 0.1s linear;
+      }
+
+      /* ---- FAQ (Q&A) ---- */
+      .qa-accordion {
+        max-width: 860px;
+        margin: 0 auto;
+        border-top: 1px solid rgba(42, 38, 34, 0.1);
+      }
+      .qa-panel {
+        border-bottom: 1px solid rgba(42, 38, 34, 0.1);
+        transition: background 0.3s var(--ease);
+      }
+      .qa-panel summary {
+        position: relative;
+        padding: 26px 48px 26px 4px;
+        list-style: none;
+        cursor: pointer;
+        color: var(--ink);
+        font-size: 1.15rem;
+        line-height: 1.35;
+        font-weight: 500;
+        font-family: var(--font-serif);
+      }
+      .qa-panel summary::-webkit-details-marker { display: none; }
+      .qa-panel summary::after {
+        content: '+';
+        position: absolute;
+        top: 50%;
+        right: 6px;
+        transform: translateY(-50%);
+        color: var(--warm-deep);
+        font-size: 22px;
+        font-weight: 400;
+        font-family: var(--font-sans);
+        transition: transform 0.3s var(--ease);
+      }
+      .qa-panel[open] summary::after { content: '−'; }
+      .qa-panel p {
+        max-width: 720px;
+        margin: -6px 0 0;
+        padding: 0 48px 28px 4px;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        line-height: 1.85;
+      }
+      .qa-panel[open] { background: rgba(146, 131, 98, 0.06); }
+
+      /* ---- timeline cho love story ---- */
+      .timeline-wrapper {
+        position: relative;
+        padding-left: 30px;
+        border-left: 2px solid var(--warm);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .timeline-item {
+        position: relative;
+        margin-bottom: 40px;
+        padding-left: 30px;
+      }
+      .timeline-item:last-child { margin-bottom: 0; }
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -38px;
+        top: 6px;
+        width: 14px;
+        height: 14px;
+        background: var(--warm);
+        border-radius: 50%;
+        border: 3px solid var(--cream);
+        box-shadow: 0 0 0 2px var(--warm);
+      }
+      .timeline-item .time-label {
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--warm-deep);
+        letter-spacing: 0.05em;
+        margin-bottom: 4px;
+      }
+      .timeline-item .content {
+        font-family: var(--font-serif);
+        font-size: 1.2rem;
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      .timeline-item .desc {
+        font-size: 0.95rem;
+        color: var(--ink-soft);
+        line-height: 1.7;
+        margin-top: 4px;
+      }
+
+      @media (max-width: 640px) {
+        .timeline-wrapper { padding-left: 20px; }
+        .timeline-item { padding-left: 20px; }
+        .timeline-item::before { left: -28px; width: 12px; height: 12px; }
+      }
+    </style>
+
+    <!-- Embla Carousel -->
+    <style>
+      .embla {
+        /* max-width: 420px; */
+        /* Độ rộng tương đương mobile */
+        margin: auto;
+        --slide-spacing: 1rem;
+        --slide-size: 100%;
+      }
+
+      .embla__viewport {
+        overflow: hidden;
+      }
+
+      .embla__container {
+        display: flex;
+        touch-action: pan-y;
+        margin-left: calc(var(--slide-spacing) * -1);
+      }
+
+      .embla__slide {
+        width: 60px;
+        transform: translate3d(0, 0, 0);
+        flex: 0 0 var(--slide-size);
+        min-width: 0;
+        padding-left: var(--slide-spacing);
+      }
+
+      .embla__slide__number {
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f3f4f6;
+        border-radius: 1rem;
+        font-size: 3rem;
+        font-weight: bold;
+        color: #3481f4;
+        box-shadow: inset 0 0 0 1px #e5e7eb;
+      }
+
+      .embla__controls {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .embla__buttons {
+        display: flex;
+        gap: 5rem;
+      }
+
+      .embla__button {
+        background-color: transparent;
+        touch-action: manipulation;
+        display: inline-flex;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid #ffffff;
+        padding: 0;
+        margin: 0;
+        width: 3rem;
+        height: 3rem;
+        z-index: 1;
+        border-radius: 50%;
+        color: #3481f4;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .embla__button:disabled {
+        color: #d1d5db;
+        border-color: #d1d5db;
+        cursor: not-allowed;
+      }
+
+      .embla__button__svg {
+        width: 1.2rem;
+        height: 1.2rem;
+      }
+
+      #GALLERY_POPUP {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.95);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+
+      #GALLERY_POPUP.active {
+        display: flex;
+      }
+
+      .embla__slide__number {
+        width: 100%;
+        height: 70vh;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        box-shadow: none;
+      }
+    </style>
+
+    <!-- Main CSS -->
+    <style>
+      /* global css */
+
+      html {
+        font-size: 62.5%;
+      }
+
+      body { overflow-x: hidden; max-width: 100vw;
+        margin: 0;
+        color: #212529;      }
+
+      main {
+        font-family: Arial, sans-serif;
+        margin: auto;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      p,
+      span {
+        font-family: "Mulish";
+        line-height: 3rem;
+      }
+
+      p {
+        margin: 0;
+        font-size: 1.6rem;
+        color: #727272;
+        line-height: 2.8rem;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Petit Formal Script";
+        color: #362d2b;
+      }
+
+      /* h1,
+        .h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        } */
+
+      h2,
+      .h2 {
+        font-size: 3.6rem;
+      }
+
+      h3,
+      .h3 {
+        font-size: 2.4rem;
+      }
+
+      /* h4,
+        .h4 {
+            font-size: 3.5rem;
+        } */
+
+      picture {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+      }
+
+      section {
+        /* background-repeat: no-repeat; */
+        /* background-size: cover; */
+        padding-block: 50px;
+        margin: auto;
+        overflow: hidden;
+      }
+
+      /* font familly */
+      .font-petit {
+        font-family: "Petit Formal Script", serif;
+      }
+
+      .font-mulish {
+        font-family: "Mulish", sans-serif;
+      }
+
+      .wrapper {
+        max-width: 1140px;
+        width: 100%;
+        margin: auto;
+        padding-inline: 30px;
+      }
+
+      @media screen and (max-width: 500px) {
+        .wrapper {
+          padding-inline: 15px;
+        }
+
+        section {
+          /* background-repeat: no-repeat; */
+          /* background-size: cover; */
+          padding-block: 50px;
+          margin: auto;
+        }
+
+        /* h1,
+            .h1 {
+                font-size: 3.4rem;
+                font-weight: 800;
+                line-height: 1;
+            } */
+
+        h2,
+        .h2 {
+          font-size: 3rem;
+        }
+
+        /* h3,
+            .h3 {
+                font-size: 2.4rem;
+            }
+
+            p {
+                font-size: 1.6rem;
+            } */
+      }
+    </style>
+
+    <!-- Animation CSS -->
+    <style>
+      /* Animation Base States */
+      [data-aos] {
+        opacity: 0;
+        transition-property: transform, opacity;
+        transition-timing-function: ease-out;
+      }
+
+      /* Fade Animations */
+      [data-aos="fade-up"] {
+        transform: translateY(30px);
+      }
+
+      [data-aos="fade-down"] {
+        transform: translateY(-30px);
+      }
+
+      [data-aos="fade-left"] {
+        transform: translateX(30px);
+      }
+
+      [data-aos="fade-right"] {
+        transform: translateX(-30px);
+      }
+
+      /* Zoom Animations */
+      [data-aos="zoom-in"] {
+        transform: scale(0.7);
+      }
+
+      [data-aos="zoom-out"] {
+        transform: scale(1.2);
+      }
+
+      /* Slide Animations */
+      [data-aos="slide-up"] {
+        transform: translateY(100%);
+      }
+
+      /* The Active State (Triggered by JS) */
+      .aos-animate {
+        opacity: 1 !important;
+        transform: translate(0) scale(1) !important;
+      }
+    </style>
+
+    <!-- Script -->
+
+    <!-- Animation script -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const animationObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const target = entry.target;
+
+                const delay = target.getAttribute("data-aos-delay") || "0";
+                const duration =
+                  target.getAttribute("data-aos-duration") || "800";
+
+                target.style.transitionDelay = `${delay}ms`;
+                target.style.transitionDuration = `${duration}ms`;
+
+                target.classList.add("aos-animate");
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+
+        document
+          .querySelectorAll("[data-aos]")
+          .forEach((el) => animationObserver.observe(el));
+      });
+    </script>
+  
+    <style id="jj-couple-timeline-faq-final">
+      /* ===============================
+         SHARED HEADING
+         =============================== */
+      .jj-section-heading {
+        max-width: 78rem;
+        margin: 0 auto 5.5rem;
+        text-align: center;
+      }
+
+      .jj-heading-flower {
+        width: 18rem;
+        height: 10rem;
+        margin: 0 auto 1rem;
+      }
+
+      .jj-heading-flower img {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: contain;
+      }
+
+      .jj-kicker {
+        margin-bottom: 1rem;
+        color: #c78665;
+        font-family: "Mulish", sans-serif;
+        font-size: 1.25rem;
+        font-weight: 800;
+        line-height: 1.4;
+        letter-spacing: .3rem;
+        text-transform: uppercase;
+      }
+
+      .jj-section-heading h2 {
+        margin: 0 0 1.8rem;
+        color: #362d2b;
+        font-family: "Petit Formal Script", cursive;
+        font-size: clamp(3.5rem, 5vw, 5.8rem);
+        line-height: 1.25;
+        font-weight: 400;
+      }
+
+      .jj-heading-desc {
+        max-width: 65rem;
+        margin: 0 auto;
+        color: #727272;
+        font-family: "Mulish", sans-serif;
+        font-size: 1.65rem;
+        line-height: 1.85;
+      }
+
+      /* ===============================
+         BRIDE & GROOM
+         =============================== */
+      .jj-couple-section {
+        background: #fffaf2;
+        padding-block: 8rem;
+      }
+
+      .jj-couple-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4rem;
+        align-items: stretch;
+      }
+
+      .jj-person-card {
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid rgba(199,134,101,.20);
+        border-radius: 1.6rem;
+        box-shadow: 0 20px 55px rgba(78,52,40,.08);
+      }
+
+      .jj-person-photo {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        background: #f2ebe3;
+      }
+
+      .jj-person-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .jj-person-copy {
+        padding: 3.3rem 3.2rem 3.6rem;
+        text-align: center;
+      }
+
+      .jj-person-role {
+        display: block;
+        margin-bottom: 1rem;
+        color: #c78665;
+        font-family: "Mulish", sans-serif;
+        font-size: 1.25rem;
+        font-weight: 800;
+        line-height: 1.4;
+        letter-spacing: .28rem;
+        text-transform: uppercase;
+      }
+
+      .jj-person-copy h3 {
+        margin: 0 0 1.5rem;
+        color: #362d2b;
+        font-family: "Petit Formal Script", cursive;
+        font-size: 4.8rem;
+        line-height: 1.2;
+        font-weight: 400;
+      }
+
+      .jj-person-tagline {
+        max-width: 46rem;
+        margin: 0 auto 1.8rem;
+        color: #c78665;
+        font-family: "Mulish", sans-serif;
+        font-size: 1.6rem;
+        line-height: 1.7;
+        font-style: italic;
+      }
+
+      .jj-person-copy > p:last-child {
+        max-width: 50rem;
+        margin: 0 auto;
+        color: #6f6963;
+        font-family: "Mulish", sans-serif;
+        font-size: 1.55rem;
+        line-height: 1.9;
+      }
+
+      .jj-couple-closing {
+        max-width: 82rem;
+        margin: 4.5rem auto 0;
+        padding-top: 3.2rem;
+        border-top: 1px solid rgba(199,134,101,.25);
+        text-align: center;
+      }
+
+      .jj-couple-closing p {
+        color: #625b56;
+        font-family: "Mulish", sans-serif;
+        font-size: 1.65rem;
+        line-height: 1.9;
+      }
+
+      /* ===============================
+         LOVE JOURNEY
+         =============================== */
+      .jj-journey-section {
+        background: #fff;
+        padding-block: 8rem;
+      }
+
+      .jj-duration {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 2.5rem;
+        padding: 1.2rem 2rem;
+        border: 1px solid rgba(199,134,101,.28);
+        border-radius: 999px;
+        background: #fffaf2;
+        font-family: "Mulish", sans-serif;
+        color: #766a62;
+      }
+
+      .jj-duration span {
+        font-size: 1.3rem;
+        line-height: 1.4;
+        text-transform: uppercase;
+        letter-spacing: .12rem;
+      }
+
+      .jj-duration strong {
+        color: #c78665;
+        font-size: 1.45rem;
+      }
+
+      .jj-timeline {
+        display: grid;
+        gap: 3rem;
+      }
+
+      .jj-timeline-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+        min-height: 42rem;
+        overflow: hidden;
+        border: 1px solid rgba(199,134,101,.18);
+        border-radius: 1.6rem;
+        background: #fffaf2;
+        box-shadow: 0 18px 50px rgba(78,52,40,.07);
+      }
+
+      .jj-timeline-card.jj-reverse .jj-timeline-image {
+        order: 2;
+      }
+
+      .jj-timeline-card.jj-reverse .jj-timeline-copy {
+        order: 1;
+      }
+
+      .jj-timeline-image {
+        position: relative;
+        min-height: 42rem;
+        overflow: hidden;
+        background: #eee6dd;
+      }
+
+      .jj-timeline-image img {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .jj-timeline-number {
+        position: absolute;
+        right: 2rem;
+        bottom: 1.5rem;
+        color: rgba(255,255,255,.75);
+        font-family: "Mulish", sans-serif;
+        font-size: 7rem;
+        font-weight: 900;
+        line-height: 1;
+        text-shadow: 0 4px 18px rgba(0,0,0,.16);
+      }
+
+      .jj-timeline-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 4rem 4.5rem;
+      }
+
+      .jj-date {
+        margin-bottom: 1.2rem;
+        color: #c78665;
+        font-family: "Mulish", sans-serif;
+        font-size: 1.3rem;
+        font-weight: 800;
+        line-height: 1.4;
+        letter-spacing: .18rem;
+        text-transform: uppercase;
+      }
+
+      .jj-timeline-copy h3 {
+        margin: 0 0 1.8rem;
+        color: #362d2b;
+        font-family: "Petit Formal Script", cursive;
+        font-size: clamp(3.2rem, 4vw, 4.8rem);
+        line-height: 1.25;
+        font-weight: 400;
+      }
+
+      .jj-timeline-copy > p:last-child {
+        color: #6e6863;
+        font-family: "Mulish", sans-serif;
+        font-size: 1.6rem;
+        line-height: 1.9;
+      }
+
+      /* ===============================
+         FAQ
+         =============================== */
+      .jj-faq-section {
+        background: #fffaf2;
+        padding-block: 8rem;
+      }
+
+      .jj-faq-list {
+        max-width: 90rem;
+        margin: 0 auto;
+        display: grid;
+        gap: 1.4rem;
+      }
+
+      .jj-faq-item {
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid rgba(199,134,101,.20);
+        border-radius: 1rem;
+        box-shadow: 0 8px 24px rgba(78,52,40,.04);
+      }
+
+      .jj-faq-item summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        padding: 2.2rem 2.6rem;
+        cursor: pointer;
+        list-style: none;
+        color: #3d3531;
+        font-family: "Mulish", sans-serif;
+        font-size: 1.65rem;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .jj-faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .jj-faq-item summary b {
+        flex: 0 0 auto;
+        display: grid;
+        place-items: center;
+        width: 3.4rem;
+        height: 3.4rem;
+        border: 1px solid rgba(199,134,101,.45);
+        border-radius: 50%;
+        color: #c78665;
+        font-family: Arial, sans-serif;
+        font-size: 2.2rem;
+        font-weight: 400;
+        line-height: 1;
+        transition: transform .25s ease;
+      }
+
+      .jj-faq-item[open] summary b {
+        transform: rotate(45deg);
+      }
+
+      .jj-faq-answer {
+        padding: 0 2.6rem 2.4rem;
+      }
+
+      .jj-faq-answer p {
+        color: #6d6762;
+        font-family: "Mulish", sans-serif;
+        font-size: 1.5rem;
+        line-height: 1.85;
+      }
+
+      /* ===============================
+         TABLET / MOBILE
+         =============================== */
+      @media (max-width: 900px) {
+        .jj-couple-grid {
+          grid-template-columns: 1fr;
+          max-width: 60rem;
+          margin-inline: auto;
+        }
+
+        .jj-timeline-card,
+        .jj-timeline-card.jj-reverse {
+          grid-template-columns: 1fr;
+        }
+
+        .jj-timeline-card.jj-reverse .jj-timeline-image,
+        .jj-timeline-card.jj-reverse .jj-timeline-copy {
+          order: initial;
+        }
+
+        .jj-timeline-image {
+          min-height: 44rem;
+        }
+
+        .jj-timeline-copy {
+          padding: 3rem;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .jj-couple-section,
+        .jj-journey-section,
+        .jj-faq-section {
+          padding-block: 5.5rem;
+        }
+
+        .jj-section-heading {
+          margin-bottom: 3.8rem;
+        }
+
+        .jj-heading-flower {
+          width: 14rem;
+          height: 8rem;
+        }
+
+        .jj-section-heading h2 {
+          font-size: 3.3rem;
+        }
+
+        .jj-heading-desc {
+          font-size: 1.45rem;
+          line-height: 1.75;
+        }
+
+        .jj-person-copy {
+          padding: 2.5rem 2rem 2.8rem;
+        }
+
+        .jj-person-copy h3 {
+          font-size: 3.8rem;
+        }
+
+        .jj-person-tagline,
+        .jj-person-copy > p:last-child,
+        .jj-couple-closing p {
+          font-size: 1.4rem;
+        }
+
+        .jj-duration {
+          flex-direction: column;
+          gap: .4rem;
+          border-radius: 1.2rem;
+        }
+
+        .jj-timeline {
+          gap: 2rem;
+        }
+
+        .jj-timeline-card {
+          min-height: 0;
+          border-radius: 1.2rem;
+        }
+
+        .jj-timeline-image {
+          min-height: 30rem;
+        }
+
+        .jj-timeline-number {
+          right: 1.2rem;
+          bottom: 1rem;
+          font-size: 5rem;
+        }
+
+        .jj-timeline-copy {
+          padding: 2.4rem 1.8rem 2.7rem;
+        }
+
+        .jj-date {
+          font-size: 1.15rem;
+        }
+
+        .jj-timeline-copy h3 {
+          font-size: 3rem;
+        }
+
+        .jj-timeline-copy > p:last-child {
+          font-size: 1.4rem;
+          line-height: 1.8;
+        }
+
+        .jj-faq-item summary {
+          padding: 1.8rem 1.6rem;
+          gap: 1.2rem;
+          font-size: 1.45rem;
+        }
+
+        .jj-faq-answer {
+          padding: 0 1.6rem 2rem;
+        }
+
+        .jj-faq-answer p {
+          font-size: 1.4rem;
+        }
+      }
+
+      @media (max-width: 430px) {
+        .jj-person-photo {
+          aspect-ratio: 4 / 4.8;
+        }
+
+        .jj-timeline-image {
+          min-height: 25rem;
+        }
+      }
+    </style>
+
+</head>
+
+  <body>
+    <div id="intro"></div>
+    <div id="fall-element"></div>
+
+    <main>
+      <!-- ========== HERO ========== -->
+      <section id="SECTION_BANNER" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <img src="https://preview.colorlib.com/theme/sunshine/img/banner/banner.png" alt="Hero" class="absolute inset-0 -z-10 size-full object-cover" />
+        <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#2a2622]/40 via-[#2a2622]/10 to-[#2a2622]/60"></div>
+
+        <div class="wrapper relative z-10 text-center text-white">
+          <div class="max-w-2xl mx-auto">
+            <p class="text-sm uppercase tracking-[0.3em] font-light opacity-80" data-aos="fade-up">
+              <span id="js-hour" data-editable="field_1">8:00</span><span id="js-meridiem" data-editable="field_2">AM</span>
+              <span data-editdate-trigger="data-date">
+                <span id="js-day" data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD" data-editdate-value="28 · 02 · 2026">28</span>/
+                <span id="js-month" data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM" data-editdate-value="28 · 02 · 2027">02</span>/
+                <span id="js-year" data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY" data-editdate-value="28 · 02 · 2027">2027</span>
+              </span>
+            </p>
+
+            <h1 class="font-serif font-light text-5xl md:text-7xl lg:text-8xl leading-[1.1] mt-4" data-aos="fade-up" data-aos-delay="120">
+              <span data-editable="field_6">James & Julie</span><br />
+              <span class="text-[#dbb594]" data-editable="field_6b">Wedding Ceremony</span>
+            </h1>
+
+            <div class="mt-6 inline-block bg-white/10 backdrop-blur-sm px-8 py-3 rounded-full border border-white/20" data-aos="fade-up" data-aos-delay="240">
+              <span class="font-serif text-lg tracking-wide" data-editable="field_7">Get Married</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs tracking-[0.2em] uppercase flex flex-col items-center gap-2">
+          <span class="w-px h-10 bg-gradient-to-b from-white/40 to-transparent"></span>
+          <span>Scroll</span>
+        </div>
+      </section>
+
+      <!-- ========== TIMER ========== -->
+      <section id="SECTION_TIMER" class="section-pad relative">
+        <img src="https://png.pngtree.com/png-clipart/20250824/original/pngtree-bridal-rose-bouquet-for-wedding-and-romantic-events-vector-png-image_21721195.png" alt="" class="absolute -right-8 top-8 w-48 opacity-30 pointer-events-none max-md:hidden" />
+
+        <div class="wrapper">
+          <div class="text-center mb-12">
+            <div class="w-32 mx-auto mb-4" data-aos="fade-up">
+              <img src="https://png.pngtree.com/png-clipart/20250613/original/pngtree-watercolor-floral-clipart-with-pale-blue-bouquet-png-image_21184457.png" alt="" class="w-full" />
+            </div>
+            <p class="eyebrow" data-aos="fade-up" data-aos-delay="100">14. January. 2027</p>
+            <h2 class="heading mt-2" data-aos="fade-up" data-aos-delay="200">The Wedding Countdown</h2>
+          </div>
+
+          <div class="relative bg-white/80 backdrop-blur-sm rounded-2xl shadow-2xl p-10 md:p-14 border border-white/40 overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-60 h-60 bg-[#dbb594]/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-20 w-60 h-60 bg-[#8f6a4f]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div class="timer-item" data-aos="fade-up" data-aos-delay="100">
+                <span id="days" class="block font-serif text-5xl md:text-7xl font-light text-[#8f6a4f]">00</span>
+                <span class="block text-sm uppercase tracking-widest text-[#5a544b] mt-1">Days</span>
+              </div>
+              <div class="timer-item" data-aos="fade-up" data-aos-delay="200">
+                <span id="hours" class="block font-serif text-5xl md:text-7xl font-light text-[#8f6a4f]">00</span>
+                <span class="block text-sm uppercase tracking-widest text-[#5a544b] mt-1">Hours</span>
+              </div>
+              <div class="timer-item" data-aos="fade-up" data-aos-delay="300">
+                <span id="minutes" class="block font-serif text-5xl md:text-7xl font-light text-[#8f6a4f]">00</span>
+                <span class="block text-sm uppercase tracking-widest text-[#5a544b] mt-1">Minutes</span>
+              </div>
+              <div class="timer-item" data-aos="fade-up" data-aos-delay="400">
+                <span id="seconds" class="block font-serif text-5xl md:text-7xl font-light text-[#8f6a4f]">00</span>
+                <span class="block text-sm uppercase tracking-widest text-[#5a544b] mt-1">Seconds</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Timer Section End -->
+
+      <!-- Bride & Groom Introduction Begin -->
+      <section id="SECTION_COUPLE" class="jj-couple-section">
+        <div class="wrapper">
+          <div class="jj-section-heading" data-aos="fade-up">
+            <div class="jj-heading-flower">
+              <img
+                data-image-editable="template_sunshine_couple_heading_decor"
+                src="https://png.pngtree.com/png-clipart/20250613/original/pngtree-watercolor-floral-clipart-with-pale-blue-bouquet-png-image_21184457.png"
+                alt=""
+              />
+            </div>
+            <p class="jj-kicker" data-editable="field_couple_kicker">Meet The Couple</p>
+            <h2 data-editable="field_couple_title">James & Julie</h2>
+            <p class="jj-heading-desc" data-editable="field_couple_desc">
+              Two different hearts, one shared life, and a love that feels more like home with every passing day.
+            </p>
+          </div>
+
+          <div class="jj-couple-grid">
+            <!-- Groom -->
+            <article class="jj-person-card" data-aos="fade-right">
+              <div class="jj-person-photo">
+                <img
+                  data-image-editable="template_sunshine_groom_intro"
+                  src="https://preview.colorlib.com/theme/sunshine/img/story/1.png"
+                  alt="James - Groom"
+                />
+              </div>
+              <div class="jj-person-copy">
+                <span class="jj-person-role" data-editable="field_groom_role">The Groom</span>
+                <h3 data-editable="field_groom_name">James</h3>
+                <p class="jj-person-tagline" data-editable="field_groom_tagline">
+                  Calm, thoughtful, and always ready with a quiet smile.
+                </p>
+                <p data-editable="field_groom_intro">
+                  James believes the best moments are the simple ones — a long conversation, a spontaneous drive,
+                  dinner with family, or an ordinary evening that becomes unforgettable because Julie is there.
+                  His steady heart and loyal nature make him the person everyone can count on.
+                </p>
+              </div>
+            </article>
+
+            <!-- Bride -->
+            <article class="jj-person-card" data-aos="fade-left">
+              <div class="jj-person-photo">
+                <img
+                  data-image-editable="template_sunshine_bride_intro"
+                  src="https://preview.colorlib.com/theme/sunshine/img/story/2.png"
+                  alt="Julie - Bride"
+                />
+              </div>
+              <div class="jj-person-copy">
+                <span class="jj-person-role" data-editable="field_bride_role">The Bride</span>
+                <h3 data-editable="field_bride_name">Julie</h3>
+                <p class="jj-person-tagline" data-editable="field_bride_tagline">
+                  Warm-hearted, joyful, and happiest when surrounded by the people she loves.
+                </p>
+                <p data-editable="field_bride_intro">
+                  Julie finds beauty in thoughtful details, meaningful conversations, and memories made with family
+                  and friends. Her warmth brings light to every room, and with James she found both a best friend
+                  and the person she wants beside her through every season of life.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="jj-couple-closing" data-aos="fade-up">
+            <p data-editable="field_couple_closing">
+              Together, James and Julie are laughter and patience, adventure and comfort — two people choosing one another,
+              again and again.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Bride & Groom Introduction End -->
+
+      <!-- Love Journey Section Begin -->
+      <section id="SECTION_STORY" class="jj-journey-section">
+        <div class="wrapper">
+          <div class="jj-section-heading" data-aos="fade-up">
+            <div class="jj-heading-flower">
+              <img
+                data-image-editable="template_sunshine_journey_heading_decor"
+                src="https://png.pngtree.com/png-clipart/20250613/original/pngtree-watercolor-floral-clipart-with-pale-blue-bouquet-png-image_21184457.png"
+                alt=""
+              />
+            </div>
+            <p class="jj-kicker" data-editable="field_journey_kicker">Our Time Together</p>
+            <h2 data-editable="field_journey_title">The Chapters That Led Us Here</h2>
+            <p class="jj-heading-desc" data-editable="field_journey_desc">
+              Four moments that turned a chance meeting into a lifetime promise.
+            </p>
+            <div class="jj-duration">
+              <span data-editable="field_duration_label">Together for</span>
+              <strong data-editable="field_duration_value">4 years & 3 months</strong>
+            </div>
+          </div>
+
+          <div class="jj-timeline">
+
+            <!-- 01 -->
+            <article class="jj-timeline-card" data-aos="fade-up">
+              <div class="jj-timeline-image">
+                <img
+                  data-image-editable="template_sunshine_timeline_1"
+                  src="https://preview.colorlib.com/theme/sunshine/img/gallery/1.png"
+                  alt="The First Hello"
+                />
+                <span class="jj-timeline-number">01</span>
+              </div>
+              <div class="jj-timeline-copy">
+                <p class="jj-date" data-editable="field_timeline_date_1">14 February 2023</p>
+                <h3 data-editable="field_timeline_title_1">The First Hello</h3>
+                <p data-editable="field_timeline_desc_1">
+                  We met through mutual friends on a warm February evening. A simple conversation lasted far longer
+                  than either of us expected, and before the night ended, neither of us wanted it to be the last.
+                </p>
+              </div>
+            </article>
+
+            <!-- 02 -->
+            <article class="jj-timeline-card jj-reverse" data-aos="fade-up">
+              <div class="jj-timeline-image">
+                <img
+                  data-image-editable="template_sunshine_timeline_2"
+                  src="https://preview.colorlib.com/theme/sunshine/img/gallery/2.png"
+                  alt="We Became Us"
+                />
+                <span class="jj-timeline-number">02</span>
+              </div>
+              <div class="jj-timeline-copy">
+                <p class="jj-date" data-editable="field_timeline_date_2">20 June 2023</p>
+                <h3 data-editable="field_timeline_title_2">We Became Us</h3>
+                <p data-editable="field_timeline_desc_2">
+                  After months of coffee dates, late-night calls, and countless small adventures, James asked Julie
+                  to make it official. From that day forward, “you and me” slowly became “us.”
+                </p>
+              </div>
+            </article>
+
+            <!-- 03 -->
+            <article class="jj-timeline-card" data-aos="fade-up">
+              <div class="jj-timeline-image">
+                <img
+                  data-image-editable="template_sunshine_timeline_3"
+                  src="https://preview.colorlib.com/theme/sunshine/img/gallery/3.png"
+                  alt="The Proposal"
+                />
+                <span class="jj-timeline-number">03</span>
+              </div>
+              <div class="jj-timeline-copy">
+                <p class="jj-date" data-editable="field_timeline_date_3">12 December 2025</p>
+                <h3 data-editable="field_timeline_title_3">The Proposal</h3>
+                <p data-editable="field_timeline_desc_3">
+                  On a quiet winter evening, James planned a private dinner filled with photographs from their story.
+                  At the end of the night, he asked one question. Julie answered before he could finish: “Yes.”
+                </p>
+              </div>
+            </article>
+
+            <!-- 04 -->
+            <article class="jj-timeline-card jj-reverse" data-aos="fade-up">
+              <div class="jj-timeline-image">
+                <img
+                  data-image-editable="template_sunshine_timeline_4"
+                  src="https://preview.colorlib.com/theme/sunshine/img/gallery/4.png"
+                  alt="Forever Begins"
+                />
+                <span class="jj-timeline-number">04</span>
+              </div>
+              <div class="jj-timeline-copy">
+                <p class="jj-date" data-editable="field_timeline_date_4">28 February 2027</p>
+                <h3 data-editable="field_timeline_title_4">Forever Begins</h3>
+                <p data-editable="field_timeline_desc_4">
+                  Surrounded by the people who have loved them through every chapter, James and Julie will exchange
+                  vows and begin the next part of their story as husband and wife.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+      <!-- Love Journey Section End -->
+      <!-- Gallery Section Begin -->
+      <section id="SECTION_GALLERY" class="relative">
+        <div class="max-md:hidden absolute -right-[3rem] bottom-0 size-[30rem]">
+          <picture class="flower_3"
+            ><img
+              src="https://png.pngtree.com/png-clipart/20250824/original/pngtree-bridal-rose-bouquet-for-wedding-and-romantic-events-vector-png-image_21721195.png"
+              alt=""
+              class="block size-full object-cover"
+          /></picture>
+        </div>
+
+        <div class="wrapper">
+          <div class="text-center mb-12">
+            <div class="w-32 mx-auto mb-4" data-aos="fade-up">
+              <img src="https://png.pngtree.com/png-clipart/20250613/original/pngtree-watercolor-floral-clipart-with-pale-blue-bouquet-png-image_21184457.png" alt="" class="w-full" />
+            </div>
+            <h2 class="heading" data-aos="fade-up" data-aos-delay="100">Our Photos</h2>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div class="gallery-img aspect-[4/3] rounded-xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" onclick="openGallery(0)">
+              <img src="https://preview.colorlib.com/theme/sunshine/img/gallery/1.png" alt="" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="gallery-img aspect-[4/3] rounded-xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="80" onclick="openGallery(1)">
+              <img src="https://preview.colorlib.com/theme/sunshine/img/gallery/2.png" alt="" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="gallery-img aspect-[4/3] rounded-xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="160" onclick="openGallery(2)">
+              <img src="https://preview.colorlib.com/theme/sunshine/img/gallery/3.png" alt="" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="gallery-img aspect-[4/3] rounded-xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="240" onclick="openGallery(3)">
+              <img src="https://preview.colorlib.com/theme/sunshine/img/gallery/4.png" alt="" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="gallery-img aspect-[4/3] rounded-xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="320" onclick="openGallery(4)">
+              <img src="https://preview.colorlib.com/theme/sunshine/img/gallery/5.png" alt="" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="gallery-img aspect-[4/3] rounded-xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="400" onclick="openGallery(5)">
+              <img src="https://preview.colorlib.com/theme/sunshine/img/gallery/6.png" alt="" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PROGRAM DETAILS ========== -->
+      <section id="SECTION_DETAILS" class="section-pad bg-[#f3efe8]">
+        <div class="wrapper">
+          <div class="text-center mb-12">
+            <div class="w-32 mx-auto mb-4" data-aos="fade-up">
+              <img src="https://png.pngtree.com/png-clipart/20250613/original/pngtree-watercolor-floral-clipart-with-pale-blue-bouquet-png-image_21184457.png" alt="" class="w-full" />
+            </div>
+            <h2 class="heading" data-aos="fade-up" data-aos-delay="100">Program Details</h2>
+          </div>
+
+          <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden" data-aos="fade-up">
+            <div class="relative">
+              <img src="https://preview.colorlib.com/theme/sunshine/img/program_details/1.png" alt="" class="w-full h-48 object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <div class="absolute bottom-4 left-6 text-white">
+                <span class="text-sm uppercase tracking-widest" data-editable="field_26">16.00 PM</span>
+                <p class="text-xs opacity-80" data-editable="field_200">The Sierra Resort 14 Pacific Grove Monterey, CA</p>
+              </div>
+            </div>
+            <div class="p-8 md:p-10 text-center">
+              <h3 class="font-serif text-2xl text-[#8f6a4f]" data-editable="field_27">Wedding Ceremony</h3>
+              <p class="text-[#5a544b] text-sm leading-relaxed mt-2" data-editable="field_28">
+                Many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some content of a page when looking at its layout.
+              </p>
+              <div class="w-24 mx-auto mt-4">
+                <img src="https://img.freepik.com/premium-vector/floral-garden-vector-design-collection-pink-peach-lavender-blooms_452720-639.jpg" alt="" class="w-full" />
+              </div>
+            </div>
+          </div>
+          <div
+            class="mt-[3rem] bg-slate-400 p-4 rounded-[0.5rem] cursor-pointer text-2xl uppercase text-white"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <a
+              data-edit-map-href="map"
+              href="https://www.google.com/maps/search/?api=1&query=121+Dang+Huy+Tru+Hoa+Minh+Lien+Chieu+Da+Nang"
+              target="_blank"
+              class="invite-cta w-full block py-3 rounded-[0.5rem] text-center"
+              data-editable="invite-cta"
+              >Xem Chỉ Đường</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== FAQ (Q&A) ========== -->
+      <section id="SECTION_QA" class="section-pad bg-white">
+        <div class="wrapper">
+          <div class="text-center mb-12">
+            <div class="w-32 mx-auto mb-4" data-aos="fade-up">
+              <img src="https://png.pngtree.com/png-clipart/20250613/original/pngtree-watercolor-floral-clipart-with-pale-blue-bouquet-png-image_21184457.png" alt="" class="w-full" />
+            </div>
+            <p class="eyebrow" data-aos="fade-up">Questions &amp; Details</p>
+            <h2 class="heading mt-1" data-aos="fade-up" data-aos-delay="100">Q&amp;A</h2>
+            <p class="text-[#5a544b] text-sm mt-2" data-aos="fade-up" data-aos-delay="150">A few helpful details before the celebration. Tap a question to open the answer.</p>
+          </div>
+
+          <div class="qa-accordion">
+            <details class="qa-panel" data-aos="fade-up">
+              <summary data-editable="qa_q1">When should we RSVP?</summary>
+              <p data-editable="qa_a1">Please send your RSVP by December 20, 2026 so we can finalize seating, dinner, transportation, and the little details that make the day run smoothly.</p>
+            </details>
+            <details class="qa-panel" data-aos="fade-up" data-aos-delay="100">
+              <summary data-editable="qa_q2">What should we wear?</summary>
+              <p data-editable="qa_a2">Cocktail or semi-formal attire is perfect – polished and comfortable. Part of the celebration is outdoors, so we recommend shoes that are easy to walk in and a warm layer for the evening.</p>
+            </details>
+            <details class="qa-panel" data-aos="fade-up" data-aos-delay="150">
+              <summary data-editable="qa_q3">Can I bring a plus-one?</summary>
+              <p data-editable="qa_a3">If a plus-one has been reserved for you, their name or "Guest" will appear on your invitation. We're keeping the celebration intentionally intimate, so we kindly ask that only invited guests attend.</p>
+            </details>
+            <details class="qa-panel" data-aos="fade-up" data-aos-delay="200">
+              <summary data-editable="qa_q4">Are children invited?</summary>
+              <p data-editable="qa_a4">Children included on the invitation are warmly welcome. If only adult names appear, we hope you can enjoy the evening as a little night out with us.</p>
+            </details>
+            <details class="qa-panel" data-aos="fade-up" data-aos-delay="250">
+              <summary data-editable="qa_q5">What time should we arrive?</summary>
+              <p data-editable="qa_a5">Please arrive about 30 minutes before the ceremony – time enough to find your seat, say hello, and settle in before we begin.</p>
+            </details>
+            <details class="qa-panel" data-aos="fade-up" data-aos-delay="300">
+              <summary data-editable="qa_q6">Will parking or transportation be available?</summary>
+              <p data-editable="qa_a6">Parking is available near the venue, and shuttle information is included in the Schedule section. We recommend checking the details again before leaving your hotel.</p>
+            </details>
+            <details class="qa-panel" data-aos="fade-up" data-aos-delay="350">
+              <summary data-editable="qa_q7">Can we take photos during the ceremony?</summary>
+              <p data-editable="qa_a7">We'd love for you to take photos throughout the reception. During the ceremony, though, we invite everyone to keep phones and cameras away so we can share the moment together, screen-free.</p>
+            </details>
+            <details class="qa-panel" data-aos="fade-up" data-aos-delay="400">
+              <summary data-editable="qa_q8">What will the weather be like?</summary>
+              <p data-editable="qa_a8">Spring evenings can be cool and unpredictable, so a coat or warm layer is a good idea. We'll keep the celebration comfortable, but it's always worth checking the forecast before you head out.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <script>
+        const OPTIONS = { loop: true };
+
+        let emblaApi = null;
+        const emblaNode = document.querySelector(".embla");
+
+        const addPrevNextButtonClickHandlers = (emblaApi, prevBtn, nextBtn) => {
+          const scrollPrev = () => emblaApi.scrollPrev();
+          const scrollNext = () => emblaApi.scrollNext();
+
+          prevBtn.addEventListener("click", scrollPrev, false);
+          nextBtn.addEventListener("click", scrollNext, false);
+
+          const togglePrevNextButtonsState = () => {
+            if (emblaApi.canScrollPrev()) prevBtn.removeAttribute("disabled");
+            else prevBtn.setAttribute("disabled", "disabled");
+
+            if (emblaApi.canScrollNext()) nextBtn.removeAttribute("disabled");
+            else nextBtn.setAttribute("disabled", "disabled");
+          };
+
+          emblaApi
+            .on("select", togglePrevNextButtonsState)
+            .on("reinit", togglePrevNextButtonsState);
+
+          togglePrevNextButtonsState();
+        };
+
+        if (emblaNode && typeof EmblaCarousel === "function") {
+          const viewportNode = emblaNode.querySelector(".embla__viewport");
+          const prevBtnNode = emblaNode.querySelector(".embla__button--prev");
+          const nextBtnNode = emblaNode.querySelector(".embla__button--next");
+
+          if (viewportNode && prevBtnNode && nextBtnNode) {
+            emblaApi = EmblaCarousel(viewportNode, OPTIONS);
+            addPrevNextButtonClickHandlers(emblaApi, prevBtnNode, nextBtnNode);
+            if (typeof addDotButtonsAndClickHandlers === "function") {
+              addDotButtonsAndClickHandlers(emblaApi);
+            }
+          }
+        }
+
+        function toggleGalleryPopup(show) {
+          const popup = document.getElementById("GALLERY_POPUP");
+          if (!popup || typeof EmblaCarousel !== "function") return;
+
+          const viewportNode = popup.querySelector(".embla__viewport");
+          const prevBtn = popup.querySelector(".embla__button--prev");
+          const nextBtn = popup.querySelector(".embla__button--next");
+
+          if (show) {
+            popup.classList.add("active");
+            document.body.style.overflow = "hidden";
+
+            if (!emblaApi && viewportNode) {
+              emblaApi = EmblaCarousel(viewportNode, { loop: true });
+
+              prevBtn.addEventListener("click", () => emblaApi.scrollPrev());
+              nextBtn.addEventListener("click", () => emblaApi.scrollNext());
+            } else if (emblaApi) {
+              setTimeout(() => {
+                emblaApi.reInit();
+              }, 10);
+            }
+          } else {
+            popup.classList.remove("active");
+            document.body.style.overflow = "auto";
+          }
+        }
+      </script>
+      
+      <!-- FAQ Section Begin -->
+      <section id="SECTION_FAQ" class="jj-faq-section">
+        <div class="wrapper">
+          <div class="jj-section-heading" data-aos="fade-up">
+            <div class="jj-heading-flower">
+              <img
+                data-image-editable="template_sunshine_faq_heading_decor"
+                src="https://png.pngtree.com/png-clipart/20250613/original/pngtree-watercolor-floral-clipart-with-pale-blue-bouquet-png-image_21184457.png"
+                alt=""
+              />
+            </div>
+            <p class="jj-kicker" data-editable="field_faq_kicker">Good To Know</p>
+            <h2 data-editable="field_faq_title">Frequently Asked Questions</h2>
+            <p class="jj-heading-desc" data-editable="field_faq_desc">
+              A few details to help you enjoy the day comfortably.
+            </p>
+          </div>
+
+          <div class="jj-faq-list">
+
+            <details class="jj-faq-item" data-aos="fade-up">
+              <summary>
+                <span data-editable="field_faq_q1">What time should I arrive?</span>
+                <b>+</b>
+              </summary>
+              <div class="jj-faq-answer">
+                <p data-editable="field_faq_a1">
+                  Please arrive about 20–30 minutes before the ceremony so you have time to find your seat and settle in.
+                </p>
+              </div>
+            </details>
+
+            <details class="jj-faq-item" data-aos="fade-up" data-aos-delay="80">
+              <summary>
+                <span data-editable="field_faq_q2">What should I wear?</span>
+                <b>+</b>
+              </summary>
+              <div class="jj-faq-answer">
+                <p data-editable="field_faq_a2">
+                  Semi-formal or garden wedding attire is perfect. Soft colors and comfortable shoes are recommended.
+                </p>
+              </div>
+            </details>
+
+            <details class="jj-faq-item" data-aos="fade-up" data-aos-delay="160">
+              <summary>
+                <span data-editable="field_faq_q3">Can I bring a plus-one?</span>
+                <b>+</b>
+              </summary>
+              <div class="jj-faq-answer">
+                <p data-editable="field_faq_a3">
+                  Please follow the guest information on your invitation. If a plus-one is included, their place has been reserved with yours.
+                </p>
+              </div>
+            </details>
+
+            <details class="jj-faq-item" data-aos="fade-up" data-aos-delay="240">
+              <summary>
+                <span data-editable="field_faq_q4">Is parking available?</span>
+                <b>+</b>
+              </summary>
+              <div class="jj-faq-answer">
+                <p data-editable="field_faq_a4">
+                  Yes. Guest parking is available near the venue. Please use the directions button in the Program Details section for the easiest route.
+                </p>
+              </div>
+            </details>
+
+            <details class="jj-faq-item" data-aos="fade-up" data-aos-delay="320">
+              <summary>
+                <span data-editable="field_faq_q5">May we take photos during the ceremony?</span>
+                <b>+</b>
+              </summary>
+              <div class="jj-faq-answer">
+                <p data-editable="field_faq_a5">
+                  We would love for you to be fully present during the vows. Please keep phones discreet during the ceremony and take as many photos as you like afterward.
+                </p>
+              </div>
+            </details>
+
+            <details class="jj-faq-item" data-aos="fade-up" data-aos-delay="400">
+              <summary>
+                <span data-editable="field_faq_q6">Who should I contact if I have a question?</span>
+                <b>+</b>
+              </summary>
+              <div class="jj-faq-answer">
+                <p data-editable="field_faq_a6">
+                  Please contact the couple or the designated wedding coordinator listed on your invitation if you need assistance before the wedding day.
+                </p>
+              </div>
+            </details>
+
+          </div>
+        </div>
+      </section>
+      <!-- FAQ Section End -->
+
+<!-- Thank You Section Begin -->
+      <section id="SECTION_THANKYOU">
+        <div class="wrapper text-center">
+          <div data-aos="fade-up">
+            <h2 class="h2" data-editable="field_thankyou_1">Lời cảm ơn</h2>
+            <picture
+              class="m-auto size-[1.8rem] relative mb-[4rem] before:content-[''] before:left-full before:absolute before:top-1/2 before:h-[.1rem] before:w-[6rem] before:bg-[#aaa] after:content-[''] after:right-full after:absolute after:top-1/2 after:h-[.1rem] after:w-[6rem] after:bg-[#aaa]"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                <path
+                  d="M341.5 45.1C337.4 37.1 329.1 32 320.1 32C311.1 32 302.8 37.1 298.7 45.1L225.1 189.3L65.2 214.7C56.3 216.1 48.9 222.4 46.1 231C43.3 239.6 45.6 249 51.9 255.4L166.3 369.9L141.1 529.8C139.7 538.7 143.4 547.7 150.7 553C158 558.3 167.6 559.1 175.7 555L320.1 481.6L464.4 555C472.4 559.1 482.1 558.3 489.4 553C496.7 547.7 500.4 538.8 499 529.8L473.7 369.9L588.1 255.4C594.5 249 596.7 239.6 593.9 231C591.1 222.4 583.8 216.1 574.8 214.7L415 189.3L341.5 45.1z"
+                />
+              </svg>
+            </picture>
+            <p
+              class="text-[1.7rem] text-[#555555] max-w-[60rem] mx-auto"
+              data-editable="field_thankyou_2"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              Sự hiện diện của quý khách là niềm vinh hạnh và là món quà quý giá
+              nhất dành cho chúng tôi trong ngày trọng đại. Xin chân thành cảm
+              ơn!
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====== LIGHTBOX ====== -->
+    <div class="lightbox" id="galleryLightbox">
+      <div class="lightbox-header">
+        <button class="lightbox-close" onclick="closeGallery()">&times;</button>
+      </div>
+      <div class="slideshow-progress" id="slideshowProgress"><div class="progress-bar" id="progressBar"></div></div>
+      <button class="lightbox-prev" onclick="prevImage()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6" /></svg>
+      </button>
+      <button class="lightbox-next" onclick="nextImage()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6" /></svg>
+      </button>
+      <div class="lightbox-content" id="lightboxContent">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-footer">
+        <div class="lightbox-counter"><span id="currentIndex">1</span> / <span id="totalImages">6</span></div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"><span id="toastMessage"></span></div>
+
+    <!-- Scroll top -->
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15" /></svg>
+    </button>
+
+    <!-- ====== SCRIPTS ====== -->
+
+    <!-- AOS -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              const delay = parseInt(el.getAttribute("data-aos-delay") || "0");
+              const duration = parseInt(el.getAttribute("data-aos-duration") || "800");
+              el.style.transitionDelay = delay + "ms";
+              el.style.transitionDuration = duration + "ms";
+              el.classList.add("aos-animate");
+            }
+          });
+        }, { threshold: 0.1 });
+        document.querySelectorAll("[data-aos]").forEach(el => observer.observe(el));
+      });
+    </script>
+
+    <!-- Gallery Lightbox -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const galleryItems = document.querySelectorAll(".gallery-img img");
+        const galleryImages = Array.from(galleryItems).map(img => img.src);
+        let currentIndex = 0;
+        let slideshowInterval = null;
+        let isSlideshow = false;
+        const SLIDESHOW_TIME = 3000;
+
+        window.openGallery = function(index) {
+          if (index >= galleryImages.length) return;
+          currentIndex = index;
+          const lightbox = document.getElementById("galleryLightbox");
+          document.getElementById("lightboxImg").src = galleryImages[currentIndex];
+          document.getElementById("totalImages").textContent = galleryImages.length;
+          document.getElementById("currentIndex").textContent = currentIndex + 1;
+          lightbox.classList.add("active");
+          document.body.style.overflow = "hidden";
+        };
+
+        window.closeGallery = function() {
+          document.getElementById("galleryLightbox").classList.remove("active");
+          document.body.style.overflow = "";
+          if (isSlideshow) toggleSlideshow();
+        };
+
+        window.nextImage = function() {
+          currentIndex = (currentIndex + 1) % galleryImages.length;
+          updateLightboxImage();
+        };
+
+        window.prevImage = function() {
+          currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+          updateLightboxImage();
+        };
+
+        function updateLightboxImage() {
+          const img = document.getElementById("lightboxImg");
+          img.style.opacity = "0";
+          setTimeout(() => {
+            img.src = galleryImages[currentIndex];
+            img.style.opacity = "1";
+          }, 150);
+          document.getElementById("currentIndex").textContent = currentIndex + 1;
+        }
+
+        window.toggleSlideshow = function() {
+          const btn = document.getElementById("slideshowBtn");
+          const progress = document.getElementById("slideshowProgress");
+          const bar = document.getElementById("progressBar");
+          isSlideshow = !isSlideshow;
+          if (isSlideshow) {
+            if (btn) { btn.querySelector(".play-icon").style.display = "none"; btn.querySelector(".pause-icon").style.display = "block"; }
+            progress.classList.add("active");
+            bar.style.width = "0%";
+            let val = 0;
+            slideshowInterval = setInterval(() => {
+              val += 100 / (SLIDESHOW_TIME / 100);
+              bar.style.width = Math.min(val, 100) + "%";
+              if (val >= 100) {
+                nextImage();
+                val = 0;
+                bar.style.width = "0%";
+              }
+            }, 100);
+          } else {
+            if (btn) { btn.querySelector(".play-icon").style.display = "block"; btn.querySelector(".pause-icon").style.display = "none"; }
+            progress.classList.remove("active");
+            bar.style.width = "0%";
+            if (slideshowInterval) { clearInterval(slideshowInterval); slideshowInterval = null; }
+          }
+        };
+
+        document.addEventListener("keydown", function(e) {
+          const lightbox = document.getElementById("galleryLightbox");
+          if (!lightbox.classList.contains("active")) return;
+          if (e.key === "Escape") closeGallery();
+          if (e.key === "ArrowRight") nextImage();
+          if (e.key === "ArrowLeft") prevImage();
+        });
+
+        document.getElementById("galleryLightbox")?.addEventListener("click", function(e) {
+          if (e.target === this || e.target.classList.contains("lightbox-content")) closeGallery();
+        });
+      });
+    </script>
+
+    <!-- Scroll top -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const btn = document.getElementById("scrollTopBtn");
+        window.addEventListener("scroll", () => { btn?.classList.toggle("visible", window.scrollY > 500); });
+        btn?.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); });
+      });
+    </script>
+
+    <!-- Countdown Timer -->
+    <script>
+      (function() {
+        function parseDateText(text) {
+          var raw = String(text || "").trim();
+          var m = raw.match(/(\d{1,2})\D+(\d{1,2})\D+(\d{4})/);
+          if (!m) return null;
+          return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10), 0, 0, 0);
+        }
+        function readDateText(el) {
+          if (!el) return "";
+          return el.textContent || el.getAttribute("data-editdate-value") || "";
+        }
+        function getTargetDate() {
+          var day = document.querySelector('[data-editdate="data-date"][data-editdate-format="DD"]');
+          var month = document.querySelector('[data-editdate="data-date"][data-editdate-format="MM"]');
+          var year = document.querySelector('[data-editdate="data-date"][data-editdate-format="YYYY"]');
+          var composed = [readDateText(day), readDateText(month), readDateText(year)].join(" ");
+          return parseDateText(composed) || new Date(2026, 1, 28, 0, 0, 0);
+        }
+        function setText(id, value) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = String(Math.max(0, Math.floor(value)));
+        }
+        function updateCountdown() {
+          var target = getTargetDate().getTime();
+          var distance = Math.max(0, target - Date.now());
+          setText('days', distance / 86400000);
+          setText('hours', (distance % 86400000) / 3600000);
+          setText('minutes', (distance % 3600000) / 60000);
+          setText('seconds', (distance % 60000) / 1000);
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        window.addEventListener('load', updateCountdown);
+        window.addEventListener('message', function(event) {
+          var data = event && event.data;
+          if (!data || typeof data !== 'object') return;
+          if (data.type === 'GUINE_DATE_UPDATED' || data.type === 'UPDATE_DATE_FIELD' || data.type === 'template-field-update') {
+            setTimeout(updateCountdown, 60);
+          }
+        });
+      })();
+    </script>
+
+  </body>
+</html>
+  

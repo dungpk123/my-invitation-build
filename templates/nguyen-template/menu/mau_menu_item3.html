@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e9">
+<title id="titlea">Thực Đơn</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script id="menu-data" type="application/json">{{menu}}</script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+:root{
+  /* ---- palette (light, cream & gold — matching the reference cover theme) ---- */
+  --cream:#fffdf9;
+  --paper:#f7f2e9;
+  --paper-warm:#eee5d8;
+  --line:#e6dac2;
+
+  --gold:#9a7440;
+  --gold-light:#c2a16f;
+  --gold-deep:#74552f;
+
+  --wine:#9c4a34;      /* accent for price / CTA, softened from lacquer red */
+  --wine-deep:#7a3627;
+  --thread:#c96f45;
+
+  --text:#4b4034;
+  --text-soft:#8a7857;
+
+  --radius:12px;
+  --display:'Fraunces',Georgia,serif;
+  --mono:'IBM Plex Mono',monospace;
+
+  --page-w:min(90vw,400px);
+  --page-h:min(58dvh,540px);
+  --transition:.7s cubic-bezier(.22,.61,.36,1);
+}
+
+html,body{width:100%;min-height:100%}
+body{
+  font-family:var(--mono);color:var(--text);
+  display:flex;flex-direction:column;align-items:center;
+  gap:14px;padding-bottom:104px;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255,255,255,.9) 0 14%, transparent 38%),
+    radial-gradient(circle at 90% 88%, rgba(224,205,177,.42), transparent 34%),
+    linear-gradient(150deg, var(--cream), var(--paper) 60%, var(--paper-warm));
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(129,96,55,.09) .7px, transparent .7px);
+  background-size:18px 18px;
+  mask-image:linear-gradient(to bottom, black, transparent 78%);
+}
+
+/* ---------- loading / error ---------- */
+#loading{
+  position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;
+  background:linear-gradient(150deg,var(--cream),var(--paper-warm));z-index:999;transition:opacity .4s;
+}
+#loading.hidden{opacity:0;pointer-events:none}
+.stamp-spin{width:40px;height:40px;border-radius:50%;border:2px solid rgba(154,116,64,.18);border-top-color:var(--gold);animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-text{color:var(--gold-deep);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+
+#error{
+  display:none;flex-direction:column;align-items:center;gap:12px;color:var(--gold-deep);text-align:center;padding:40px 24px;
+}
+#error .err-icon{font-size:32px;opacity:.8}
+#error p{font-size:13px;opacity:.75;max-width:280px;line-height:1.6}
+
+/* ---------- header ---------- */
+#header{width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 20px) 16px 0}
+#header .mark{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold-deep);font-family:var(--display);font-size:13px;font-weight:700;transform:rotate(-6deg);margin-bottom:6px;background:rgba(255,255,255,.6)}
+#header .logo-line{display:flex;align-items:center;gap:10px}
+#header .deco{width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+#header .deco.right{background:linear-gradient(90deg,var(--gold),transparent)}
+#header h1{
+  font-family:var(--display);font-size:clamp(21px,5.5vw,28px);font-weight:600;letter-spacing:5px;
+  text-transform:uppercase;color:var(--gold-deep);text-align:center;
+}
+#header .subtitle{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-soft);text-align:center;max-width:320px;line-height:1.7;margin-top:2px}
+
+/* ---------- book ---------- */
+#book-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:6px}
+#book{position:relative;width:var(--page-w);height:var(--page-h);perspective:3200px}
+
+.page{
+  position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform var(--transition);cursor:pointer;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  overflow:hidden;background:var(--cream);border-radius:var(--radius);
+  box-shadow:0 22px 50px -18px rgba(89,67,40,.35);border:1px solid var(--line);
+}
+.face.back{transform:rotateY(180deg);background:
+  repeating-linear-gradient(135deg, rgba(129,96,55,.03) 0 2px, transparent 2px 6px), var(--cream);
+}
+.shadow-front,.shadow-back{position:absolute;inset:0;border-radius:var(--radius);pointer-events:none;transition:opacity var(--transition);opacity:0}
+.shadow-front{background:linear-gradient(to right,rgba(89,67,40,.28) 0%,transparent 42%)}
+.shadow-back{background:linear-gradient(to left,rgba(89,67,40,.20) 0%,transparent 42%)}
+
+.page-num{position:absolute;bottom:8px;right:12px;font-size:9.5px;color:var(--text-soft);font-family:var(--display);pointer-events:none}
+
+/* --- page content: item pages --- */
+.page-content{position:absolute;inset:0;overflow-y:auto;padding:16px 14px 22px;display:flex;flex-direction:column;gap:9px}
+.page-content::-webkit-scrollbar{width:0}
+.page-cat-title{
+  font-family:var(--display);color:var(--gold-deep);font-size:15px;font-weight:700;
+  display:flex;align-items:center;gap:8px;margin-bottom:2px;
+}
+.page-cat-title::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.book-item{display:flex;gap:9px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.book-item:last-child{border-bottom:none}
+.book-thumb{width:56px;height:56px;flex-shrink:0;border-radius:6px;overflow:hidden;background:var(--paper-warm)}
+.book-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.book-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.book-name{font-family:var(--display);font-weight:600;font-size:12.5px;color:var(--text);line-height:1.25}
+.book-badges{display:flex;gap:3px;flex-wrap:wrap}
+.badge{font-size:7.5px;letter-spacing:.4px;padding:1.5px 5px;border-radius:999px;font-weight:700;text-transform:uppercase}
+.badge.hot{background:var(--wine);color:#fff}
+.badge.best{background:var(--gold);color:#3a2c14}
+.badge.new{background:#4a7a58;color:#fff}
+.book-desc{font-size:9.5px;color:var(--text-soft);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.book-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:2px;gap:6px}
+.book-price{font-weight:700;color:var(--wine-deep);font-size:11.5px}
+.book-oldprice{font-size:9px;color:var(--text-soft);text-decoration:line-through;margin-left:4px}
+
+.btn-add{
+  border:1.3px solid var(--wine);color:var(--wine);background:transparent;
+  padding:4px 10px;border-radius:999px;font-size:9.5px;font-weight:700;letter-spacing:.4px;cursor:pointer;font-family:var(--mono);
+}
+.btn-add:active{background:var(--wine);color:#fff}
+.stepper{display:flex;align-items:center;gap:6px;background:var(--paper-warm);border-radius:999px;padding:2px}
+.stepper button{
+  width:20px;height:20px;border-radius:50%;border:none;background:var(--wine);color:#fff;font-size:12px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:var(--mono);
+}
+.stepper span{min-width:14px;text-align:center;font-size:11px;font-weight:700;color:var(--text)}
+
+/* --- cover page --- */
+.cover-content{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 18px;
+}
+.cover-content .cmark{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--wine);display:flex;align-items:center;justify-content:center;color:var(--wine);font-family:var(--display);font-weight:700;font-size:16px;transform:rotate(-6deg)}
+.cover-content h2{font-family:var(--display);font-size:19px;font-weight:700;color:var(--gold-deep);text-align:center}
+.cover-content .cline{width:36px;height:1px;background:var(--gold)}
+.cover-content .csub{font-size:10px;letter-spacing:1.5px;color:var(--text-soft);text-transform:uppercase;text-align:center}
+.cover-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.cover-chip{
+  padding:6px 12px;border-radius:999px;border:1px solid var(--wine);color:var(--wine-deep);
+  font-size:10.5px;font-weight:600;letter-spacing:.3px;background:rgba(156,74,52,.06);cursor:pointer;
+}
+.cover-hint{font-size:9px;color:var(--text-soft);letter-spacing:1px;text-transform:uppercase;margin-top:10px}
+
+#empty-book{display:flex;align-items:center;justify-content:center;height:100%;text-align:center;color:var(--text-soft);font-size:12px;padding:20px;line-height:1.8}
+
+/* ---------- nav ---------- */
+#nav{display:flex;align-items:center;gap:12px;padding:7px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,249,.85);box-shadow:0 8px 26px rgba(89,67,40,.09);backdrop-filter:blur(12px)}
+.nav-btn{
+  width:42px;height:42px;border:1px solid rgba(154,116,64,.3);border-radius:50%;background:linear-gradient(145deg,#fff,var(--paper-warm));
+  color:var(--gold-deep);font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background .2s,transform .15s,box-shadow .2s;touch-action:manipulation;flex-shrink:0;box-shadow:0 4px 12px rgba(89,67,40,.10);
+}
+.nav-btn:hover:not(:disabled){transform:translateY(-2px);background:#fff}
+.nav-btn:active:not(:disabled){transform:scale(.94);background:var(--paper-warm)}
+.nav-btn:disabled{opacity:.32;cursor:default}
+#page-counter{color:var(--gold-deep);font-size:12.5px;font-weight:600;letter-spacing:1.5px;min-width:66px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* ---------- footer ---------- */
+#footer{display:flex;align-items:center;gap:8px;padding:2px 10px 4px;margin-top:auto}
+#footer .foot-line{width:20px;height:1px;background:rgba(154,116,64,.35)}
+#footer span{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft)}
+
+/* ---------- cart bar ---------- */
+#cart-bar{
+  position:fixed;left:14px;right:14px;bottom:14px;max-width:612px;margin:0 auto;
+  background:linear-gradient(145deg,var(--wine),var(--wine-deep));border-radius:999px;padding:12px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  box-shadow:0 14px 34px -10px rgba(89,67,40,.55);cursor:pointer;z-index:80;
+  transform:translateY(140%);transition:transform .35s cubic-bezier(.32,.72,.35,1);
+}
+#cart-bar.show{transform:translateY(0)}
+#cart-bar .cart-count{
+  width:24px;height:24px;border-radius:50%;background:var(--thread);color:#fff;font-size:11.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+#cart-bar .cart-label{color:#fbf3e0;font-size:12px;letter-spacing:.5px;flex:1;margin-left:10px}
+#cart-bar .cart-total{color:#f6d9b0;font-size:13.5px;font-weight:600}
+
+/* ---------- ticket drawer ---------- */
+#backdrop{position:fixed;inset:0;background:rgba(75,64,52,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
+#backdrop.show{opacity:1;pointer-events:auto}
+
+#ticket{
+  position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;
+  background:var(--paper);border-radius:14px 14px 0 0;
+  transform:translateY(100%);transition:transform .38s cubic-bezier(.32,.72,.35,1);
+  z-index:95;max-height:82dvh;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(89,67,40,.2);
+}
+#ticket.show{transform:translateY(0)}
+#ticket-handle{display:flex;flex-direction:column;align-items:center;padding:10px 0 4px;gap:8px;flex-shrink:0}
+#ticket-handle .bar{width:36px;height:4px;border-radius:99px;background:var(--line)}
+#ticket-title{font-family:var(--display);font-weight:600;font-size:17px;color:var(--text);display:flex;align-items:center;gap:8px}
+#ticket-title .thread-dot{width:7px;height:7px;border-radius:50%;background:var(--thread)}
+#ticket-sub{font-size:10px;letter-spacing:1px;color:var(--text-soft);text-transform:uppercase;margin-top:2px}
+
+#ticket-items{overflow-y:auto;padding:14px 18px;flex:1;display:flex;flex-direction:column;gap:12px}
+.tick-row{display:flex;gap:10px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.tick-name{flex:1;font-size:12.5px;color:var(--text);line-height:1.4}
+.tick-line-price{font-size:11px;color:var(--text-soft);margin-top:2px}
+.tick-remove{background:none;border:none;color:var(--text-soft);font-size:15px;cursor:pointer;padding:2px 4px}
+
+#cart-empty-msg{padding:30px 20px;text-align:center;color:var(--text-soft);font-size:12px;line-height:1.8}
+
+#ticket-footer{border-top:1px solid var(--line);padding:14px 18px calc(18px + env(safe-area-inset-bottom));flex-shrink:0;background:var(--paper);position:relative}
+#ticket-footer::before{content:"";position:absolute;top:-6px;left:0;right:0;height:6px;background:radial-gradient(circle,var(--cream) 3px,transparent 3.2px) 0 0/16px 12px repeat-x}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.total-row .label{font-size:11px;letter-spacing:1px;color:var(--text-soft);text-transform:uppercase}
+.total-row .amount{font-family:var(--display);font-size:22px;font-weight:600;color:var(--wine-deep)}
+#btn-submit{width:100%;padding:14px;border:none;border-radius:999px;background:var(--wine);color:#fff3e8;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.5px;cursor:pointer}
+#btn-submit:active{background:var(--wine-deep)}
+#btn-submit:disabled{opacity:.4}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--wine-deep);color:#fbf3e0;
+  padding:14px 22px;border-radius:12px;font-size:12.5px;text-align:center;z-index:120;opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;box-shadow:0 14px 34px -10px rgba(89,67,40,.5);max-width:80vw;line-height:1.6;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast b{color:var(--gold-light)}
+
+@media(prefers-reduced-motion:reduce){.page,#cart-bar,#ticket,#toast{transition:none}}
+
+@media(max-width:520px){
+  :root{--page-h:min(60dvh,540px)}
+  #header .subtitle{font-size:9px}
+}
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="stamp-spin"></div>
+  <div class="load-text">Đang mở thực đơn…</div>
+</div>
+
+<div id="error">
+  <div class="err-icon">✕</div>
+  <p>Không tải được thực đơn.<br>Vui lòng thử tải lại trang.</p>
+</div>
+
+<header id="header" style="display:none">
+  <div class="mark" id="mark">TD</div>
+  <div class="logo-line">
+    <div class="deco"></div>
+    <h1 id="title">Thực Đơn</h1>
+    <div class="deco right"></div>
+  </div>
+  <div class="subtitle" id="subtitle">Lật từng trang để chọn món yêu thích</div>
+</header>
+
+<div id="book-wrap" style="display:none">
+  <div id="book"></div>
+  <nav id="nav">
+    <button class="nav-btn" id="btn-prev" aria-label="Trang trước" disabled>‹</button>
+    <span id="page-counter">— / —</span>
+    <button class="nav-btn" id="btn-next" aria-label="Trang sau">›</button>
+  </nav>
+</div>
+
+<footer id="footer" style="display:none">
+  <div class="foot-line"></div>
+  <span>Chạm bìa để xem mục lục</span>
+  <div class="foot-line"></div>
+</footer>
+
+<div id="cart-bar">
+  <div class="cart-count" id="cart-count">0</div>
+  <div class="cart-label">Xem phiếu gọi món</div>
+  <div class="cart-total" id="cart-total-bar">0đ</div>
+</div>
+
+<div id="backdrop"></div>
+<div id="ticket">
+  <div id="ticket-handle">
+    <div class="bar"></div>
+    <div id="ticket-title"><span class="thread-dot"></span>Phiếu Gọi Món</div>
+    <div id="ticket-sub">Kiểm tra trước khi gửi bếp</div>
+  </div>
+  <div id="ticket-items"></div>
+  <div id="ticket-footer">
+    <div class="total-row">
+      <span class="label">Tổng cộng</span>
+      <span class="amount" id="ticket-total">0đ</span>
+    </div>
+    <button id="btn-submit">Gửi phiếu tới bếp</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA
+   Cách nạp dữ liệu thực đơn (chọn 1 trong 2 cách):
+
+   1) Điền JSON vào thẻ <script id="menu-data"> phía trên <head>,
+      thay {{menu}} bằng object dạng:
+      {
+        "title": "Tên Quán",
+        "logo_mark": "TD",
+        "subtitle": "Lật từng trang để chọn món yêu thích",
+        "items": [
+          {
+            "id": 1, "category_name": "Khai Vị", "category_id": "khaivi",
+            "name": "Gỏi Cuốn Tôm Thịt", "price": 45000, "old_price": 55000,
+            "description": "Bánh tráng cuốn tôm, thịt, bún và rau thơm.",
+            "image": "https://...jpg",
+            "is_hot": true, "is_best_seller": false, "is_new": false
+          }, ...
+        ]
+      }
+
+   2) Hoặc gán window.__MENU_ITEMS__ = { data: [ ...cùng cấu trúc items... ] }
+      trước khi tải file này.
+
+   Nếu không có dữ liệu nào được nạp, trang sẽ hiển thị bộ món mẫu bên dưới
+   để bạn xem trước giao diện.
+   ============================================================ */
+
+const SAMPLE_MENU = {
+  title: "Thực Đơn",
+  logo_mark: "TD",
+  subtitle: "Lật từng trang để chọn món yêu thích",
+  items: [
+    { id:1, category_name:"Khai Vị", category_id:"khaivi", name:"Gỏi Cuốn Tôm Thịt", price:45000, old_price:55000,
+      description:"Bánh tráng cuốn tôm, thịt, bún và rau thơm, chấm cùng nước mắm chua ngọt.",
+      image:"https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=400", is_hot:true, is_best_seller:false, is_new:false },
+    { id:2, category_name:"Khai Vị", category_id:"khaivi", name:"Chả Giò Hải Sản", price:52000, old_price:0,
+      description:"Chả giò chiên giòn nhân tôm cua, ăn kèm rau sống và nước chấm.",
+      image:"https://images.unsplash.com/photo-1548943487-a2e4e43b4853?q=80&w=400", is_hot:false, is_best_seller:true, is_new:false },
+    { id:3, category_name:"Khai Vị", category_id:"khaivi", name:"Súp Cua Trứng Bắc Thảo", price:38000, old_price:0,
+      description:"Súp cua truyền thống nấu cùng trứng bắc thảo và nấm hương.",
+      image:"https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=400", is_hot:false, is_best_seller:false, is_new:true },
+
+    { id:4, category_name:"Món Chính", category_id:"monchinh", name:"Cơm Tấm Sườn Bì Chả", price:65000, old_price:75000,
+      description:"Sườn nướng, bì, chả trứng ăn cùng cơm tấm và nước mắm nhà làm.",
+      image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=400", is_hot:true, is_best_seller:true, is_new:false },
+    { id:5, category_name:"Món Chính", category_id:"monchinh", name:"Phở Bò Tái Nạm", price:58000, old_price:0,
+      description:"Nước dùng ninh xương 12 giờ, bánh phở mềm, thịt bò tái và nạm.",
+      image:"https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=400", is_hot:true, is_best_seller:false, is_new:false },
+    { id:6, category_name:"Món Chính", category_id:"monchinh", name:"Cá Kho Tộ", price:72000, old_price:0,
+      description:"Cá lóc kho tộ đậm đà theo phong cách miền Tây, ăn cùng cơm trắng.",
+      image:"https://images.unsplash.com/photo-1626200419199-391ae4be7a41?q=80&w=400", is_hot:false, is_best_seller:false, is_new:false },
+    { id:7, category_name:"Món Chính", category_id:"monchinh", name:"Bún Bò Huế", price:60000, old_price:0,
+      description:"Nước dùng cay nồng đặc trưng xứ Huế, giò heo và chả cua.",
+      image:"https://images.unsplash.com/photo-1583224964978-2adae4a52694?q=80&w=400", is_hot:false, is_best_seller:false, is_new:true },
+
+    { id:8, category_name:"Tráng Miệng", category_id:"trangmieng", name:"Chè Thái Trân Châu", price:28000, old_price:0,
+      description:"Chè thập cẩm trái cây, nước cốt dừa và trân châu dai giòn.",
+      image:"https://images.unsplash.com/photo-1541544741938-0af808871cc0?q=80&w=400", is_hot:false, is_best_seller:false, is_new:false },
+    { id:9, category_name:"Tráng Miệng", category_id:"trangmieng", name:"Bánh Flan Caramel", price:22000, old_price:0,
+      description:"Bánh flan mềm mịn phủ caramel thơm, lạnh vừa đủ.",
+      image:"https://images.unsplash.com/photo-1470324161839-ce2bb6fa6bc3?q=80&w=400", is_hot:false, is_best_seller:true, is_new:false },
+
+    { id:10, category_name:"Thức Uống", category_id:"thucuong", name:"Cà Phê Sữa Đá", price:25000, old_price:0,
+      description:"Cà phê phin truyền thống pha cùng sữa đặc, phục vụ với đá.",
+      image:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=400", is_hot:true, is_best_seller:false, is_new:false },
+    { id:11, category_name:"Thức Uống", category_id:"thucuong", name:"Trà Đào Cam Sả", price:32000, old_price:0,
+      description:"Trà thơm mát cùng đào ngâm, cam tươi và sả.",
+      image:"https://images.unsplash.com/photo-1499638673689-79a0b5115d87?q=80&w=400", is_hot:false, is_best_seller:false, is_new:true }
+  ]
+};
+
+const ITEMS_PER_PAGE = 3;
+
+const $ = (sel) => document.querySelector(sel);
+const loading   = $("#loading");
+const errEl     = $("#error");
+const header    = $("#header");
+const bookWrap  = $("#book-wrap");
+const footerEl  = $("#footer");
+const bookEl    = $("#book");
+const counter   = $("#page-counter");
+const btnPrev   = $("#btn-prev");
+const btnNext   = $("#btn-next");
+
+const cartBar = $("#cart-bar");
+const cartCountEl = $("#cart-count");
+const cartTotalBarEl = $("#cart-total-bar");
+const backdrop = $("#backdrop");
+const ticket = $("#ticket");
+const ticketItemsEl = $("#ticket-items");
+const ticketTotalEl = $("#ticket-total");
+const btnSubmit = $("#btn-submit");
+const toastEl = $("#toast");
+
+let items = [];
+let categories = [];
+let pages = [];
+let pageEls = [];
+let index = 0;
+let cart = {};
+let catFirstPage = {};
+
+function fmt(n){ return Math.round(n).toLocaleString("vi-VN") + "đ"; }
+
+function loadInjectedMenu(){
+  // 1) try the <script id="menu-data"> tag
+  const el = document.getElementById("menu-data");
+  if (el){
+    const raw = (el.textContent || "").trim();
+    if (raw && raw !== "{{menu}}"){
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.items)) return parsed;
+      } catch(e){ console.warn("menu-data JSON parse failed", e); }
+    }
+  }
+  // 2) try window.__MENU_ITEMS__
+  if (window.__MENU_ITEMS__ && Array.isArray(window.__MENU_ITEMS__.data)){
+    return { items: window.__MENU_ITEMS__.data };
+  }
+  return null;
+}
+
+function buildCategories(list){
+  const map = new Map();
+  list.forEach(it => {
+    const key = it.category_id ?? it.category_name ?? "khac";
+    if (!map.has(key)) map.set(key, { id:key, name: it.category_name || "Món khác", items:[] });
+    map.get(key).items.push(it);
+  });
+  map.forEach(cat => cat.items.sort((a,b) => (a.sort_order||0) - (b.sort_order||0)));
+  return Array.from(map.values());
+}
+
+function chunk(arr, size){
+  const out = [];
+  for (let i=0;i<arr.length;i+=size) out.push(arr.slice(i, i+size));
+  return out;
+}
+
+function buildPages(cats){
+  const list = [{ type:"cover" }];
+  cats.forEach(cat => {
+    const chunks = chunk(cat.items, ITEMS_PER_PAGE);
+    if (!chunks.length) return;
+    catFirstPage[cat.id] = list.length;
+    chunks.forEach((c, i) => list.push({ type:"items", category:cat, items:c, isFirst: i===0 }));
+  });
+  return list;
+}
+
+function itemThumbHtml(it){
+  if (it.image) return `<img src="${it.image}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'">`;
+  return "";
+}
+function badgesHtml(it){
+  let h = "";
+  if (it.is_hot) h += `<span class="badge hot">Hot</span>`;
+  if (it.is_best_seller) h += `<span class="badge best">Bán chạy</span>`;
+  if (it.is_new) h += `<span class="badge new">Mới</span>`;
+  return h ? `<div class="book-badges">${h}</div>` : "";
+}
+
+function renderBookItem(it){
+  const wrap = document.createElement("div");
+  wrap.className = "book-item";
+  wrap.dataset.id = it.id;
+  const price = parseFloat(it.price) || 0;
+  const oldPrice = parseFloat(it.old_price) || 0;
+  wrap.innerHTML = `
+    <div class="book-thumb">${itemThumbHtml(it)}</div>
+    <div class="book-body">
+      <div class="book-name">${it.name}</div>
+      ${badgesHtml(it)}
+      ${it.description ? `<div class="book-desc">${it.description}</div>` : ""}
+      <div class="book-bottom">
+        <div><span class="book-price">${fmt(price)}</span>${oldPrice>price ? `<span class="book-oldprice">${fmt(oldPrice)}</span>` : ""}</div>
+        <div class="qty-add" data-id="${it.id}"></div>
+      </div>
+    </div>
+  `;
+  renderQtyControl(wrap.querySelector(".qty-add"), it);
+  return wrap;
+}
+
+function renderQtyControl(el, it){
+  const qty = cart[it.id] || 0;
+  if (qty === 0){
+    el.innerHTML = `<button class="btn-add">Thêm</button>`;
+    el.querySelector(".btn-add").addEventListener("click", (e) => { e.stopPropagation(); changeQty(it, 1); });
+  } else {
+    el.innerHTML = `<div class="stepper"><button class="minus">–</button><span>${qty}</span><button class="plus">+</button></div>`;
+    el.querySelector(".minus").addEventListener("click", (e) => { e.stopPropagation(); changeQty(it, -1); });
+    el.querySelector(".plus").addEventListener("click", (e) => { e.stopPropagation(); changeQty(it, 1); });
+  }
+}
+
+function changeQty(it, delta){
+  const cur = cart[it.id] || 0;
+  const next = Math.max(0, cur + delta);
+  if (next === 0) delete cart[it.id]; else cart[it.id] = next;
+  document.querySelectorAll(`.qty-add[data-id="${it.id}"]`).forEach(el => renderQtyControl(el, it));
+  updateCartBar();
+  if (ticket.classList.contains("show")) renderTicket();
+}
+
+function cartEntries(){
+  return Object.entries(cart).map(([id, qty]) => {
+    const it = items.find(x => String(x.id) === String(id));
+    return { it, qty };
+  }).filter(e => e.it);
+}
+function cartTotal(){
+  return cartEntries().reduce((sum, e) => sum + (parseFloat(e.it.price)||0) * e.qty, 0);
+}
+function updateCartBar(){
+  const entries = cartEntries();
+  const count = entries.reduce((s,e) => s + e.qty, 0);
+  cartCountEl.textContent = count;
+  cartTotalBarEl.textContent = fmt(cartTotal());
+  cartBar.classList.toggle("show", count > 0);
+}
+
+function renderTicket(){
+  const entries = cartEntries();
+  if (!entries.length){
+    ticketItemsEl.innerHTML = `<div id="cart-empty-msg">Chưa có món nào trong phiếu.<br>Chạm "Thêm" trên món bạn muốn gọi.</div>`;
+    btnSubmit.disabled = true;
+  } else {
+    btnSubmit.disabled = false;
+    ticketItemsEl.innerHTML = "";
+    entries.forEach(({it, qty}) => {
+      const row = document.createElement("div");
+      row.className = "tick-row";
+      const linePrice = (parseFloat(it.price)||0) * qty;
+      row.innerHTML = `
+        <div class="stepper"><button class="minus">–</button><span>${qty}</span><button class="plus">+</button></div>
+        <div class="tick-name">${it.name}<div class="tick-line-price">${fmt(linePrice)}</div></div>
+        <button class="tick-remove" aria-label="Xoá">✕</button>
+      `;
+      row.querySelector(".minus").addEventListener("click", () => changeQty(it, -1));
+      row.querySelector(".plus").addEventListener("click", () => changeQty(it, 1));
+      row.querySelector(".tick-remove").addEventListener("click", () => { delete cart[it.id]; document.querySelectorAll(`.qty-add[data-id="${it.id}"]`).forEach(el => renderQtyControl(el, it)); updateCartBar(); renderTicket(); });
+      ticketItemsEl.appendChild(row);
+    });
+  }
+  ticketTotalEl.textContent = fmt(cartTotal());
+}
+
+function openTicket(){ renderTicket(); backdrop.classList.add("show"); ticket.classList.add("show"); }
+function closeTicket(){ backdrop.classList.remove("show"); ticket.classList.remove("show"); }
+cartBar.addEventListener("click", openTicket);
+backdrop.addEventListener("click", closeTicket);
+
+function showToast(html, ms = 3200){
+  toastEl.innerHTML = html;
+  toastEl.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toastEl.classList.remove("show"), ms);
+}
+
+btnSubmit.addEventListener("click", () => {
+  if (btnSubmit.disabled) return;
+  const code = "#" + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const total = fmt(cartTotal());
+  cart = {};
+  document.querySelectorAll(".qty-add").forEach(el => {
+    const it = items.find(x => String(x.id) === el.dataset.id);
+    if (it) renderQtyControl(el, it);
+  });
+  updateCartBar();
+  closeTicket();
+  showToast(`Đã gửi phiếu tới bếp — mã đơn <b>${code}</b><br>Tổng ${total}. Vui lòng đợi trong giây lát.`);
+});
+
+/* ---------- book rendering ---------- */
+function buildCoverContent(cfg){
+  const div = document.createElement("div");
+  div.className = "cover-content";
+  const chips = categories.map(c => `<button class="cover-chip" data-jump="${c.id}">${c.name}</button>`).join("");
+  div.innerHTML = `
+    <div class="cmark">${cfg.logo_mark || "TD"}</div>
+    <h2>${cfg.title || "Thực Đơn"}</h2>
+    <div class="cline"></div>
+    <div class="csub">Chọn danh mục để bắt đầu</div>
+    <div class="cover-chips">${chips || ""}</div>
+    <div class="cover-hint">Chạm mép phải để lật trang ›</div>
+  `;
+  div.querySelectorAll(".cover-chip").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const catId = btn.dataset.jump;
+      const target = catFirstPage[catId];
+      if (target != null) goTo(target);
+    });
+  });
+  return div;
+}
+
+function buildItemsPageContent(pg){
+  const div = document.createElement("div");
+  div.className = "page-content";
+  if (pg.isFirst){
+    const title = document.createElement("div");
+    title.className = "page-cat-title";
+    title.textContent = pg.category.name;
+    div.appendChild(title);
+  }
+  pg.items.forEach(it => div.appendChild(renderBookItem(it)));
+  return div;
+}
+
+function renderBook(cfg){
+  bookEl.innerHTML = "";
+  pageEls = [];
+  if (!pages.length || (pages.length === 1 && pages[0].type === "cover" && !categories.length)){
+    bookEl.innerHTML = `<div id="empty-book">Thực đơn hiện chưa có món nào.</div>`;
+    return;
+  }
+  pages.forEach((pg, i) => {
+    const p = document.createElement("div");
+    p.className = "page";
+    p.style.zIndex = pages.length - i;
+
+    const front = document.createElement("div");
+    front.className = "face";
+    front.appendChild(pg.type === "cover" ? buildCoverContent(cfg) : buildItemsPageContent(pg));
+    if (pg.type !== "cover"){
+      const num = document.createElement("span");
+      num.className = "page-num";
+      num.textContent = i;
+      front.appendChild(num);
+    }
+    front.insertAdjacentHTML("beforeend", `<div class="shadow-front"></div>`);
+
+    const back = document.createElement("div");
+    back.className = "face back";
+    back.insertAdjacentHTML("beforeend", `<div class="shadow-back"></div>`);
+
+    p.appendChild(front);
+    p.appendChild(back);
+    bookEl.appendChild(p);
+    pageEls.push(p);
+  });
+}
+
+function applyPage(el, angle){
+  requestAnimationFrame(() => { el.style.transform = `rotateY(${angle}deg)`; });
+  const t = Math.sin(Math.abs(angle) * Math.PI / 180);
+  el.querySelector(".shadow-front").style.opacity = t * .9;
+  el.querySelector(".shadow-back").style.opacity  = t * .6;
+}
+
+function redraw(){
+  pageEls.forEach((p, i) => applyPage(p, i < index ? -180 : 0));
+  counter.textContent = `${index + 1} / ${pageEls.length}`;
+  btnPrev.disabled = index === 0;
+  btnNext.disabled = index >= pageEls.length - 1;
+}
+
+function next(){ if (index < pageEls.length - 1){ index++; redraw(); } }
+function prev(){ if (index > 0){ index--; redraw(); } }
+function goTo(i){ index = Math.max(0, Math.min(pageEls.length - 1, i)); redraw(); }
+
+btnNext.addEventListener("click", next);
+btnPrev.addEventListener("click", prev);
+
+bookEl.addEventListener("click", (e) => {
+  if (e.target.closest("button, .qty-add, .cover-chip")) return;
+  const x = e.clientX - bookEl.getBoundingClientRect().left;
+  x > bookEl.clientWidth / 2 ? next() : prev();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === "ArrowDown") next();
+  if (e.key === "ArrowLeft" || e.key === "ArrowUp") prev();
+});
+
+let sx = 0, sy = 0;
+bookEl.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive:true });
+bookEl.addEventListener("touchend", (e) => {
+  const dx = e.changedTouches[0].clientX - sx;
+  const dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) < Math.abs(dy) * 0.7) return;
+  if (dx < -40) next();
+  if (dx > 40) prev();
+}, { passive:true });
+
+/* ---------- init ---------- */
+(function init(){
+  try {
+    const injected = loadInjectedMenu();
+    const cfg = injected || SAMPLE_MENU;
+    items = cfg.items || [];
+    categories = buildCategories(items);
+    pages = buildPages(categories);
+    renderBook(cfg);
+    updateCartBar();
+
+    document.title = cfg.title || "Thực Đơn";
+    document.getElementById("titlea").textContent = cfg.title || "Thực Đơn";
+    document.getElementById("title").textContent = cfg.title || "Thực Đơn";
+    document.getElementById("subtitle").textContent = cfg.subtitle || "Lật từng trang để chọn món yêu thích";
+    document.getElementById("mark").textContent = cfg.logo_mark || "TD";
+
+    header.style.display = "flex";
+    bookWrap.style.display = "flex";
+    footerEl.style.display = "flex";
+    redraw();
+    loading.classList.add("hidden");
+  } catch (e){
+    console.error(e);
+    loading.classList.add("hidden");
+    errEl.style.display = "flex";
+  }
+})();
+</script>
+</body>
+</html>
