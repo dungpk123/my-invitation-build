@@ -1,0 +1,3464 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Opulent Vow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Italiana&family=Montserrat:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --black: #090909;
+      --onyx: #11100e;
+      --gold: #b9975b;
+      --gold-light: #e2cc9d;
+      --ivory: #f5f0e7;
+      --paper: #ece4d7;
+      --white: #fffdf8;
+      --text: #554f47;
+      --line: rgba(185, 151, 91, .42);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --display: "Italiana", Georgia, serif;
+      --sans: "Montserrat", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background: var(--ivory);
+      font-family: var(--sans);
+      font-weight: 300;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    section {
+      position: relative;
+      padding: 120px 24px;
+    }
+
+    .wrapper {
+      width: min(1180px, 100%);
+      margin: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .kicker {
+      margin: 0 0 18px;
+      color: var(--gold);
+      font: 500 10px/1.5 var(--sans);
+      letter-spacing: .42em;
+      text-transform: uppercase;
+    }
+
+    .title {
+      margin: 0;
+      color: var(--black);
+      font: 400 clamp(43px, 6vw, 76px)/1.05 var(--display);
+      letter-spacing: -.02em;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 68px;
+      text-align: center;
+    }
+
+    .gold-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 24px auto 0;
+      width: 170px;
+      color: var(--gold);
+    }
+
+    .gold-rule::before,
+    .gold-rule::after {
+      content: "";
+      width: 65px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    [data-aos] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    [data-aos="fade-left"] {
+      transform: translateX(36px);
+    }
+
+    [data-aos="fade-right"] {
+      transform: translateX(-36px);
+    }
+
+    [data-aos="zoom-in"] {
+      transform: scale(.96);
+    }
+
+    [data-aos].visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    #SECTION_BANNER {
+      min-height: 100svh;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      color: var(--white);
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+      z-index: -4;
+      filter: saturate(.68);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(0, 0, 0, .8), rgba(0, 0, 0, .2) 50%, rgba(0, 0, 0, .62)), linear-gradient(0deg, rgba(0, 0, 0, .72), transparent 48%, rgba(0, 0, 0, .26));
+    }
+
+    .hero-border {
+      position: absolute;
+      inset: 24px;
+      z-index: -1;
+      border: 1px solid rgba(226, 204, 157, .52);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      width: min(1060px, calc(100% - 70px));
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .hero-monogram {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold-light);
+      border-radius: 50%;
+      color: var(--gold-light);
+      font: 30px var(--display);
+    }
+
+    .hero-date {
+      margin: 0 0 25px;
+      padding: 10px 18px;
+      color: var(--gold-light);
+      background: rgba(8, 16, 17, .32);
+      border: 1px solid rgba(240, 209, 146, .5);
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: clamp(15px, 1.2vw, 18px);
+      font-weight: 700;
+      line-height: 1.35;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .7);
+      white-space: nowrap;
+    }
+
+    .hero-name {
+      margin: 0;
+      color: var(--white);
+      font: 400 clamp(58px, 10vw, 128px)/.88 var(--display);
+      letter-spacing: -.035em;
+      text-shadow: 0 3px 35px rgba(0, 0, 0, .35);
+    }
+
+    .hero-amp {
+      display: block;
+      margin: 10px 0;
+      color: var(--gold-light);
+      font: italic 400 .55em var(--serif);
+    }
+
+    .hero-sub {
+      display: inline-block;
+      margin-top: 36px;
+      padding: 14px 35px;
+      border-top: 1px solid rgba(226, 204, 157, .6);
+      border-bottom: 1px solid rgba(226, 204, 157, .6);
+      text-transform: uppercase;
+      letter-spacing: .3em;
+      font-size: 10px;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 42px;
+      left: 50%;
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(var(--gold), transparent);
+      animation: breathe 2s infinite;
+    }
+
+    @keyframes breathe {
+      50% {
+        opacity: .25;
+        transform: scaleY(.7);
+        transform-origin: top;
+      }
+    }
+
+    #SECTION_TIMER {
+      overflow: hidden;
+      background: var(--black);
+      color: var(--white);
+    }
+
+    #SECTION_TIMER::before {
+      content: "FOREVER";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: rgba(255, 255, 255, .018);
+      font: 400 clamp(120px, 25vw, 360px)/1 var(--display);
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    #SECTION_TIMER .title {
+      color: var(--white);
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 980px;
+      margin: auto;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .time {
+      position: relative;
+      padding: 42px 15px;
+      text-align: center;
+    }
+
+    .time+.time::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 25%;
+      height: 50%;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .number {
+      display: block;
+      color: var(--gold-light);
+      font: 400 clamp(54px, 8vw, 86px)/1 var(--serif);
+    }
+
+    .label {
+      display: block;
+      margin-top: 13px;
+      color: rgba(255, 255, 255, .55);
+      font-size: 9px;
+      letter-spacing: .36em;
+      text-transform: uppercase;
+    }
+
+    #SECTION_STORY {
+      background: var(--ivory);
+    }
+
+    .couple {
+      display: grid;
+      grid-template-columns: 1fr 180px 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .person {
+      position: relative;
+    }
+
+    .person-image {
+      position: relative;
+      aspect-ratio: 4/5;
+      padding: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .person-image img {
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(.28) sepia(.08);
+    }
+
+    .person-copy {
+      width: 88%;
+      margin: -48px auto 0;
+      padding: 31px 25px;
+      position: relative;
+      text-align: center;
+      background: var(--white);
+      box-shadow: 0 20px 55px rgba(44, 36, 23, .12);
+    }
+
+    .role {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--gold);
+      font: italic 23px var(--serif);
+    }
+
+    .person-name {
+      margin: 0 0 14px;
+      color: var(--black);
+      font: 400 34px var(--display);
+    }
+
+    .person-bio {
+      margin: 0;
+      font: 400 16px/1.7 var(--serif);
+    }
+
+    .center-vow {
+      text-align: center;
+    }
+
+    .center-vow .ring {
+      width: 74px;
+      height: 74px;
+      margin: auto;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font: italic 32px var(--serif);
+    }
+
+    .center-vow::before,
+    .center-vow::after {
+      content: "";
+      display: block;
+      width: 1px;
+      height: 110px;
+      margin: 26px auto;
+      background: linear-gradient(transparent, var(--gold), transparent);
+    }
+
+    .timeline {
+      margin-top: 100px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .moment {
+      padding: 44px 35px;
+      text-align: center;
+      position: relative;
+    }
+
+    .moment+.moment {
+      border-left: 1px solid var(--line);
+    }
+
+    .moment-no {
+      display: block;
+      margin-bottom: 18px;
+      color: var(--gold);
+      font: 400 29px var(--display);
+    }
+
+    .moment h3 {
+      margin: 0 0 12px;
+      color: var(--black);
+      font: 500 27px var(--serif);
+    }
+
+    .moment p {
+      margin: 0;
+      font: 400 16px/1.75 var(--serif);
+    }
+
+    #SECTION_GALLERY {
+      padding-left: 0;
+      padding-right: 0;
+      background: var(--paper);
+    }
+
+    #SECTION_GALLERY .wrapper {
+      width: min(1400px, 100%);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.15fr .7fr .7fr 1.15fr;
+      grid-template-rows: 300px 300px;
+      gap: 8px;
+    }
+
+    .gallery-img {
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .gallery-img:nth-child(1) {
+      grid-column: 1;
+      grid-row: 1 / 3;
+    }
+
+    .gallery-img:nth-child(2) {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .gallery-img:nth-child(3) {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .gallery-img:nth-child(4) {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .gallery-img:nth-child(5) {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    .gallery-img:nth-child(6) {
+      grid-column: 4;
+      grid-row: 1 / 3;
+    }
+
+    .gallery-img img {
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.75);
+      transition: transform .8s ease, filter .5s ease;
+    }
+
+    .gallery-img::after {
+      content: "VIEW";
+      position: absolute;
+      inset: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, .7);
+      background: rgba(0, 0, 0, .3);
+      opacity: 0;
+      letter-spacing: .35em;
+      font-size: 9px;
+      transition: .4s ease;
+    }
+
+    .gallery-img:hover img {
+      transform: scale(1.055);
+      filter: saturate(.5);
+    }
+
+    .gallery-img:hover::after {
+      opacity: 1;
+    }
+
+    #SECTION_DETAILS {
+      background: var(--black);
+      color: rgba(255, 255, 255, .72);
+      overflow: hidden;
+    }
+
+    #SECTION_DETAILS::after {
+      content: "W";
+      position: absolute;
+      right: -30px;
+      bottom: -100px;
+      color: rgba(185, 151, 91, .05);
+      font: 420px/1 var(--display);
+    }
+
+    #SECTION_DETAILS .title {
+      color: var(--white);
+    }
+
+    .invitation {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 600px;
+      border: 1px solid var(--line);
+    }
+
+    .venue-photo {
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(.35) sepia(.12);
+    }
+
+    .invite-copy {
+      margin: 14px;
+      padding: clamp(40px, 7vw, 85px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid var(--line);
+    }
+
+    .invite-time {
+      margin: 0 0 20px;
+      color: var(--gold-light);
+      font: italic 31px var(--serif);
+    }
+
+    .venue {
+      margin: 0 0 20px;
+      color: var(--white);
+      font: 400 clamp(36px, 5vw, 60px)/1.05 var(--display);
+    }
+
+    .address {
+      margin: 0 auto 24px;
+      max-width: 430px;
+      color: rgba(255, 255, 255, .62);
+      font-size: 12px;
+      line-height: 1.8;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .note {
+      margin: 0 auto;
+      max-width: 450px;
+      font: italic 400 18px/1.7 var(--serif);
+    }
+
+    .map {
+      align-self: center;
+      margin-top: 35px;
+      padding: 15px 30px;
+      color: var(--black);
+      background: var(--gold-light);
+      border: 1px solid var(--gold-light);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      transition: .3s;
+    }
+
+    .map:hover {
+      color: var(--gold-light);
+      background: transparent;
+    }
+
+    #SECTION_THANKYOU {
+      min-height: 720px;
+      display: grid;
+      place-items: center;
+      padding: 100px 20px;
+      text-align: center;
+      color: var(--white);
+      isolation: isolate;
+    }
+
+    .thank-bg {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      z-index: -3;
+      filter: grayscale(.45);
+    }
+
+    .thank-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: rgba(0, 0, 0, .74);
+    }
+
+    .thank-inner {
+      max-width: 780px;
+      padding: 80px clamp(25px, 6vw, 80px);
+      border: 1px solid rgba(226, 204, 157, .55);
+    }
+
+    .thank-title {
+      margin: 0;
+      color: var(--gold-light);
+      font: italic 400 clamp(64px, 11vw, 120px)/1 var(--serif);
+    }
+
+    .thank-names {
+      margin: 25px 0;
+      color: var(--white);
+      font: 400 18px var(--display);
+      letter-spacing: .16em;
+    }
+
+    .thank-text {
+      margin: auto;
+      max-width: 620px;
+      color: rgba(255, 255, 255, .72);
+      font: 400 19px/1.75 var(--serif);
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 75px;
+      background: rgba(0, 0, 0, .97);
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 1100px;
+      max-height: calc(100vh - 150px);
+      object-fit: contain;
+    }
+
+    .lightbox button {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(226, 204, 157, .55);
+      border-radius: 50%;
+      color: var(--gold-light);
+      background: transparent;
+      cursor: pointer;
+      font-size: 26px;
+    }
+
+    .close {
+      right: 25px;
+      top: 25px;
+    }
+
+    .prev {
+      left: 25px;
+      top: 50%;
+    }
+
+    .next {
+      right: 25px;
+      top: 50%;
+    }
+
+    .counter {
+      position: absolute;
+      bottom: 25px;
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: .25em;
+    }
+
+    @media (max-width: 950px) {
+      section {
+        padding: 95px 20px;
+      }
+
+      .couple {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .center-vow {
+        display: none;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 280px);
+      }
+
+      .gallery-img:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      .invitation {
+        grid-template-columns: 1fr;
+      }
+
+      .venue-photo {
+        height: 480px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .hero-border {
+        inset: 12px;
+      }
+
+      .hero-content {
+        width: calc(100% - 45px);
+      }
+
+      .hero-monogram {
+        margin-bottom: 25px;
+      }
+
+      .hero-name {
+        font-size: 52px;
+      }
+
+      .countdown {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .time:nth-child(3)::before {
+        display: none;
+      }
+
+      .time:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .couple {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        margin-top: 65px;
+        grid-template-columns: 1fr;
+      }
+
+      .moment+.moment {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(6, 340px);
+      }
+
+      .venue-photo {
+        height: 320px;
+      }
+
+      .invite-copy {
+        padding: 45px 22px;
+      }
+
+      .lightbox {
+        padding: 70px 14px;
+      }
+
+      .prev,
+      .next {
+        top: auto;
+        bottom: 20px;
+      }
+    }
+    .gallery-img::after,
+    .gallery-img:hover::after {
+      content: none !important;
+      display: none !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+    }
+
+    .gallery-img,
+    .gallery-img img {
+      cursor: pointer;
+    }
+
+    @media (max-width: 680px) {
+      body { width: 100%; overflow-x: hidden; }
+      section { padding: 78px 16px; }
+      .wrapper { width: 100%; }
+      .section-head { margin-bottom: 44px; }
+      .title { font-size: clamp(36px, 11vw, 48px); line-height: 1.08; }
+      .kicker { font-size: 9px; line-height: 1.7; letter-spacing: .26em; }
+
+      #SECTION_BANNER { min-height: 100svh; padding: 0; }
+      .hero-photo {
+        object-position: 65% 38%;
+      }
+      .hero-border { inset: 10px; }
+      .hero-content { width: calc(100% - 38px); padding: 34px 0; }
+      .hero-monogram { width: 66px; height: 66px; margin-bottom: 25px; font-size: 25px; }
+      .hero-date {
+        margin-bottom: 22px;
+        padding: 9px 12px;
+        font-size: 14px;
+        line-height: 1.45;
+        letter-spacing: .1em;
+      }
+      .hero-name { font-size: clamp(47px, 14vw, 65px); line-height: .95; letter-spacing: -.04em; }
+      .hero-amp { margin: 12px 0; font-size: .72em; line-height: .7; }
+      .hero-sub { margin-top: 28px; padding: 13px 16px; font-size: 9px; line-height: 1.5; letter-spacing: .2em; }
+
+      .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .time { min-width: 0; padding: 30px 10px; }
+      .time:nth-child(3)::before { display: block; }
+      .time:nth-child(odd)::before { display: none; }
+      .number { font-size: clamp(48px, 16vw, 68px); }
+      .label { font-size: 9px; letter-spacing: .18em; }
+
+      .couple { grid-template-columns: minmax(0, 1fr); gap: 54px; }
+      .center-vow { display: none; }
+      .person { width: 100%; max-width: 390px; margin: auto; }
+      .person-copy { width: calc(100% - 24px); margin-top: -34px; padding: 28px 20px; }
+      .person-name { font-size: 31px; }
+      .timeline { grid-template-columns: minmax(0, 1fr); margin-top: 65px; }
+      .moment + .moment { border-left: 0; border-top: 1px solid var(--line); }
+
+      .gallery { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 14px; }
+      .gallery-img:nth-child(n) { grid-column: auto; grid-row: auto; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+
+      .invitation { grid-template-columns: minmax(0, 1fr); }
+      .venue-photo { width: 100%; height: 320px; min-height: 0; }
+      .invite-copy { margin: 9px; padding: 42px 20px; }
+      .venue { font-size: 40px; }
+      .address { font-size: 10px; }
+
+      #SECTION_THANKYOU { min-height: 580px; padding: 70px 16px; }
+      .thank-inner { width: 100%; padding: 58px 20px; }
+      .thank-title { font-size: clamp(62px, 20vw, 90px); }
+      .thank-text { font-size: 17px; }
+    }
+
+    /* =========================================================
+       DATED LOVE STORY + FAQ + FIX ALL IMAGE FRAMES
+       Hero/Banner markup remains unchanged.
+       ========================================================= */
+
+    /* ---------- STORY TIMELINE ---------- */
+    .story-timeline {
+      margin-top: 100px;
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 0;
+      background: transparent;
+      gap: 34px;
+    }
+
+    .story-moment,
+    .story-moment + .story-moment {
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      min-height: 430px;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .story-moment:nth-child(even) .moment-media {
+      order: 2;
+    }
+
+    .story-moment:nth-child(even) .moment-copy {
+      order: 1;
+    }
+
+    .moment-media {
+      width: 100%;
+      height: 430px;
+      min-height: 430px;
+      max-height: 430px;
+      overflow: hidden;
+      background: #ddd2c3;
+    }
+
+    .moment-media img {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      min-width: 100% !important;
+      min-height: 100% !important;
+      object-fit: cover !important;
+      object-position: center center;
+      filter: saturate(.78) contrast(.97);
+    }
+
+    .moment-copy {
+      min-height: 430px;
+      padding: 46px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 92% 10%, rgba(185, 151, 91, .08), transparent 28%),
+        var(--white);
+    }
+
+    .story-moment:nth-child(even) .moment-copy {
+      background:
+        radial-gradient(circle at 8% 10%, rgba(185, 151, 91, .08), transparent 28%),
+        var(--white);
+    }
+
+    .moment-no {
+      margin: 0 0 8px;
+      color: rgba(185, 151, 91, .72);
+      font: 400 44px/1 var(--display);
+    }
+
+    .moment-kicker {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--gold);
+      font: 500 9px/1.4 var(--sans);
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .moment-date {
+      display: inline-block;
+      width: fit-content;
+      margin-bottom: 17px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--line);
+      color: #7f6843;
+      font: 500 11px/1.4 var(--sans);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .story-moment h3 {
+      margin: 0 0 16px;
+      color: var(--black);
+      font: 500 clamp(31px, 4vw, 45px)/1.05 var(--serif);
+    }
+
+    .story-moment p {
+      margin: 0;
+      color: var(--text);
+      font: 400 16px/1.82 var(--serif);
+    }
+
+    /* ---------- FAQ ---------- */
+    #SECTION_FAQ {
+      color: var(--text);
+      background:
+        radial-gradient(circle at 90% 10%, rgba(185, 151, 91, .08), transparent 28%),
+        linear-gradient(145deg, #f7f2e9, #ece4d7);
+    }
+
+    .faq-list {
+      max-width: 920px;
+      margin: 0 auto;
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-item summary {
+      position: relative;
+      padding: 27px 58px 27px 0;
+      list-style: none;
+      cursor: pointer;
+      color: var(--black);
+      font: 500 clamp(23px, 2.5vw, 31px)/1.2 var(--serif);
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font: 400 29px/1 var(--serif);
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item > p {
+      max-width: 780px;
+      margin: -2px 0 0;
+      padding: 0 58px 28px 0;
+      color: var(--text);
+      font: 400 16px/1.82 var(--serif);
+    }
+
+    /* =========================================================
+       FIX ALL TEMPLATE IMAGE FRAMES
+       ========================================================= */
+
+    /* HERO */
+    #SECTION_BANNER {
+      min-height: 100svh;
+      height: 100svh;
+      max-height: 100svh;
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 100% !important;
+      object-fit: cover !important;
+    }
+
+    /* BRIDE & GROOM */
+    .person-image {
+      width: 100%;
+      height: 560px;
+      min-height: 560px;
+      max-height: 560px;
+      aspect-ratio: auto;
+      overflow: hidden;
+    }
+
+    .person-image img {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 100% !important;
+      object-fit: cover !important;
+      object-position: center 24%;
+    }
+
+    /* STORY 01–04 */
+    .moment-media {
+      height: 430px;
+      min-height: 430px;
+      max-height: 430px;
+    }
+
+    /* GALLERY */
+    .gallery {
+      grid-template-rows: 300px 300px;
+      min-height: 608px;
+      max-height: 608px;
+    }
+
+    .gallery-img {
+      overflow: hidden;
+    }
+
+    .gallery-img img {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 100% !important;
+      object-fit: cover !important;
+    }
+
+    /* VENUE */
+    .invitation {
+      min-height: 600px;
+      height: 600px;
+      max-height: 600px;
+      overflow: hidden;
+    }
+
+    .venue-photo {
+      width: 100% !important;
+      height: 600px !important;
+      min-height: 600px !important;
+      max-height: 600px !important;
+      object-fit: cover !important;
+    }
+
+    /* THANK YOU */
+    #SECTION_THANKYOU {
+      min-height: 720px;
+      height: 720px;
+      max-height: 720px;
+      overflow: hidden;
+    }
+
+    .thank-bg {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 100% !important;
+      object-fit: cover !important;
+    }
+
+    /* ---------- TABLET ---------- */
+    @media (max-width: 950px) {
+      .person-image {
+        height: 500px;
+        min-height: 500px;
+        max-height: 500px;
+      }
+
+      .moment-media {
+        height: 360px;
+        min-height: 360px;
+        max-height: 360px;
+      }
+
+      .moment-copy {
+        min-height: 360px;
+        padding: 38px 34px;
+      }
+
+      .gallery {
+        min-height: 872px;
+        max-height: 872px;
+        grid-template-rows: repeat(3, 280px);
+      }
+
+      .invitation {
+        height: auto;
+        max-height: none;
+      }
+
+      .venue-photo {
+        height: 480px !important;
+        min-height: 480px !important;
+        max-height: 480px !important;
+      }
+
+      #SECTION_THANKYOU {
+        height: 680px;
+        min-height: 680px;
+        max-height: 680px;
+      }
+    }
+
+    /* ---------- MOBILE ---------- */
+    @media (max-width: 680px) {
+      #SECTION_BANNER {
+        height: 100svh;
+        min-height: 100svh;
+        max-height: 100svh;
+      }
+
+      .person-image {
+        height: 430px;
+        min-height: 430px;
+        max-height: 430px;
+      }
+
+      .story-timeline {
+        margin-top: 65px;
+        gap: 24px;
+      }
+
+      .story-moment,
+      .story-moment + .story-moment {
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+
+      .story-moment:nth-child(even) .moment-media,
+      .story-moment:nth-child(even) .moment-copy {
+        order: initial;
+      }
+
+      .moment-media {
+        height: 320px;
+        min-height: 320px;
+        max-height: 320px;
+      }
+
+      .moment-copy {
+        min-height: auto;
+        padding: 32px 24px 34px;
+      }
+
+      .moment-no {
+        font-size: 38px;
+      }
+
+      .story-moment h3 {
+        font-size: 30px;
+      }
+
+      .story-moment p {
+        font-size: 15px;
+      }
+
+      .gallery {
+        min-height: 0;
+        max-height: none;
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        gap: 14px;
+      }
+
+      .gallery-img:nth-child(n) {
+        width: 100%;
+        height: 360px;
+        min-height: 360px;
+        max-height: 360px;
+        aspect-ratio: auto;
+      }
+
+      .gallery-img:nth-child(n) img {
+        height: 360px !important;
+        min-height: 360px !important;
+        max-height: 360px !important;
+      }
+
+      .invitation {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+      }
+
+      .venue-photo {
+        height: 340px !important;
+        min-height: 340px !important;
+        max-height: 340px !important;
+      }
+
+      #SECTION_THANKYOU {
+        height: 580px;
+        min-height: 580px;
+        max-height: 580px;
+      }
+
+      .faq-item summary {
+        padding: 23px 44px 23px 0;
+        font-size: 21px;
+      }
+
+      .faq-item > p {
+        padding: 0 0 24px;
+        font-size: 15px;
+      }
+    }
+
+    /* ---------- SMALL MOBILE ---------- */
+    @media (max-width: 430px) {
+      .person-image {
+        height: 380px;
+        min-height: 380px;
+        max-height: 380px;
+      }
+
+      .moment-media {
+        height: 280px;
+        min-height: 280px;
+        max-height: 280px;
+      }
+
+      .gallery-img:nth-child(n),
+      .gallery-img:nth-child(n) img {
+        height: 320px !important;
+        min-height: 320px !important;
+        max-height: 320px !important;
+      }
+
+      .venue-photo {
+        height: 320px !important;
+        min-height: 320px !important;
+        max-height: 320px !important;
+      }
+
+      #SECTION_THANKYOU {
+        height: 540px;
+        min-height: 540px;
+        max-height: 540px;
+      }
+    }
+
+
+    /* =========================================================
+       UNIFIED PINK IVORY WEDDING TONE — FINAL
+       Soft blush + ivory + champagne + dusty rose
+       ========================================================= */
+
+    :root {
+      --black: #4c353d !important;
+      --onyx: #5b3f48 !important;
+
+      --gold: #c59a75 !important;
+      --gold-light: #ead5b7 !important;
+
+      --ivory: #fffaf7 !important;
+      --paper: #f8e9e7 !important;
+      --white: #fffdfb !important;
+
+      --text: #6f5a60 !important;
+      --line: rgba(155, 101, 116, .24) !important;
+
+      --rose-deep: #8f5e69;
+      --rose: #bd858f;
+      --rose-soft: #e8c8cc;
+      --blush: #f6e2e3;
+      --blush-light: #fcf3f2;
+      --champagne: #d4ad82;
+      --champagne-light: #eed9bd;
+      --ink: #4f3b41;
+      --muted: #7d686d;
+    }
+
+    html,
+    body {
+      background:
+        radial-gradient(circle at 10% 7%, rgba(232, 200, 204, .26), transparent 24%),
+        radial-gradient(circle at 90% 14%, rgba(212, 173, 130, .10), transparent 20%),
+        linear-gradient(180deg, #fffdfb 0%, #fff8f6 48%, #f9ecea 100%) !important;
+
+      color: var(--text) !important;
+    }
+
+    main {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(232, 200, 204, .10), transparent 24%),
+        radial-gradient(circle at 82% 72%, rgba(212, 173, 130, .06), transparent 22%),
+        linear-gradient(180deg, #fffdfb 0%, #fff8f6 52%, #fffdfb 100%) !important;
+    }
+
+    section {
+      color: var(--text);
+    }
+
+    .kicker {
+      color: var(--rose-deep) !important;
+    }
+
+    .title {
+      color: var(--ink) !important;
+    }
+
+    .gold-rule {
+      color: var(--champagne) !important;
+    }
+
+    .gold-rule::before,
+    .gold-rule::after {
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(197, 154, 117, .85),
+        rgba(189, 133, 143, .72),
+        transparent
+      ) !important;
+    }
+
+    /* =========================================================
+       HERO
+       Keep image dramatic but convert black overlay to rose/plum
+       ========================================================= */
+
+    #SECTION_BANNER {
+      background: #4d323b !important;
+    }
+
+    .hero-photo {
+      filter: saturate(.88) contrast(1.02) brightness(.92) !important;
+    }
+
+    .hero-overlay {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(65, 39, 48, .76),
+          rgba(105, 67, 78, .22) 50%,
+          rgba(65, 39, 48, .60)
+        ),
+        linear-gradient(
+          0deg,
+          rgba(57, 34, 42, .68),
+          transparent 48%,
+          rgba(117, 78, 88, .18)
+        ) !important;
+    }
+
+    .hero-border {
+      border-color: rgba(238, 217, 189, .58) !important;
+    }
+
+    .hero-monogram {
+      color: var(--champagne-light) !important;
+      border-color: rgba(238, 217, 189, .72) !important;
+    }
+
+    .hero-date {
+      color: #fff8ef !important;
+      background: rgba(86, 54, 64, .34) !important;
+      border-color: rgba(238, 217, 189, .50) !important;
+      text-shadow: 0 2px 10px rgba(57, 34, 42, .56) !important;
+    }
+
+    .hero-name {
+      color: #fffdfb !important;
+      text-shadow: 0 5px 32px rgba(57, 34, 42, .42) !important;
+    }
+
+    .hero-amp {
+      color: var(--champagne-light) !important;
+    }
+
+    .hero-sub {
+      color: #fff8ef !important;
+      border-top-color: rgba(238, 217, 189, .52) !important;
+      border-bottom-color: rgba(238, 217, 189, .52) !important;
+    }
+
+    .scroll-cue {
+      background: linear-gradient(var(--champagne), transparent) !important;
+    }
+
+    /* =========================================================
+       COUNTDOWN — deep dusty rose instead of black
+       ========================================================= */
+
+    #SECTION_TIMER {
+      color: #ffffff !important;
+      background: radial-gradient(circle at 15% 12%, rgba(232, 200, 204, .16), transparent 24%), linear-gradient(180deg, #f7e7e6 0%, #f9eeee 100%);
+    }
+
+    #SECTION_TIMER::before {
+      color: rgba(255, 250, 247, .025) !important;
+    }
+
+    #SECTION_TIMER .title {
+      color: #020202 !important;
+    }
+
+    .countdown {
+      border-top-color: rgba(238, 217, 189, .34) !important;
+      border-bottom-color: rgba(238, 217, 189, .34) !important;
+    }
+
+    .time + .time::before {
+      background: rgba(238, 217, 189, .28) !important;
+    }
+
+    .number {
+      color: #3d3737!important;
+    }
+
+    .label {
+      color: #443a3a !important;
+    }
+
+    /* =========================================================
+       STORY + COUPLE
+       ========================================================= */
+
+    #SECTION_STORY {
+      background:
+        radial-gradient(circle at 10% 12%, rgba(232, 200, 204, .18), transparent 24%),
+        linear-gradient(180deg, #fffdfb 0%, #fff7f5 100%) !important;
+    }
+
+    .person-image {
+      border-color: var(--line) !important;
+      background: #f5dfdf !important;
+    }
+
+    .person-image img {
+      filter: saturate(.92) contrast(.98) !important;
+    }
+
+    .person-copy {
+      background:
+        linear-gradient(145deg, rgba(255,253,251,.98), rgba(252,243,242,.98)) !important;
+
+      box-shadow: 0 20px 55px rgba(128, 82, 94, .12) !important;
+      border: 1px solid rgba(155,101,116,.10);
+    }
+
+    .role {
+      color: var(--rose) !important;
+    }
+
+    .person-name {
+      color: var(--ink) !important;
+    }
+
+    .person-bio {
+      color: var(--muted) !important;
+    }
+
+    .center-vow .ring {
+      color: var(--rose-deep) !important;
+      border-color: rgba(189, 133, 143, .56) !important;
+      background: rgba(255,253,251,.82);
+    }
+
+    .center-vow::before,
+    .center-vow::after {
+      background: linear-gradient(
+        transparent,
+        rgba(189,133,143,.72),
+        rgba(212,173,130,.62),
+        transparent
+      ) !important;
+    }
+
+    /* Story dated cards */
+    .story-moment,
+    .story-moment + .story-moment {
+      border-color: rgba(155,101,116,.18) !important;
+      background: #fffdfb !important;
+      box-shadow: 0 20px 52px rgba(128, 82, 94, .10);
+    }
+
+    .moment-media {
+      background: #f2dcdc !important;
+    }
+
+    .moment-media img {
+      filter: saturate(.94) contrast(.98) !important;
+    }
+
+    .moment-copy,
+    .story-moment:nth-child(even) .moment-copy {
+      background:
+        radial-gradient(circle at 92% 10%, rgba(232,200,204,.14), transparent 30%),
+        linear-gradient(145deg, #fffdfb, #fff6f4) !important;
+    }
+
+    .moment-no {
+      color: rgba(189,133,143,.56) !important;
+    }
+
+    .moment-kicker {
+      color: var(--rose-deep) !important;
+    }
+
+    .moment-date {
+      color: var(--rose-deep) !important;
+      border-bottom-color: rgba(155,101,116,.22) !important;
+    }
+
+    .story-moment h3 {
+      color: var(--ink) !important;
+    }
+
+    .story-moment p {
+      color: var(--muted) !important;
+    }
+
+    /* =========================================================
+       GALLERY
+       ========================================================= */
+
+    #SECTION_GALLERY {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(232, 200, 204, .16), transparent 24%),
+        linear-gradient(180deg, #f7e7e6 0%, #f9eeee 100%) !important;
+    }
+
+    .gallery-img {
+      background: #f0dada !important;
+      box-shadow: 0 14px 34px rgba(128, 82, 94, .10);
+    }
+
+    .gallery-img img {
+      filter: saturate(.92) contrast(.99) !important;
+    }
+
+    .gallery-img:hover img {
+      filter: saturate(1) contrast(1.01) !important;
+    }
+
+    /* =========================================================
+       DETAILS / VENUE
+       Deep rose instead of black
+       ========================================================= */
+
+    #SECTION_DETAILS {
+      color: rgba(255, 250, 247, .82) !important;
+
+      background-color: #f7dbe0
+        
+    }
+
+    #SECTION_DETAILS::after {
+      color: rgba(238, 217, 189, .045) !important;
+    }
+
+    #SECTION_DETAILS .title {
+      color: #fffaf7 !important;
+    }
+
+    .invitation {
+      border-color: rgba(238, 217, 189, .30) !important;
+    }
+
+    .venue-photo {
+      filter: saturate(.82) contrast(.98) !important;
+    }
+
+    .invite-copy {
+      border-color: rgba(238, 217, 189, .28) !important;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(111, 74, 85, .22),
+          rgba(73, 48, 57, .12)
+        );
+    }
+
+    .invite-time {
+      color: var(--champagne-light) !important;
+    }
+
+    .venue {
+      color: #fffaf7 !important;
+    }
+
+    .address {
+      color: rgba(255,250,247,.72) !important;
+    }
+
+    .note {
+      color: rgba(255,250,247,.80) !important;
+    }
+
+    .map {
+      color: #563842 !important;
+      background: var(--champagne-light) !important;
+      border-color: var(--champagne-light) !important;
+    }
+
+    .map:hover {
+      color: #fffaf7 !important;
+      background: transparent !important;
+    }
+
+    /* =========================================================
+       FAQ
+       ========================================================= */
+
+    #SECTION_FAQ {
+      color: var(--text) !important;
+
+      background:
+        radial-gradient(circle at 90% 10%, rgba(232,200,204,.20), transparent 28%),
+        linear-gradient(145deg, #fffdfb, #f8e7e6) !important;
+    }
+
+    .faq-list {
+      border-top-color: var(--line) !important;
+    }
+
+    .faq-item {
+      border-bottom-color: var(--line) !important;
+    }
+
+    .faq-item summary {
+      color: var(--ink) !important;
+    }
+
+    .faq-item summary::after {
+      color: var(--rose-deep) !important;
+    }
+
+    .faq-item > p {
+      color: var(--muted) !important;
+    }
+
+    .faq-item[open] {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(232,200,204,.16),
+          transparent 70%
+        );
+    }
+
+    /* =========================================================
+       THANK YOU
+       ========================================================= */
+
+    #SECTION_THANKYOU {
+      color: #fffaf7 !important;
+      background: #4d333c !important;
+    }
+
+    .thank-bg {
+      filter: saturate(.72) contrast(.98) brightness(.82) !important;
+    }
+
+    .thank-overlay {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(67, 42, 50, .64),
+          rgba(72, 45, 54, .78)
+        ) !important;
+    }
+
+    .thank-inner {
+      border-color: rgba(238,217,189,.48) !important;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(84, 52, 62, .22),
+          rgba(255,255,255,.025)
+        );
+    }
+
+    .thank-title {
+      color: var(--champagne-light) !important;
+    }
+
+    .thank-names {
+      color: #fffaf7 !important;
+    }
+
+    .thank-text {
+      color: rgba(255,250,247,.80) !important;
+    }
+
+    /* =========================================================
+       LIGHTBOX
+       ========================================================= */
+
+    .lightbox {
+      background: rgba(58, 37, 44, .96) !important;
+    }
+
+    .lightbox button {
+      border-color: rgba(238,217,189,.55) !important;
+      color: var(--champagne-light) !important;
+    }
+
+    .counter {
+      color: var(--champagne-light) !important;
+    }
+
+    /* =========================================================
+       MOBILE polish
+       ========================================================= */
+
+    @media (max-width: 680px) {
+      .person-copy {
+        background:
+          linear-gradient(145deg, #fffdfb, #fff5f3) !important;
+      }
+
+      .moment-copy,
+      .story-moment:nth-child(even) .moment-copy {
+        background:
+          linear-gradient(145deg, #fffdfb, #fff5f3) !important;
+      }
+
+      #SECTION_GALLERY {
+        background:
+          linear-gradient(180deg, #f8e8e7, #fff8f6) !important;
+      }
+    }
+
+
+    /* =========================================================
+       HEADER FIX — NATURAL PHOTO + SOFT PINK TONE
+       Keep the pink/ivory theme without washing out the hero.
+       ========================================================= */
+
+    #SECTION_BANNER {
+      position: relative !important;
+      min-height: 100svh !important;
+      height: 100svh !important;
+      max-height: 100svh !important;
+      overflow: hidden !important;
+      background: #5a454b !important;
+    }
+
+    #SECTION_BANNER .hero-photo {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 100% !important;
+      max-height: none !important;
+
+      object-fit: cover !important;
+      object-position: center 38% !important;
+
+      /* Restore the real photo instead of the strong purple wash */
+      filter:
+        saturate(.96)
+        contrast(1.02)
+        brightness(.98) !important;
+    }
+
+    #SECTION_BANNER .hero-overlay {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(52, 35, 41, .52) 0%,
+          rgba(82, 55, 64, .12) 44%,
+          rgba(52, 35, 41, .34) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(74, 49, 57, .14) 0%,
+          transparent 38%,
+          rgba(53, 34, 41, .46) 100%
+        ) !important;
+    }
+
+    #SECTION_BANNER .hero-border {
+      border-color: rgba(246, 222, 202, .58) !important;
+    }
+
+    #SECTION_BANNER .hero-content {
+      width: min(980px, calc(100% - 64px)) !important;
+      margin: auto !important;
+      text-align: center !important;
+    }
+
+    /* Date pill should hug its content, not stretch across the screen */
+    #SECTION_BANNER .hero-date {
+      display: inline-flex !important;
+      width: fit-content !important;
+      max-width: calc(100vw - 52px) !important;
+
+      align-items: center !important;
+      justify-content: center !important;
+      flex-wrap: wrap !important;
+      gap: 0 !important;
+
+      margin: 0 auto 24px !important;
+      padding: 10px 20px !important;
+
+      color: #fff9f4 !important;
+  
+      border: 1px solid rgba(245, 220, 201, .46) !important;
+      border-radius: 999px !important;
+
+      white-space: normal !important;
+      box-shadow: 0 8px 26px rgba(54, 35, 42, .14) !important;
+      backdrop-filter: blur(3px);
+    }
+
+    #SECTION_BANNER .hero-name {
+      max-width: 100% !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      color: #fffdfb !important;
+      text-shadow: 0 4px 28px rgba(48, 31, 37, .36) !important;
+    }
+
+    #SECTION_BANNER .hero-amp {
+      color: #f0d4b6 !important;
+    }
+
+    #SECTION_BANNER .hero-sub {
+      color: #fff9f4 !important;
+      border-top-color: rgba(240, 212, 182, .46) !important;
+      border-bottom-color: rgba(240, 212, 182, .46) !important;
+    }
+
+    /* MOBILE */
+    @media (max-width: 680px) {
+      #SECTION_BANNER {
+        min-height: 100svh !important;
+        height: 100svh !important;
+        max-height: 100svh !important;
+      }
+
+      #SECTION_BANNER .hero-photo {
+        object-position: 62% 38% !important;
+      }
+
+      #SECTION_BANNER .hero-content {
+        width: calc(100% - 38px) !important;
+        padding: 28px 0 34px !important;
+      }
+
+      #SECTION_BANNER .hero-date {
+        display: inline-flex !important;
+        width: auto !important;
+        max-width: calc(100vw - 52px) !important;
+
+        margin: 0 auto 20px !important;
+        padding: 8px 15px !important;
+
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+        letter-spacing: .08em !important;
+
+        white-space: nowrap !important;
+      }
+
+      #SECTION_BANNER .hero-name {
+        font-size: clamp(44px, 13vw, 60px) !important;
+        line-height: .94 !important;
+        letter-spacing: -.035em !important;
+      }
+
+      #SECTION_BANNER .hero-amp {
+        margin: 10px 0 !important;
+        font-size: .70em !important;
+      }
+
+      #SECTION_BANNER .hero-sub {
+        max-width: 86% !important;
+        margin-top: 24px !important;
+        padding: 11px 14px !important;
+
+        font-size: 8px !important;
+        line-height: 1.45 !important;
+        letter-spacing: .17em !important;
+      }
+
+      #SECTION_BANNER .hero-border {
+        inset: 10px !important;
+      }
+    }
+
+    @media (max-width: 430px) {
+      #SECTION_BANNER .hero-photo {
+        object-position: 60% 38% !important;
+      }
+
+      #SECTION_BANNER .hero-date {
+        font-size: 11px !important;
+        padding: 8px 13px !important;
+      }
+
+      #SECTION_BANNER .hero-name {
+        font-size: clamp(42px, 12.8vw, 55px) !important;
+      }
+    }
+
+
+    /* =========================================================
+       FINAL HERO EDITOR + MOBILE COUPLE CROP FIX
+       - Text fields stay clickable/editable.
+       - Empty image area stays clickable for image replacement.
+       - Mobile focal point shifts left to keep the bride visible.
+       ========================================================= */
+
+    #SECTION_BANNER {
+      position: relative !important;
+      isolation: isolate !important;
+      overflow: hidden !important;
+    }
+
+    /* PHOTO: bottom interactive layer */
+    #SECTION_BANNER .hero-photo[data-image-editable] {
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: 0 !important;
+
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-width: 100% !important;
+      min-height: 100% !important;
+
+      object-fit: cover !important;
+      object-position: center 38% !important;
+
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+
+    /* Decorative overlays must NEVER steal editor clicks */
+    #SECTION_BANNER .hero-overlay {
+      z-index: 1 !important;
+      pointer-events: none !important;
+    }
+
+    #SECTION_BANNER .hero-border {
+      z-index: 2 !important;
+      pointer-events: none !important;
+    }
+
+    #SECTION_BANNER .scroll-cue {
+      z-index: 2 !important;
+      pointer-events: none !important;
+    }
+
+    /* Content layer above image */
+    #SECTION_BANNER .hero-content {
+      position: relative !important;
+      z-index: 5 !important;
+
+      /* Whole content wrapper does not block the photo */
+      pointer-events: none !important;
+    }
+
+    /* Only actual editable text receives clicks */
+    #SECTION_BANNER .hero-content [data-editable],
+    #SECTION_BANNER .hero-content [data-editdate],
+    #SECTION_BANNER .hero-content [data-editdate-trigger] {
+      position: relative !important;
+      z-index: 6 !important;
+
+      pointer-events: auto !important;
+      cursor: text !important;
+    }
+
+    #SECTION_BANNER .hero-date,
+    #SECTION_BANNER .hero-date span,
+    #SECTION_BANNER .hero-name,
+    #SECTION_BANNER .hero-name span,
+    #SECTION_BANNER .hero-sub {
+      pointer-events: auto !important;
+    }
+
+    /* Desktop stays visually unchanged */
+    @media (min-width: 681px) {
+      #SECTION_BANNER .hero-photo[data-image-editable] {
+        object-position: center 38% !important;
+      }
+    }
+
+    /* MOBILE:
+       move crop toward LEFT because bride sits on left side of source photo */
+    @media (max-width: 680px) {
+      #SECTION_BANNER .hero-photo[data-image-editable] {
+        object-position: 34% 38% !important;
+      }
+
+      #SECTION_BANNER .hero-content {
+        z-index: 5 !important;
+      }
+
+      #SECTION_BANNER .hero-date {
+        width: fit-content !important;
+        max-width: calc(100vw - 52px) !important;
+        white-space: nowrap !important;
+      }
+    }
+
+    @media (max-width: 430px) {
+      #SECTION_BANNER .hero-photo[data-image-editable] {
+        object-position: 29% 38% !important;
+      }
+
+      #SECTION_BANNER .hero-name {
+        font-size: clamp(40px, 12.2vw, 53px) !important;
+      }
+
+      #SECTION_BANNER .hero-date {
+        font-size: 10.5px !important;
+        letter-spacing: .065em !important;
+        padding: 8px 12px !important;
+      }
+    }
+
+    .main-nav {
+      display: none;
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        background: #fffaf7 !important;
+      }
+
+      #SECTION_BANNER {
+        min-height: 330px !important;
+        height: 330px !important;
+        max-height: 330px !important;
+        padding: 8px !important;
+        display: grid !important;
+        place-items: center !important;
+        background: #6e6678 !important;
+      }
+
+      #SECTION_BANNER .hero-photo[data-image-editable] {
+        inset: 8px !important;
+        width: calc(100% - 16px) !important;
+        height: calc(100% - 16px) !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        object-position: 54% 42% !important;
+        filter: saturate(.78) contrast(1.02) brightness(.72) !important;
+      }
+
+      #SECTION_BANNER .hero-overlay {
+        inset: 8px !important;
+        background:
+          linear-gradient(90deg, rgba(77, 47, 56, .58), rgba(24, 37, 45, .34)),
+          linear-gradient(180deg, rgba(255, 230, 214, .10), rgba(28, 33, 41, .50)) !important;
+      }
+
+      #SECTION_BANNER .hero-border {
+        inset: 14px !important;
+        border-color: rgba(226, 204, 157, .52) !important;
+      }
+
+      #SECTION_BANNER .hero-border::before,
+      #SECTION_BANNER .hero-border::after {
+        content: "";
+        position: absolute;
+        width: 52px;
+        height: 52px;
+        border-color: rgba(226, 204, 157, .58);
+        pointer-events: none;
+      }
+
+      #SECTION_BANNER .hero-border::before {
+        left: 10px;
+        top: 10px;
+        border-left: 1px solid;
+        border-top: 1px solid;
+      }
+
+      #SECTION_BANNER .hero-border::after {
+        right: 10px;
+        bottom: 10px;
+        border-right: 1px solid;
+        border-bottom: 1px solid;
+      }
+
+      #SECTION_BANNER .hero-content {
+        width: calc(100% - 46px) !important;
+        padding: 34px 0 22px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      #SECTION_BANNER .hero-date {
+        order: 3;
+        margin: 12px auto 0 !important;
+        padding: 0 !important;
+        color: rgba(255, 244, 223, .92) !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        font-size: 13px !important;
+        font-weight: 400 !important;
+        letter-spacing: .18em !important;
+        text-shadow: 0 3px 14px rgba(0, 0, 0, .42) !important;
+      }
+
+      #SECTION_BANNER .hero-name {
+        order: 1;
+        max-width: calc(100vw - 64px) !important;
+        color: #e2cc9d !important;
+        font-size: clamp(42px, 12vw, 55px) !important;
+        line-height: .88 !important;
+        letter-spacing: .03em !important;
+        text-shadow: 0 10px 28px rgba(0, 0, 0, .34) !important;
+      }
+
+      #SECTION_BANNER .hero-amp {
+        margin: 4px 0 !important;
+        color: #f2dfb4 !important;
+        font-size: .62em !important;
+        line-height: .72 !important;
+      }
+
+      #SECTION_BANNER .hero-sub {
+        order: 2;
+        max-width: calc(100vw - 76px) !important;
+        margin-top: 12px !important;
+        padding: 0 !important;
+        color: rgba(255, 244, 223, .82) !important;
+        border: 0 !important;
+        font-family: Arial, sans-serif !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        line-height: 1.4 !important;
+        letter-spacing: .18em !important;
+      }
+
+      #SECTION_BANNER .scroll-cue {
+        display: none !important;
+      }
+
+      .main-nav {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 100;
+        display: block;
+        width: 184px;
+        padding: 12px;
+        background: rgba(255, 255, 255, .94) !important;
+        border: 1px solid rgba(255, 255, 255, .78) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 18px 42px rgba(70, 45, 58, .20) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        color: #604052;
+        background: #fff;
+        box-shadow: 0 10px 24px rgba(70, 45, 58, .18);
+      }
+
+      .nav-toggle::before {
+        content: "\2630";
+        font-size: 18px;
+        line-height: 1;
+        font-weight: 700;
+      }
+
+      .main-nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 12px;
+      }
+
+      .main-nav.open .main-nav-links {
+        display: flex;
+      }
+
+      .main-nav a {
+        width: 100%;
+        padding: 10px 14px;
+        color: #2f2530;
+        background: linear-gradient(180deg, #fff, #efe5df);
+        border: 1px solid rgba(255, 255, 255, .76);
+        border-radius: 999px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, .14);
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .06em;
+        line-height: 1.2;
+        text-align: left;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .main-nav a.active,
+      .main-nav a:hover {
+        color: #111;
+        background: linear-gradient(180deg, #ffffff, #f7ede5);
+      }
+    }
+
+    @media (max-width: 430px) {
+      #SECTION_BANNER {
+        min-height: 320px !important;
+        height: 320px !important;
+        max-height: 320px !important;
+      }
+
+      #SECTION_BANNER .hero-name {
+        font-size: clamp(39px, 11vw, 49px) !important;
+      }
+
+      #SECTION_BANNER .hero-date {
+        font-size: 12px !important;
+        letter-spacing: .16em !important;
+      }
+    }
+
+</style>
+
+
+  <style id="opulent-large-decor-final">
+    /* =============================================================
+       LARGE DECORATION SLOTS — FINAL
+       PC: deliberately large.
+       Mobile: large enough to see, moved behind content / cropped.
+       ============================================================= */
+
+    .decor-slot-opulent {
+      position: absolute !important;
+      z-index: 1 !important;
+      display: block !important;
+
+      width: auto !important;
+      max-width: none !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      object-fit: contain !important;
+      object-position: center !important;
+
+      background: transparent !important;
+      border: 0 !important;
+      outline: 0 !important;
+      box-shadow: none !important;
+
+      cursor: pointer !important;
+      pointer-events: auto !important;
+
+      opacity: .88 !important;
+    }
+
+    #SECTION_BANNER,
+    #SECTION_TIMER,
+    #SECTION_STORY,
+    #SECTION_GALLERY,
+    #SECTION_DETAILS,
+    #SECTION_FAQ,
+    #SECTION_THANKYOU {
+      position: relative !important;
+      overflow: hidden !important;
+    }
+
+    /* Main content always sits above decoration. */
+    #SECTION_BANNER > :not(.decor-slot-opulent),
+    #SECTION_TIMER > :not(.decor-slot-opulent),
+    #SECTION_STORY > :not(.decor-slot-opulent),
+    #SECTION_GALLERY > :not(.decor-slot-opulent),
+    #SECTION_DETAILS > :not(.decor-slot-opulent),
+    #SECTION_FAQ > :not(.decor-slot-opulent),
+    #SECTION_THANKYOU > :not(.decor-slot-opulent) {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* ---------- BANNER ---------- */
+    #SECTION_BANNER .decor-banner-left {
+      left: -110px !important;
+      bottom: -70px !important;
+      width: 390px !important;
+      height: 610px !important;
+      opacity: .72 !important;
+    }
+
+    #SECTION_BANNER .decor-banner-right {
+      right: -115px !important;
+      top: 55px !important;
+      width: 390px !important;
+      height: 610px !important;
+      opacity: .72 !important;
+    }
+
+    /* Keep actual hero text safely above slots. */
+    #SECTION_BANNER .hero-content {
+      z-index: 6 !important;
+    }
+
+    /* ---------- COUNTDOWN ---------- */
+    #SECTION_TIMER .decor-timer-left {
+      left: -125px !important;
+      bottom: -110px !important;
+      width: 385px !important;
+      height: 600px !important;
+      opacity: .52 !important;
+    }
+
+    #SECTION_TIMER .decor-timer-right {
+      right: -125px !important;
+      bottom: -115px !important;
+      width: 385px !important;
+      height: 600px !important;
+      opacity: .52 !important;
+    }
+
+    #SECTION_TIMER .decor-timer-bow {
+      right: -40px !important;
+      top: 36px !important;
+      width: 500px !important;
+      height: 215px !important;
+      opacity: .56 !important;
+    }
+
+    /* ---------- STORY ---------- */
+    #SECTION_STORY .decor-story-left {
+      left: -130px !important;
+      top: 250px !important;
+      width: 390px !important;
+      height: 610px !important;
+      opacity: .55 !important;
+    }
+
+    #SECTION_STORY .decor-story-right {
+      right: -130px !important;
+      top: 58% !important;
+      width: 390px !important;
+      height: 610px !important;
+      opacity: .55 !important;
+    }
+
+    #SECTION_STORY .decor-story-bow {
+      left: 50% !important;
+      top: 825px !important;
+      transform: translateX(-50%) !important;
+      width: 500px !important;
+      height: 215px !important;
+      opacity: .62 !important;
+    }
+
+    /* ---------- GALLERY ---------- */
+    #SECTION_GALLERY .decor-gallery-left {
+      left: -60px !important;
+      top: 72px !important;
+      width: 330px !important;
+      height: 330px !important;
+      opacity: .54 !important;
+    }
+
+    #SECTION_GALLERY .decor-gallery-right {
+      right: -60px !important;
+      bottom: 42px !important;
+      width: 330px !important;
+      height: 330px !important;
+      transform: scaleX(-1) !important;
+      opacity: .54 !important;
+    }
+
+    /* ---------- DETAILS / VENUE ---------- */
+    #SECTION_DETAILS .decor-details-left {
+      left: -135px !important;
+      top: 170px !important;
+      width: 400px !important;
+      height: 620px !important;
+      opacity: .45 !important;
+    }
+
+    #SECTION_DETAILS .decor-details-right {
+      right: -135px !important;
+      bottom: -35px !important;
+      width: 400px !important;
+      height: 620px !important;
+      opacity: .45 !important;
+    }
+
+    #SECTION_DETAILS .decor-details-bow {
+      left: 50% !important;
+      top: 42px !important;
+      transform: translateX(-50%) !important;
+      width: 510px !important;
+      height: 220px !important;
+      opacity: .52 !important;
+    }
+
+    /* ---------- FAQ ---------- */
+    #SECTION_FAQ .decor-faq-left {
+      left: -120px !important;
+      top: 100px !important;
+      width: 370px !important;
+      height: 580px !important;
+      opacity: .48 !important;
+    }
+
+    #SECTION_FAQ .decor-faq-right {
+      right: -120px !important;
+      bottom: -25px !important;
+      width: 370px !important;
+      height: 580px !important;
+      opacity: .48 !important;
+    }
+
+    /* ---------- THANK YOU ---------- */
+    #SECTION_THANKYOU .decor-thanks-left {
+      left: -100px !important;
+      bottom: -70px !important;
+      width: 380px !important;
+      height: 600px !important;
+      opacity: .56 !important;
+    }
+
+    #SECTION_THANKYOU .decor-thanks-right {
+      right: -100px !important;
+      top: -50px !important;
+      width: 380px !important;
+      height: 600px !important;
+      opacity: .56 !important;
+    }
+
+    #SECTION_THANKYOU .thank-bg {
+      z-index: 0 !important;
+    }
+
+    #SECTION_THANKYOU .thank-overlay {
+      z-index: 2 !important;
+    }
+
+    #SECTION_THANKYOU .thank-inner {
+      position: relative !important;
+      z-index: 5 !important;
+    }
+
+    /* =============================================================
+       TABLET
+       ============================================================= */
+    @media (max-width: 950px) and (min-width: 681px) {
+      .decor-slot-opulent {
+        opacity: .48 !important;
+      }
+
+      #SECTION_BANNER .decor-banner-left,
+      #SECTION_BANNER .decor-banner-right,
+      #SECTION_TIMER .decor-timer-left,
+      #SECTION_TIMER .decor-timer-right,
+      #SECTION_STORY .decor-story-left,
+      #SECTION_STORY .decor-story-right,
+      #SECTION_DETAILS .decor-details-left,
+      #SECTION_DETAILS .decor-details-right,
+      #SECTION_FAQ .decor-faq-left,
+      #SECTION_FAQ .decor-faq-right,
+      #SECTION_THANKYOU .decor-thanks-left,
+      #SECTION_THANKYOU .decor-thanks-right {
+        width: 285px !important;
+        height: 455px !important;
+      }
+
+      #SECTION_TIMER .decor-timer-bow,
+      #SECTION_STORY .decor-story-bow,
+      #SECTION_DETAILS .decor-details-bow {
+        width: 380px !important;
+        height: 165px !important;
+      }
+
+      #SECTION_STORY .decor-story-bow {
+        top: 760px !important;
+      }
+    }
+
+    /* =============================================================
+       MOBILE
+       Decorations remain LARGE, but become background ornaments.
+       They do not reduce text width or change grid columns.
+       ============================================================= */
+    @media (max-width: 680px) {
+      .decor-slot-opulent {
+        z-index: 1 !important;
+        opacity: .34 !important;
+      }
+
+      /* Keep wrappers/text over all decor */
+      #SECTION_TIMER .wrapper,
+      #SECTION_STORY .wrapper,
+      #SECTION_GALLERY .wrapper,
+      #SECTION_DETAILS .wrapper,
+      #SECTION_FAQ .wrapper,
+      #SECTION_THANKYOU .thank-inner {
+        position: relative !important;
+        z-index: 5 !important;
+      }
+
+      /* Banner */
+      #SECTION_BANNER .decor-banner-left {
+        left: -68px !important;
+        bottom: -35px !important;
+        width: 190px !important;
+        height: 315px !important;
+        opacity: .32 !important;
+      }
+
+      #SECTION_BANNER .decor-banner-right {
+        right: -70px !important;
+        top: 82px !important;
+        width: 190px !important;
+        height: 315px !important;
+        opacity: .32 !important;
+      }
+
+      /* Countdown */
+      #SECTION_TIMER .decor-timer-left {
+        left: -74px !important;
+        bottom: -45px !important;
+        width: 195px !important;
+        height: 320px !important;
+      }
+
+      #SECTION_TIMER .decor-timer-right {
+        right: -74px !important;
+        top: 150px !important;
+        bottom: auto !important;
+        width: 195px !important;
+        height: 320px !important;
+      }
+
+      #SECTION_TIMER .decor-timer-bow {
+        right: -60px !important;
+        top: 22px !important;
+        width: 260px !important;
+        height: 115px !important;
+        opacity: .40 !important;
+      }
+
+      /* Story */
+      #SECTION_STORY .decor-story-left {
+        left: -72px !important;
+        top: 250px !important;
+        width: 195px !important;
+        height: 330px !important;
+      }
+
+      #SECTION_STORY .decor-story-right {
+        right: -72px !important;
+        top: 63% !important;
+        width: 195px !important;
+        height: 330px !important;
+      }
+
+      #SECTION_STORY .decor-story-bow {
+        left: auto !important;
+        right: -55px !important;
+        top: 830px !important;
+        transform: none !important;
+        width: 250px !important;
+        height: 110px !important;
+        opacity: .38 !important;
+      }
+
+      /* Gallery */
+      #SECTION_GALLERY .decor-gallery-left {
+        left: -45px !important;
+        top: 35px !important;
+        width: 150px !important;
+        height: 150px !important;
+      }
+
+      #SECTION_GALLERY .decor-gallery-right {
+        right: -45px !important;
+        bottom: 25px !important;
+        width: 150px !important;
+        height: 150px !important;
+      }
+
+      /* Details */
+      #SECTION_DETAILS .decor-details-left {
+        left: -75px !important;
+        top: 135px !important;
+        width: 205px !important;
+        height: 340px !important;
+      }
+
+      #SECTION_DETAILS .decor-details-right {
+        right: -75px !important;
+        bottom: -15px !important;
+        width: 205px !important;
+        height: 340px !important;
+      }
+
+      #SECTION_DETAILS .decor-details-bow {
+        left: auto !important;
+        right: -55px !important;
+        top: 22px !important;
+        transform: none !important;
+        width: 260px !important;
+        height: 115px !important;
+        opacity: .38 !important;
+      }
+
+      /* FAQ */
+      #SECTION_FAQ .decor-faq-left {
+        left: -72px !important;
+        top: 92px !important;
+        width: 195px !important;
+        height: 325px !important;
+      }
+
+      #SECTION_FAQ .decor-faq-right {
+        right: -72px !important;
+        bottom: -15px !important;
+        width: 195px !important;
+        height: 325px !important;
+      }
+
+      /* Thank you */
+      #SECTION_THANKYOU .decor-thanks-left {
+        left: -65px !important;
+        bottom: -25px !important;
+        width: 195px !important;
+        height: 325px !important;
+        opacity: .38 !important;
+      }
+
+      #SECTION_THANKYOU .decor-thanks-right {
+        right: -65px !important;
+        top: -25px !important;
+        width: 195px !important;
+        height: 325px !important;
+        opacity: .38 !important;
+      }
+    }
+
+    /* Small phones */
+    @media (max-width: 430px) {
+      .decor-slot-opulent {
+        opacity: .30 !important;
+      }
+
+      #SECTION_BANNER .decor-banner-left,
+      #SECTION_BANNER .decor-banner-right,
+      #SECTION_TIMER .decor-timer-left,
+      #SECTION_TIMER .decor-timer-right,
+      #SECTION_STORY .decor-story-left,
+      #SECTION_STORY .decor-story-right,
+      #SECTION_DETAILS .decor-details-left,
+      #SECTION_DETAILS .decor-details-right,
+      #SECTION_FAQ .decor-faq-left,
+      #SECTION_FAQ .decor-faq-right,
+      #SECTION_THANKYOU .decor-thanks-left,
+      #SECTION_THANKYOU .decor-thanks-right {
+        width: 170px !important;
+        height: 290px !important;
+      }
+
+      #SECTION_TIMER .decor-timer-bow,
+      #SECTION_STORY .decor-story-bow,
+      #SECTION_DETAILS .decor-details-bow {
+        width: 225px !important;
+        height: 100px !important;
+      }
+
+      #SECTION_GALLERY .decor-gallery-left,
+      #SECTION_GALLERY .decor-gallery-right {
+        width: 130px !important;
+        height: 130px !important;
+      }
+    }
+  </style>
+
+
+
+  <style id="thanks-full-image-fix">
+    /* FINAL THANKS FULL IMAGE FIX */
+    /* =========================================================
+       FINAL THANKS FULL IMAGE FIX
+       Fixes .thank-bg being forced to position:relative by the
+       generic :not(.decor-slot-opulent) rule.
+       ========================================================= */
+
+    #SECTION_THANKYOU {
+      position: relative !important;
+      isolation: isolate !important;
+      overflow: hidden !important;
+
+      min-height: 720px !important;
+      height: 720px !important;
+      max-height: 720px !important;
+
+      display: grid !important;
+      place-items: center !important;
+
+      padding: 90px 24px !important;
+    }
+
+    /* MAIN BACKGROUND PHOTO — must fill the whole Thanks section */
+    #SECTION_THANKYOU > .thank-bg {
+      position: absolute !important;
+      inset: 0 !important;
+
+      width: 100% !important;
+      height: 100% !important;
+      min-width: 100% !important;
+      min-height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      object-fit: cover !important;
+      object-position: center 45% !important;
+
+      z-index: 0 !important;
+      opacity: 1 !important;
+
+      display: block !important;
+    }
+
+    /* DARK/ROSE OVERLAY */
+    #SECTION_THANKYOU > .thank-overlay {
+      position: absolute !important;
+      inset: 0 !important;
+
+      width: 100% !important;
+      height: 100% !important;
+
+      z-index: 2 !important;
+
+      background:
+        linear-gradient(
+          180deg,
+          rgba(67, 42, 50, .44) 0%,
+          rgba(72, 45, 54, .58) 55%,
+          rgba(61, 38, 46, .68) 100%
+        ) !important;
+
+      pointer-events: none !important;
+    }
+
+    /* TEXT OVER IMAGE */
+    #SECTION_THANKYOU > .thank-inner {
+      position: relative !important;
+      z-index: 6 !important;
+
+      width: min(820px, calc(100% - 48px)) !important;
+      max-width: 820px !important;
+
+      margin: 0 auto !important;
+      padding: 72px 58px !important;
+
+      text-align: center !important;
+
+      border: 1px solid rgba(238,217,189,.55) !important;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(84,52,62,.13),
+          rgba(255,255,255,.018)
+        ) !important;
+
+      backdrop-filter: blur(1px);
+      -webkit-backdrop-filter: blur(1px);
+    }
+
+    #SECTION_THANKYOU .thank-title {
+      position: relative !important;
+      z-index: 7 !important;
+
+      margin: 0 !important;
+
+      color: #f3dfc6 !important;
+
+      text-shadow:
+        0 4px 22px rgba(0,0,0,.38),
+        0 1px 2px rgba(0,0,0,.30) !important;
+    }
+
+    #SECTION_THANKYOU .thank-names,
+    #SECTION_THANKYOU .thank-text,
+    #SECTION_THANKYOU .kicker {
+      position: relative !important;
+      z-index: 7 !important;
+
+      text-shadow: 0 2px 14px rgba(0,0,0,.30) !important;
+    }
+
+    /* DECOR FLOWERS stay visible above image but under text */
+    #SECTION_THANKYOU > .decor-thanks-left,
+    #SECTION_THANKYOU > .decor-thanks-right {
+      position: absolute !important;
+      z-index: 4 !important;
+      pointer-events: auto !important;
+    }
+
+    #SECTION_THANKYOU > .decor-thanks-left {
+      left: -105px !important;
+      bottom: -65px !important;
+
+      width: 390px !important;
+      height: 610px !important;
+
+      opacity: .60 !important;
+    }
+
+    #SECTION_THANKYOU > .decor-thanks-right {
+      right: -105px !important;
+      top: -55px !important;
+
+      width: 390px !important;
+      height: 610px !important;
+
+      opacity: .60 !important;
+    }
+
+    /* TABLET */
+    @media (max-width: 950px) {
+      #SECTION_THANKYOU {
+        height: 660px !important;
+        min-height: 660px !important;
+        max-height: 660px !important;
+
+        padding: 72px 20px !important;
+      }
+
+      #SECTION_THANKYOU > .thank-bg {
+        object-position: center 46% !important;
+      }
+
+      #SECTION_THANKYOU > .thank-inner {
+        width: min(720px, calc(100% - 38px)) !important;
+        padding: 62px 42px !important;
+      }
+
+      #SECTION_THANKYOU > .decor-thanks-left,
+      #SECTION_THANKYOU > .decor-thanks-right {
+        width: 280px !important;
+        height: 460px !important;
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 680px) {
+      #SECTION_THANKYOU {
+        height: 580px !important;
+        min-height: 580px !important;
+        max-height: 580px !important;
+
+        padding: 54px 16px !important;
+      }
+
+      #SECTION_THANKYOU > .thank-bg {
+        position: absolute !important;
+        inset: 0 !important;
+
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+
+        object-fit: cover !important;
+        object-position: center 48% !important;
+      }
+
+      #SECTION_THANKYOU > .thank-overlay {
+        position: absolute !important;
+        inset: 0 !important;
+
+        background:
+          linear-gradient(
+            180deg,
+            rgba(67,42,50,.40) 0%,
+            rgba(72,45,54,.56) 55%,
+            rgba(61,38,46,.70) 100%
+          ) !important;
+      }
+
+      #SECTION_THANKYOU > .thank-inner {
+        width: calc(100% - 34px) !important;
+        max-width: 420px !important;
+
+        padding: 48px 20px !important;
+
+        z-index: 6 !important;
+      }
+
+      #SECTION_THANKYOU .thank-title {
+        font-size: clamp(62px, 20vw, 88px) !important;
+      }
+
+      #SECTION_THANKYOU .thank-names {
+        font-size: 15px !important;
+        letter-spacing: .12em !important;
+      }
+
+      #SECTION_THANKYOU .thank-text {
+        font-size: 16px !important;
+        line-height: 1.65 !important;
+      }
+
+      #SECTION_THANKYOU > .decor-thanks-left {
+        left: -66px !important;
+        bottom: -24px !important;
+
+        width: 190px !important;
+        height: 320px !important;
+
+        opacity: .42 !important;
+      }
+
+      #SECTION_THANKYOU > .decor-thanks-right {
+        right: -66px !important;
+        top: -24px !important;
+
+        width: 190px !important;
+        height: 320px !important;
+
+        opacity: .42 !important;
+      }
+    }
+
+    /* SMALL MOBILE */
+    @media (max-width: 430px) {
+      #SECTION_THANKYOU {
+        height: 540px !important;
+        min-height: 540px !important;
+        max-height: 540px !important;
+      }
+
+      #SECTION_THANKYOU > .thank-bg {
+        object-position: center center !important;
+      }
+
+      #SECTION_THANKYOU > .thank-inner {
+        width: calc(100% - 28px) !important;
+        padding: 42px 16px !important;
+      }
+
+      #SECTION_THANKYOU .thank-title {
+        font-size: 68px !important;
+      }
+
+      #SECTION_THANKYOU .thank-text {
+        font-size: 15px !important;
+      }
+
+      #SECTION_THANKYOU > .decor-thanks-left,
+      #SECTION_THANKYOU > .decor-thanks-right {
+        width: 165px !important;
+        height: 280px !important;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <div id="intro"></div>
+  <div id="fall-element"></div>
+  <main>
+    <section id="SECTION_BANNER">
+      <img class="decor-slot-opulent decor-banner-left" data-image-editable="template90_decor_banner_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260821080217_a3b2a251207e.png" alt="Replace with large floral decoration">
+      <img class="decor-slot-opulent decor-banner-right" data-image-editable="template90_decor_banner_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260821080223_07236e48e046.png" alt="Replace with large floral decoration">
+      <img class="hero-photo" data-image-editable="template90_hero"
+        src="https://tuart.net/wp-content/uploads/2023/06/z4476593507234_1ce192a82968aeee131cb040540c9fa6-scaled.jpg"
+        alt="Luxury wedding portrait">
+      <div class="hero-overlay"></div>
+      <div class="hero-border"></div>
+      <div class="hero-content">
+        <p class="hero-date" data-aos="fade-up">
+          <span id="js-hour" data-editable="field_1">5:30</span>
+          <span id="js-meridiem" data-editable="field_2">PM</span>
+          <span> · </span>
+          <span data-editdate-trigger="data-date">
+            <span id="js-day" data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD"
+              data-editdate-value="18 · 09 · 2027">18</span>
+            <span> · </span>
+            <span id="js-month" data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM"
+              data-editdate-value="18 · 09 · 2027">09</span>
+            <span> · </span>
+            <span id="js-year" data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY"
+              data-editdate-value="18 · 09 · 2027">2027</span>
+          </span>
+        </p>
+        <h1 class="hero-name" data-editable="field_6" data-aos="fade-up" data-aos-delay="100">Olivia Grace <span
+            class="hero-amp">&</span> Vincent James</h1>
+        <span class="hero-sub" data-editable="field_7" data-aos="fade-up" data-aos-delay="200">An evening of timeless
+          romance</span>
+      </div>
+      <span class="scroll-cue"></span>
+    </section>
+   
+
+    <section id="SECTION_TIMER">
+      <img class="decor-slot-opulent decor-timer-left" data-image-editable="template90_decor_timer_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260821081003_761cb1fbeb55.png" alt="Replace with large flower">
+      <img class="decor-slot-opulent decor-timer-bow" data-image-editable="template90_decor_timer_bow" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260821080223_07236e48e046.png" alt="Replace with large bow">
+      <div class="wrapper">
+        <header class="section-head">
+          <p class="kicker" data-editable="field_8" data-aos="fade-up">September Eighteenth · Two Thousand Twenty-Seven
+          </p>
+          <h2 class="title" data-editable="field_9" data-aos="fade-up">Until We Say “I Do”</h2>
+          <div class="gold-rule">◆</div>
+        </header>
+        <div class="countdown" data-aos="fade-up">
+          <div id="TIMER_DAY" class="time"><span id="days" class="number">00</span><span class="label">Days</span></div>
+          <div id="TIMER_HOUR" class="time"><span id="hours" class="number">00</span><span class="label">Hours</span>
+          </div>
+          <div id="TIMER_MIN" class="time"><span id="minutes" class="number">00</span><span class="label">Minutes</span>
+          </div>
+          <div id="TIMER_SEC" class="time"><span id="seconds" class="number">00</span><span class="label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="SECTION_STORY">
+      <img class="decor-slot-opulent decor-story-left" data-image-editable="template90_decor_story_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260821080219_a0d96b5a09b7.png" alt="Replace with large story flower">
+      <img class="decor-slot-opulent decor-story-right" data-image-editable="template90_decor_story_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820082515_c7d2a37d22d6.png" alt="Replace with large story flower">
+      <img class="decor-slot-opulent decor-story-bow" data-image-editable="template90_decor_story_bow" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260821080230_3b2ca6307227.png" alt="Replace with large story bow">
+      <div class="wrapper">
+        <header class="section-head">
+          <p class="kicker">A Love Written in the Stars</p>
+          <h2 class="title" data-editable="field_10" data-aos="fade-up">Two Souls, One Beautiful Story</h2>
+          <div class="gold-rule">◆</div>
+        </header>
+        <div class="couple">
+          <article class="person" data-aos="fade-right">
+            <div class="person-image"><img data-image-editable="template90_groom"
+                src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=1000&q=88"
+                alt="The groom"></div>
+            <div class="person-copy">
+              <span class="role" data-editable="field_11">The Groom</span>
+              <h3 class="person-name" data-editable="field_12">Vincent James</h3>
+              <p class="person-bio" data-editable="field_13">A gentleman of quiet confidence and generous spirit, who
+                found his forever in Olivia's radiant smile.</p>
+            </div>
+          </article>
+          <div class="center-vow" aria-hidden="true">
+            <div class="ring">&</div>
+          </div>
+          <article class="person" data-aos="fade-left">
+            <div class="person-image"><img data-image-editable="template90_bride"
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=88"
+                alt="The bride"></div>
+            <div class="person-copy">
+              <span class="role" data-editable="field_21">The Bride</span>
+              <h3 class="person-name" data-editable="field_22">Olivia Grace</h3>
+              <p class="person-bio" data-editable="field_23">Elegant, joyful, and endlessly kind, she discovered her
+                greatest adventure in a life shared with Vincent.</p>
+            </div>
+          </article>
+        </div>
+        <div class="timeline story-timeline" data-aos="fade-up">
+
+          <article class="moment story-moment">
+            <div class="moment-media">
+              <img data-image-editable="template90_story_1"
+                src="https://tuart.net/wp-content/uploads/2023/06/z4476593484151_2f569e0b0a13f0c632b42fcf5f6fc1c3-scaled.jpg"
+                alt="Olivia and Vincent getting to know each other">
+            </div>
+            <div class="moment-copy">
+              <span class="moment-no">I</span>
+              <span class="moment-kicker">Getting to Know Each Other</span>
+              <time class="moment-date" data-editable="story-date-1">October 14, 2023</time>
+              <h3 data-editable="field_14">The First Encounter</h3>
+              <p data-editable="field_15">
+                A chance introduction at an autumn soirée became the beginning of something extraordinary.
+                What started as a polite conversation turned into the kind of evening neither of us wanted to end.
+                We discovered shared tastes, opposite opinions, and the easy comfort of talking as though we had
+                already known each other for years.
+              </p>
+            </div>
+          </article>
+
+          <article class="moment story-moment">
+            <div class="moment-media">
+              <img data-image-editable="template90_story_2"
+                src="https://tuart.net/wp-content/uploads/2023/06/z4476593473105_8ea1077358210f2c2da6fa2a48f736d5.jpg"
+                alt="Olivia and Vincent on their first date">
+            </div>
+            <div class="moment-copy">
+              <span class="moment-no">II</span>
+              <span class="moment-kicker">Our First Date</span>
+              <time class="moment-date" data-editable="story-date-2">November 4, 2023</time>
+              <h3 data-editable="story-title-2">An Evening to Remember</h3>
+              <p data-editable="story-copy-2">
+                Our first real date was dinner followed by a long walk through the city, with no plan beyond
+                enjoying the evening. One date became another, and then another, until weekends, favorite restaurants,
+                shared playlists, and small traditions began quietly stitching our lives together.
+              </p>
+            </div>
+          </article>
+
+          <article class="moment story-moment">
+            <div class="moment-media">
+              <img data-image-editable="template90_story_3"
+                src="https://tuart.net/wp-content/uploads/2023/06/z4476593436472_b91588bd6b6cee392bb9ca2ca18a602e.jpg"
+                alt="Olivia and Vincent falling in love">
+            </div>
+            <div class="moment-copy">
+              <span class="moment-no">III</span>
+              <span class="moment-kicker">We Fell in Love</span>
+              <time class="moment-date" data-editable="story-date-love">February 18, 2024</time>
+              <h3 data-editable="story-love-title">The Day It Became Love</h3>
+              <p data-editable="story-love-copy">
+                Somewhere between quiet mornings, late-night calls, spontaneous plans, and the simple habit
+                of reaching for one another first, being together stopped feeling new and started feeling like home.
+                On February 18, we finally said the words that had already been appearing in a hundred smaller ways:
+                this was love, and it was the future we both wanted.
+              </p>
+            </div>
+          </article>
+
+          <article class="moment story-moment">
+            <div class="moment-media">
+              <img data-image-editable="template90_story_4"
+                src="https://tuart.net/wp-content/uploads/2023/06/z4476593413249_551cc33a746e10dea316689f73c36a40.jpg"
+                alt="Olivia and Vincent proposal">
+            </div>
+            <div class="moment-copy">
+              <span class="moment-no">IV</span>
+              <span class="moment-kicker">The Proposal</span>
+              <time class="moment-date" data-editable="story-date-4">December 20, 2026</time>
+              <h3 data-editable="field_16">The Promise</h3>
+              <p data-editable="field_17">
+                Beneath a sky of stars, Vincent asked the question that turned every dream about the future
+                into a plan. Olivia's happiest “yes” came with laughter, tears, and the sudden realization that
+                the next chapter would be written not just as two people in love, but as a family choosing forever.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="SECTION_GALLERY">
+      <img class="decor-slot-opulent decor-gallery-left" data-image-editable="template90_decor_gallery_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820091248_469d2d23b9f3.png" alt="Replace with gallery corner decoration">
+      <img class="decor-slot-opulent decor-gallery-right" data-image-editable="template90_decor_gallery_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820135152_035db1cf64e8.png" alt="Replace with gallery corner decoration">
+      <div class="wrapper">
+        <header class="section-head">
+          <p class="kicker">An Editorial Collection</p>
+          <h2 class="title" data-editable="field_24" data-aos="fade-up">Moments of Timeless Beauty</h2>
+          <div class="gold-rule">◆</div>
+        </header>
+        <div class="gallery">
+          <div class="gallery-img" onclick="openGallery(0)" data-aos="fade-up"><img data-image-editable="template90_gallery_1"
+              src="https://tuart.net/wp-content/uploads/2026/01/497515872_1243263617804144_2507654688192608125_n.jpg"
+              alt="Wedding portrait one"></div>
+          <div class="gallery-img" onclick="openGallery(1)" data-aos="fade-up"><img data-image-editable="template90_gallery_2"
+              src="https://tuart.net/wp-content/uploads/2026/01/496537200_1243261231137716_1129698764517087289_n.jpg"
+              alt="Wedding detail two"></div>
+          <div class="gallery-img" onclick="openGallery(2)" data-aos="fade-up"><img data-image-editable="template90_gallery_3"
+              src="https://tuart.net/wp-content/uploads/2026/01/561372146_1352094192952826_7653581301623716205_n.jpg"
+              alt="Wedding detail three"></div>
+          <div class="gallery-img" onclick="openGallery(3)" data-aos="fade-up"><img data-image-editable="template90_gallery_4"
+              src="https://tuart.net/wp-content/uploads/2026/01/631860986_1482010557262781_2378145089016017139_n.jpg"
+              alt="Wedding flowers four"></div>
+          <div class="gallery-img" onclick="openGallery(4)" data-aos="fade-up"><img data-image-editable="template90_gallery_5"
+              src="https://tuart.net/wp-content/uploads/2026/01/478298456_1161483985324394_3960811468100344979_n.jpg"
+              alt="Wedding moment five"></div>
+          <div class="gallery-img" onclick="openGallery(5)" data-aos="fade-up"><img data-image-editable="template90_gallery_6"
+              src="https://tuart.net/wp-content/uploads/2026/01/5944dc6aa3c42d9a74d5.jpg"
+              alt="Wedding portrait six"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="SECTION_DETAILS">
+      <img class="decor-slot-opulent decor-details-left" data-image-editable="template90_decor_details_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260821081009_9e2da2634874.png" alt="Replace with large venue flower">
+      <img class="decor-slot-opulent decor-details-right" data-image-editable="template90_decor_details_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260821080214_63c753380cbc.png" alt="Replace with large venue flower">
+      <img class="decor-slot-opulent decor-details-bow" data-image-editable="template90_decor_details_bow" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820140607_2f6ba25f9e7c.png" alt="Replace with large venue bow">
+      <div class="wrapper">
+        <header class="section-head">
+          <p class="kicker">The Celebration</p>
+          <h2 class="title" data-editable="field_25" data-aos="fade-up">An Evening to Remember</h2>
+          <div class="gold-rule">◆</div>
+        </header>
+        <div class="invitation" data-aos="zoom-in">
+          <img class="venue-photo" data-image-editable="template90_venue"
+            src="https://tuart.net/wp-content/uploads/2026/01/72ae73840c2a8274db3b.jpg"
+            alt="Luxury wedding venue">
+          <div class="invite-copy">
+            <p class="invite-time" data-editable="field_26">Five Thirty in the Evening</p>
+            <h3 class="venue" data-editable="field_27">The Grand Ballroom</h3>
+            <p class="address" data-editable="field_200">The Plaza · Fifth Avenue at Central Park South · New York</p>
+            <p class="note" data-editable="field_28">We request the pleasure of your company as we exchange our vows and
+              celebrate a lifetime of love.</p>
+            <a class="map" data-edit-map-href="map" data-editable="invite-cta"
+              href="https://www.google.com/maps/search/?api=1&query=The+Plaza+New+York" target="_blank"
+              rel="noopener">View Location</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="SECTION_FAQ">
+      <img class="decor-slot-opulent decor-faq-left" data-image-editable="template90_decor_faq_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820093852_5288c5e3e0b8.png" alt="Replace with large FAQ flower">
+      <img class="decor-slot-opulent decor-faq-right" data-image-editable="template90_decor_faq_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092253_e59e4efedcba.png" alt="Replace with large FAQ flower">
+      <div class="wrapper">
+        <header class="section-head">
+          <p class="kicker">Questions & Details</p>
+          <h2 class="title" data-editable="faq-title" data-aos="fade-up">A Few Things to Know</h2>
+          <div class="gold-rule">◆</div>
+        </header>
+
+        <div class="faq-list" data-aos="fade-up">
+          <details class="faq-item">
+            <summary data-editable="faq-q1">When should I RSVP?</summary>
+            <p data-editable="faq-a1">
+              Please send your RSVP by July 20, 2027 so we have enough time to finalize seating,
+              dinner, transportation, and all the details that will make the evening feel effortless.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-editable="faq-q2">What should I wear?</summary>
+            <p data-editable="faq-a2">
+              Black tie or elegant formal attire is perfect for our evening celebration.
+              Think timeless silhouettes, black, ivory, champagne, deep jewel tones, and refined gold accents.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-editable="faq-q3">Can I bring a plus-one?</summary>
+            <p data-editable="faq-a3">
+              If a plus-one has been reserved for you, it will be indicated on your invitation.
+              Because our celebration is intentionally intimate, we kindly ask that only named guests attend.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-editable="faq-q4">Are children invited?</summary>
+            <p data-editable="faq-a4">
+              Unless children are specifically named on your invitation, our reception will be an adults-only evening.
+              We hope this gives everyone the chance to relax and enjoy the full celebration with us.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-editable="faq-q5">When should I arrive?</summary>
+            <p data-editable="faq-a5">
+              Please arrive around 30 minutes before the ceremony so you have time to find your seat,
+              enjoy a welcome drink, and settle in before we begin at 5:30 PM.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-editable="faq-q6">Will transportation be available?</summary>
+            <p data-editable="faq-a6">
+              Transportation details between recommended Manhattan hotels and The Plaza will be shared
+              closer to the wedding date. Final pickup and return information will be sent to guests in advance.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="SECTION_THANKYOU">
+      <img class="thank-bg" data-image-editable="template90_thankyou"
+        src="https://tuart.net/wp-content/uploads/2026/01/473671749_1653248365264329_26590008659735215_n.jpg"
+        alt="Elegant wedding celebration">
+      <div class="thank-overlay"></div>
+      <div class="thank-inner" data-aos="zoom-in">
+        <p class="kicker">With Love & Gratitude</p>
+        <h2 class="thank-title" data-editable="field_thankyou_1">Thank You</h2>
+        <p class="thank-names">OLIVIA & VINCENT</p>
+        <p class="thank-text" data-editable="field_thankyou_2">Your presence will make our celebration complete. We look
+          forward to sharing this unforgettable evening with you.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Wedding gallery">
+    <button class="close" onclick="closeGallery()" aria-label="Close">&times;</button>
+    <button class="prev" onclick="prevImage()" aria-label="Previous image">‹</button>
+    <img id="lightboxImg" src="" alt="Enlarged wedding gallery image">
+    <button class="next" onclick="nextImage()" aria-label="Next image">›</button>
+    <div class="counter"><span id="currentImage">1</span> / <span id="totalImages">6</span></div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var delay = Number(entry.target.getAttribute("data-aos-delay") || 0);
+          setTimeout(function () { entry.target.classList.add("visible"); }, delay);
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: .12 });
+      document.querySelectorAll("[data-aos]").forEach(function (element) { observer.observe(element); });
+      var topButton = document.getElementById("scrollTopBtn");
+      window.addEventListener("scroll", function () { topButton.classList.toggle("visible", window.scrollY > 500); });
+      topButton.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+      var navToggle = document.querySelector(".nav-toggle");
+      var nav = document.querySelector(".main-nav");
+      if (navToggle && nav) {
+        navToggle.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", String(open));
+        });
+        nav.addEventListener("click", function (event) {
+          if (event.target && event.target.matches(".main-nav a")) {
+            nav.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+    });
+
+    var galleryImages = Array.from(document.querySelectorAll(".gallery-img img")).map(function (image) { return image.src; });
+    var galleryIndex = 0;
+    function showGalleryImage() {
+      document.getElementById("lightboxImg").src = galleryImages[galleryIndex];
+      document.getElementById("currentImage").textContent = galleryIndex + 1;
+      document.getElementById("totalImages").textContent = galleryImages.length;
+    }
+    function openGallery(index) {
+      galleryIndex = index;
+      showGalleryImage();
+      document.getElementById("galleryLightbox").classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+    function closeGallery() {
+      document.getElementById("galleryLightbox").classList.remove("active");
+      document.body.style.overflow = "";
+    }
+    function prevImage() { galleryIndex = (galleryIndex - 1 + galleryImages.length) % galleryImages.length; showGalleryImage(); }
+    function nextImage() { galleryIndex = (galleryIndex + 1) % galleryImages.length; showGalleryImage(); }
+    document.addEventListener("keydown", function (event) {
+      if (!document.getElementById("galleryLightbox").classList.contains("active")) return;
+      if (event.key === "Escape") closeGallery();
+      if (event.key === "ArrowLeft") prevImage();
+      if (event.key === "ArrowRight") nextImage();
+    });
+    document.getElementById("galleryLightbox").addEventListener("click", function (event) {
+      if (event.target === event.currentTarget) closeGallery();
+    });
+
+    (function () {
+      function datePart(format) {
+        var field = document.querySelector('[data-editdate="data-date"][data-editdate-format="' + format + '"]');
+        return Number(field ? field.textContent.trim() : 0);
+      }
+      function weddingTime() {
+        var day = datePart("DD"), month = datePart("MM"), year = datePart("YYYY");
+        return new Date(year || 2027, (month || 9) - 1, day || 18, 0, 0, 0).getTime();
+      }
+      function updateCountdown() {
+        var distance = Math.max(0, weddingTime() - Date.now());
+        document.getElementById("days").textContent = Math.floor(distance / 86400000);
+        document.getElementById("hours").textContent = Math.floor((distance % 86400000) / 3600000);
+        document.getElementById("minutes").textContent = Math.floor((distance % 3600000) / 60000);
+        document.getElementById("seconds").textContent = Math.floor((distance % 60000) / 1000);
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      window.addEventListener("message", function (event) {
+        var data = event && event.data;
+        if (data && ["GUINE_DATE_UPDATED", "UPDATE_DATE_FIELD", "template-field-update"].includes(data.type)) setTimeout(updateCountdown, 60);
+      });
+    })();
+  </script>
+</body>
+
+</html>

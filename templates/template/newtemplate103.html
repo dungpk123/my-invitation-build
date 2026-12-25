@@ -1,0 +1,1399 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Cưới Stacking Scroll - Hoàng & Mai</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Quicksand", sans-serif;
+      background: #d6d2d0;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --accent: #4a2222;
+      --accent-dark: #b13e5a;
+      --accent-soft: rgba(200, 79, 109, 0.15);
+      --white: #ffffff;
+      --card-bg: rgba(255, 255, 255, 0.98);
+      --border-light: rgba(210, 210, 210, 0.3);
+      --text-secondary: #8c4255;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --wine: #4a2222;
+      --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 20px 40px rgba(0, 0, 0, 0.12);
+      --shadow-lg: 0 30px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Container chính - cho phép scroll bình thường */
+    .scroll-container {
+      position: relative;
+      background: #dfdbd9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    /* Mỗi section chiếm full màn hình và được sticky */
+    .section {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 545px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: var(--z-index);
+    }
+
+    /* Layer ảnh nền cho mỗi section */
+    .section-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 0;
+    }
+
+    /* Nội dung của section */
+    .section-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 90%;
+      margin: 0 auto;
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.3s ease;
+    }
+
+    /* Glass card effect */
+    .glass-card {
+      border-radius: 32px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      text-align: center;
+
+      h3 {
+        font-family: "Courier New", Courier, monospace;
+        color: var(--accent);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 40px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .glass-card img {
+      max-width: 150px;
+      margin-bottom: 20px;
+    }
+
+    /* Title styles */
+    .title {
+      font-family: "Dancing Script", cursive;
+      font-size: 3rem;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    /* Hero specific */
+    .hero-title {
+      font-family: "Dancing Script", cursive;
+      font-size: 2.6rem;
+      color: #4a2222;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .hero-date {
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+      color: #4a2222;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    /* Family Grid */
+    .family-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .family-card {
+      text-align: center;
+      border-radius: 28px;
+      transition: all 0.3s;
+    }
+
+    .family-card:hover {
+      transform: translateY(-5px);
+      background: rgba(200, 79, 109, 0.15);
+    }
+
+    .family-card-info {
+      text-align: center;
+      margin-top: 20px;
+
+      h3 {
+        color: var(--accent);
+        font-size: 2rem;
+      }
+    }
+
+    .family-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid var(--accent);
+    }
+
+    .family-role {
+      color: var(--accent);
+      font-weight: 600;
+      margin: 8px 0;
+    }
+
+    /* Couple Grid */
+    .couple-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      margin-top: 20px;
+    }
+
+    .couple-card {
+      text-align: center;
+      padding: 30px;
+      background: rgba(200, 79, 109, 0.08);
+      border-radius: 28px;
+    }
+
+    .avatar {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border: 4px solid var(--accent);
+    }
+
+    /* Timeline */
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      padding: 20px;
+      margin-bottom: 20px;
+      background: rgba(200, 79, 109, 0.05);
+      border-radius: 20px;
+      transition: all 0.3s;
+    }
+
+    .timeline-item:hover {
+      background: rgba(200, 79, 109, 0.12);
+      transform: translateX(10px);
+    }
+
+    .timeline-year {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 100px;
+    }
+
+
+    .event-card {
+      text-align: center;
+      background: rgba(200, 79, 109, 0.08);
+      border-radius: 28px;
+      transition: all 0.3s;
+    }
+
+    .event-card:hover {
+      transform: translateY(-8px);
+      background: rgba(200, 79, 109, 0.15);
+    }
+
+    .event-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    .countdown-item {
+      text-align: center;
+      background: var(--accent);
+      color: white;
+      padding: 15px;
+      border-radius: 20px;
+      min-width: 100px;
+    }
+
+    .countdown-item span:first-child {
+      font-size: 2rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .gallery__title {
+      font-family:
+        Brush Script MT,
+        cursive;
+      font-size: 4rem;
+      color: var(--wine);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    /* Gallery Heart */
+    .gallery-heart {
+      position: relative;
+      aspect-ratio: 1 / 1.05;
+      margin: 0 auto;
+    }
+
+    .gallery-heart img {
+      position: absolute !important;
+      object-fit: cover;
+      background: #fff;
+      padding: 5px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .gallery-heart img:hover {
+      transform: scale(1.5);
+      z-index: 10;
+    }
+
+    img.gallery-img.heart-center:hover {
+      transform: translateX(-50%) scale(1.5);
+    }
+
+    /* Gallery Positions */
+    .heart-center {
+      width: 36%;
+      height: 40%;
+      top: 34%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+
+    .img1 {
+      width: 14%;
+      height: 10%;
+      top: 22%;
+      left: 32%;
+    }
+
+    .img2 {
+      width: 14%;
+      height: 10%;
+      top: 22%;
+      right: 31%;
+    }
+
+    .img3 {
+      width: 7%;
+      height: 6%;
+      top: 19%;
+      left: 9%;
+    }
+
+    .img4 {
+      width: 25%;
+      height: 16%;
+      top: 27%;
+      left: 5%;
+    }
+
+    .img5 {
+      width: 9%;
+      height: 9%;
+      top: 45%;
+      left: 5%;
+    }
+
+    .img6 {
+      width: 14%;
+      height: 14%;
+      top: 45%;
+      left: 16%;
+    }
+
+    .img7 {
+      width: 12%;
+      height: 8%;
+      top: 17%;
+      left: 18%;
+    }
+
+    .img8 {
+      width: 12%;
+      height: 8%;
+      top: 17%;
+      left: 70%;
+    }
+
+    .img9 {
+      width: 7%;
+      height: 6%;
+      top: 19%;
+      left: 84%;
+    }
+
+    .img10 {
+      width: 25%;
+      height: 16%;
+      top: 27%;
+      left: 70%;
+    }
+
+    .img11 {
+      width: 14%;
+      height: 14%;
+      top: 45%;
+      left: 70%;
+    }
+
+    .img12 {
+      width: 9%;
+      height: 9%;
+      top: 45%;
+      left: 86%;
+    }
+
+    .img13 {
+      width: 14%;
+      height: 11%;
+      top: 76%;
+      left: 43%;
+    }
+
+    .img14 {
+      width: 8%;
+      height: 8%;
+      top: 76%;
+      left: 33%;
+    }
+
+    .img15 {
+      width: 8%;
+      height: 8%;
+      top: 76%;
+      left: 59%;
+    }
+
+    .img16 {
+      width: 9%;
+      height: 9%;
+      top: 61%;
+      left: 21%;
+    }
+
+    .img17 {
+      width: 9%;
+      height: 9%;
+      top: 61%;
+      left: 70%;
+    }
+
+    /* Lightbox (match newTemplate100 behavior) */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 10000;
+      flex-direction: column;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      align-items: center;
+      padding: 15px 20px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .toolbar-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
+    }
+
+    .toolbar-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.3);
+      margin: 0 8px;
+    }
+
+    .zoom-level {
+      color: var(--white);
+      font-size: 0.9rem;
+      min-width: 50px;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: var(--white);
+      font-size: 28px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slideshow-progress {
+      position: absolute;
+      top: 70px;
+      left: 20px;
+      right: 20px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      overflow: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.3s;
+    }
+
+    .slideshow-progress.active {
+      opacity: 1;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .lightbox-prev {
+      left: 20px;
+    }
+
+    .lightbox-next {
+      right: 20px;
+    }
+
+    .lightbox-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 80px;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 100dvh;
+      object-fit: contain;
+
+    }
+
+    
+
+    .lightbox-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    }
+
+    .lightbox-counter {
+      color: var(--white);
+    }
+
+    
+
+    /* Divider */
+    .family-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .family-divider .line {
+      flex: 1;
+      height: 1px;
+      background: rgba(74, 34, 34, 0.2);
+    }
+
+    .family-divider i {
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .section {
+        width: 100%;
+      }
+
+      .section-bg {
+        background-size: cover;
+      }
+
+      .glass-card {
+        padding: 30px;
+      }
+
+      .avatar {
+        width: 140px;
+        height: 140px;
+      }
+
+      .title {
+        font-size: 2.5rem;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .family-card {
+        padding: 15px;
+
+        h3 {
+          margin-bottom: 10px;
+        }
+      }
+
+      .couple-grid,
+      .event-grid,
+      .form-grid,
+      .gift-grid,
+      .family-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-field.full-width {
+        grid-column: span 1;
+      }
+
+      .countdown-item {
+        padding: 12px 15px;
+        min-width: 70px;
+      }
+
+      .countdown-item span:first-child {
+        font-size: 1.5rem;
+      }
+
+      .timeline-item {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 1.7rem;
+      }
+
+      .glass-card {
+        h3 {
+          font-size: 1.2rem;
+        }
+      }
+
+      .title {
+        margin-bottom: 10px;
+        font-size: 1.9rem;
+      }
+
+      .family-card {
+        padding: 10px;
+      }
+
+      .hero-date {
+        margin: 10px 0;
+      }
+
+      .family-divider {
+
+        margin: 5px 0;
+      }
+
+      .family-card-info {
+        margin-top: 10px;
+      }
+
+      .couple-card {
+
+        padding: 10px;
+
+      }
+
+      .timeline-item {
+        gap: 2px;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+
+      .gift-card {
+        padding: 10px 15px;
+      }
+
+      .gallery__title {
+        font-family:
+          Brush Script MT,
+          cursive;
+        font-size: 2.9rem;
+        color: var(--wine);
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .form-grid {
+        gap: 5px;
+      }
+
+      .radio-options {
+        gap: 12px;
+      }
+
+      .checkbox-options {
+        gap: 5px;
+      }
+
+      .glass-card img {
+        margin-bottom: 0;
+      }
+
+      .avatar {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 0;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .family-card {
+        padding: 5px;
+      }
+
+      .title {
+        margin-bottom: 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="intro"></div>
+  <div id="fall-element"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  
+
+  
+
+  <div class="scroll-container" id="scrollContainer">
+    <!-- Section 1: Hero -->
+    <section class="section" id="section1" style="--z-index: 1">
+      <div class="section-bg" style="
+            background-image: url(&quot;https://i.pinimg.com/736x/95/38/5b/95385b3bc0e5fdae09a671a9b823fe6b.jpg&quot;);
+          "></div>
+      <div class="section-content">
+        <div class="glass-card">
+          <img
+            src="https://res.cloudinary.com/dbeoaw7x9/image/upload/v1778297873/Pngtree_flowers_with_golden_wedding_rings_20786192_je0wmq.png"
+            alt="" data-editable="hero_decor_image" />
+          <h3>LỄ THÀNH HÔN</h3>
+          <h1 class="hero-title"">
+              <span data-editable=" chu-re">Minh Hoàng</span>
+            <span data-editable="field_1_span_2">&</span>
+            <span data-editable="co-dau">Thanh Mai</span>
+          </h1>
+          <div class="hero-date">
+            <span data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD"
+              data-editdate-value="28 · 05 · 2026">28</span>
+            ·
+            <span data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM"
+              data-editdate-value="28 · 05 · 2026">06</span>
+            ·
+            <span data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY"
+              data-editdate-value="28 · 05 · 2026">2026</span>
+          </div>
+          <p style="color: #4a2222; text-align: center; font-size: 1.2rem" data-editable="field_2">
+            "Một đời, một người, một tình yêu"
+          </p>
+        </div>
+      </div>
+      <div class="scroll-down" onclick="
+            window.scrollBy({ top: window.innerHeight, behavior: 'smooth' })
+          ">
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <!-- Section 2: Gia Đình (NHÀ TRAI & NHÀ GÁI) -->
+    <section class="section" id="section2" style="--z-index: 2">
+      <div class="section-bg" style="
+            background-image: url(&quot;https://i.pinimg.com/736x/95/38/5b/95385b3bc0e5fdae09a671a9b823fe6b.jpg&quot;);
+          "></div>
+      <div class="section-content">
+        <div class="glass-card">
+          <h2 class="title" data-editable="field_3">Hai Bên Gia Đình</h2>
+
+          <!-- Nhà Trai -->
+          <div class="family-grid">
+            <div class="family-card">
+              
+              <h3 style="color: var(--accent);" data-editable="field_4">
+                Nhà Trai
+              </h3>
+              <div>
+                <h4 data-editable="field_5" style="color: var(--accent)">
+                  Ông: Hoàng Minh Quý
+                </h4>
+              </div>
+              <div style="margin-top: 10px">
+                <h4 data-editable="field_6" style="color: var(--accent)">
+                  Bà: Nguyễn Thị B
+                </h4>
+              </div>
+            </div>
+
+            <!-- Nhà Gái -->
+            <div class="family-card">
+             
+              <h3 style="color: var(--accent)" data-editable="field_9">
+                Nhà Gái
+              </h3>
+              <div>
+                <h4 data-editable="field_10" style="color: var(--accent)">
+                  Ông: Trần Văn C
+                </h4>
+              </div>
+              <div style="margin-top: 10px">
+                <h4 data-editable="field_11" style="color: var(--accent)">
+                  Bà: Trần Thị D
+                </h4>
+              </div>
+            </div>
+          </div>
+          <div class="family-card-info">
+            <h3>
+              <span data-editable="chu-re">Minh Hoàng</span>
+              <span data-editable="field_1_span_2">&</span>
+              <span data-editable="co-dau">Thanh Mai</span>
+            </h3>
+            <p style="
+                  font-family: &quot;Courier New&quot;, Courier, monospace;
+                  color: #4a2222;
+                  margin-bottom: 8px;
+                ">
+              Trân trọng kính mời
+            </p>
+            <p style="
+                  font-family: &quot;Libre Baskerville&quot;, serif;
+                  color: #4a2222;
+                  margin-bottom: 8px;
+                  font-size: 1.2rem;
+                  font-weight: 500;
+                ">
+              DỰ LỄ THÀNH HÔN
+            </p>
+            <p style="
+                  font-family: &quot;Courier New&quot;, Courier, monospace;
+                  color: #4a2222;
+                  margin-bottom: 8px;
+                ">
+              Vào 11:00 Thứ Sáu
+            </p>
+            <div class="hero-date">
+              <span data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD"
+                data-editdate-value="28 · 05 · 2026">28</span>
+              ·
+              <span data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM"
+                data-editdate-value="28 · 05 · 2026">06</span>
+              ·
+              <span data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY"
+                data-editdate-value="28 · 05 · 2026">2026</span>
+            </div>
+          </div>
+
+          <div class="family-divider">
+            <span class="line"></span>
+            <i class="fas fa-heart"></i>
+            <span class="line"></span>
+          </div>
+
+          <p style="font-style: italic; color: #666; font-size: 15px" data-editable="field_13_family_quote">
+            "Gia đình là nơi yêu thương bắt đầu và không bao giờ kết thúc"
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Đôi Lời -->
+    <section class="section" id="section3" style="--z-index: 3">
+      <div class="section-bg" style="
+            background-image: url(&quot;https://i.pinimg.com/736x/95/38/5b/95385b3bc0e5fdae09a671a9b823fe6b.jpg&quot;);
+          "></div>
+      <div class="section-content">
+        <div class="glass-card">
+          <h2 class="title" data-editable="field_14">🌿 Đôi Lời 🌿</h2>
+          <div class="couple-grid">
+            <div class="couple-card">
+              <img src="https://i.pinimg.com/736x/ca/85/cb/ca85cb57739182e50ca6f02ef482e419.jpg" alt="Chú rể"
+                class="avatar" data-editable="couple_image_groom" />
+              <h3 data-editable="chu-re">Minh Hoàng</h3>
+              <p style="color: var(--accent); font-weight: 600" data-editable="field_15">
+                Chú Rể
+              </p>
+              <p data-editable="field_17">
+                Chân thành, yêu gia đình và thích du lịch
+              </p>
+            </div>
+            <div class="couple-card">
+              <img src="https://i.pinimg.com/736x/b1/f5/d3/b1f5d3524639380fd85914370fbcf850.jpg" alt="Cô dâu"
+                class="avatar" data-editable="couple_image_bride" />
+              <h3 data-editable="co-dau">Thanh Mai</h3>
+              <p style="color: var(--accent); font-weight: 600" data-editable="field_18">
+                Cô Dâu
+              </p>
+              <p data-editable="field_20">
+                Dịu dàng, ấm áp và yêu thiên nhiên
+              </p>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 5px; font-size: 14px;">
+            <p style="font-style: italic" data-editable="field_20_quote">
+              "Tình yêu không phải là nhìn vào mắt nhau, mà là cùng nhìn về
+              một hướng."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Chuyện Tình Yêu -->
+    <section class="section" id="section4" style="--z-index: 4">
+      <div class="section-bg" style="
+            background-image: url(&quot;https://i.pinimg.com/736x/95/38/5b/95385b3bc0e5fdae09a671a9b823fe6b.jpg&quot;);
+          "></div>
+      <div class="section-content">
+        <div class="glass-card">
+          <h2 class="title" data-editable="field_21">
+            Chuyện Tình Yêu
+          </h2>
+          <div class="timeline-item">
+            <div class="timeline-year" data-editable="field_23">🌸 2023</div>
+            <div data-editable="field_24">
+              Lần đầu gặp gỡ tại Đà Lạt - Ánh mắt đầu tiên đã thấy bình yên
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year" data-editable="field_26">🌸 2024</div>
+            <div data-editable="field_27">
+              Lời tỏ tình ngọt ngào dưới mưa hoa anh đào
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year" data-editable="field_29">🌸 2026</div>
+            <div data-editable="field_30">
+              Ngày cầu hôn lãng mạn tại bãi biển quê nhà
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year" data-editable="field_32">🌸 2027</div>
+            <div data-editable="field_33">
+              Đám cưới trọng đại - Lời hứa trọn đời bên nhau
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Sự Kiện & Địa Điểm -->
+    <section class="section" id="section5" style="--z-index: 5">
+      <div class="section-bg" style="
+            background-image: url(&quot;https://i.pinimg.com/736x/95/38/5b/95385b3bc0e5fdae09a671a9b823fe6b.jpg&quot;);
+          "></div>
+      <div class="section-content">
+        <div class="glass-card">
+          <h2 class="title" data-editable="field_47">Địa Điểm & Thời Gian</h2>
+          <div class="countdown" id="countdown" data-editdate-value="28/05/2026">
+            <div class="countdown-item">
+              <span id="days">00</span><span>Ng&agrave;y</span>
+            </div>
+            <div class="countdown-item">
+              <span id="hours">00</span><span>Gi&#7901;</span>
+            </div>
+            <div class="countdown-item">
+              <span id="minutes">00</span><span>Ph&uacute;t</span>
+            </div>
+            <div class="countdown-item">
+              <span id="seconds">00</span><span>Gi&acirc;y</span>
+            </div>
+          </div>
+          <div class="event-grid">
+
+            <div class="event-card">
+              <div class="event-icon">💒</div>
+              <h3 data-editable="field_48_gai">Lễ Thành Hôn</h3>
+              <p data-editable="field_49_time_gai">10:00 - 28/05/2026</p>
+              <p data-editable="field_49_gai">456 Đường XYZ, Đà Nẵng</p>
+              <a href="#" data-edit-map-href="map_id_2" class="btn-location" style="
+                    display: inline-block;
+                    margin: 8px;
+                    color: var(--accent);
+                    text-decoration: none;
+                  ">Xem bản đồ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Gallery -->
+    <section class="section" id="section6" style="--z-index: 6">
+      <div class="section-bg" style="
+            background-image: url(&quot;https://i.pinimg.com/736x/95/38/5b/95385b3bc0e5fdae09a671a9b823fe6b.jpg&quot;);
+          "></div>
+      <div class="section-content">
+        <div class="glass-card">
+          <h2 class="gallery__title" data-editable="field_50">
+            Album Hình Cưới
+          </h2>
+          <div class="gallery-heart gallery-masonry" id="gallery">
+            <img src="https://i.pinimg.com/1200x/e9/8f/f4/e98ff44748d69472a1ef63de967c032b.jpg"
+              class="heart-center gallery-img" alt="Anh cuoi 1" data-editable="gallery_image_1"
+              onclick="openGallery(0)" />
+            <img src="https://i.pinimg.com/1200x/97/74/3b/97743b278d79b6977291c9cf43793b86.jpg" class="img1 gallery-img"
+              alt="Anh cuoi 2" data-editable="gallery_image_2" onclick="openGallery(1)" />
+            <img src="https://i.pinimg.com/1200x/7e/d5/b0/7ed5b099ae922c6ef54f1a9de59f20a8.jpg" class="img2 gallery-img"
+              alt="Anh cuoi 3" data-editable="gallery_image_3" onclick="openGallery(2)" />
+            <img src="https://i.pinimg.com/736x/a3/2f/81/a32f81eac9154a33fd3c08eb9abdca08.jpg" class="img3 gallery-img"
+              alt="Anh cuoi 4" data-editable="gallery_image_4" onclick="openGallery(3)" />
+            <img src="https://i.pinimg.com/1200x/8e/2f/2c/8e2f2c5a7a841bb95368b4209520c033.jpg" class="img4 gallery-img"
+              alt="Anh cuoi 5" data-editable="gallery_image_5" onclick="openGallery(4)" />
+            <img src="https://i.pinimg.com/736x/0b/6f/78/0b6f783e3779a1263bb22b3eb0eb1679.jpg" class="img5 gallery-img"
+              alt="Anh cuoi 6" data-editable="gallery_image_6" onclick="openGallery(5)" />
+            <img src="https://i.pinimg.com/1200x/e5/b4/a9/e5b4a95037825897cbb1c1b7d85ab522.jpg" class="img6 gallery-img"
+              alt="Anh cuoi 7" data-editable="gallery_image_7" onclick="openGallery(6)" />
+            <img src="https://i.pinimg.com/1200x/e5/b4/a9/e5b4a95037825897cbb1c1b7d85ab522.jpg" class="img7 gallery-img"
+              alt="Anh cuoi 8" data-editable="gallery_image_8" onclick="openGallery(7)" />
+            <img src="https://i.pinimg.com/1200x/e5/b4/a9/e5b4a95037825897cbb1c1b7d85ab522.jpg" class="img8 gallery-img"
+              alt="Anh cuoi 9" data-editable="gallery_image_9" onclick="openGallery(8)" />
+            <img src="https://i.pinimg.com/1200x/e5/b4/a9/e5b4a95037825897cbb1c1b7d85ab522.jpg" class="img9 gallery-img"
+              alt="Anh cuoi 10" data-editable="gallery_image_10" onclick="openGallery(9)" />
+            <img src="https://i.pinimg.com/1200x/e5/b4/a9/e5b4a95037825897cbb1c1b7d85ab522.jpg"
+              class="img10 gallery-img" alt="Anh cuoi 11" data-editable="gallery_image_11" onclick="openGallery(10)" />
+            <img src="https://i.pinimg.com/1200x/e5/b4/a9/e5b4a95037825897cbb1c1b7d85ab522.jpg"
+              class="img11 gallery-img" alt="Anh cuoi 12" data-editable="gallery_image_12" onclick="openGallery(11)" />
+            <img src="https://i.pinimg.com/1200x/e5/b4/a9/e5b4a95037825897cbb1c1b7d85ab522.jpg"
+              class="img12 gallery-img" alt="Anh cuoi 13" data-editable="gallery_image_13" onclick="openGallery(12)" />
+            <img src="https://i.pinimg.com/1200x/e5/b4/a9/e5b4a95037825897cbb1c1b7d85ab522.jpg"
+              class="img13 gallery-img" alt="Anh cuoi 14" data-editable="gallery_image_14" onclick="openGallery(13)" />
+            <img src="https://i.pinimg.com/1200x/e5/b4/a9/e5b4a95037825897cbb1c1b7d85ab522.jpg"
+              class="img14 gallery-img" alt="Anh cuoi 15" data-editable="gallery_image_15" onclick="openGallery(14)" />
+            <img src="https://i.pinimg.com/1200x/e5/b4/a9/e5b4a95037825897cbb1c1b7d85ab522.jpg"
+              class="img15 gallery-img" alt="Anh cuoi 16" data-editable="gallery_image_16" onclick="openGallery(15)" />
+            <img src="https://i.pinimg.com/1200x/e5/b4/a9/e5b4a95037825897cbb1c1b7d85ab522.jpg"
+              class="img16 gallery-img" alt="Anh cuoi 17" data-editable="gallery_image_17" onclick="openGallery(16)" />
+            <img src="https://i.pinimg.com/1200x/e5/b4/a9/e5b4a95037825897cbb1c1b7d85ab522.jpg"
+              class="img17 gallery-img" alt="Anh cuoi 18" data-editable="gallery_image_18" onclick="openGallery(17)" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Section 10: Footer & Lưu Bút -->
+    <section class="section" id="section10" style="--z-index: 10">
+      <div class="section-bg" style="
+            background-image: url(&quot;https://i.pinimg.com/736x/95/38/5b/95385b3bc0e5fdae09a671a9b823fe6b.jpg&quot;);
+          "></div>
+      <div class="section-content">
+        <div class="glass-card">
+          <div style="text-align: center; margin-top: 40px">
+            <h3 style="
+                  font-family: &quot;Dancing Script&quot;, cursive;
+                  font-size: 2rem;
+                " data-editable="field_400">
+              Cảm ơn
+            </h3>
+            <p data-editable="field_411">
+              Sự hiện diện của quý vị là niềm hạnh phúc lớn nhất của chúng
+              tôi.
+            </p>
+            <img src="https://res.cloudinary.com/dbeoaw7x9/image/upload/v1778568573/data_h3zi7f.png" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="lightbox" id="galleryLightbox">
+    <div class="lightbox-header">
+      <div class="lightbox-toolbar">
+        
+        <div class="toolbar-divider"></div>
+        <button class="toolbar-btn" id="downloadBtn" title="Tải ảnh" onclick="downloadImage()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </button>
+        <button class="toolbar-btn" id="slideshowBtn" title="Slideshow" onclick="toggleSlideshow()">
+          <svg class="play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+          <svg class="pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="display: none">
+            <rect x="6" y="4" width="4" height="16" />
+            <rect x="14" y="4" width="4" height="16" />
+          </svg>
+        </button>
+      </div>
+      <button class="lightbox-close" onclick="closeGallery()">&times;</button>
+    </div>
+
+    <div class="slideshow-progress" id="slideshowProgress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <button class="lightbox-prev" onclick="prevImage()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+    <button class="lightbox-next" onclick="nextImage()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+
+    <div class="lightbox-content" id="lightboxContent">
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+
+    <div class="lightbox-footer">
+      <div class="lightbox-counter">
+        <span id="currentIndex">1</span> / <span id="totalImages">6</span>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .btn-location {
+      display: inline-block;
+      background: transparent;
+      color: var(--accent);
+      padding: 8px 16px;
+      border-radius: 30px;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      transition: all 0.3s;
+    }
+
+    .btn-location:hover {
+      background: var(--accent);
+      color: white;
+    }
+  </style>
+
+  <script>
+    
+    
+
+    // Gallery Lightbox (match newTemplate100 behavior)
+    document.addEventListener("DOMContentLoaded", function () {
+      const getGalleryItems = () =>
+        document.querySelectorAll("#gallery.gallery-masonry .gallery-img");
+      const readGalleryImages = () =>
+        Array.from(getGalleryItems())
+          .map((img) => img?.src)
+          .filter(Boolean);
+
+      let galleryImages = readGalleryImages();
+      let currentImageIndex = 0;
+
+      let isSlideshow = false;
+      let slideshowInterval = null;
+      const SLIDESHOW_TIME = 3000;
+
+      function ensureGalleryImages() {
+        galleryImages = readGalleryImages();
+        return galleryImages;
+      }
+
+      function updateLightboxImage() {
+        const img = document.getElementById("lightboxImg");
+        const currentSpan = document.getElementById("currentIndex");
+        if (!img || !galleryImages.length) return;
+
+        img.src = galleryImages[currentImageIndex];
+        if (currentSpan) currentSpan.textContent = String(currentImageIndex + 1);
+      }
+
+      window.nextImage = function () {
+        ensureGalleryImages();
+        if (!galleryImages.length) return;
+        currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+        updateLightboxImage();
+      };
+
+      window.prevImage = function () {
+        ensureGalleryImages();
+        if (!galleryImages.length) return;
+        currentImageIndex =
+          (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+        updateLightboxImage();
+      };
+
+
+      document
+        .getElementById("lightboxContent")
+        ?.addEventListener("click", function (e) {
+          if (e.target && e.target.tagName === "IMG") {
+            currentScale = currentScale > 1 ? 1 : 1.5;
+            updateZoom();
+          }
+        });
+
+      window.downloadImage = function () {
+        const img = document.getElementById("lightboxImg");
+        if (!img || !img.src) return;
+        const link = document.createElement("a");
+        link.href = img.src;
+        link.download = "wedding-photo.jpg";
+        link.click();
+      };
+
+      function toggleSlideshow() {
+        const btn = document.getElementById("slideshowBtn");
+        const progress = document.getElementById("slideshowProgress");
+        const progressBar = document.getElementById("progressBar");
+        if (!btn || !progress || !progressBar) return;
+
+        isSlideshow = !isSlideshow;
+
+        if (isSlideshow) {
+          btn.querySelector(".play-icon").style.display = "none";
+          btn.querySelector(".pause-icon").style.display = "block";
+          progress.classList.add("active");
+          progressBar.style.width = "0%";
+
+          let progressValue = 0;
+          slideshowInterval = setInterval(() => {
+            progressValue += 100 / (SLIDESHOW_TIME / 100);
+            progressBar.style.width = `${progressValue}%`;
+
+            if (progressValue >= 100) {
+              window.nextImage();
+              progressValue = 0;
+              progressBar.style.width = "0%";
+            }
+          }, 100);
+        } else {
+          btn.querySelector(".play-icon").style.display = "block";
+          btn.querySelector(".pause-icon").style.display = "none";
+          progress.classList.remove("active");
+          progressBar.style.width = "0%";
+
+          if (slideshowInterval) {
+            clearInterval(slideshowInterval);
+            slideshowInterval = null;
+          }
+        }
+      }
+
+      window.toggleSlideshow = function () {
+        toggleSlideshow();
+      };
+
+      document.addEventListener("keydown", function (e) {
+        const lightbox = document.getElementById("galleryLightbox");
+        if (!lightbox || !lightbox.classList.contains("active")) return;
+
+        if (e.key === "Escape") window.closeGallery();
+        if (e.key === "ArrowRight") window.nextImage();
+        if (e.key === "ArrowLeft") window.prevImage();
+      });
+
+      document
+        .getElementById("galleryLightbox")
+        ?.addEventListener("click", function (e) {
+          if (
+            e.target.classList.contains("lightbox-content") ||
+            e.target.classList.contains("lightbox")
+          ) {
+            window.closeGallery();
+          }
+        });
+    });
+
+    // RSVP is handled by the managed script below.
+  </script>
+
+  <!-- calendar and countdown -->
+ 
+
+
+  <!-- ========================================
+         SCRIPT: Countdown Timer
+         ======================================== -->
+    <script>
+      (function () {
+        function parseDateText(text) {
+          var raw = String(text || "").trim();
+          var m = raw.match(/(\d{1,2})\D+(\d{1,2})\D+(\d{4})/);
+          if (!m) return null;
+          return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10), 0, 0, 0);
+        }
+
+        function readDateText(el) {
+          if (!el) return "";
+          return el.textContent || el.getAttribute("data-editdate-value") || "";
+        }
+
+        function getTargetDate() {
+          var day = document.querySelector('[data-editdate="data-date"][data-editdate-format="DD"]');
+          var month = document.querySelector('[data-editdate="data-date"][data-editdate-format="MM"]');
+          var year = document.querySelector('[data-editdate="data-date"][data-editdate-format="YYYY"]');
+          var composed = [readDateText(day), readDateText(month), readDateText(year)].join(" ");
+          return parseDateText(composed) || new Date(2026, 4, 28, 0, 0, 0);
+        }
+
+        function setText(id, value) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = String(Math.max(0, Math.floor(value)));
+        }
+
+        function updateCountdown() {
+          var target = getTargetDate().getTime();
+          var distance = Math.max(0, target - Date.now());
+          setText('days', distance / 86400000);
+          setText('hours', (distance % 86400000) / 3600000);
+          setText('minutes', (distance % 3600000) / 60000);
+          setText('seconds', (distance % 60000) / 1000);
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        window.addEventListener('load', updateCountdown);
+        window.addEventListener('message', function (event) {
+          var data = event && event.data;
+          if (!data || typeof data !== 'object') return;
+          if (data.type === 'GUINE_DATE_UPDATED' || data.type === 'UPDATE_DATE_FIELD' || data.type === 'template-field-update') {
+            setTimeout(updateCountdown, 60);
+          }
+        });
+      })();
+    </script>
+</body>
+
+</html>

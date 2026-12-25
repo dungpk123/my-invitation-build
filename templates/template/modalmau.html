@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modal gửi lời chúc - Phiên bản cải tiến (giữ spacing cũ)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f8fafc;
+      padding: 40px 20px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Nút mở modal */
+    .open-wish-btn {
+      background: linear-gradient(135deg, #f472b6, #be185d);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .open-wish-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.3);
+    }
+
+    .open-wish-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Modal overlay */
+    .wish-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .wish-modal-overlay.open {
+      display: flex;
+    }
+
+    /* Modal sheet */
+    .wish-modal-sheet {
+      width: 90%;
+      max-width: 500px;
+      max-height: 90vh;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .wish-modal-header {
+      padding: 20px 24px 0;
+      text-align: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .wish-modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .wish-modal-subtitle {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+
+    .wish-modal-close {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      border: none;
+      cursor: pointer;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .wish-modal-close:hover {
+      background: #e2e8f0;
+    }
+
+    /* Form */
+    .wish-form {
+      padding: 20px 24px;
+      flex-shrink: 0;
+    }
+
+    .wish-input {
+      width: 100%;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 16px;
+      margin-bottom: 10px;
+      outline: none;
+      background: #f8fafc;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .wish-input:focus {
+      border-color: #a855f7;
+      background: #fff;
+    }
+
+    .wish-textarea {
+      width: 100%;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 16px;
+      margin-bottom: 14px;
+      resize: none;
+      outline: none;
+      background: #f8fafc;
+      min-height: 100px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .wish-textarea:focus {
+      border-color: #a855f7;
+      background: #fff;
+    }
+
+    .wish-submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 0;
+      font-size: 15px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #f472b6, #be185d);
+      color: white;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wish-submit-btn:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .wish-submit-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .wish-submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .wish-submit-btn .btn-text {
+      transition: opacity 0.2s;
+    }
+
+    .wish-submit-btn .btn-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .wish-submit-btn.loading .btn-text {
+      opacity: 0;
+    }
+
+    .wish-submit-btn.loading .btn-loading {
+      opacity: 1;
+    }
+
+    /* Success state */
+    .wish-success {
+      display: none;
+      text-align: center;
+      padding: 24px 18px;
+      flex-shrink: 0;
+    }
+
+    .wish-success.show {
+      display: block;
+    }
+
+    .wish-success-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #dcfce7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .wish-success-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .wish-success-subtitle {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    /* Divider */
+    .wish-divider {
+      height: 1px;
+      background: #f1f5f9;
+      margin: 0 18px;
+      flex-shrink: 0;
+    }
+
+    /* Wish list */
+    .wish-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 8px 18px 18px;
+    }
+
+    .wish-item {
+      background: #ffffff;
+      border: 1px solid #f1f5f9;
+      border-radius: 14px;
+      padding: 12px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.06);
+    }
+
+    .wish-item-name {
+      font-weight: 800;
+      font-size: 13px;
+      color: #9f1239;
+      margin-bottom: 4px;
+    }
+
+    .wish-item-text {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #334155;
+    }
+
+    .wish-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .wish-modal-sheet {
+        width: 100%;
+        max-width: none;
+        border-radius: 24px 24px 0 0;
+      }
+
+      .wish-modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .wish-modal-header {
+        padding: 18px 18px 0;
+      }
+
+      .wish-form {
+        padding: 16px 18px;
+      }
+
+      .wish-list {
+        padding: 8px 18px 18px;
+      }
+
+      .wish-divider {
+        margin: 0 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Nút mở modal -->
+  <button class="open-wish-btn" id="openWishBtn">
+    <span>Gửi lời chúc</span>
+  </button>
+
+  <!-- Modal gửi lời chúc -->
+  <div class="wish-modal-overlay" id="wishModal">
+    <div class="wish-modal-sheet">
+      <div class="wish-modal-header">
+        <h2 class="wish-modal-title">Lời Chúc</h2>
+        <p class="wish-modal-subtitle">Gửi lời chúc tốt đẹp đến cặp đôi</p>
+        <button class="wish-modal-close" id="closeWishBtn" aria-label="Đóng">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Form gửi lời chúc -->
+      <form class="wish-form" id="wishForm">
+        <input type="text" class="wish-input" id="wishName" placeholder="Tên của bạn" required>
+        <textarea class="wish-textarea" id="wishMessage" placeholder="Lời chúc của bạn..." required></textarea>
+        <button type="submit" class="wish-submit-btn" id="wishSubmitBtn">
+          <span class="btn-text">Gửi Lời Chúc</span>
+          <span class="btn-loading">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round">
+              <path
+                d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+            </svg>
+          </span>
+        </button>
+      </form>
+
+      <!-- Success state -->
+      <div class="wish-success" id="wishSuccess">
+        <div class="wish-success-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <div class="wish-success-title">Cảm ơn lời chúc của bạn!</div>
+        <div class="wish-success-subtitle">Lời chúc đã được gửi thành công.</div>
+      </div>
+
+      <div class="wish-divider"></div>
+
+      <!-- Danh sách lời chúc -->
+      <div class="wish-list" id="wishList">
+        <div class="wish-empty">Chưa có lời chúc nào</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById('openWishBtn');
+    const modal = document.getElementById('wishModal');
+    const closeBtn = document.getElementById('closeWishBtn');
+    const form = document.getElementById('wishForm');
+    const submitBtn = document.getElementById('wishSubmitBtn');
+    const wishList = document.getElementById('wishList');
+    const successState = document.getElementById('wishSuccess');
+
+    // Danh sách lời chúc (mẫu)
+    let wishes = [];
+
+    // Mở modal
+    openBtn.addEventListener('click', () => {
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    // Đóng modal
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    // Đóng khi click ra ngoài
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Gửi lời chúc
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('wishName').value.trim();
+      const message = document.getElementById('wishMessage').value.trim();
+
+      if (!name || !message) {
+        alert('Vui lòng điền đầy đủ tên và lời chúc.');
+        return;
+      }
+
+      // Loading state
+      submitBtn.disabled = true;
+      submitBtn.classList.add('loading');
+
+      // Giả lập gửi API (thay bằng fetch thực tế)
+      await new Promise(resolve => setTimeout(resolve, 800));
+
+      // Thêm vào danh sách
+      const newWish = {
+        id: Date.now(),
+        name,
+        message,
+        time: new Date().toLocaleString('vi-VN')
+      };
+
+      wishes.unshift(newWish);
+      renderWishList();
+
+      // Reset form
+      form.reset();
+
+      // Hiển thị success state
+      successState.classList.add('show');
+      form.style.display = 'none';
+
+      // Ẩn success sau 2s và quay lại form
+      setTimeout(() => {
+        successState.classList.remove('show');
+        form.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('loading');
+      }, 2000);
+    });
+
+    // Render danh sách lời chúc
+    function renderWishList() {
+      if (wishes.length === 0) {
+        wishList.innerHTML = '<div class="wish-empty">Chưa có lời chúc nào</div>';
+        return;
+      }
+
+      wishList.innerHTML = wishes.map(wish => `
+        <div class="wish-item">
+          <div class="wish-item-name">${escapeHtml(wish.name)}</div>
+          <div class="wish-item-text">${escapeHtml(wish.message)}</div>
+        </div>
+      `).join('');
+    }
+
+    // Escape HTML để tránh XSS
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Khởi tạo danh sách ban đầu
+    renderWishList();
+  </script>
+</body>
+
+</html>

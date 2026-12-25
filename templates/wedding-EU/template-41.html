@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi">
+  <style>html { overflow-x: hidden; max-width: 100vw; } body { overflow-x: hidden; max-width: 100vw; }</style>
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Evelyn & James | A Night to Remember</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ec5b13", // Gold/Amber accent equivalent from theme
+            "accent-gold": "#d4af37",
+            "background-light": "#f8f6f6",
+            "background-dark": "#0a1208", // Deep Emerald Black
+            "emerald-deep": "#061a0d",
+            "emerald-glow": "#1a3a2a",
+          },
+          fontFamily: {
+            "display": ["Public Sans", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body { overflow-x: hidden; max-width: 100vw;
+      font-family: "Public Sans", sans-serif;
+      background-color: #0a1208    }
+
+    .floral-overlay {
+      background-image: linear-gradient(to bottom, rgba(6, 26, 13, 0.8), rgba(10, 18, 8, 0.95)), url(https://lh3.googleusercontent.com/aida-public/AB6AXuBUQysSB51EHu1CFap6dc82N3YDjIDJl8-N80lWPZSDY05SENSGLhcIq4nDe6utMOr-iEQpT-uiRGna1EXTOc8lHg04AQKKmN0eGc8iT0EPPknFwYxv14NLFMa_oIkKPGJ03P0LTRoC1OEruUSsryMc6KAL84WqCt-SLDmFZXzzuqO9maOHAdVqbkjMZvboOb8NVklKoBNeQObyvm_e6R9JqFzb5e8jmQUu695D7l6FBz0VKMwfc5esSV50w-JkSYY4fCMAhJKMKaQ);
+      background-size: cover;
+      background-position: center
+    }
+  </style>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Animation Base States */
+    [data-aos] {
+      opacity: 0;
+      transition-property: transform, opacity;
+      transition-timing-function: ease-out;
+    }
+
+    /* Fade Animations */
+    [data-aos="fade-up"] {
+      transform: translateY(30px);
+    }
+
+    [data-aos="fade-down"] {
+      transform: translateY(-30px);
+    }
+
+    [data-aos="fade-left"] {
+      transform: translateX(30px);
+    }
+
+    [data-aos="fade-right"] {
+      transform: translateX(-30px);
+    }
+
+    /* Zoom Animations */
+    [data-aos="zoom-in"] {
+      transform: scale(0.7);
+    }
+
+    [data-aos="zoom-out"] {
+      transform: scale(1.2);
+    }
+
+    /* Slide Animations */
+    [data-aos="slide-up"] {
+      transform: translateY(100%);
+    }
+
+    [data-aos="grayscale"] {
+      filter: grayscale(100%);
+      transition-property: filter, transform;
+    }
+
+    /* The Active State (Triggered by JS) */
+    .aos-animate {
+      opacity: 1 !important;
+      transform: translate(0) scale(1) !important;
+    }
+
+    .animate-kenburn {
+      animation: kenburn 15s 2s infinite alternate;
+    }
+
+    @keyframes kenburn {
+      0% {
+        scale: 1;
+      }
+
+      100% {
+        scale: 1.3;
+      }
+    }
+  </style>
+  <style>
+    picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+    }
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const animationObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const target = entry.target;
+
+              const delay = target.getAttribute("data-aos-delay") || "0";
+              const duration =
+                target.getAttribute("data-aos-duration") || "800";
+
+              target.style.transitionDelay = `${delay}ms`;
+              target.style.transitionDuration = `${duration}ms`;
+
+              target.classList.add("aos-animate");
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      document
+        .querySelectorAll("[data-aos]")
+        .forEach((el) => animationObserver.observe(el));
+    });
+  </script>
+
+  <!-- CSS Variables & Theme -->
+  <style>
+    :root {
+      --dominant: rgb(146, 131, 98);
+      --dominant-dark: rgb(120, 108, 80);
+      --dominant-light: rgb(170, 155, 120);
+      --blue-light: #e6eff8;
+      --blue-soft: #d4e4f4;
+      --blue-pastel: #c5d9e8;
+      --blue-button: var(--dominant);
+      --blue-button-hover: var(--dominant-dark);
+      --cream: #faf6f1;
+      --cream-light: #f5f0e8;
+      --beige: #e8dfd3;
+      --beige-dark: #d9cec0;
+      --text-dark: var(--dominant);
+      --text-primary: var(--dominant);
+      --text-secondary: var(--dominant-dark);
+      --text-muted: var(--dominant-light);
+      --heading-color: var(--dominant);
+      --white: #ffffff;
+      --accent: var(--dominant);
+      --accent-light: rgba(146, 131, 98, 0.2);
+      --accent-dark: var(--dominant-dark);
+      --accent-soft: rgba(146, 131, 98, 0.1);
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-bg-light: rgba(255, 255, 255, 0.95);
+      --border-light: rgba(200, 210, 220, 0.4);
+      --border-subtle: rgba(180, 190, 200, 0.3);
+      --shadow-soft: 0 8px 30px rgba(45, 62, 80, 0.08);
+      --shadow-hover: 0 15px 40px rgba(45, 62, 80, 0.12);
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-display: "Libre Baskerville", serif;
+      --font-script: "Dancing Script", cursive;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+
+  <!-- RSVP Disabled Styling -->
+  <style>
+    /* Styling for disabled form elements in RSVP form */
+    #rsvpForm input:disabled,
+    #rsvpForm textarea:disabled,
+    #rsvpForm select:disabled,
+    #rsvpForm button:disabled {
+      opacity: 0.55;
+      filter: grayscale(100%);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Declined: mute optional blocks (stone-like), kill misleading label hover */
+    #rsvpForm.rsvp-form--declined div:has(input[name="event"][disabled]) {
+      opacity: 0.72;
+      filter: grayscale(1);
+      background-color: #fafaf9 !important;
+      border-color: #e7e5e4 !important;
+      transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    #rsvpForm.rsvp-form--declined label:has(input[name="event"][disabled]) {
+      opacity: 0.85;
+      filter: grayscale(1);
+      cursor: not-allowed !important;
+      pointer-events: none;
+      background-color: #fafaf9 !important;
+      border-color: #e7e5e4 !important;
+      box-shadow: none !important;
+      color: #78716c !important;
+    }
+
+    #rsvpForm.rsvp-form--declined div:has(> button[onclick*="changeGuests"][disabled]) {
+      opacity: 0.72;
+      filter: grayscale(1);
+      pointer-events: none;
+      cursor: not-allowed;
+      background-color: #fafaf9 !important;
+      border-color: #e7e5e4 !important;
+    }
+  </style>
+
+  <!-- Section: Gallery Lightbox -->
+  <style>
+    /* ========================================
+   GALLERY LIGHTBOX
+   ======================================== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 10000;
+      flex-direction: column;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    /* Lightbox Header & Toolbar */
+    .lightbox-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      align-items: center;
+      padding: 15px 20px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .toolbar-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
+    }
+
+    .toolbar-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.3);
+      margin: 0 8px;
+    }
+
+    .zoom-level {
+      color: var(--white);
+      font-size: 0.9rem;
+      min-width: 50px;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: var(--white);
+      font-size: 28px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Slideshow Progress */
+    .slideshow-progress {
+      position: absolute;
+      top: 70px;
+      left: 20px;
+      right: 20px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      overflow: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.3s;
+    }
+
+    .slideshow-progress.active {
+      opacity: 1;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* Navigation Buttons */
+    .lightbox-prev,
+    .lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      z-index: 10;
+    }
+
+    .lightbox-prev {
+      left: 20px;
+    }
+
+    .lightbox-next {
+      right: 20px;
+    }
+
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .lightbox-prev svg,
+    .lightbox-next svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Content */
+   
+
+    /* Footer */
+    .lightbox-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    }
+
+    .lightbox-counter {
+      color: var(--white);
+      font-size: 1rem;
+      font-family: var(--font-display);
+      letter-spacing: 2px;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 500px) {
+      
+
+      .lightbox-prev,
+      .lightbox-next {
+        width: 40px;
+        height: 40px;
+      }
+
+      .toolbar-btn {
+        width: 36px;
+        height: 36px;
+      }
+    }
+  </style>
+
+  <!-- Section: Music & Scroll Buttons -->
+  <style>
+    /* ========================================
+   MUSIC & SCROLL BUTTONS
+   ======================================== */
+    .music-control {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .music-btn {
+      width: 42px;
+      height: 42px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 50%;
+      color: var(--accent);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s var(--ease);
+      backdrop-filter: blur(10px);
+    }
+
+    .music-icon {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .music-btn.playing .music-icon {
+      animation: spin 3s linear infinite;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .scroll-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 38px;
+      height: 38px;
+      background: var(--white);
+      border: 1px solid var(--beige-dark);
+      border-radius: 50%;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s var(--ease);
+      z-index: 999;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .scroll-top:hover {
+      background: var(--accent);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+  </style>
+
+  <style data-purpose="wedding-calendar">
+    /* NT36 — soft minimal on emerald: light glass, quiet type, gentle accent */
+    .nt36-calendar-wrap {
+      margin-top: 2rem;
+      max-width: 23rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 1.5rem 1.2rem 1.6rem;
+      border-radius: 0.75rem;
+      background: rgba(10, 18, 8, 0.35);
+      border: 1px solid rgba(236, 91, 19, 0.2);
+      box-shadow: none;
+      backdrop-filter: blur(12px);
+    }
+
+    .nt36-calendar-wrap .calendar-month {
+      display: block;
+      margin-top: 20px;
+      font-family: "Public Sans", sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: rgba(226, 232, 240, 0.75);
+      text-align: center;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.2rem;
+      text-transform: none;
+    }
+
+    .nt36-calendar-wrap .calendar-month::before {
+      content: "";
+      display: block;
+      width: 1.75rem;
+      height: 2px;
+      margin: 0 auto 0.65rem;
+      background: rgba(236, 91, 19, 0.45);
+      border-radius: 999px;
+      box-shadow: none;
+    }
+
+    .nt36-calendar-wrap .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.5rem 0.35rem;
+      font-family: "Public Sans", sans-serif;
+      font-size: 0.72rem;
+      text-align: center;
+      color: rgba(226, 232, 240, 0.9);
+    }
+
+    @media (min-width: 501px) {
+      .nt36-calendar-wrap .calendar-grid {
+        gap: 0.55rem 0.4rem;
+        font-size: 0.78rem;
+      }
+    }
+
+    .nt36-calendar-wrap .calendar-grid span {
+      padding: 0.45rem 0.06rem;
+      border-radius: 0.5rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-weight: 500;
+    }
+
+    .nt36-calendar-wrap .calendar-grid span:empty {
+      background: transparent;
+      border: none;
+    }
+
+    .nt36-calendar-wrap .calendar-grid span:nth-child(-n + 7) {
+      padding: 0.28rem 0 0.45rem;
+      background: transparent;
+      border: none;
+      font-size: 0.56rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(148, 163, 184, 0.65);
+      text-transform: uppercase;
+    }
+
+    .nt36-calendar-wrap .calendar-grid span.heart {
+      background: rgba(236, 91, 19, 0.18);
+      color: #fec8a8;
+      border: 1px solid rgba(236, 91, 19, 0.35);
+      font-weight: 600;
+      box-shadow: none;
+    }
+  </style>
+
+  <style id="editor-hide-lists">
+    /* Hidden by default, shown only on public page */
+    body.in-html-editor #t36-wishes-list,
+    body.in-html-editor #t36RsvpModal,
+    body.in-html-editor [id$="-wishes-list"],
+    body.in-html-editor [id$="-modal-list"],
+    body.in-html-editor button[onclick*="RsvpModal"] {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
+
+  <style id="added-couple-timeline-faq">
+    #couple, #relationship, #faq {
+      position: relative;
+      isolation: isolate;
+    }
+
+    #faq details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    #faq details[open] {
+      border-color: rgba(236, 91, 19, .35);
+      background: rgba(10, 18, 8, .72);
+    }
+
+    #faq details summary .material-symbols-outlined {
+      transition: transform .25s ease;
+    }
+
+    #faq details[open] summary .material-symbols-outlined {
+      transform: rotate(45deg);
+    }
+
+    @media (max-width: 767px) {
+      #couple article,
+      #relationship article,
+      #faq details {
+        width: 100%;
+      }
+    }
+  </style>
+
+
+  <style id="relationship-photo-timeline-layout">
+    .relationship-photo-timeline {
+      display: grid;
+      gap: 2.25rem;
+    }
+
+    .relationship-photo-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+      min-height: 25rem;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 1rem;
+      background: rgba(10,18,8,.58);
+      box-shadow: 0 22px 70px rgba(0,0,0,.18);
+    }
+
+    .relationship-photo-card.is-reverse .relationship-photo-media {
+      order: 2;
+    }
+
+    .relationship-photo-card.is-reverse .relationship-photo-copy {
+      order: 1;
+    }
+
+    .relationship-photo-media {
+      position: relative;
+      min-height: 25rem;
+      overflow: hidden;
+      background: #061a0d;
+    }
+
+    .relationship-photo-media img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: grayscale(.25) saturate(.82);
+      transition: transform .6s ease, filter .6s ease;
+    }
+
+    .relationship-photo-card:hover .relationship-photo-media img {
+      transform: scale(1.025);
+      filter: grayscale(0) saturate(1);
+    }
+
+    .relationship-photo-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        transparent 52%,
+        rgba(6,26,13,.12) 70%,
+        rgba(10,18,8,.60) 100%
+      );
+      pointer-events: none;
+    }
+
+    .relationship-photo-number {
+      position: absolute;
+      right: 1.4rem;
+      bottom: 1rem;
+      z-index: 2;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1;
+      font-weight: 900;
+      color: rgba(255,255,255,.18);
+      letter-spacing: -.06em;
+      pointer-events: none;
+    }
+
+    .relationship-photo-copy {
+      min-height: 25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem 3.25rem;
+      position: relative;
+    }
+
+    .relationship-photo-copy::before {
+      content: "";
+      width: 3rem;
+      height: 2px;
+      margin-bottom: 1.4rem;
+      background: #ec5b13;
+      opacity: .8;
+    }
+
+    .relationship-photo-date {
+      margin-bottom: .8rem;
+      color: #ec5b13;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .relationship-photo-copy h3 {
+      margin: 0 0 1.15rem;
+      color: #fff;
+      font-size: clamp(1.8rem, 3.3vw, 3rem);
+      line-height: 1.04;
+      font-weight: 800;
+      letter-spacing: -.025em;
+    }
+
+    .relationship-photo-copy > p:last-child {
+      margin: 0;
+      max-width: 34rem;
+      color: rgb(148 163 184);
+      font-size: 1rem;
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    @media (max-width: 900px) {
+      .relationship-photo-card,
+      .relationship-photo-card.is-reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .relationship-photo-card.is-reverse .relationship-photo-media,
+      .relationship-photo-card.is-reverse .relationship-photo-copy {
+        order: initial;
+      }
+
+      .relationship-photo-media {
+        min-height: 25rem;
+      }
+
+      .relationship-photo-copy {
+        min-height: auto;
+        padding: 2.4rem 2.25rem 2.6rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .relationship-photo-timeline {
+        gap: 1.5rem;
+      }
+
+      .relationship-photo-card {
+        border-radius: .85rem;
+      }
+
+      .relationship-photo-media {
+        min-height: 21rem;
+      }
+
+      .relationship-photo-copy {
+        padding: 2rem 1.4rem 2.2rem;
+      }
+
+      .relationship-photo-copy h3 {
+        font-size: 2rem;
+      }
+
+      .relationship-photo-copy > p:last-child {
+        font-size: .95rem;
+        line-height: 1.72;
+      }
+
+      .relationship-photo-number {
+        right: 1rem;
+        bottom: .7rem;
+        font-size: 4rem;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .relationship-photo-media {
+        min-height: 18rem;
+      }
+
+      .relationship-photo-copy {
+        padding: 1.7rem 1.15rem 1.9rem;
+      }
+    }
+  </style>
+
+
+  <style id="image-effects-removed-final">
+    /* ======================================================
+       IMAGE EFFECTS REMOVED
+       Images always display their original color and opacity.
+       ====================================================== */
+
+    /* All normal page images */
+    main img,
+    main picture,
+    main picture img,
+    [data-image-editable] {
+      filter: none !important;
+      -webkit-filter: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      scale: 1 !important;
+      mix-blend-mode: normal !important;
+    }
+
+    /* No visual change on hover */
+    main img:hover,
+    main picture:hover,
+    main picture:hover img,
+    .group:hover img,
+    .group:hover picture,
+    .group:hover picture img,
+    [data-image-editable]:hover {
+      filter: none !important;
+      -webkit-filter: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      scale: 1 !important;
+    }
+
+    /* Bride / Groom */
+    #couple img,
+    #couple img:hover,
+    #couple .group:hover img {
+      filter: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* Relationship timeline */
+    .relationship-photo-media img,
+    .relationship-photo-card:hover .relationship-photo-media img {
+      filter: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    /* Remove timeline dark overlay */
+    .relationship-photo-media::after {
+      content: none !important;
+      display: none !important;
+      background: none !important;
+    }
+
+    /* Our Story */
+    #story picture,
+    #story picture img,
+    #story picture:hover,
+    #story picture:hover img {
+      filter: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* Ceremony / Reception */
+    #details picture,
+    #details picture img,
+    #details .group:hover picture,
+    #details .group:hover picture img {
+      filter: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* Gallery */
+    #gallery .gallery-img,
+    #gallery .gallery-img:hover,
+    #gallery .gallery-img img,
+    #gallery .gallery-img:hover img {
+      filter: none !important;
+      -webkit-filter: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    /* Any data-aos grayscale mode must not affect images */
+    img[data-aos="grayscale"],
+    picture[data-aos="grayscale"],
+    picture[data-aos="grayscale"] img {
+      filter: none !important;
+      -webkit-filter: none !important;
+    }
+
+    /* Remove image zoom animations if an image ever receives this class */
+    img.animate-kenburn,
+    picture.animate-kenburn img {
+      animation: none !important;
+      transform: none !important;
+      scale: 1 !important;
+    }
+  </style>
+
+
+  <style id="final-consolidated-build-marker">
+    /* Final consolidated Evelyn & James build:
+       Couple + Relationship + Story + Wedding + Gallery + FAQ + Thank You */
+  </style>
+
+</head>
+
+<body>
+  <script>
+    (function () {
+      // Detect if running inside Ultimate HTML Editor iframe
+      function markEditorEnv() {
+        document.body.classList.add('in-html-editor');
+      }
+
+      // Method 1: postMessage from the editor (UPDATE_FEATURES has __html_editor: true)
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.__html_editor === true) {
+          markEditorEnv();
+        }
+      });
+
+      // Method 2: Check window.name or the parent context
+      try {
+        if (window.self !== window.top) {
+          // Running in an iframe, possibly inside the editor
+          // Add a short timeout to wait for a message from the editor
+          setTimeout(function () {
+            // If no message arrives after 500 ms while inside the editor iframe,
+            // check the sessionStorage flag that the editor may set
+            const isEditorIframe =
+              window.name === 'invitation-preview' ||
+              document.referrer.includes('/editor') ||
+              document.referrer.includes('/ultimate');
+            if (isEditorIframe) markEditorEnv();
+          }, 500);
+        }
+      } catch (e) {
+        // Cross-origin, ignore
+      }
+    })();
+  </script>
+  <div id="intro"></div>
+  <div id="fall-element"></div>
+  <main class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+    <header
+      class="fixed top-0 w-full z-50 bg-emerald-deep/80 backdrop-blur-md border-b border-white/10 px-6 lg:px-20 py-4">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary text-3xl">filter_vintage</span>
+          <h2 class="text-xl font-bold tracking-tighter text-slate-100 uppercase" data-editable="field_nav_initials">E &
+            J
+          </h2>
+        </div>
+        <nav class="hidden md:flex items-center gap-5 lg:gap-8">
+          <a class="text-sm font-medium hover:text-primary transition-colors text-slate-200" href="#couple"
+            data-editable="field_nav_couple">Couple</a>
+          <a class="text-sm font-medium hover:text-primary transition-colors text-slate-200" href="#relationship"
+            data-editable="field_nav_relationship">Journey</a>
+          <a class="text-sm font-medium hover:text-primary transition-colors text-slate-200" href="#story"
+            data-editable="field_nav_story">Our Story</a>
+          <a class="text-sm font-medium hover:text-primary transition-colors text-slate-200" href="#details"
+            data-editable="field_nav_ceremony">Wedding</a>
+          <a class="text-sm font-medium hover:text-primary transition-colors text-slate-200" href="#gallery"
+            data-editable="field_nav_gallery">Photo Album</a>
+          <a class="text-sm font-medium hover:text-primary transition-colors text-slate-200" href="#faq"
+            data-editable="field_nav_faq">FAQ</a>
+        </nav>
+        <button class="md:hidden text-slate-100">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+          <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuD80yQfbmhlRtAiNi0-nEgS5p7g82ycv1wtN4nnmPcJoHjXMf1igv1QscoTCt1VOAZfXlIaCoPibCLwWI9Nmx9fof2xeySfExPatREUadml30dHFl06Dmt0RD4SEDsj3sFfRphFgZu5cbDPRbqiHlrmxanEWl1HyqOnAHt3bn-wLy-bu9yoATLOvXXYgG1BtEeMRuYtTQfuPDdEXKfbAa-hKmIu_H7OU5G8bZk9MnF6-7LgQF4MukzyXmBucIlMEOhnxU04EjP8AJA"
+              alt="" class="block size-full object-cover" />
+        </div>
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+          <p class="text-primary font-semibold tracking-[0.3em] uppercase mb-4" data-aos="fade-up"
+            data-editable="field_hero_subtitle">You Are Cordially Invited</p>
+          <h1 class="text-6xl md:text-9xl font-black text-white mb-6 tracking-tighter drop-shadow-2xl"
+            data-aos="fade-up" data-aos-delay="150" data-editable="field_hero_title">
+            Evelyn <span class="text-primary font-light">&</span> James
+          </h1>
+          <p class="text-xl md:text-2xl text-slate-300 font-light mb-8 italic" data-aos="fade-up" data-aos-delay="150"
+            data-editable="field_hero_vibe">A wedding ceremony beneath an enchanting starlit sky</p>
+          <div class="flex flex-col md:flex-row items-center justify-center gap-4 border-y border-white/10 py-6"
+            data-aos="fade-up" data-aos-delay="300">
+            <div class="text-center px-8">
+              <p class="text-xs uppercase tracking-widest text-primary mb-1" data-editable="field_hero_when_label">Time
+              </p>
+              <p class="text-lg font-bold">
+                <span id="js-day" data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD"
+                  data-editdate-value="20 · 10 · 2026">20</span>/
+                <span id="js-month" data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM"
+                  data-editdate-value="20 · 10 · 2026">10</span>/
+                <span id="js-year" data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY"
+                  data-editdate-value="20 · 10 · 2026">2026</span>
+              </p>
+            </div>
+            <div class="hidden md:block w-px h-12 bg-white/10"></div>
+            <div class="text-center px-8" data-aos="fade-up" data-aos-delay="450">
+              <p class="text-xs uppercase tracking-widest text-primary mb-1" data-editable="field_hero_where_label">Venue
+              </p>
+              <p class="text-lg font-bold" data-editable="field_hero_location">Blackwood Estate, England</p>
+            </div>
+          </div>
+        </div>
+        <div id="js-hour" class="hidden">18:00</div>
+      </section>
+      <section class="py-12 bg-emerald-deep/50 border-y border-white/5">
+        <div class="max-w-4xl mx-auto px-4">
+          <div class="flex justify-around gap-4">
+            <div class="flex flex-col items-center" data-aos="fade-up">
+              <div id="TIMER_DAY"
+                class="w-20 h-20 md:w-28 md:h-28 rounded-xl bg-background-dark border border-primary/20 flex items-center justify-center shadow-2xl">
+                <span id="days" class="text-3xl md:text-5xl font-black text-primary">00</span>
+              </div>
+              <p class="mt-3 text-xs uppercase tracking-widest text-slate-400" data-editable="field_timer_days_label">
+                Days
+              </p>
+            </div>
+            <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="150">
+              <div id="TIMER_HOUR"
+                class="w-20 h-20 md:w-28 md:h-28 rounded-xl bg-background-dark border border-primary/20 flex items-center justify-center shadow-2xl">
+                <span id="hours" class="text-3xl md:text-5xl font-black text-primary">00</span>
+              </div>
+              <p class="mt-3 text-xs uppercase tracking-widest text-slate-400" data-editable="field_timer_hours_label">
+                Hours</p>
+            </div>
+            <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="300">
+              <div id="TIMER_MIN"
+                class="w-20 h-20 md:w-28 md:h-28 rounded-xl bg-background-dark border border-primary/20 flex items-center justify-center shadow-2xl">
+                <span id="minutes" class="text-3xl md:text-5xl font-black text-primary">00</span>
+              </div>
+              <p class="mt-3 text-xs uppercase tracking-widest text-slate-400" data-editable="field_timer_mins_label">
+                Minutes
+              </p>
+            </div>
+            <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="450">
+              <div id="TIMER_SEC"
+                class="w-20 h-20 md:w-28 md:h-28 rounded-xl bg-background-dark border border-primary/20 flex items-center justify-center shadow-2xl">
+                <span id="seconds" class="text-3xl md:text-5xl font-black text-primary">00</span>
+              </div>
+              <p class="mt-3 text-xs uppercase tracking-widest text-slate-400" data-editable="field_timer_secs_label">
+                Seconds
+              </p>
+            </div>
+          </div>
+          <div class="nt36-calendar-wrap" data-aos="fade-up" data-purpose="wedding-calendar">
+            <span class="calendar-month" aria-live="polite"></span>
+            <div class="calendar-grid" data-editdate-trigger="data-date"></div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Bride & Groom Introduction -->
+      <section id="couple" class="relative py-16 md:py-24 px-4 bg-background-dark overflow-hidden scroll-mt-20">
+        <div class="absolute -top-24 -left-24 w-80 h-80 bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+          <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16" data-aos="fade-up">
+            <p class="text-primary text-xs font-semibold tracking-[0.32em] uppercase mb-4"
+              data-editable="field_couple_kicker">Meet the Couple</p>
+            <h2 class="text-4xl md:text-6xl font-black text-white tracking-tight mb-5"
+              data-editable="field_couple_header">Two hearts, one forever.</h2>
+            <p class="text-slate-400 text-base md:text-lg font-light leading-relaxed"
+              data-editable="field_couple_intro">
+              A little introduction to the two people whose story brings everyone together on this special night.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-7 md:gap-10">
+            <article class="group bg-emerald-deep/70 border border-white/10 rounded-2xl overflow-hidden hover:border-primary/40 transition-all"
+              data-aos="fade-right">
+              <div class="relative aspect-[4/5] overflow-hidden bg-background-dark">
+                <img data-image-editable="template36_bride_intro"
+                  src="https://tuart.net/wp-content/uploads/2026/03/630716741_1442922623869982_5693043306875903539_n-1.jpg"
+                  alt="Bride portrait"
+                  class="block w-full h-full object-cover transition-all duration-700" />
+                <div class="absolute left-5 bottom-5">
+                  <span class="text-primary text-xs uppercase tracking-[0.28em] font-semibold"
+                    data-editable="field_bride_role">The Bride</span>
+                </div>
+              </div>
+              <div class="p-7 md:p-9">
+                <h3 class="text-3xl md:text-4xl text-white font-black mb-2" data-editable="field_bride_name">Evelyn</h3>
+                <p class="text-primary italic mb-5" data-editable="field_bride_tagline">Warm heart · gentle soul</p>
+                <p class="text-slate-400 leading-relaxed font-light" data-editable="field_bride_intro">
+                  Add a short introduction about the bride here — her personality, the things she loves, and what makes her uniquely herself.
+                </p>
+              </div>
+            </article>
+
+            <article class="group bg-emerald-deep/70 border border-white/10 rounded-2xl overflow-hidden hover:border-primary/40 transition-all"
+              data-aos="fade-left">
+              <div class="relative aspect-[4/5] overflow-hidden bg-background-dark">
+                <img data-image-editable="template36_groom_intro"
+                  src="https://tuart.net/wp-content/uploads/2026/03/651762267_26113673474992277_678687626741121441_n-1.jpg"
+                  alt="Groom portrait"
+                  class="block w-full h-full object-cover transition-all duration-700" />
+                <div class="absolute left-5 bottom-5">
+                  <span class="text-primary text-xs uppercase tracking-[0.28em] font-semibold"
+                    data-editable="field_groom_role">The Groom</span>
+                </div>
+              </div>
+              <div class="p-7 md:p-9">
+                <h3 class="text-3xl md:text-4xl text-white font-black mb-2" data-editable="field_groom_name">James</h3>
+                <p class="text-primary italic mb-5" data-editable="field_groom_tagline">Steady heart · quiet strength</p>
+                <p class="text-slate-400 leading-relaxed font-light" data-editable="field_groom_intro">
+                  Add a short introduction about the groom here — his character, his favorite things, and the qualities everyone loves about him.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      
+      <!-- Relationship Timeline -->
+      <section id="relationship" class="relative py-16 md:py-24 px-4 bg-emerald-deep overflow-hidden scroll-mt-20">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[36rem] h-40 bg-primary/5 blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+          <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16" data-aos="fade-up">
+            <p class="text-primary text-xs font-semibold tracking-[0.32em] uppercase mb-4"
+              data-editable="field_relationship_kicker">Our Time Together</p>
+
+            <h2 class="text-4xl md:text-6xl font-black text-white tracking-tight mb-5"
+              data-editable="field_relationship_header">The chapters that led us here.</h2>
+
+            <p class="text-slate-400 text-base md:text-lg font-light leading-relaxed"
+              data-editable="field_relationship_desc">
+              Four moments, four chapters, and one love story that brought us all the way here.
+            </p>
+
+            <div class="inline-flex flex-wrap justify-center items-center gap-3 mt-7 px-5 py-3 rounded-full border border-primary/25 bg-background-dark/50">
+              <span class="material-symbols-outlined text-primary">favorite</span>
+              <span class="text-xs uppercase tracking-[0.18em] text-slate-400"
+                data-editable="field_relationship_duration_label">Time together</span>
+              <strong class="text-white text-sm md:text-base"
+                data-editable="field_relationship_duration">4 years, 8 months together</strong>
+            </div>
+          </div>
+
+          <div class="relationship-photo-timeline">
+
+            <!-- Milestone 01 -->
+            <article class="relationship-photo-card" data-aos="fade-up">
+              <div class="relationship-photo-media">
+                <img
+                  data-image-editable="template36_relationship_1"
+                  src="https://tuart.net/wp-content/uploads/2026/03/627399559_1442922553869989_1952427597396559587_n-1.jpg"
+                  alt="First relationship milestone"
+                />
+                <span class="relationship-photo-number">01</span>
+              </div>
+
+              <div class="relationship-photo-copy">
+                <p class="relationship-photo-date" data-editable="field_timeline_date_1">February 14, 2022</p>
+                <h3 data-editable="field_timeline_title_1">The First Hello</h3>
+                <p data-editable="field_timeline_desc_1">
+                  We met in a quiet London garden beneath the evening lights. What began as an ordinary conversation became the beginning of everything.
+                </p>
+              </div>
+            </article>
+
+            <!-- Milestone 02 -->
+            <article class="relationship-photo-card is-reverse" data-aos="fade-up">
+              <div class="relationship-photo-media">
+                <img
+                  data-image-editable="template36_relationship_2"
+                  src="https://tuart.net/wp-content/uploads/2026/03/654302929_26306423958989552_7801212757362552453_n-1.jpg"
+                  alt="Second relationship milestone"
+                />
+                <span class="relationship-photo-number">02</span>
+              </div>
+
+              <div class="relationship-photo-copy">
+                <p class="relationship-photo-date" data-editable="field_timeline_date_2">June 20, 2022</p>
+                <h3 data-editable="field_timeline_title_2">We Became Us</h3>
+                <p data-editable="field_timeline_desc_2">
+                  After months of long conversations, shared music, and rainy walks through the city, we chose each other and officially became a couple.
+                </p>
+              </div>
+            </article>
+
+            <!-- Milestone 03 -->
+            <article class="relationship-photo-card" data-aos="fade-up">
+              <div class="relationship-photo-media">
+                <img
+                  data-image-editable="template36_relationship_3"
+                  src="https://tuart.net/wp-content/uploads/2026/03/578465259_1374402084055370_1797708164303242414_n.jpg"
+                  alt="Proposal milestone"
+                />
+                <span class="relationship-photo-number">03</span>
+              </div>
+
+              <div class="relationship-photo-copy">
+                <p class="relationship-photo-date" data-editable="field_timeline_date_3">December 12, 2025</p>
+                <h3 data-editable="field_timeline_title_3">The Proposal</h3>
+                <p data-editable="field_timeline_desc_3">
+                  Beneath the northern lights, surrounded by winter silence, James asked Evelyn to spend every chapter of life by his side. She said yes.
+                </p>
+              </div>
+            </article>
+
+            <!-- Milestone 04 -->
+            <article class="relationship-photo-card is-reverse" data-aos="fade-up">
+              <div class="relationship-photo-media">
+                <img
+                  data-image-editable="template36_relationship_4"
+                  src="https://tuart.net/wp-content/uploads/2026/03/546425375_1323101662518746_7514576299126412149_n.jpg"
+                  alt="Wedding milestone"
+                />
+                <span class="relationship-photo-number">04</span>
+              </div>
+
+              <div class="relationship-photo-copy">
+                <p class="relationship-photo-date" data-editable="field_timeline_date_4">October 20, 2026</p>
+                <h3 data-editable="field_timeline_title_4">Forever Begins</h3>
+                <p data-editable="field_timeline_desc_4">
+                  At Blackwood Estate, surrounded by family and friends, we will exchange our vows and begin the most beautiful chapter of our story.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+<section class="py-24 px-4 bg-background-dark relative overflow-hidden" id="story">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[100px]"></div>
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+          <div class="relative" data-aos="fade-right">
+            <div class="aspect-[4/5] rounded-xl overflow-hidden border-2 border-primary/20 rotate-2">
+              <picture class="w-full h-full object-cover transition-all duration-700"><img
+                  src="https://tuart.net/wp-content/uploads/2026/03/475100369_2369288826803840_8165887072057942917_n.jpg"
+                  alt="" class="block size-full object-cover" /></picture>
+            </div>
+            <div
+              class="absolute -bottom-8 -left-8 w-48 h-48 rounded-xl overflow-hidden border-4 border-background-dark -rotate-6 hidden lg:block shadow-2xl">
+              <img alt="Ring close up" class="w-full h-full object-cover"
+                src="https://tuart.net/wp-content/uploads/2026/03/653710753_1310991980846733_3320693065408362416_n.jpg" />
+            </div>
+          </div>
+          <div data-aos="fade-left">
+            <span class="material-symbols-outlined text-primary text-5xl mb-6">auto_awesome</span>
+            <h2 class="text-4xl md:text-5xl font-bold mb-8 text-white leading-tight" data-editable="field_story_header">
+              Our Story</h2>
+            <div class="space-y-6 text-slate-400 text-lg leading-relaxed font-light">
+              <p data-editable="field_story_p1">In a moonlit London garden, we found a love that would bloom forever. From chance meetings over old records, our journey crossed continents and reached the depths of our souls.</p>
+              <p data-editable="field_story_p2">Our love is not only made of sunny days; it is also about finding light on the darkest nights. From rainy walks in Paris to a quiet proposal beneath the northern lights, every moment has become a brushstroke on our shared portrait of destiny.</p>
+              <p data-editable="field_story_p3">We warmly invite you to witness the moment we vow to walk through darkness and light together, forever.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-24 px-4 bg-emerald-deep relative" id="details">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-4xl font-bold text-center text-white mb-16 uppercase tracking-[0.2em]" data-aos="fade-up"
+            data-editable="field_details_header">Ceremony Details</h2>
+          <div class="grid md:grid-cols-2 gap-12">
+            <div
+              class="bg-background-dark/50 border border-white/10 p-10 rounded-xl hover:border-primary/50 transition-all group"
+              data-aos="fade-up">
+              <div class="flex items-center gap-4 mb-8">
+                <span class="material-symbols-outlined text-primary text-4xl">church</span>
+                <h3 class="text-2xl font-bold text-white" data-editable="field_ceremony_title">Wedding Ceremony</h3>
+              </div>
+              <p class="text-slate-400 mb-6" data-editable="field_ceremony_desc">Witness our vows in Blackwood's historic chapel, in a candlelit ceremony filled with music and timeless grace.
+              </p>
+              <div class="space-y-4">
+                <div class="flex items-center gap-3 text-slate-300">
+                  <span class="material-symbols-outlined text-primary">schedule</span>
+                  <span data-editable="field_ceremony_time">4:00 PM – Guest Arrival & Welcome</span>
+                </div>
+                <div class="flex items-center gap-3 text-slate-300">
+                  <span class="material-symbols-outlined text-primary">location_on</span>
+                  <span data-editable="field_ceremony_loc">St. Jude Chapel, Blackwood Estate</span>
+                </div>
+              </div>
+              <div class="mt-10 rounded-lg overflow-hidden h-48 border border-white/5">
+                <picture class="w-full h-full object-cover"><img
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLUC9hMNJOObWDizCyZiPArFADG69Y4wMmYedpBxDCaBldmCuJlPByhNr6rJP1OtaIR5G9LNFvB7OH2UEkJ418ASWu-1ndVG8W6uyCyp4TjyAncPW5FMKsbS-EUf9vIzwUNN-Q0kBToXCYJYRXjSrrFTg62jp_tY6W4Td_HBx1uaZFDHmVEcunP9AlX3RppRq3zRe04xOrMR_AqCsGLRACAIDzhbMxqv47rZ7X8CrN1x0mi4SWfwdDDohn1riR3oszg41XkeF2vzQ"
+                    alt="" class="block size-full object-cover" /></picture>
+              </div>
+            </div>
+            <div
+              class="bg-background-dark/50 border border-white/10 p-10 rounded-xl hover:border-primary/50 transition-all group"
+              data-aos="fade-up" data-aos-delay="200">
+              <div class="flex items-center gap-4 mb-8">
+                <span class="material-symbols-outlined text-primary text-4xl">nightlife</span>
+                <h3 class="text-2xl font-bold text-white" data-editable="field_reception_title">Reception</h3>
+              </div>
+              <p class="text-slate-400 mb-6" data-editable="field_reception_desc">Celebrate with us late into the night with exquisite cuisine, deep red roses, and a moonlit dance floor.</p>
+              <div class="space-y-4">
+                <div class="flex items-center gap-3 text-slate-300">
+                  <span class="material-symbols-outlined text-primary">schedule</span>
+                  <span data-editable="field_reception_time">7:00 PM – Dinner & Dancing</span>
+                </div>
+                <div class="flex items-center gap-3 text-slate-300">
+                  <span class="material-symbols-outlined text-primary">restaurant</span>
+                  <span data-editable="field_reception_loc">Grand Gothic Hall, Blackwood Estate</span>
+                </div>
+              </div>
+              <div class="mt-10 rounded-lg overflow-hidden h-48 border border-white/5">
+                <picture class="w-full h-full object-cover"><img
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO98YpQ9sz0HV5AWHcI2VwP-UjaKqawy4lItLSsMwJ_LET6BKDa06nRzw6jghVxcYDaW41-IId9vyIWlCZc7DToc4Dh8wikrc1HzI4sBsr9jiDK8Bp5mAyoOasX4837i4S2f60vPLSR37zqrm45gcjLs3cRpp50CaAKzbRau3O01qJh7oDPxq2ASqhHBvCo1c7hWzqqe8Kr7NFp2auu24lYevgy-rMs-Px70JTDd2PWvLyRwFxHBu0cF-dmL_rBzgD-B1LtB-Yhfc"
+                    alt="" class="block size-full object-cover" /></picture>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-24 px-4 bg-background-dark" id="gallery">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-bold text-white mb-4" data-editable="field_gallery_header">Photo Album</h2>
+            <p class="text-slate-500 max-w-2xl mx-auto" data-editable="field_gallery_desc">Moments captured in light and shadow throughout our journey.
+            </p>
+          </div>
+          <div class="gallery-masonry grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="space-y-4">
+              <picture
+                class="gallery-img w-full h-64 object-cover rounded-xl border border-white/5 transition-all cursor-pointer"
+                onclick="openGallery(0)" data-aos="zoom-in"><img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpaLEAKS4tRcgTeHmEbkXgcac9lTXh0qYzUuZFyqEInems-4AQeVB5gln9_dLHREGalMgtTSxxS-yu4SJrd-DiY1zlwkceIVZ6wsgAkgNpkRaT4_gHn9-hdMaA1Mky8T9wAzgX1__KXICGQlXOCRsHhisJF4l0nKZFJqXppYB7Y0G-qKtpBQRN1JL_39mbnpY_iIfGjsQQxiFDW4C4I1VyIggit6x_lMLEDIOU0zy70sKU5kdV2K5Hl1TDOhkytmh4ZEb5H4TBw-0"
+                  alt="" class="block size-full rounded-xl object-cover" /></picture>
+              <picture
+                class="gallery-img w-full h-96 object-cover rounded-xl border border-white/5 transition-all cursor-pointer"
+                onclick="openGallery(1)" data-aos="zoom-in" data-aos-delay="100"><img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgwIepB7YZVN0wbm7vmrnFfRbo-ODXk8Nill8y6tANA3I7y4cmkTPQxN03asn6Q6hKQZJyDZOQuHdYf2Si10V1t4awHjc1IIfa_D6Lide1DDXPn47BvyW9f--_WKbxXIndXCS8Kvj57-Dcu9MNO9WcX65YLGrdQi8d9BI76ypyR0i5-thsX34vdc3qCE6CgqXTBkyPcHcmUkJkIeIympKoco1U8mIWTgHhyS_t9q3xHo-XUe1bCw4UrsqU1AYHD1YobF6XUIKN904"
+                  alt="" class="block size-full rounded-xl object-cover" /></picture>
+            </div>
+            <div class="space-y-4">
+              <picture
+                class="gallery-img w-full h-96 object-cover rounded-xl border border-white/5 transition-all cursor-pointer"
+                onclick="openGallery(2)" data-aos="zoom-in" data-aos-delay="200"><img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-ltwcpWiUiqNeOo57H-kN7pxbc_EoEkLy4eAYx9puTTKe8CyXiLn1KfyZKisgb2GSTV7uiodHIpHl_Z2-uUAVPdQpnCvTu5BVYnjv-8eRGd9ghGjcsAjIqIQuQyUaFkG7dcEau-a_I-b_Ocx54Dd4Qs3cEuG7dSClcTB_IU867_qtpYldgxw4TCcKygO5itrrvGEY4S-sGCjovCGAcpT41rcm3JbZAEb6oM8TJUb7TQQqZNz-71q5VLQLvyC68dG4s41nX8ph3OI"
+                  alt="" class="block size-full rounded-xl object-cover" /></picture>
+              <picture
+                class="gallery-img w-full h-64 object-cover rounded-xl border border-white/5 transition-all cursor-pointer"
+                onclick="openGallery(3)" data-aos="zoom-in" data-aos-delay="300"><img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9OdSITZHMszBMdTuWt7-Y_ex7PFigZwIC8G53BOkm8nL4Jobl_HsFKdjL5OPQsivrQxAibMUwzj2BlXsCd2Bf9naMcuJMiTOkXeDlHtL3cwdrQG7hJJpToUt3d5XgLe-Hsjx-9ZTYt_idTJ0_VK9UuoFM1HQ5HHDinlHYyUy0RCfTnOPXkitFSs8mwdQQSlzan7vkXloSTtemRfXjMAGp-53jId4x1OZAODZVQacg0oaKlBXQwSM9fL0-MMUF2Eykht5FWGx8W6k"
+                  alt="" class="block size-full rounded-xl object-cover" /></picture>
+            </div>
+            <div class="space-y-4">
+              <picture
+                class="gallery-img w-full h-64 object-cover rounded-xl border border-white/5 transition-all cursor-pointer"
+                onclick="openGallery(4)" data-aos="zoom-in" data-aos-delay="400"><img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7YofLRHJZF-CJxqaslVVVXrecWwvDKYWKLO31JUcCu0eG9G6BD0KTjrVYBgHOvrjW83v2WAEhWL2NeV8dN1juBwL1w_LRl40gMF7m3syf6tHEDl5qv2UvCnB58KGnzziArwimM1kFCEj2QpLydKa3Ax1EVdeCjTIo0jevBiWssscoOyN6Ad2uAOLis4cobtkbRqHDFA0C82TM25Xtv6lOb4vrmM8byLdGI5IA5AHXx_-JSNAK87I5U89Bm-NL__258ZOyBahA3t0"
+                  alt="" class="block size-full rounded-xl object-cover" /></picture>
+              <picture
+                class="gallery-img w-full h-96 object-cover rounded-xl border border-white/5 transition-all cursor-pointer"
+                onclick="openGallery(5)" data-aos="zoom-in" data-aos-delay="500"><img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtUG1Z9FxOY49N7rGgAyT8JX-hk8bW4ShzMnFKv5viRSy1komzibBgPko04JZ3RaOaUG5Ts3IZoylQAuhn6aXdYm7X-iG19e39vimgDXRosR60Zr7JQQxZiOJld-TQWg357hBiWOaIaayoDH3cxVV9kUKE4JXfZe62U4dvsgrpbwiemxKGsoPM_udaBgwww5U6rpxVvUCFsuGRJt4ucS7KPFlUphZFTgyy8p0eFRagKt0Xj6Gr5__ppbgQjbNWaCLrSakRPfD0LuU"
+                  alt="" class="block size-full rounded-xl object-cover" /></picture>
+            </div>
+            <div class="space-y-4">
+              <picture
+                class="gallery-img w-full h-96 object-cover rounded-xl border border-white/5 transition-all cursor-pointer"
+                onclick="openGallery(6)" data-aos="zoom-in" data-aos-delay="600"><img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbYVRqMBW5ReW0m04pN5-5PLc2kkrh83YdW4I1Mv1e55KLa-qWBiPAWaefJFhhVJZYfTFYmsSULUqkpHeQa79MLoeZwual0ZooUxGLmH08LNsegaJ360_07EjXN3qzE2V1jwtGdPZt8u16cKf8-asTgeCC4WdcgFfOBGp-Cde3JaZ71z6sN2vngJZ2SfTUcEQfleTVd4OW0A0TuW_bh9sAeN1acbZFpJfeilPRsrlGsnbS3M4tjNVYTIFMzcXJnV-LZNcOefSJlGI"
+                  alt="" class="block size-full rounded-xl object-cover" /></picture>
+              <picture
+                class="gallery-img w-full h-64 object-cover rounded-xl border border-white/5 transition-all cursor-pointer"
+                onclick="openGallery(7)" data-aos="zoom-in" data-aos-delay="700"><img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_f1O1Q0MqpSJefif7ykMl5P5u6GhTMorsZENxp4HBXjH08rOPtl8sPHwnFNYHpjwS-8lkl52OpWeSmdagUmW7VAuSLQ1rLvmXIBlxkjVp4A5MbBYYyHlhSKdDIJM8np-eB80ScX-M7Ma33F-73vDWimGNWRtIZTQFZmE2fWHArlYtRSizJfe8piRethmm5xs871Qnm_1T4CbnYXomCXuvIVK3Xp9VJoio2A9sVmVdv0bjLnvScoKSjYItU3exnjQBqEMJ92OjoNA"
+                  alt="" class="block size-full rounded-xl object-cover" /></picture>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <style>
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: rgba(255, 255, 255, 0.02);
+          border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: rgba(236, 91, 19, 0.5);
+          /* primary color with opacity */
+        }
+      </style>
+      <script>
+        function toggleT36Guestbook(type) {
+          const items = document.querySelectorAll('.t36-rsvp-item');
+          const btnAttending = document.getElementById('btn-t36-attending');
+          const btnDeclined = document.getElementById('btn-t36-declined');
+
+          if (type === 'attending') {
+            btnAttending.className = 'px-3 py-1.5 rounded-md text-sm font-medium transition-colors bg-primary text-white';
+            btnDeclined.className = 'px-3 py-1.5 rounded-md text-sm font-medium transition-colors text-slate-400 hover:text-white';
+            items.forEach(item => {
+              if (item.classList.contains('attending')) item.classList.remove('hidden');
+              else item.classList.add('hidden');
+            });
+          } else {
+            btnDeclined.className = 'px-3 py-1.5 rounded-md text-sm font-medium transition-colors bg-primary text-white';
+            btnAttending.className = 'px-3 py-1.5 rounded-md text-sm font-medium transition-colors text-slate-400 hover:text-white';
+            items.forEach(item => {
+              if (item.classList.contains('declined')) item.classList.remove('hidden');
+              else item.classList.add('hidden');
+            });
+          }
+        }
+      </script>
+    
+      
+      <!-- FAQ -->
+      <section id="faq" class="relative py-16 md:py-24 px-4 bg-emerald-deep overflow-hidden scroll-mt-20">
+        <div class="max-w-4xl mx-auto relative z-10">
+          <div class="text-center mb-10 md:mb-14" data-aos="fade-up">
+            <p class="text-primary text-xs font-semibold tracking-[0.32em] uppercase mb-4"
+              data-editable="field_faq_kicker">Good to Know</p>
+            <h2 class="text-4xl md:text-6xl font-black text-white tracking-tight mb-5"
+              data-editable="field_faq_header">Frequently Asked Questions</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto font-light leading-relaxed"
+              data-editable="field_faq_intro">
+              Add the practical details your guests may want to know before the celebration.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <details class="group bg-background-dark/55 border border-white/10 rounded-xl overflow-hidden" data-aos="fade-up">
+              <summary class="list-none cursor-pointer p-5 md:p-6 flex items-center justify-between gap-5 text-white">
+                <span class="font-semibold text-base md:text-lg" data-editable="field_faq_q1">What time should I arrive?</span>
+                <span class="material-symbols-outlined text-primary">add</span>
+              </summary>
+              <div class="px-5 md:px-6 pb-6 text-slate-400 leading-relaxed" data-editable="field_faq_a1">
+                Add your recommended guest arrival time and any check-in instructions here.
+              </div>
+            </details>
+
+            <details class="group bg-background-dark/55 border border-white/10 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+              <summary class="list-none cursor-pointer p-5 md:p-6 flex items-center justify-between gap-5 text-white">
+                <span class="font-semibold text-base md:text-lg" data-editable="field_faq_q2">What should I wear?</span>
+                <span class="material-symbols-outlined text-primary">add</span>
+              </summary>
+              <div class="px-5 md:px-6 pb-6 text-slate-400 leading-relaxed" data-editable="field_faq_a2">
+                Add the dress code, preferred colors, or any attire notes for your guests.
+              </div>
+            </details>
+
+            <details class="group bg-background-dark/55 border border-white/10 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+              <summary class="list-none cursor-pointer p-5 md:p-6 flex items-center justify-between gap-5 text-white">
+                <span class="font-semibold text-base md:text-lg" data-editable="field_faq_q3">Can I bring a plus-one?</span>
+                <span class="material-symbols-outlined text-primary">add</span>
+              </summary>
+              <div class="px-5 md:px-6 pb-6 text-slate-400 leading-relaxed" data-editable="field_faq_a3">
+                Add your plus-one policy or invitation instructions here.
+              </div>
+            </details>
+
+            <details class="group bg-background-dark/55 border border-white/10 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+              <summary class="list-none cursor-pointer p-5 md:p-6 flex items-center justify-between gap-5 text-white">
+                <span class="font-semibold text-base md:text-lg" data-editable="field_faq_q4">Is parking or transportation available?</span>
+                <span class="material-symbols-outlined text-primary">add</span>
+              </summary>
+              <div class="px-5 md:px-6 pb-6 text-slate-400 leading-relaxed" data-editable="field_faq_a4">
+                Add parking, shuttle, taxi, or transportation information for the venue.
+              </div>
+            </details>
+
+            <details class="group bg-background-dark/55 border border-white/10 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+              <summary class="list-none cursor-pointer p-5 md:p-6 flex items-center justify-between gap-5 text-white">
+                <span class="font-semibold text-base md:text-lg" data-editable="field_faq_q5">Who can I contact if I have a question?</span>
+                <span class="material-symbols-outlined text-primary">add</span>
+              </summary>
+              <div class="px-5 md:px-6 pb-6 text-slate-400 leading-relaxed" data-editable="field_faq_a5">
+                Add the name and contact details of the person guests should reach out to.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+<!-- Thank You Section Begin -->
+      <section id="SECTION_THANKYOU">
+        <div class="wrapper text-center">
+          <div data-aos="fade-up">
+            <h2 class="text-[3rem] md:text-[5rem] mb-[2rem]" data-editable="field_thankyou_1">Thank You</h2>
+            <p
+              class="text-[1.7rem] text-[#555555] max-w-[60rem] mx-auto"
+              data-editable="field_thankyou_2"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              Your presence is an honor and the most precious gift to us on our special day. Thank you sincerely!
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Thank You Section End -->
+
+    </main>
+    <footer class="py-12 bg-background-dark border-t border-white/5 px-4 text-center">
+      <div class="flex items-center justify-center gap-2 mb-6">
+        <span class="material-symbols-outlined text-primary">favorite</span>
+        <span class="text-slate-300 font-medium tracking-widest uppercase" data-editable="field_footer_names">Evelyn &
+          James</span>
+      </div>
+      <p class="text-slate-500 text-sm italic font-light" data-editable="field_footer_quote">“I will find you in every lifetime, in every world, beneath every moon.”</p>
+      <div class="mt-8 text-xs text-slate-600 uppercase tracking-widest" data-editable="field_footer_copy">
+        Designed for Love © 2026
+      </div>
+    </footer>
+  </main>
+
+    
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <span id="toastMessage"></span>
+  </div>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <script src="/js/main.js"></script>
+
+  <script src="/public/assets/js/fall-effect-manager.js"></script>
+  <script src="/public/assets/js/opening-effect-manager.js"></script>
+
+  <!-- ========================================
+         SCRIPT: Scroll to Top Button
+         ======================================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+      window.addEventListener("scroll", () => {
+        scrollTopBtn?.classList.toggle("visible", window.scrollY > 500);
+      });
+
+      scrollTopBtn?.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  </script>
+
+  <!-- ========================================
+         SCRIPT: Calendar & Countdown
+         ======================================== -->
+    <script>
+      (function () {
+        function getWeddingDateTime() {
+          var dayEl = document.querySelector('[data-editable="calendar-day"]');
+          var monthEl = document.querySelector('[data-editable="calendar-month"]');
+          var yearEl = document.querySelector('[data-editable="calendar-year"]');
+          if (!dayEl || !monthEl || !yearEl) return null;
+          var day = parseInt(dayEl.textContent.trim(), 10);
+          var month = parseInt(monthEl.textContent.trim(), 10) - 1;
+          var year = parseInt(yearEl.textContent.trim(), 10);
+          if (isNaN(day) || isNaN(month) || isNaN(year)) return null;
+          return new Date(year, month, day, 0, 0, 0);
+        }
+
+        function updateCalendar() {
+          var weddingDate = getWeddingDateTime();
+          if (!weddingDate) return;
+          var calendarMonthEl = document.querySelector(".nt36-calendar-wrap .calendar-month");
+          var calendarGridEl = document.querySelector(".nt36-calendar-wrap .calendar-grid");
+          if (!calendarMonthEl || !calendarGridEl) return;
+          var year = weddingDate.getFullYear();
+          var month = weddingDate.getMonth();
+          var monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+          calendarMonthEl.textContent = monthNames[month] + " " + year;
+          var firstDay = new Date(year, month, 1).getDay();
+          var daysInMonth = new Date(year, month + 1, 0).getDate();
+          var weddingDay = weddingDate.getDate();
+          var gridHTML = "<span>CN</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span>";
+          for (var i = 0; i < firstDay; i++) { gridHTML += "<span></span>"; }
+          for (var d = 1; d <= daysInMonth; d++) {
+            if (d === weddingDay) { gridHTML += '<span class="heart">' + d + '</span>'; }
+            else { gridHTML += "<span>" + d + "</span>"; }
+          }
+          calendarGridEl.innerHTML = gridHTML;
+        }
+
+        function parseDateText(text) {
+          var raw = String(text || "").trim();
+          var m = raw.match(/(\d{1,2})\D+(\d{1,2})\D+(\d{4})/);
+          if (!m) return null;
+          return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10), 0, 0, 0);
+        }
+
+        function readDateText(el) {
+          if (!el) return "";
+          return el.textContent || el.getAttribute("data-editdate-value") || "";
+        }
+
+        function getTargetDate() {
+          var day = document.querySelector('[data-editdate="data-date"][data-editdate-format="DD"]');
+          var month = document.querySelector('[data-editdate="data-date"][data-editdate-format="MM"]');
+          var year = document.querySelector('[data-editdate="data-date"][data-editdate-format="YYYY"]');
+          var composed = [readDateText(day), readDateText(month), readDateText(year)].join(" ");
+          return parseDateText(composed) || new Date(2026, 5, 14, 0, 0, 0);
+        }
+
+        function setText(id, value) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = String(Math.max(0, Math.floor(value)));
+        }
+
+        function updateCountdown() {
+          var target = getTargetDate().getTime();
+          var distance = Math.max(0, target - Date.now());
+          setText('days', distance / 86400000);
+          setText('hours', (distance % 86400000) / 3600000);
+          setText('minutes', (distance % 3600000) / 60000);
+          setText('seconds', (distance % 60000) / 1000);
+        }
+
+        updateCalendar();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        window.addEventListener('load', function () { updateCalendar(); updateCountdown(); });
+        window.addEventListener('message', function (event) {
+          var data = event && event.data;
+          if (!data || typeof data !== 'object') return;
+          if (data.type === 'GUINE_DATE_UPDATED' || data.type === 'UPDATE_DATE_FIELD' || data.type === 'template-field-update') {
+            setTimeout(function () { updateCalendar(); updateCountdown(); }, 60);
+          }
+        });
+      })();
+    </script>
+</body>
+
+</html>

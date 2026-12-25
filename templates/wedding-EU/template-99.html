@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f3ef">
+    <title>Dung & Joli - Wedding Invitation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #fbf7f3;
+            --paper: #fffdfb;
+            --ink: #30292a;
+            --muted: #7c6e6c;
+            --rose: #b98283;
+            --rose-dark: #8e6063;
+            --line: #eadfd9;
+            --gold: #b99b6a;
+            --shadow: 0 24px 70px rgba(70, 45, 42, .12);
+            --radius: 28px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button {
+            font: inherit
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            object-fit: cover
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 36px));
+            margin: auto
+        }
+
+        .section {
+            padding: 100px 0;
+            scroll-margin-top: 80px
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--rose-dark);
+            font-weight: 700
+        }
+
+        .title {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(38px, 5vw, 64px);
+            line-height: 1.08;
+            font-weight: 500
+        }
+
+        .lead {
+            max-width: 700px;
+            color: var(--muted);
+            margin: 18px auto 0
+        }
+
+        .reveal {
+            opacity: 1;
+            transform: none;
+            transition: .8s ease
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: none
+        }
+
+        /* Opening */
+        #opening {
+            position: fixed;
+            inset: 0;
+            background: #f7efe9;
+            z-index: 1000;
+            display: grid;
+            place-items: center;
+            transition: .8s ease
+        }
+
+        #opening.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none
+        }
+
+        .open-card {
+            text-align: center;
+            padding: 45px 30px;
+            max-width: 520px
+        }
+
+        .open-card .mini {
+            font-size: 12px;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: var(--rose-dark)
+        }
+
+        .open-card h1 {
+            font-family: "Great Vibes", cursive;
+            font-size: clamp(70px, 13vw, 120px);
+            font-weight: 400;
+            color: var(--rose-dark);
+            line-height: 1;
+            margin: 20px 0
+        }
+
+        .open-card p {
+            color: var(--muted);
+            margin-bottom: 30px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 999px;
+            padding: 13px 25px;
+            background: var(--ink);
+            color: #fff;
+            cursor: pointer;
+            transition: .25s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px #0002
+        }
+
+        .btn.light {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--line)
+        }
+
+        /* Nav */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #fffdfbdd;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #eadfd988
+        }
+
+        .nav-inner {
+            min-height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .brand {
+            font-family: "Great Vibes", cursive;
+            font-size: 32px;
+            color: var(--rose-dark)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .nav-links a:hover {
+            color: var(--rose-dark)
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: 0;
+            font-size: 25px
+        }
+
+        /* Hero */
+        .hero {
+            min-height: calc(100vh - 68px);
+            display: flex;
+            align-items: center;
+            padding: 40px 0;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero:before,
+        .hero:after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(3px);
+            opacity: .55
+        }
+
+        .hero:before {
+            width: 420px;
+            height: 420px;
+            background: #ead4d0;
+            left: -180px;
+            top: 5%
+        }
+
+        .hero:after {
+            width: 360px;
+            height: 360px;
+            background: #e9dfca;
+            right: -170px;
+            bottom: 5%
+        }
+
+        .hero-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            gap: 0;
+            align-items: center;
+            position: relative;
+            z-index: 1
+        }
+
+        .hero-copy {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 620px;
+            margin: 0 auto;
+            transform: none;
+            padding: 0
+        }
+
+        .hero-copy .eyebrow {
+            margin-bottom: 20px
+        }
+
+        .hero-name {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(58px, 7vw, 94px);
+            font-weight: 400;
+            line-height: .98
+        }
+
+        .hero-name span {
+            font-family: "Great Vibes", cursive;
+            color: var(--rose-dark);
+            font-size: 1.05em
+        }
+
+        .hero-date {
+            margin: 25px 0;
+            color: var(--muted);
+            font-size: 26px
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center
+        }
+
+        .hero-photo {
+            position: relative;
+            max-width: 560px;
+            margin: auto
+        }
+
+        .hero-photo img {
+            height: 650px;
+            border-radius: 180px 180px 28px 28px;
+            box-shadow: var(--shadow)
+        }
+
+        .hero-photo:after {
+            content: "";
+            position: absolute;
+            inset: 18px -18px -18px 18px;
+            border: 1px solid #caa9a466;
+            border-radius: 180px 180px 28px 28px;
+            z-index: -1
+        }
+
+        /* Countdown */
+        .countdown {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 34px;
+            max-width: 560px
+        }
+
+        .count-box {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 14px;
+            text-align: center
+        }
+
+        .count-box strong {
+            display: block;
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            font-weight: 500
+        }
+
+        .count-box span {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: var(--muted)
+        }
+
+
+        /* Bride & Groom introduction */
+        .couple-intro {
+            position: relative;
+            padding: 106px 0 96px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 8% 16%, rgba(185, 130, 131, .14), transparent 25%),
+                radial-gradient(circle at 92% 84%, rgba(185, 155, 106, .12), transparent 25%),
+                linear-gradient(180deg, #fffaf6 0%, #f8eee8 100%);
+            border-top: 1px solid rgba(185, 130, 131, .08);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .couple-intro::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 200px;
+            bottom: 70px;
+            width: 1px;
+            transform: translateX(-50%);
+            background: linear-gradient(
+                180deg,
+                transparent,
+                rgba(185, 130, 131, .28) 15%,
+                rgba(185, 155, 106, .24) 85%,
+                transparent
+            );
+            pointer-events: none;
+        }
+
+        .couple-intro-head {
+            position: relative;
+            z-index: 2;
+            width: min(720px, 100%);
+            margin: 0 auto 54px;
+            text-align: center;
+        }
+
+        .couple-intro-head .couple-script {
+            margin-bottom: 4px;
+            font-family: "Great Vibes", cursive;
+            font-size: 34px;
+            line-height: 1.1;
+            color: var(--rose-dark);
+        }
+
+        .couple-intro-head h2 {
+            margin: 6px 0 0;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(40px, 5vw, 62px);
+            font-weight: 500;
+            line-height: 1.05;
+            color: var(--ink);
+        }
+
+        .couple-intro-head p {
+            max-width: 590px;
+            margin: 17px auto 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .couple-intro-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 66px;
+            align-items: start;
+        }
+
+        .couple-person {
+            min-width: 0;
+            position: relative;
+        }
+
+        .couple-person-card {
+            overflow: hidden;
+            background: rgba(255, 253, 251, .96);
+            border: 1px solid var(--line);
+            box-shadow: 0 22px 60px rgba(70, 45, 42, .10);
+        }
+
+        .couple-person.groom .couple-person-card {
+            border-radius: 30px 102px 30px 30px;
+        }
+
+        .couple-person.bride .couple-person-card {
+            border-radius: 102px 30px 30px 30px;
+        }
+
+        .couple-person-photo {
+            position: relative;
+            height: 470px;
+            overflow: hidden;
+            background: #efe4dd;
+        }
+
+        .couple-person-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 24%;
+            filter: saturate(.94) contrast(1.01);
+            transition: transform .38s ease;
+        }
+
+        .couple-person:hover .couple-person-photo img {
+            transform: scale(1.012);
+        }
+
+        .couple-person-photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(180deg, transparent 62%, rgba(48, 41, 42, .12));
+        }
+
+        .couple-person-copy {
+            padding: 34px 38px 39px;
+            text-align: center;
+        }
+
+        .couple-role {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 11px;
+            color: var(--rose-dark);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+        }
+
+        .couple-role::before,
+        .couple-role::after {
+            content: "";
+            width: 26px;
+            height: 1px;
+            background: rgba(185, 130, 131, .45);
+        }
+
+        .couple-person-name {
+            margin: 0;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(38px, 4.5vw, 54px);
+            font-weight: 500;
+            line-height: 1;
+            color: var(--ink);
+        }
+
+        .couple-person-subtitle {
+            margin-top: 8px;
+            font-family: "Great Vibes", cursive;
+            font-size: 28px;
+            line-height: 1.1;
+            color: var(--rose-dark);
+        }
+
+        .couple-person-copy p {
+            max-width: 450px;
+            margin: 19px auto 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .couple-person-meta {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 23px;
+        }
+
+        .couple-person-meta span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 33px;
+            padding: 0 12px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid var(--line);
+            color: var(--rose-dark);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+        }
+
+        .couple-ampersand {
+            position: absolute;
+            z-index: 3;
+            left: 50%;
+            top: 54%;
+            transform: translate(-50%, -50%);
+            width: 62px;
+            height: 62px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            box-shadow: 0 12px 30px rgba(70, 45, 42, .11);
+            color: var(--rose-dark);
+            font-family: "Great Vibes", cursive;
+            font-size: 30px;
+            line-height: 1;
+        }
+
+        /* Story */
+        .heading {
+            text-align: center;
+            margin-bottom: 55px
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center
+        }
+
+        .story-img {
+            height: 610px;
+            border-radius: 28px;
+            box-shadow: var(--shadow)
+        }
+
+        .story-copy {
+            padding: 20px
+        }
+
+        .story-copy p {
+            color: var(--muted);
+            margin: 20px 0
+        }
+
+        .quote {
+            border-left: 2px solid var(--rose);
+            padding: 12px 0 12px 22px;
+            margin: 30px 0;
+            font-family: "Playfair Display", serif;
+            font-size: 23px
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .fact {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 17px
+        }
+
+        .fact small {
+            display: block;
+            color: var(--rose-dark);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .12em
+        }
+
+        .fact strong {
+            display: block;
+            font-size: 13px;
+            margin-top: 5px
+        }
+
+
+        /* Our Story — relationship milestones with images */
+        .story-journey {
+            margin-top: 84px;
+            display: grid;
+            gap: 34px;
+        }
+
+        .story-journey-head {
+            max-width: 760px;
+            margin: 0 auto 18px;
+            text-align: center;
+        }
+
+        .story-journey-head .story-script {
+            font-family: "Great Vibes", cursive;
+            font-size: 34px;
+            color: var(--rose-dark);
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .story-journey-head h3 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 500;
+            line-height: 1.08;
+        }
+
+        .story-journey-head p {
+            color: var(--muted);
+            max-width: 620px;
+            margin: 16px auto 0;
+        }
+
+        .story-milestone {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+            min-height: 390px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 18px 55px rgba(70, 45, 42, .08);
+        }
+
+        .story-milestone:nth-child(even) .story-milestone-media {
+            order: 2;
+        }
+
+        .story-milestone:nth-child(even) .story-milestone-copy {
+            order: 1;
+        }
+
+        .story-milestone-media {
+            position: relative;
+            min-height: 390px;
+            overflow: hidden;
+            background: #f0e4df;
+        }
+
+        .story-milestone-media img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .35s ease;
+        }
+
+        .story-milestone:hover .story-milestone-media img {
+            transform: scale(1.015);
+        }
+
+        .story-milestone-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 62%, rgba(48, 41, 42, .12));
+            pointer-events: none;
+        }
+
+        .story-milestone-copy {
+            position: relative;
+            min-height: 390px;
+            padding: 48px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 92% 8%, rgba(185, 130, 131, .12), transparent 26%),
+                #fffdfb;
+        }
+
+        .story-milestone:nth-child(even) .story-milestone-copy {
+            background:
+                radial-gradient(circle at 8% 8%, rgba(185, 155, 106, .11), transparent 26%),
+                #fffdfb;
+        }
+
+        .story-milestone-number {
+            position: absolute;
+            top: 18px;
+            right: 26px;
+            font-family: "Playfair Display", serif;
+            font-size: 68px;
+            line-height: 1;
+            color: rgba(185, 130, 131, .10);
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .story-milestone:nth-child(even) .story-milestone-number {
+            right: auto;
+            left: 26px;
+        }
+
+        .story-milestone-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--rose-dark);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        .story-milestone-copy h3 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(32px, 4vw, 46px);
+            font-weight: 500;
+            line-height: 1.08;
+            margin-bottom: 14px;
+        }
+
+        .story-milestone-date {
+            display: inline-flex;
+            width: max-content;
+            max-width: 100%;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 17px;
+            padding: 7px 12px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--rose-dark);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .05em;
+        }
+
+        .story-milestone-date::before {
+            content: "♡";
+            color: var(--rose);
+        }
+
+        .story-milestone-copy p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .story-milestone-note {
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            font-family: "Great Vibes", cursive;
+            font-size: 25px;
+            color: var(--rose-dark);
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1.3fr .7fr .7fr;
+            grid-auto-rows: 250px;
+            gap: 14px
+        }
+
+        .gallery img {
+            height: 100%;
+            border-radius: 22px;
+            cursor: pointer;
+            transition: .35s
+        }
+
+        .gallery img:hover {
+            transform: scale(1.015)
+        }
+
+        .gallery .big {
+            grid-row: span 2
+        }
+
+        .gallery .tall {
+            grid-row: span 2
+        }
+
+        /* Schedule */
+        .schedule {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px
+        }
+
+        .event {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 25px;
+            padding: 25px;
+            min-height: 280px;
+            transition: .3s
+        }
+
+        .event:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow)
+        }
+
+        .event-time {
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+            color: var(--rose-dark)
+        }
+
+        .event-tag {
+            display: inline-block;
+            font-size: 10px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            background: #f4e7e4;
+            color: var(--rose-dark);
+            padding: 6px 10px;
+            border-radius: 999px;
+            margin: 12px 0
+        }
+
+        .event h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 25px;
+            margin-bottom: 8px
+        }
+
+        .event p {
+            font-size: 14px;
+            color: var(--muted)
+        }
+
+        /* Map / RSVP */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 10px 40px #5b3a3210
+        }
+
+        .map {
+            width: 100%;
+            height: 350px;
+            border: 0;
+            border-radius: 20px;
+            margin-top: 20px
+        }
+
+        form {
+            display: grid;
+            gap: 13px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid var(--line);
+            background: #fffaf7;
+            border-radius: 14px;
+            padding: 14px 15px;
+            outline: none;
+            font: inherit
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--rose)
+        }
+
+        /* FAQ */
+        .faq {
+            max-width: 800px;
+            margin: auto
+        }
+
+        details {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            margin: 10px 0;
+            padding: 20px 22px
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        details p {
+            color: var(--muted);
+            padding-top: 12px
+        }
+
+        /* Travel / People */
+        .info-grid,
+        .people {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px
+        }
+
+        .info,
+        .person {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 23px;
+            overflow: hidden
+        }
+
+        .info-content,
+        .person-content {
+            padding: 22px
+        }
+
+        .info h3,
+        .person h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 25px
+        }
+
+        .info p,
+        .person p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 7px
+        }
+
+        .person img {
+            height: 330px
+        }
+
+        /* Thanks */
+        .thanks {
+            background: #31292a;
+            color: #fff;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        .thanks>img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0
+        }
+
+        .thanks::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(49, 41, 42, .78);
+            z-index: 1;
+            pointer-events: none
+        }
+
+        .thanks .container {
+            position: relative;
+            z-index: 2
+        }
+
+        .thanks .eyebrow {
+            color: #d8b9ad
+        }
+
+        .thanks h2 {
+            font-family: "Great Vibes", cursive;
+            font-weight: 400;
+            font-size: clamp(70px, 11vw, 120px);
+            line-height: 1;
+            color: #f4dfd7
+        }
+
+        .thanks p {
+            color: #d7ccca;
+            margin: 18px auto 30px;
+            max-width: 520px
+        }
+
+        /* Floating */
+        .music {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: #fff;
+            z-index: 90;
+            cursor: pointer;
+            box-shadow: 0 8px 25px #0002
+        }
+
+        .music.playing {
+            animation: spin 4s linear infinite
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .top {
+            position: fixed;
+            right: 18px;
+            bottom: 80px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 0;
+            background: var(--ink);
+            color: #fff;
+            z-index: 90;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s
+        }
+
+        .top.show {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: #1c1515ed;
+            z-index: 500;
+            display: none;
+            place-items: center;
+          
+        }
+
+ .lightbox.active {
+            display: grid
+        }
+
+        .lightbox img {
+  
+            max-height: 90vh;
+        
+            border-radius: 15px
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: none;
+            border: 0;
+            color: #fff;
+            font-size: 38px;
+            cursor: pointer
+        }
+
+        /* Mobile */
+        @media(max-width:800px) {
+
+            .couple-intro {
+                padding: 76px 0 70px;
+            }
+
+            .couple-intro::before {
+                display: none;
+            }
+
+            .couple-intro-head {
+                margin-bottom: 38px;
+            }
+
+            .couple-intro-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .couple-person.groom .couple-person-card,
+            .couple-person.bride .couple-person-card {
+                border-radius: 28px 76px 28px 28px;
+            }
+
+            .couple-person-photo {
+                height: 390px;
+            }
+
+            .couple-person-copy {
+                padding: 31px 28px 34px;
+            }
+
+            .couple-ampersand {
+                position: relative;
+                left: auto;
+                top: auto;
+                transform: none;
+                width: 54px;
+                height: 54px;
+                margin: -6px auto;
+            }
+
+            .container {
+                width: min(100% - 26px, 600px)
+            }
+
+            .section {
+                padding: 75px 0
+            }
+
+            .menu-btn {
+                display: block
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 68px;
+                background: #fffdfb;
+                padding: 12px 18px 20px;
+                flex-direction: column;
+                gap: 0;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .nav-links.open {
+                display: flex
+            }
+
+            .nav-links a {
+                padding: 12px;
+                border-bottom: 1px solid #eee
+            }
+
+            .hero {
+                padding: 45px 0
+            }
+
+            .hero-grid,
+            .story-grid,
+            .two-col {
+                grid-template-columns: 1fr;
+                gap: 35px
+            }
+
+            .hero-copy {
+                text-align: center;
+                align-items: center;
+                width: 100%;
+                max-width: 100%;
+                margin-left: 0;
+                transform: none;
+                padding-right: 0
+            }
+
+            .hero-actions {
+                justify-content: center
+            }
+
+            .hero-photo img {
+                height: 500px
+            }
+
+            .countdown {
+                margin: 30px auto 0
+            }
+
+            .story-img {
+                height: 500px
+            }
+
+
+            .story-journey {
+                margin-top: 62px;
+                gap: 24px;
+            }
+
+            .story-milestone,
+            .story-milestone:nth-child(even) {
+                grid-template-columns: 1fr;
+            }
+
+            .story-milestone:nth-child(even) .story-milestone-media,
+            .story-milestone:nth-child(even) .story-milestone-copy {
+                order: initial;
+            }
+
+            .story-milestone-media {
+                min-height: 340px;
+            }
+
+            .story-milestone-copy {
+                min-height: auto;
+                padding: 36px 28px 40px;
+            }
+
+            .story-milestone-number,
+            .story-milestone:nth-child(even) .story-milestone-number {
+                left: auto;
+                right: 20px;
+                top: 14px;
+                font-size: 56px;
+            }
+
+            .facts {
+                grid-template-columns: 1fr
+            }
+
+            .gallery {
+                grid-template-columns: 1fr 1fr;
+                grid-auto-rows: 190px
+            }
+
+            .gallery .big {
+                grid-column: span 2;
+                grid-row: span 2
+            }
+
+            .gallery .tall {
+                grid-row: span 2
+            }
+
+            .schedule {
+                grid-template-columns: 1fr
+            }
+
+            .event {
+                min-height: auto
+            }
+
+            .info-grid,
+            .people {
+                grid-template-columns: 1fr
+            }
+
+            .person img {
+                height: 390px
+            }
+        }
+
+        @media(max-width:430px) {
+
+            .couple-intro {
+                padding: 62px 0 56px;
+            }
+
+            .couple-intro-head h2 {
+                font-size: 39px;
+            }
+
+            .couple-person-photo {
+                height: 310px;
+            }
+
+            .couple-person-copy {
+                padding: 27px 20px 30px;
+            }
+
+            .couple-person-name {
+                font-size: 39px;
+            }
+
+            .couple-person-subtitle {
+                font-size: 25px;
+            }
+
+            .hero-name {
+                font-size: 54px
+            }
+
+            .hero-photo img {
+                height: 430px
+            }
+
+
+            .story-journey-head .story-script {
+                font-size: 30px;
+            }
+
+            .story-milestone {
+                border-radius: 22px;
+            }
+
+            .story-milestone-media {
+                min-height: 285px;
+            }
+
+            .story-milestone-copy {
+                padding: 30px 22px 34px;
+            }
+
+            .story-milestone-copy h3 {
+                font-size: 31px;
+            }
+
+            .story-milestone-date {
+                font-size: 10px;
+            }
+
+            .gallery {
+                grid-auto-rows: 160px;
+                gap: 8px
+            }
+
+            .gallery img {
+                border-radius: 15px
+            }
+
+            .count-box strong {
+                font-size: 24px
+            }
+        }
+    
+
+        /* ==========================================================
+           XL DECORATIVE IMAGE SLOTS — FINAL RESPONSIVE
+           Big on PC, balanced on mobile, content stays clickable.
+           ========================================================== */
+
+        .decor-slot-xl {
+            position: absolute !important;
+            z-index: 1 !important;
+            display: block !important;
+
+            width: auto !important;
+            max-width: none !important;
+
+            margin: 0 !important;
+            padding: 0 !important;
+
+            object-fit: contain !important;
+            object-position: center !important;
+
+            border: 0 !important;
+            outline: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+
+            cursor: pointer !important;
+            pointer-events: auto !important;
+
+            opacity: .88 !important;
+        }
+
+        .hero,
+        #couple,
+        #story,
+        #photos,
+        #wedding,
+        #faq,
+        #travel,
+        #people,
+        .thanks {
+            position: relative !important;
+        }
+
+        /* Keep real content over decorations */
+        .hero > :not(.decor-slot-xl),
+        #couple > :not(.decor-slot-xl),
+        #story > :not(.decor-slot-xl),
+        #photos > :not(.decor-slot-xl),
+        #wedding > :not(.decor-slot-xl),
+        #faq > :not(.decor-slot-xl),
+        #travel > :not(.decor-slot-xl),
+        #people > :not(.decor-slot-xl),
+        .thanks > :not(.decor-slot-xl) {
+            position: relative !important;
+            z-index: 3 !important;
+        }
+
+        /* ===================== HERO ===================== */
+        .hero .decor-hero-left {
+            left: -95px !important;
+            bottom: -40px !important;
+            width: 355px !important;
+            height: 550px !important;
+            opacity: .52 !important;
+        }
+
+        .hero .decor-hero-right {
+            right: -85px !important;
+            top: 25px !important;
+            width: 345px !important;
+            height: 535px !important;
+            opacity: .48 !important;
+        }
+
+        .hero .decor-hero-bow {
+            left: 50% !important;
+            top: 34px !important;
+            transform: translateX(-50%) !important;
+            width: 480px !important;
+            height: 200px !important;
+            opacity: .62 !important;
+        }
+
+        /* ===================== COUPLE ===================== */
+        #couple {
+            overflow: visible !important;
+        }
+
+        #couple .decor-couple-left {
+            left: -120px !important;
+            top: 235px !important;
+            width: 365px !important;
+            height: 570px !important;
+            opacity: .54 !important;
+        }
+
+        #couple .decor-couple-right {
+            right: -120px !important;
+            bottom: 45px !important;
+            width: 365px !important;
+            height: 570px !important;
+            opacity: .54 !important;
+        }
+
+        #couple .decor-couple-bow {
+            left: 50% !important;
+            top: 82px !important;
+            transform: translateX(-50%) !important;
+            width: 480px !important;
+            height: 205px !important;
+            opacity: .64 !important;
+        }
+
+        /* ===================== STORY ===================== */
+        #story {
+            overflow: visible !important;
+        }
+
+        #story .decor-story-left {
+            left: -130px !important;
+            top: 260px !important;
+            width: 370px !important;
+            height: 575px !important;
+            opacity: .46 !important;
+        }
+
+        #story .decor-story-right {
+            right: -130px !important;
+            top: 62% !important;
+            width: 370px !important;
+            height: 575px !important;
+            opacity: .46 !important;
+        }
+
+        #story .decor-story-bow {
+            left: 50% !important;
+            bottom: -74px !important;
+            transform: translateX(-50%) !important;
+            width: 500px !important;
+            height: 210px !important;
+            opacity: .60 !important;
+        }
+
+        /* ===================== GALLERY ===================== */
+        #photos {
+            overflow: visible !important;
+        }
+
+        #photos .decor-gallery-left {
+            left: -65px !important;
+            top: 100px !important;
+            width: 315px !important;
+            height: 315px !important;
+            opacity: .44 !important;
+        }
+
+        #photos .decor-gallery-right {
+            right: -65px !important;
+            bottom: 50px !important;
+            width: 315px !important;
+            height: 315px !important;
+            opacity: .44 !important;
+        }
+
+        /* ===================== WEDDING ===================== */
+        #wedding {
+            overflow: visible !important;
+        }
+
+        #wedding .decor-wedding-left {
+            left: -125px !important;
+            top: 185px !important;
+            width: 370px !important;
+            height: 575px !important;
+            opacity: .44 !important;
+        }
+
+        #wedding .decor-wedding-right {
+            right: -125px !important;
+            top: 55% !important;
+            width: 370px !important;
+            height: 575px !important;
+            opacity: .44 !important;
+        }
+
+        #wedding .decor-wedding-bow {
+            right: 40px !important;
+            bottom: -56px !important;
+            width: 465px !important;
+            height: 195px !important;
+            opacity: .62 !important;
+        }
+
+        /* ===================== FAQ ===================== */
+        #faq {
+            overflow: visible !important;
+        }
+
+        #faq .decor-faq-left {
+            left: -120px !important;
+            top: 125px !important;
+            width: 355px !important;
+            height: 550px !important;
+            opacity: .42 !important;
+        }
+
+        #faq .decor-faq-right {
+            right: -120px !important;
+            bottom: 25px !important;
+            width: 355px !important;
+            height: 550px !important;
+            opacity: .42 !important;
+        }
+
+        /* ===================== TRAVEL ===================== */
+        #travel {
+            overflow: visible !important;
+        }
+
+        #travel .decor-travel-left {
+            left: -135px !important;
+            top: 165px !important;
+            width: 380px !important;
+            height: 580px !important;
+            opacity: .46 !important;
+        }
+
+        #travel .decor-travel-right {
+            right: -130px !important;
+            bottom: 45px !important;
+            width: 360px !important;
+            height: 550px !important;
+            opacity: .44 !important;
+        }
+
+        #travel .decor-travel-bow {
+            right: 15px !important;
+            top: 45px !important;
+            width: 490px !important;
+            height: 205px !important;
+            opacity: .60 !important;
+        }
+
+        /* ===================== PEOPLE ===================== */
+        #people {
+            overflow: visible !important;
+        }
+
+        #people .decor-people-left {
+            left: -120px !important;
+            top: 140px !important;
+            width: 355px !important;
+            height: 550px !important;
+            opacity: .42 !important;
+        }
+
+        #people .decor-people-right {
+            right: -120px !important;
+            bottom: 45px !important;
+            width: 355px !important;
+            height: 550px !important;
+            opacity: .42 !important;
+        }
+
+        #people .decor-people-bow {
+            left: 50% !important;
+            bottom: -70px !important;
+            transform: translateX(-50%) !important;
+            width: 480px !important;
+            height: 200px !important;
+            opacity: .58 !important;
+        }
+
+        /* ===================== THANK YOU ===================== */
+        .thanks .decor-thanks-left {
+            left: -55px !important;
+            bottom: -55px !important;
+            width: 375px !important;
+            height: 575px !important;
+            opacity: .58 !important;
+        }
+
+        .thanks .decor-thanks-right {
+            right: -55px !important;
+            top: -20px !important;
+            width: 375px !important;
+            height: 575px !important;
+            opacity: .58 !important;
+        }
+
+        .thanks .decor-thanks-bow {
+            left: 50% !important;
+            top: 22px !important;
+            transform: translateX(-50%) !important;
+            width: 480px !important;
+            height: 200px !important;
+            opacity: .58 !important;
+        }
+
+        /* ==========================================================
+           TABLET
+           ========================================================== */
+        @media (max-width: 1000px) and (min-width: 681px) {
+            .decor-slot-xl {
+                opacity: .40 !important;
+            }
+
+            .hero .decor-hero-left,
+            .hero .decor-hero-right,
+            #couple .decor-couple-left,
+            #couple .decor-couple-right,
+            #story .decor-story-left,
+            #story .decor-story-right,
+            #wedding .decor-wedding-left,
+            #wedding .decor-wedding-right,
+            #faq .decor-faq-left,
+            #faq .decor-faq-right,
+            #travel .decor-travel-left,
+            #travel .decor-travel-right,
+            #people .decor-people-left,
+            #people .decor-people-right,
+            .thanks .decor-thanks-left,
+            .thanks .decor-thanks-right {
+                width: 260px !important;
+                height: 410px !important;
+            }
+
+            .hero .decor-hero-bow,
+            #couple .decor-couple-bow,
+            #story .decor-story-bow,
+            #wedding .decor-wedding-bow,
+            #travel .decor-travel-bow,
+            #people .decor-people-bow,
+            .thanks .decor-thanks-bow {
+                width: 350px !important;
+                height: 150px !important;
+            }
+        }
+
+        /* ==========================================================
+           MOBILE — still decorative, but balanced and behind text.
+           ========================================================== */
+        @media (max-width: 680px) {
+
+            .decor-slot-xl {
+                display: block !important;
+                z-index: 1 !important;
+                opacity: .22 !important;
+            }
+
+            /* Hero */
+            .hero .decor-hero-left {
+                left: -48px !important;
+                bottom: 2px !important;
+                width: 180px !important;
+                height: 285px !important;
+            }
+
+            .hero .decor-hero-right {
+                right: -48px !important;
+                top: 100px !important;
+                width: 180px !important;
+                height: 285px !important;
+            }
+
+            .hero .decor-hero-bow {
+                top: 18px !important;
+                width: 225px !important;
+                height: 100px !important;
+                opacity: .30 !important;
+            }
+
+            /* Couple */
+            #couple .decor-couple-left {
+                left: -52px !important;
+                top: 260px !important;
+                width: 175px !important;
+                height: 285px !important;
+            }
+
+            #couple .decor-couple-right {
+                right: -52px !important;
+                bottom: 60px !important;
+                width: 175px !important;
+                height: 285px !important;
+            }
+
+            #couple .decor-couple-bow {
+                top: 45px !important;
+                width: 235px !important;
+                height: 104px !important;
+                opacity: .31 !important;
+            }
+
+            /* Story */
+            #story .decor-story-left {
+                left: -52px !important;
+                top: 18% !important;
+                width: 175px !important;
+                height: 290px !important;
+            }
+
+            #story .decor-story-right {
+                right: -52px !important;
+                top: 68% !important;
+                width: 175px !important;
+                height: 290px !important;
+            }
+
+            #story .decor-story-bow {
+                bottom: -25px !important;
+                width: 235px !important;
+                height: 104px !important;
+                opacity: .30 !important;
+            }
+
+            /* Gallery */
+            #photos .decor-gallery-left {
+                left: -26px !important;
+                top: 46px !important;
+                width: 145px !important;
+                height: 145px !important;
+            }
+
+            #photos .decor-gallery-right {
+                right: -26px !important;
+                bottom: 18px !important;
+                width: 145px !important;
+                height: 145px !important;
+            }
+
+            /* Wedding */
+            #wedding .decor-wedding-left {
+                left: -50px !important;
+                top: 150px !important;
+                width: 175px !important;
+                height: 290px !important;
+            }
+
+            #wedding .decor-wedding-right {
+                right: -50px !important;
+                top: 59% !important;
+                width: 175px !important;
+                height: 290px !important;
+            }
+
+            #wedding .decor-wedding-bow {
+                right: -15px !important;
+                bottom: -20px !important;
+                width: 235px !important;
+                height: 104px !important;
+                opacity: .30 !important;
+            }
+
+            /* FAQ */
+            #faq .decor-faq-left {
+                left: -50px !important;
+                top: 115px !important;
+                width: 170px !important;
+                height: 280px !important;
+            }
+
+            #faq .decor-faq-right {
+                right: -50px !important;
+                bottom: 10px !important;
+                width: 170px !important;
+                height: 280px !important;
+            }
+
+            /* Travel */
+            #travel .decor-travel-left {
+                left: -55px !important;
+                top: 135px !important;
+                width: 185px !important;
+                height: 300px !important;
+            }
+
+            #travel .decor-travel-right {
+                right: -55px !important;
+                bottom: 28px !important;
+                width: 175px !important;
+                height: 285px !important;
+            }
+
+            #travel .decor-travel-bow {
+                right: -18px !important;
+                top: 24px !important;
+                width: 245px !important;
+                height: 108px !important;
+                opacity: .30 !important;
+            }
+
+            /* People */
+            #people .decor-people-left {
+                left: -50px !important;
+                top: 115px !important;
+                width: 175px !important;
+                height: 285px !important;
+            }
+
+            #people .decor-people-right {
+                right: -50px !important;
+                bottom: 45px !important;
+                width: 175px !important;
+                height: 285px !important;
+            }
+
+            #people .decor-people-bow {
+                bottom: -22px !important;
+                width: 235px !important;
+                height: 104px !important;
+                opacity: .30 !important;
+            }
+
+            /* Thanks */
+            .thanks .decor-thanks-left {
+                left: -45px !important;
+                bottom: -28px !important;
+                width: 185px !important;
+                height: 300px !important;
+            }
+
+            .thanks .decor-thanks-right {
+                right: -45px !important;
+                top: -10px !important;
+                width: 185px !important;
+                height: 300px !important;
+            }
+
+            .thanks .decor-thanks-bow {
+                top: 16px !important;
+                width: 230px !important;
+                height: 100px !important;
+                opacity: .28 !important;
+            }
+
+            /* Content explicitly above all ornaments on mobile */
+            .hero > :not(.decor-slot-xl),
+            #couple > :not(.decor-slot-xl),
+            #story > :not(.decor-slot-xl),
+            #photos > :not(.decor-slot-xl),
+            #wedding > :not(.decor-slot-xl),
+            #faq > :not(.decor-slot-xl),
+            #travel > :not(.decor-slot-xl),
+            #people > :not(.decor-slot-xl),
+            .thanks > :not(.decor-slot-xl) {
+                position: relative !important;
+                z-index: 3 !important;
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 430px) {
+
+            .decor-slot-xl {
+                opacity: .18 !important;
+            }
+
+            .hero .decor-hero-left,
+            .hero .decor-hero-right,
+            #couple .decor-couple-left,
+            #couple .decor-couple-right,
+            #story .decor-story-left,
+            #story .decor-story-right,
+            #wedding .decor-wedding-left,
+            #wedding .decor-wedding-right,
+            #faq .decor-faq-left,
+            #faq .decor-faq-right,
+            #travel .decor-travel-left,
+            #travel .decor-travel-right,
+            #people .decor-people-left,
+            #people .decor-people-right,
+            .thanks .decor-thanks-left,
+            .thanks .decor-thanks-right {
+                width: 150px !important;
+                height: 250px !important;
+            }
+
+            .hero .decor-hero-bow,
+            #couple .decor-couple-bow,
+            #story .decor-story-bow,
+            #wedding .decor-wedding-bow,
+            #travel .decor-travel-bow,
+            #people .decor-people-bow,
+            .thanks .decor-thanks-bow {
+                width: 205px !important;
+                height: 92px !important;
+            }
+
+            #photos .decor-gallery-left,
+            #photos .decor-gallery-right {
+                width: 120px !important;
+                height: 120px !important;
+            }
+        }
+
+
+
+        /* ==========================================================
+           FINAL THANKS — FULL IMAGE WITH TEXT OVERLAY
+           Full-bleed image, text sits directly on top of the image.
+           ========================================================== */
+
+        .thanks {
+            position: relative !important;
+            min-height: 640px !important;
+
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            padding: 90px 24px !important;
+
+            background: #2e2526 !important;
+            overflow: hidden !important;
+
+            text-align: center !important;
+            isolation: isolate !important;
+        }
+
+        /* Main editable Thanks image */
+        .thanks > img[data-image-editable="template99-footer-background"] {
+            position: absolute !important;
+            inset: 0 !important;
+
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 100% !important;
+
+            object-fit: cover !important;
+            object-position: center 48% !important;
+
+            border: 0 !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+
+            z-index: 0 !important;
+            opacity: 1 !important;
+        }
+
+        /* Cinematic overlay – keeps the image visible but text readable */
+        .thanks::before {
+            content: "" !important;
+            position: absolute !important;
+            inset: 0 !important;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(30, 22, 23, .30) 0%,
+                    rgba(30, 22, 23, .42) 38%,
+                    rgba(30, 22, 23, .56) 100%
+                ) !important;
+
+            z-index: 1 !important;
+            pointer-events: none !important;
+        }
+
+        /* Soft vignette */
+        .thanks::after {
+            content: "" !important;
+            position: absolute !important;
+            inset: 0 !important;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(0,0,0,0) 25%,
+                    rgba(15,10,10,.18) 100%
+                ) !important;
+
+            z-index: 1 !important;
+            pointer-events: none !important;
+        }
+
+        /* Text directly over the image */
+        .thanks .container {
+            position: relative !important;
+            z-index: 3 !important;
+
+            width: min(760px, calc(100% - 40px)) !important;
+            margin: 0 auto !important;
+            padding: 0 !important;
+
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            color: #fff !important;
+        }
+
+        .thanks .eyebrow {
+            margin: 0 0 18px !important;
+
+            color: rgba(255,255,255,.88) !important;
+
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            letter-spacing: .28em !important;
+            text-transform: uppercase !important;
+
+            text-shadow: 0 2px 14px rgba(0,0,0,.35) !important;
+        }
+
+        .thanks h2 {
+            margin: 0 !important;
+
+            font-family: "Great Vibes", cursive !important;
+            font-size: clamp(82px, 10vw, 132px) !important;
+            font-weight: 400 !important;
+            line-height: .95 !important;
+
+            color: #fff8f4 !important;
+
+            text-shadow:
+                0 4px 22px rgba(0,0,0,.38),
+                0 1px 2px rgba(0,0,0,.30) !important;
+        }
+
+        .thanks p {
+            max-width: 580px !important;
+
+            margin: 24px auto 30px !important;
+
+            color: rgba(255,255,255,.92) !important;
+
+            font-size: 15px !important;
+            line-height: 1.8 !important;
+
+            text-shadow: 0 2px 14px rgba(0,0,0,.34) !important;
+        }
+
+        .thanks .btn {
+            min-width: 150px !important;
+
+            padding: 13px 24px !important;
+
+            color: #fff !important;
+            background: rgba(255,255,255,.12) !important;
+
+            border: 1px solid rgba(255,255,255,.58) !important;
+            border-radius: 999px !important;
+
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+
+            box-shadow: 0 10px 34px rgba(0,0,0,.16) !important;
+        }
+
+        .thanks .btn:hover {
+            color: #30292a !important;
+            background: rgba(255,255,255,.92) !important;
+        }
+
+        /* Hide old decorative Thanks placeholders if any are present.
+           The closing section now uses ONE strong full-width image. */
+        .thanks .decor-thanks-left,
+        .thanks .decor-thanks-right,
+        .thanks .decor-thanks-bow {
+            display: none !important;
+        }
+
+        /* ==========================================================
+           TABLET
+           ========================================================== */
+        @media (max-width: 900px) {
+            .thanks {
+                min-height: 570px !important;
+                padding: 72px 22px !important;
+            }
+
+            .thanks h2 {
+                font-size: clamp(76px, 13vw, 112px) !important;
+            }
+        }
+
+        /* ==========================================================
+           MOBILE
+           ========================================================== */
+        @media (max-width: 680px) {
+            .thanks {
+                min-height: 520px !important;
+
+                padding: 64px 18px !important;
+
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            .thanks > img[data-image-editable="template99-footer-background"] {
+                object-position: center 50% !important;
+            }
+
+            .thanks::before {
+                background:
+                    linear-gradient(
+                        180deg,
+                        rgba(30,22,23,.34) 0%,
+                        rgba(30,22,23,.47) 45%,
+                        rgba(30,22,23,.62) 100%
+                    ) !important;
+            }
+
+            .thanks .container {
+                width: min(100%, 420px) !important;
+                padding: 0 8px !important;
+            }
+
+            .thanks .eyebrow {
+                margin-bottom: 14px !important;
+
+                font-size: 9px !important;
+                line-height: 1.5 !important;
+                letter-spacing: .22em !important;
+            }
+
+            .thanks h2 {
+                font-size: clamp(68px, 20vw, 92px) !important;
+                line-height: .94 !important;
+            }
+
+            .thanks p {
+                max-width: 330px !important;
+
+                margin: 20px auto 25px !important;
+
+                font-size: 13.5px !important;
+                line-height: 1.65 !important;
+            }
+
+            .thanks .btn {
+                min-width: 138px !important;
+                padding: 11px 20px !important;
+                font-size: 13px !important;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .thanks {
+                min-height: 480px !important;
+                padding: 54px 16px !important;
+            }
+
+            .thanks > img[data-image-editable="template99-footer-background"] {
+                object-position: center center !important;
+            }
+
+            .thanks h2 {
+                font-size: 72px !important;
+            }
+
+            .thanks p {
+                max-width: 295px !important;
+                font-size: 13px !important;
+            }
+        }
+
+</style>
+
+    <style id="disable-opening-effect">
+        /* Opening-cover disabled: the invitation loads directly. */
+        .opening-screen,
+        .opening-overlay,
+        .opening-cover,
+        .invitation-cover,
+        .welcome-screen,
+        .cover-screen,
+        .intro-screen,
+        #opening,
+        #opening-screen,
+        #opening-overlay,
+        #cover,
+        #cover-screen,
+        #welcome-screen {
+            display: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
+        .gallery .gallery-main-image {
+            grid-row: span 2;
+            grid-column: auto;
+        }
+
+        /* Keep the final gallery row balanced on mobile */
+        @media (max-width: 680px) {
+            .gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-auto-rows: 190px;
+                gap: 10px;
+            }
+
+            .gallery img {
+                width: 100%;
+                min-width: 0;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .gallery > .gallery-img:last-child {
+                grid-column: 1 / -1;
+                grid-row: auto;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .gallery {
+                grid-auto-rows: 160px;
+                gap: 8px;
+            }
+        }
+
+        /* Keep the mobile page inside the viewport */
+        @media (max-width: 800px) {
+            html,
+            body {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
+            .site,
+            main,
+            section {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .container,
+            .nav-inner {
+                width: calc(100% - 24px);
+                max-width: none;
+                min-width: 0;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            #photos {
+                overflow: hidden;
+            }
+
+            #photos .container {
+                overflow: hidden;
+            }
+
+            .gallery {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .gallery img {
+                max-width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="#home">D & J</a>
+            <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#couple">Couple</a>
+                <a href="#story">Our Story</a>
+                <a href="#photos">Gallery</a>
+                <a href="#wedding">Wedding Day</a>
+                <a href="#faq">FAQ</a>
+                <a href="#travel">Information</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="home">
+
+        <!-- Hero -->
+        <section class="hero">
+            <img class="decor-slot-xl decor-hero-left" data-image-editable="template99_decor_hero_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820141528_8d75f725a812.png" alt="Large hero flower">
+            <img class="decor-slot-xl decor-hero-right" data-image-editable="template99_decor_hero_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820093450_1c0e6d302e62.png" alt="Large hero flower">
+            <img class="decor-slot-xl decor-hero-bow" data-image-editable="template99_decor_hero_bow" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820140607_2f6ba25f9e7c.png" alt="Large hero bow">
+            <div class="container hero-grid">
+                <div class="hero-copy reveal">
+                    <div class="eyebrow">The beginning of forever</div>
+                    <h1 class="hero-name">Dung<br><span>&</span><br>Joli</h1>
+                    <p class="hero-date" data-editdate-trigger="data-date">
+                        <span id="js-day" data-editable="calendar-day" data-editdate="data-date"
+                            data-editdate-format="DD" data-editdate-value="21 / 01 / 2027">21</span> /
+                        <span id="js-month" data-editable="calendar-month" data-editdate="data-date"
+                            data-editdate-format="MM" data-editdate-value="21 / 01 / 2027">01</span> /
+                        <span id="js-year" data-editable="calendar-year" data-editdate="data-date"
+                            data-editdate-format="YYYY" data-editdate-value="21 / 01 / 2027">2027</span>
+                        &nbsp; | &nbsp; Vietnam
+                    </p>
+                    <div class="hero-actions">
+                        <a class="btn" href="#wedding">View Wedding Day</a>
+                    </div>
+
+                    <div class="countdown" id="countdown">
+                        <div class="count-box"><strong id="days">00</strong><span>Days</span></div>
+                        <div class="count-box"><strong id="hours">00</strong><span>Hours</span></div>
+                        <div class="count-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+                        <div class="count-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+                    </div>
+                </div>
+
+                <div class="hero-photo reveal">
+                    <img data-image-editable="template99-hero-background"
+                        src="https://felywedding.com/wp-content/uploads/2022/01/3-4.jpg" alt="Wedding couple">
+                </div>
+            </div>
+        </section>
+
+        <!-- Bride & Groom -->
+        <section class="couple-intro" id="couple">
+            <img class="decor-slot-xl decor-couple-left" data-image-editable="template99_decor_couple_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820091248_469d2d23b9f3.png" alt="Large couple flower">
+            <img class="decor-slot-xl decor-couple-right" data-image-editable="template99_decor_couple_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820082515_c7d2a37d22d6.png" alt="Large couple flower">
+            <div class="container">
+                <div class="couple-intro-head reveal">
+                    <div class="couple-script">Meet the couple</div>
+                    <h2>Two hearts,<br>one beautiful beginning.</h2>
+                    <p>
+                        Before we share the story of how we found each other, meet the two people
+                        who are about to begin their forever side by side.
+                    </p>
+                </div>
+
+                <div class="couple-intro-grid">
+                    <!-- Groom — left -->
+                    <article class="couple-person groom reveal">
+                        <div class="couple-person-card">
+                            <div class="couple-person-photo">
+                                <img data-image-editable="template99-groom-portrait"
+                                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=88"
+                                    alt="Portrait of the groom">
+                            </div>
+                            <div class="couple-person-copy">
+                                <div class="couple-role">The Groom</div>
+                                <h3 class="couple-person-name">Dung</h3>
+                                <div class="couple-person-subtitle">steady heart, quiet strength</div>
+                                <p>
+                                    Calm, thoughtful and always ready with a warm smile, Dung values
+                                    simple moments, meaningful conversations and being close to the
+                                    people who matter most.
+                                </p>
+                                <div class="couple-person-meta">
+                                    <span>Long drives</span>
+                                    <span>Good coffee</span>
+                                    <span>Family first</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <div class="couple-ampersand" aria-hidden="true">&amp;</div>
+
+                    <!-- Bride — right -->
+                    <article class="couple-person bride reveal">
+                        <div class="couple-person-card">
+                            <div class="couple-person-photo">
+                                <img data-image-editable="template99-bride-portrait"
+                                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=88"
+                                    alt="Portrait of the bride">
+                            </div>
+                            <div class="couple-person-copy">
+                                <div class="couple-role">The Bride</div>
+                                <h3 class="couple-person-name">Joli</h3>
+                                <div class="couple-person-subtitle">warm soul, joyful spirit</div>
+                                <p>
+                                    Warm, expressive and full of heart, Joli loves thoughtful details,
+                                    beautiful flowers and the small moments that make an ordinary day
+                                    feel unforgettable.
+                                </p>
+                                <div class="couple-person-meta">
+                                    <span>Fresh flowers</span>
+                                    <span>Slow Sundays</span>
+                                    <span>Little adventures</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Story -->
+        <section class="section" id="story">
+            <img class="decor-slot-xl decor-story-left" data-image-editable="template99_decor_story_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820141526_4168ffcf992d.png" alt="Large story flower">
+            <img class="decor-slot-xl decor-story-right" data-image-editable="template99_decor_story_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820135149_0d89d2ee087c.png" alt="Large story flower">
+            <img class="decor-slot-xl decor-story-bow" data-image-editable="template99_decor_story_bow" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092304_b7ceb15488cc.png" alt="Large story bow">
+            <div class="container">
+                <div class="heading reveal">
+                    <div class="eyebrow">01 / Our Story</div>
+                    <h2 class="title">From one meeting,<br>to a lifetime together.</h2>
+                    <p class="lead">Every love story has a beginning. This is ours.</p>
+                </div>
+
+                <div class="story-grid">
+                    <div class="reveal">
+                        <img class="story-img" data-image-editable="template99_story_main"
+                            src="https://tse3.mm.bing.net/th/id/OIP.aoUQCL0P_eRnZ1byJsF3OwHaJ4?r=0&pid=ImgDet&w=474&h=632&rs=1&o=7&rm=3"
+                            alt="Wedding story">
+                    </div>
+                    <div class="story-copy reveal">
+                        <div class="eyebrow">A little love story</div>
+                        <h2 class="title" style="font-size:42px">This is how we met...</h2>
+                        <p>It started with an ordinary conversation. Then came longer messages, longer dates, and little
+                            memories that slowly made us realize that we had found the person we wanted to share life
+                            with.</p>
+                        <p>Today, we want to share this special moment with the people who mean the most to us.</p>
+                        <div class="quote">Love does not need a perfect story, only two people willing to keep writing
+                            it together.</div>
+                    </div>
+                </div>
+
+                <div class="story-journey" aria-label="Our relationship milestones">
+
+                    <div class="story-journey-head reveal">
+                        <div class="story-script">Our little timeline</div>
+                        <h3>Four moments that brought us here.</h3>
+                        <p>
+                            From the first conversations to the easiest “yes,” these are a few dates
+                            that became part of our favorite story.
+                        </p>
+                    </div>
+
+                    <article class="story-milestone reveal">
+                        <div class="story-milestone-media">
+                            <img data-image-editable="story-milestone-image-1"
+                                src="https://tse1.mm.bing.net/th/id/OIP.RaibRInasPZaI_gTmDIq2wHaFj?r=0&pid=ImgDet&w=474&h=355&rs=1&o=7&rm=3"
+                                alt="Couple getting to know each other">
+                        </div>  
+                        <div class="story-milestone-copy">
+                            <span class="story-milestone-number">01</span>
+                            <span class="story-milestone-label">Getting to Know Each Other</span>
+                            <h3   data-editable="story-first-met-title">We Started Talking</h3>
+                            <div class="story-milestone-date"  
+                                data-editable="story-first-met-date">February 14, 2023</div>
+                            <p   data-editable="story-first-met-copy">
+                                What began as an ordinary conversation slowly became something we both wanted to keep.
+                                The more we learned about each other, the more natural being together felt.
+                            </p>
+                            <div class="story-milestone-note"  
+                                data-editable="story-first-met-note">The quiet beginning of something beautiful.</div>
+                        </div>
+                    </article>
+
+                    <article class="story-milestone reveal">
+                        <div class="story-milestone-media">
+                            <img data-image-editable="story-milestone-image-2"
+                                src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?auto=format&fit=crop&w=1200&q=88"
+                                alt="Couple on their first dates">
+                        </div>
+                        <div class="story-milestone-copy">
+                            <span class="story-milestone-number">02</span>
+                            <span class="story-milestone-label">Dating</span>
+                            <h3   data-editable="story-dating-title">Our First Date</h3>
+                            <div class="story-milestone-date"  
+                                data-editable="story-dating-date">March 10, 2023</div>
+                            <p   data-editable="story-dating-copy">
+                                Our first dates became long conversations, little adventures and countless reasons
+                                to see each other again. Somewhere in those simple days, something special began.
+                            </p>
+                            <div class="story-milestone-note"  
+                                data-editable="story-dating-note">One date, and suddenly there was a next time.</div>
+                        </div>
+                    </article>
+
+                    <article class="story-milestone reveal">
+                        <div class="story-milestone-media">
+                            <img data-image-editable="story-milestone-image-3"
+                                src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=88"
+                                alt="Couple falling in love">
+                        </div>
+                        <div class="story-milestone-copy">
+                            <span class="story-milestone-number">03</span>
+                            <span class="story-milestone-label">Falling in Love</span>
+                            <h3   data-editable="story-love-title">We Fell in Love</h3>
+                            <div class="story-milestone-date"  
+                                data-editable="story-love-date">June 20, 2023</div>
+                            <p   data-editable="story-love-copy">
+                                Somewhere between ordinary mornings, long drives and the small ways we cared for
+                                one another, being together stopped feeling new and started feeling like home.
+                            </p>
+                            <div class="story-milestone-note"  
+                                data-editable="story-love-note">The moment “you and me” became “us.”</div>
+                        </div>
+                    </article>
+
+                    <article class="story-milestone reveal">
+                        <div class="story-milestone-media">
+                            <img data-image-editable="story-milestone-image-4"
+                                src="https://images.unsplash.com/photo-1460364157752-926555421a7e?auto=format&fit=crop&w=1200&q=88"
+                                alt="Marriage proposal">
+                        </div>
+                        <div class="story-milestone-copy">
+                            <span class="story-milestone-number">04</span>
+                            <span class="story-milestone-label">The Proposal</span>
+                            <h3   data-editable="story-proposal-title">The Easiest Yes</h3>
+                            <div class="story-milestone-date"  
+                                data-editable="story-proposal-date">December 25, 2025</div>
+                            <p   data-editable="story-proposal-copy">
+                                One question, one joyful yes, and a promise to keep choosing each other for a lifetime.
+                                That moment became the beginning of our forever.
+                            </p>
+                            <div class="story-milestone-note"  
+                                data-editable="story-proposal-note">And just like that, forever had a date.</div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="section" id="photos">
+            <img class="decor-slot-xl decor-gallery-left" data-image-editable="template99_decor_gallery_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092256_12691df9d878.png" alt="Large gallery corner decoration">
+            <img class="decor-slot-xl decor-gallery-right" data-image-editable="template99_decor_gallery_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820093849_d52cb2d85b3a.png" alt="Large gallery corner decoration">
+            <div class="container">
+                <div class="heading reveal">
+                    <div class="eyebrow">02 / Gallery</div>
+                    <h2 class="title">The moments<br>we love most</h2>
+                    <p class="lead">A little collection of the moments we love most before we begin a beautiful new
+                        chapter.</p>
+                </div>
+
+                <div class="gallery reveal">
+                    <img class="gallery-img gallery-main-image"
+                        src="https://tse1.mm.bing.net/th/id/OIP.RaibRInasPZaI_gTmDIq2wHaFj?r=0&pid=ImgDet&w=474&h=355&rs=1&o=7&rm=3"
+                        alt="Wedding-img">
+                    <img class="tall gallery-img"
+                        src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?auto=format&fit=crop&w=900&q=85"
+                        alt="Couple">
+                    <img class="gallery-img"
+                        src="https://tse4.mm.bing.net/th/id/OIP.oGS98fs4m_f7Tqq_1xQVxAHaFj?r=0&pid=ImgDet&w=474&h=355&rs=1&o=7&rm=3"
+                        alt="Wedding flowers">
+                    <img class="gallery-img"
+                        src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=85"
+                        alt="Wedding rings">
+                    <img class="gallery-img"
+                        src="https://images.unsplash.com/photo-1460364157752-926555421a7e?auto=format&fit=crop&w=900&q=85"
+                        alt="Wedding couple">
+                    <img class="gallery-img"
+                        src="https://afamilycdn.com/150157425591193600/2023/1/7/32343676714055647766427584716315665103154214n-1673059263626465282610-1673090051374-16730900517181931052317.jpg"
+                        alt="Wedding couple">
+                    <img class="gallery-img"
+                        src="https://i.pinimg.com/736x/1c/85/da/1c85daa72bad82b3ec9d3a34f61764e9.jpg"
+                        alt="Wedding couple">
+                </div>
+            </div>
+        </section>
+
+        <!-- Wedding -->
+        <section class="section" id="wedding">
+            <img class="decor-slot-xl decor-wedding-left" data-image-editable="template99_decor_wedding_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092258_6c73ffbcdb2f.png" alt="Large wedding flower">
+            <img class="decor-slot-xl decor-wedding-right" data-image-editable="template99_decor_wedding_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820082515_c7d2a37d22d6.png" alt="Large wedding flower">
+            <img class="decor-slot-xl decor-wedding-bow" data-image-editable="template99_decor_wedding_bow" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820091248_469d2d23b9f3.png" alt="Large wedding bow">
+            <div class="container">
+                <div class="heading reveal">
+                    <div class="eyebrow" id="schedule-date">21 / 01 / 2027</div>
+                    <div class="eyebrow">03 / Wedding Day</div>
+                    <h2 class="title">The day we<br>begin forever</h2>
+                    <p class="lead">Thursday / January 21, 2027</p>
+                </div>
+
+                <div class="schedule reveal">
+                    <article class="event">
+                        <div class="event-time">09:00</div>
+                        <span class="event-tag">Family</span>
+                        <h3>Family Ceremony</h3>
+                        <p>Our families gather together for a warm and intimate ceremony.</p>
+                    </article>
+                    <article class="event">
+                        <div class="event-time">17:30</div>
+                        <span class="event-tag">Ceremony</span>
+                        <h3>Wedding Ceremony</h3>
+                        <p>The moment we exchange our vows surrounded by the people we love.</p>
+                    </article>
+                    <article class="event">
+                        <div class="event-time">18:30</div>
+                        <span class="event-tag">Dinner</span>
+                        <h3>Wedding Dinner</h3>
+                        <p>Join us for dinner, raise a glass, and share a wonderful evening together.</p>
+                    </article>
+                    <article class="event">
+                        <div class="event-time">20:00</div>
+                        <span class="event-tag">Party</span>
+                        <h3>Music & Dance</h3>
+                        <p>Music, lights, and a beautiful evening to remember with everyone we love.</p>
+                    </article>
+                </div>
+
+                <div class="two-col" style="margin-top:25px">
+                    <div class="card reveal">
+                        <div class="eyebrow">Venue</div>
+                        <h3 class="title" style="font-size:34px;margin-top:8px">Wedding Venue</h3>
+                        <p style="color:var(--muted);margin-top:10px">Wedding Garden / Vietnam</p>
+                        <iframe class="map" data-edit-map="map" title="Wedding venue map" width="100%" height="310"
+                            src="https://www.google.com/maps?q=Da%20Nang%20Vietnam&output=embed" allowfullscreen=""
+                            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <a data-edit-map-href="map" data-editable="map_link" class="btn" target="_blank" rel="noopener"
+                            href="https://www.google.com/maps/search/?api=1&query=Da+Nang+Vietnam">Directions</a>
+                    </div>
+
+                    <div class="card reveal">
+                        <div class="eyebrow">Dress Code</div>
+                        <h3 class="title" style="font-size:34px;margin-top:8px">Dress Code</h3>
+                        <p style="color:var(--muted);margin-top:12px">Smart & elegant. We love cream, beige, soft pink,
+                            warm brown, and gentle neutral tones.</p>
+                        <div
+                            style="margin-top:25px;padding:25px;border-radius:20px;background:#f7eee9;text-align:center">
+                            <div
+                                style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-dark)">
+                                A gentle reminder</div>
+                            <div style="font-family:'Playfair Display';font-size:28px;margin-top:8px">Come as you are ♡
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section" id="faq">
+            <img class="decor-slot-xl decor-faq-left" data-image-editable="template99_decor_faq_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092253_e59e4efedcba.png" alt="Large FAQ flower">
+            <img class="decor-slot-xl decor-faq-right" data-image-editable="template99_decor_faq_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820141528_8d75f725a812.png" alt="Large FAQ flower">
+            <div class="container">
+                <div class="heading reveal">
+                    <div class="eyebrow">04 / FAQ</div>
+                    <h2 class="title">A few<br>little questions</h2>
+                    <p class="lead">A few helpful details to make your day with us easy and relaxed.</p>
+                </div>
+                <div class="faq reveal">
+                    <details>
+                        <summary>Can I bring a guest?</summary>
+                        <p>The number of guests is indicated on your invitation. If you need any help, please contact us
+                            directly.</p>
+                    </details>
+                    <details>
+                        <summary>Is the wedding indoors or outdoors?</summary>
+                        <p>The ceremony will take place in a beautiful garden setting, followed by dinner in a covered
+                            area.</p>
+                    </details>
+                    <details>
+                        <summary>What should I wear?</summary>
+                        <p>Elegant and modern attire is perfect. Pastel, cream, beige, and soft neutral tones are warmly
+                            welcomed.</p>
+                    </details>
+                    <details>
+                        <summary>Is parking available?</summary>
+                        <p>Yes, parking is available near the venue. You can also open the map in the Wedding Day
+                            section for directions.</p>
+                    </details>
+                    <details>
+                        <summary>Can I take photos during the ceremony?</summary>
+                        <p>Of course! We would love for you to capture beautiful moments. During the ceremony, please
+                            help us keep phones on silent.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Travel -->
+        <section class="section" id="travel">
+            <img class="decor-slot-xl decor-travel-left" data-image-editable="template99_decor_travel_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820141523_d00459e210a7.png" alt="Large travel flower">
+            <img class="decor-slot-xl decor-travel-right" data-image-editable="template99_decor_travel_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820095433_0ae4cd0cde02.png" alt="Large travel flower">
+            <img class="decor-slot-xl decor-travel-bow" data-image-editable="template99_decor_travel_bow" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820091125_aab5634f6447.png" alt="Large travel bow">
+            <div class="container">
+                <div class="heading reveal">
+                    <div class="eyebrow">05 / Information</div>
+                    <h2 class="title">To make the day<br>easy and joyful</h2>
+                </div>
+                <div class="info-grid">
+                    <article class="info reveal">
+                        <div class="info-content">
+                            <div class="eyebrow">01</div>
+                            <h3>Getting There</h3>
+                            <p>You can take a taxi, drive, or use a ride-hailing app. We recommend arriving about 20
+                                minutes before the ceremony.</p>
+                        </div>
+                    </article>
+                    <article class="info reveal">
+                        <div class="info-content">
+                            <div class="eyebrow">02</div>
+                            <h3>Accommodation</h3>
+                            <p>If you are traveling from out of town, we recommend booking your hotel early for the best
+                                nearby options.</p>
+                        </div>
+                    </article>
+                    <article class="info reveal">
+                        <div class="info-content">
+                            <div class="eyebrow">03</div>
+                            <h3>Bring With You</h3>
+                            <p>Bring a smile, a warm wish, and plenty of energy to celebrate this special day with us.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- People -->
+        <section class="section" id="people">
+            <img class="decor-slot-xl decor-people-left" data-image-editable="template99_decor_people_left" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092258_6c73ffbcdb2f.png" alt="Large people flower">
+            <img class="decor-slot-xl decor-people-right" data-image-editable="template99_decor_people_right" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/0d297f82-6853-11f1-b726-f272a8b8941d/20260820092256_12691df9d878.png" alt="Large people flower">
+            <div class="container">
+                <div class="heading reveal">
+                    <div class="eyebrow">06 / Our People</div>
+                    <h2 class="title">The people<br>who stand by us</h2>
+                </div>
+                <div class="people">
+                    <article class="person reveal">
+                        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=85"
+                            alt="Bridesmaid">
+                        <div class="person-content">
+                            <div class="eyebrow">Bride's side</div>
+                            <h3>Bridesmaids</h3>
+                            <p>The girls who have shared so many unforgettable moments with the bride.</p>
+                        </div>
+                    </article>
+                    <article class="person reveal">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85"
+                            alt="Groomsman">
+                        <div class="person-content">
+                            <div class="eyebrow">Groom's side</div>
+                            <h3>Groomsmen</h3>
+                            <p>The friends who have been there through the groom's most important chapters.</p>
+                        </div>
+                    </article>
+                    <article class="person reveal">
+                        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=85"
+                            alt="Family">
+                        <div class="person-content">
+                            <div class="eyebrow">Our Family</div>
+                            <h3>Both Families</h3>
+                            <p>The people whose love and support helped shape who we are today.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thanks -->
+        <footer class="thanks">
+            <img data-image-editable="template99-footer-background"
+                src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1800&q=88"
+                alt="Wedding celebration background">
+            <div class="container reveal">
+                <div class="eyebrow">Thank you for being part of our story</div>
+                <h2>See you there ♡</h2>
+                <p>Thank you for being part of our celebration. We can't wait to see you on our special day.</p>
+                <a class="btn" href="#home">Back to top ↑</a>
+            </div>
+        </footer>
+
+    </main>
+
+   
+
+    <div class="lightbox" id="lightbox">
+        <button class="close" id="closeLightbox">×</button>
+        <img id="lightboxImg" src="" alt="Wedding photo">
+    </div>
+
+    <audio id="bgMusic" loop>
+        <!-- Replace the URL below with your MP3 music link -->
+        <source src="" type="audio/mpeg">
+    </audio>
+
+    <script>
+        /* ===== EASY TO EDIT ===== */
+        let weddingDate = new Date("2027-01-21T17:30:00").getTime();
+
+        /* Opening */
+        const opening = document.getElementById("opening");
+        const openInvitation = document.getElementById("openInvitation");
+        if (opening && openInvitation) {
+            openInvitation.addEventListener("click", () => {
+                opening.classList.add("hide");
+                document.body.style.overflow = "auto";
+            });
+        }
+
+        /* Mobile menu */
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+        menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+        navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+
+
+        function buildMapEmbedUrl(address) {
+            return "https://www.google.com/maps?q=" + encodeURIComponent(address) + "&output=embed";
+        }
+
+        function buildMapSearchUrl(address) {
+            return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address);
+        }
+
+        function updateMapFromAddress(address) {
+            const cleanAddress = String(address || "").replace(/\s+/g, " ").trim();
+            if (!cleanAddress) return;
+            const mapIframe = document.querySelector('iframe[data-edit-map="map"]');
+            const mapLinks = document.querySelectorAll('[data-edit-map-href="map"]');
+            const embedUrl = buildMapEmbedUrl(cleanAddress);
+            const searchUrl = buildMapSearchUrl(cleanAddress);
+            if (mapIframe) {
+                mapIframe.removeAttribute("srcdoc");
+                mapIframe.setAttribute("src", embedUrl);
+            }
+            mapLinks.forEach(link => {
+                if (link.getAttribute("href") !== searchUrl) link.setAttribute("href", searchUrl);
+            });
+        }
+
+        function readAddressFromDirectionsLink() {
+            const link = document.querySelector('[data-edit-map-href="map"]');
+            if (!link) return "";
+            try {
+                const href = link.getAttribute("href") || "";
+                const url = new URL(href, window.location.href);
+                return url.searchParams.get("query") || url.searchParams.get("q") || "";
+            } catch (error) {
+                return "";
+            }
+        }
+
+        const savedMapAddress = readAddressFromDirectionsLink();
+        if (savedMapAddress) updateMapFromAddress(savedMapAddress);
+
+        window.addEventListener("message", event => {
+            const data = event && event.data;
+            if (!data || data.type !== "map:update") return;
+            const payload = data.payload || {};
+            const mapIframe = document.querySelector('iframe[data-edit-map="map"]');
+            if (mapIframe && payload.embedUrl) {
+                mapIframe.removeAttribute("srcdoc");
+                mapIframe.setAttribute("src", payload.embedUrl);
+            } else if (payload.address) {
+                updateMapFromAddress(payload.address);
+            } else if (payload.lat !== undefined && payload.lng !== undefined && mapIframe) {
+                const zoom = payload.zoom !== undefined ? payload.zoom : 15;
+                mapIframe.removeAttribute("srcdoc");
+                mapIframe.setAttribute("src", "https://www.google.com/maps?q=" + payload.lat + "," + payload.lng + "&z=" + zoom + "&output=embed");
+            }
+        });
+
+        (function syncMapFromEditorPanel() {
+            let lastAddress = "";
+
+            function normalizeText(value) {
+                return String(value || "").replace(/\s+/g, " ").trim();
+            }
+
+            function foldVietnamese(value) {
+                return normalizeText(value)
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .replace(/\u0111/g, "d");
+            }
+
+            function readEditorMapAddress() {
+                try {
+                    if (!window.parent || window.parent === window || !window.parent.document) return "";
+                    const inputs = Array.from(window.parent.document.querySelectorAll("input, textarea"));
+                    for (const input of inputs) {
+                        const value = normalizeText(input.value);
+                        if (!value) continue;
+                        const wrapper = input.closest("label, div, section, aside, form");
+                        const labelText = foldVietnamese((wrapper && wrapper.textContent) || "");
+                        const placeholder = foldVietnamese(input.getAttribute("placeholder") || "");
+                        if (
+                            placeholder.includes("dia chi") ||
+                            labelText.includes("dia chi hien thi") ||
+                            labelText.includes("dia chi")
+                        ) {
+                            return value;
+                        }
+                    }
+                } catch (error) { }
+                return "";
+            }
+
+            function sync() {
+                const address = readEditorMapAddress();
+                if (!address) return;
+
+                const mapIframe = document.querySelector('iframe[data-edit-map="map"]');
+                const expectedUrl = buildMapEmbedUrl(address);
+                const currentUrl = mapIframe ? mapIframe.getAttribute("src") || "" : "";
+                const hasPlaceholder = Boolean(mapIframe && mapIframe.hasAttribute("srcdoc"));
+
+                // The editor can restore the original iframe after an input update.
+                if (address === lastAddress && currentUrl === expectedUrl && !hasPlaceholder) return;
+                lastAddress = address;
+                updateMapFromAddress(address);
+            }
+
+            setInterval(sync, 400);
+            window.addEventListener("focus", sync);
+
+            const mapIframe = document.querySelector('iframe[data-edit-map="map"]');
+            if (mapIframe) {
+                new MutationObserver(sync).observe(mapIframe, {
+                    attributes: true,
+                    attributeFilter: ["src", "srcdoc"]
+                });
+            }
+        })();
+
+        /* Reveal on scroll */
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("show") });
+        }, { threshold: .12 });
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+        /* Gallery lightbox */
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+        document.querySelectorAll(".gallery-img").forEach(img => {
+            img.addEventListener("click", () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add("active");
+            });
+        });
+        document.getElementById("closeLightbox").onclick = () => lightbox.classList.remove("active");
+        lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.classList.remove("active") });
+        document.addEventListener("keydown", e => { if (e.key === "Escape") lightbox.classList.remove("active") });
+
+        /* Back to top */
+        const topBtn = document.getElementById("topBtn");
+        window.addEventListener("scroll", () => topBtn.classList.toggle("show", scrollY > 500));
+        topBtn.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+    </script>
+
+    <script id="disable-opening-js">
+        document.addEventListener('DOMContentLoaded', function () {
+            document.body.style.overflow = '';
+            document.documentElement.style.overflow = '';
+            document.querySelectorAll(
+                '.opening-screen,.opening-overlay,.opening-cover,.invitation-cover,.welcome-screen,.cover-screen,.intro-screen,#opening,#opening-screen,#opening-overlay,#cover,#cover-screen,#welcome-screen'
+            ).forEach(function (el) {
+                el.remove();
+            });
+        });
+        (function () {
+            function pad(n) {
+                return n < 10 ? "0" + n : "" + n;
+            }
+
+            function extractDateParts(raw) {
+                var parts = String(raw || "").match(/\d+/g);
+                if (!parts || parts.length < 1) return null;
+                return parts.map(function (value) {
+                    return parseInt(value, 10);
+                }).filter(function (value) {
+                    return !isNaN(value);
+                });
+            }
+
+            function readSingleDateValue(node) {
+                if (!node) return null;
+
+                // Ưu tiên text hiện tại trong preview/editor vì một số chế độ chỉ cập nhật
+                // nội dung hiển thị, còn data-editdate-value có thể vẫn giữ giá trị cũ.
+                var liveParts = extractDateParts(node.textContent);
+                if (liveParts && liveParts.length >= 1) return liveParts[0];
+
+                var fallbackParts = extractDateParts(node.getAttribute("data-editdate-value"));
+                if (!fallbackParts || fallbackParts.length < 1) return null;
+                return fallbackParts[0];
+            }
+
+            function readFullDateParts(node) {
+                if (!node) return null;
+
+                // Nếu là một element chứa đủ ngày/tháng/năm, lấy cả 3 số đầu tiên.
+                var liveParts = extractDateParts(node.textContent);
+                if (liveParts && liveParts.length >= 3) {
+                    return {
+                        day: liveParts[0],
+                        month: liveParts[1],
+                        year: liveParts[2],
+                    };
+                }
+
+                var fallbackParts = extractDateParts(node.getAttribute("data-editdate-value"));
+                if (!fallbackParts || fallbackParts.length < 3) return null;
+                return {
+                    day: fallbackParts[0],
+                    month: fallbackParts[1],
+                    year: fallbackParts[2],
+                };
+            }
+
+            function resolveTargetDate() {
+                var dateRoot = document.querySelector('[data-editdate-trigger="data-date"]');
+                var selectedDay = dateRoot && dateRoot.querySelector('[data-editable="calendar-day"]');
+                var selectedMonth = dateRoot && dateRoot.querySelector('[data-editable="calendar-month"]');
+                var selectedYear = dateRoot && dateRoot.querySelector('[data-editable="calendar-year"]');
+
+                var day = readSingleDateValue(selectedDay);
+                var month = readSingleDateValue(selectedMonth);
+                var year = readSingleDateValue(selectedYear);
+
+                if (day && month && year) {
+                    return new Date(
+                        parseInt(year, 10),
+                        parseInt(month, 10) - 1,
+                        parseInt(day, 10),
+                        0,
+                        0,
+                        0,
+                        0
+                    );
+                }
+
+                var fallback =
+                    document.querySelector('[data-editable="event-date"]') ||
+                    document.querySelector('[data-editdate="data-date"]') ||
+                    document.querySelector("[data-editdate-value]");
+
+                var fallbackParts = readFullDateParts(fallback);
+                if (!fallbackParts || !fallbackParts.day || !fallbackParts.month || !fallbackParts.year) return null;
+
+                return new Date(
+                    parseInt(fallbackParts.year, 10),
+                    parseInt(fallbackParts.month, 10) - 1,
+                    parseInt(fallbackParts.day, 10),
+                    0,
+                    0,
+                    0,
+                    0
+                );
+            }
+
+            function update() {
+                var d = document.getElementById("days");
+                var h = document.getElementById("hours");
+                var m = document.getElementById("minutes");
+                var s = document.getElementById("seconds");
+                if (!d || !h || !m || !s) return;
+
+                var target = resolveTargetDate();
+                if (!target || isNaN(target.getTime())) return;
+
+                var diff = Math.max(0, target.getTime() - new Date().getTime());
+                var totalSeconds = Math.floor(diff / 1000);
+
+                d.textContent = pad(Math.floor(totalSeconds / 86400));
+                h.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+                m.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+                s.textContent = pad(totalSeconds % 60);
+            }
+
+            update();
+            window.clearInterval(window.__mau2CountdownTimer);
+            window.__mau2CountdownTimer = window.setInterval(update, 1000);
+        })();
+    </script>
+
+</body>
+
+</html>

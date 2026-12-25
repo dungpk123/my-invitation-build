@@ -1,0 +1,4227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Marcellus&family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+:root {
+	--pink-soft: #f8c8dc;
+	--pink-strong: #e75480;
+	--pink-overlay: rgba(248, 200, 220, 0.45);
+	--cream: #fff9f3;
+	--white: #ffffff;
+	--ink: #4a3a40;
+	--line: rgba(231, 84, 128, 0.35);
+	--shadow-soft: 0 10px 24px rgba(109, 64, 83, 0.08);
+	--radius: 20px;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: "Be Vietnam Pro", sans-serif;
+	color: var(--ink);
+	background: linear-gradient(180deg, #fffefd, #fff6fb 32%, #fffaf5);
+	min-height: 100vh;
+	overflow-x: hidden;
+	position: relative;
+}
+
+.washi-texture {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: -2;
+	background-image:
+		radial-gradient(circle at 15% 20%, rgba(0, 0, 0, 0.025) 0 1px, transparent 1px),
+		radial-gradient(circle at 75% 45%, rgba(0, 0, 0, 0.02) 0 1px, transparent 1px),
+		radial-gradient(circle at 45% 75%, rgba(0, 0, 0, 0.02) 0 1px, transparent 1px);
+	background-size: 6px 6px, 7px 7px, 8px 8px;
+	opacity: 0.45;
+}
+
+
+.section {
+	position: relative;
+	z-index: 1;
+}
+
+.container {
+	width: min(1120px, 92%);
+	margin: 0 auto;
+}
+
+.hero {
+	padding: 0 0 62px;
+}
+
+.hero-banner {
+	width: 100%;
+	height: min(70vh, 570px);
+	position: relative;
+	overflow: hidden;
+}
+
+.hero-banner::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(rgba(44, 26, 33, 0.25), rgba(44, 26, 33, 0.25));
+	z-index: 1;
+	pointer-events: none;
+}
+
+.hero-banner img {
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: cover;
+}
+
+.intro-box-wrap {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	margin-top: -70px;
+	text-align: center;
+}
+
+.intro-box {
+	position: relative;
+	width: min(860px, 100%);
+	min-height: min(72vw, 620px);
+	background: rgba(255, 255, 255, 0.86);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-soft);
+	padding: 20px;
+	border: 1px solid rgba(231, 84, 128, 0.14);
+}
+
+.intro-box-inner {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: 52px 36px;
+	border: 1px solid rgba(174, 164, 168, 0.34);
+	border-radius: 16px;
+	-webkit-backdrop-filter: blur(2px);
+	backdrop-filter: blur(2px);
+}
+
+.intro-decor {
+	position: absolute;
+	width: clamp(150px, 17vw, 260px);
+	height: auto;
+	z-index: 2;
+	pointer-events: none;
+}
+
+.intro-decor-left {
+	left: clamp(-96px, -7vw, -36px);
+	top: clamp(-64px, -5vw, -20px);
+}
+
+.intro-decor-right {
+	right: clamp(-96px, -7vw, -36px);
+	bottom: clamp(-80px, -6vw, -28px);
+	transform: scaleX(-1);
+}
+
+.couple-name {
+	font-family: "Great Vibes", cursive;
+	font-size: clamp(2.5rem, 7vw, 5rem);
+	line-height: 1.15;
+	margin-bottom: 10px;
+	color: #5a3a46;
+}
+
+.couple-name span {
+	font-family: "Marcellus", serif;
+	font-size: 0.7em;
+	margin: 0 8px;
+	color: var(--pink-strong);
+}
+
+.hero-sub {
+	max-width: 560px;
+	margin: 0 auto 24px;
+	font-size: 1.08rem;
+	line-height: 1.8;
+}
+
+.hero-sakura-inline {
+	width: min(280px, 72%);
+	height: auto;
+	margin-bottom: 16px;
+	opacity: 0.95;
+	filter: drop-shadow(0 8px 14px rgba(226, 120, 158, 0.18));
+	pointer-events: none;
+}
+
+.hero-countdown {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+	width: min(420px, 100%);
+	margin: 4px auto 0;
+}
+
+.countdown-item {
+	padding: 10px 8px;
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.56);
+	border: none;
+}
+
+.countdown-item strong {
+	display: block;
+	font-family: "Cormorant Garamond", serif;
+	font-size: 2.2rem;
+	font-weight: 600;
+	line-height: 1.1;
+	color: #6a4252;
+}
+
+.countdown-item span {
+	font-family: "Marcellus", serif;
+	font-size: 0.9rem;
+	letter-spacing: 0.13em;
+	text-transform: uppercase;
+	color: #8a6675;
+}
+
+.btn {
+	border: none;
+	border-radius: 999px;
+	padding: 12px 24px;
+	font-size: 0.95rem;
+	cursor: pointer;
+	transition: all 0.35s ease;
+	font-weight: 500;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+
+
+
+.love-story,
+.event,
+.timeline,
+.album,
+.rsvp,
+.gift,
+.thankyou {
+	padding: 96px 0;
+}
+
+.two-col {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 40px;
+	align-items: center;
+}
+
+.story-image :is(img, picture) {
+	width: 100%;
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-soft);
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+.section-kicker {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.2em;
+	color: var(--pink-strong);
+	font-weight: 600;
+	margin-bottom: 12px;
+}
+
+h2 {
+	font-family: "Marcellus", serif;
+	font-size: clamp(1.8rem, 3vw, 2.4rem);
+	margin-bottom: 18px;
+	font-weight: 400;
+}
+
+.sakura-line {
+	height: 1px;
+	width: 120px;
+	background: var(--line);
+	margin-bottom: 20px;
+}
+
+.story-content p {
+	line-height: 1.95;
+	margin-bottom: 14px;
+}
+
+.after-story-bg {
+	background-image:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.82)),
+		url("https://i.postimg.cc/BXN41NBs/anhdao.png");
+	background-repeat: no-repeat, no-repeat;
+	background-size: 100% 100%, 100% 100%;
+	background-position: center top, center top;
+}
+
+.event-card {
+	max-width: 860px;
+	margin: 0 auto;
+	background: rgba(255, 255, 255, 0.86);
+	border: 1px solid rgba(231, 84, 128, 0.14);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-soft);
+	text-align: center;
+	padding: 44px 34px;
+}
+
+.event-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+	margin: 26px 0;
+}
+
+.event-item {
+	background: var(--cream);
+	border-radius: 16px;
+	padding: 20px 16px;
+}
+
+.icon {
+	display: inline-flex;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	border: 1px solid rgba(231, 84, 128, 0.35);
+	align-items: center;
+	justify-content: center;
+	color: var(--pink-strong);
+	margin-bottom: 10px;
+}
+
+.event-item h3 {
+	font-size: 1rem;
+	font-weight: 600;
+	margin-bottom: 8px;
+}
+
+.event-item p {
+	font-size: 0.92rem;
+	line-height: 1.65;
+}
+
+.btn-outline {
+	border: 1px solid rgba(231, 84, 128, 0.48);
+	color: var(--pink-strong);
+	background: #fff;
+}
+
+.btn-outline:hover {
+	background: var(--pink-soft);
+	color: #7e2c4a;
+}
+
+.timeline {
+	position: relative;
+	overflow: hidden;
+}
+
+.timeline::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: url("https://i.postimg.cc/BXN41NBs/anhdao.png");
+	background-size: cover;
+	background-position: center;
+	opacity: 0.1;
+	pointer-events: none;
+}
+
+.timeline .container {
+	position: relative;
+	z-index: 1;
+}
+
+.timeline-head {
+	text-align: center;
+	margin-bottom: 32px;
+}
+
+.timeline-track {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 18px;
+	align-items: stretch;
+}
+
+.timeline-track::before {
+	content: "";
+	position: absolute;
+	left: 24px;
+	right: 24px;
+	top: 30px;
+	height: 1px;
+	background: linear-gradient(90deg, rgba(183, 127, 104, 0.15), rgba(183, 127, 104, 0.45), rgba(183, 127, 104, 0.15));
+	z-index: 0;
+}
+
+.timeline-card {
+	position: relative;
+	z-index: 1;
+	background: #f8efe5;
+	border: 1px solid rgba(186, 145, 120, 0.28);
+	border-radius: 18px;
+	box-shadow: 0 8px 20px rgba(118, 83, 62, 0.08);
+	padding: 18px;
+	transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.timeline-card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 16px 30px rgba(118, 83, 62, 0.18);
+}
+
+.timeline-icon {
+	position: relative;
+	display: inline-flex;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	border: 1px solid rgba(186, 145, 120, 0.75);
+	background: #fff9f2;
+	margin-bottom: 12px;
+}
+
+.timeline-icon::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 100%;
+	width: 20px;
+	height: 1px;
+	background: rgba(186, 145, 120, 0.55);
+	transform: translateY(-50%);
+}
+
+.timeline-card:last-child .timeline-icon::after {
+	display: none;
+}
+
+.timeline-time {
+	font-family: "Marcellus", serif;
+	font-size: 1.26rem;
+	color: #8a5b45;
+	margin-bottom: 8px;
+}
+
+.timeline-card h3 {
+	font-size: 1.02rem;
+	font-weight: 600;
+	margin-bottom: 8px;
+	color: #65463b;
+}
+
+.timeline-card p {
+	font-size: 0.92rem;
+	line-height: 1.65;
+}
+
+.album {
+	position: relative;
+	overflow: hidden;
+}
+
+.album::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image:
+		radial-gradient(circle at 16% 30%, rgba(255, 210, 229, 0.35), transparent 46%),
+		radial-gradient(circle at 82% 16%, rgba(255, 236, 243, 0.65), transparent 42%),
+		url("https://i.postimg.cc/1tsqkLDs/hoanhdao1.png");
+	background-size: auto, auto, cover;
+	background-repeat: no-repeat;
+	opacity: 0.17;
+	pointer-events: none;
+}
+
+.album .container {
+	position: relative;
+	z-index: 1;
+}
+
+.album-head {
+	text-align: center;
+	margin-bottom: 30px;
+}
+
+.album-mobile-tools {
+	display: none;
+}
+
+.album-view-toggle {
+	border: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.9);
+	box-shadow: 0 8px 18px rgba(120, 76, 101, 0.2);
+	color: #6d4656;
+	font-size: 1.1rem;
+	cursor: pointer;
+	display: grid;
+	place-items: center;
+	transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.album-view-toggle:hover {
+	transform: translateY(-1px);
+	background: #fff;
+}
+
+.album-view-toggle .icon-close {
+	display: none;
+}
+
+.album-view-toggle.is-landscape .icon-open {
+	display: none;
+}
+
+.album-view-toggle.is-landscape .icon-close {
+	display: inline;
+}
+
+.album-mobile-modal {
+	display: none;
+}
+
+body.mobile-album-expanded {
+	overflow: hidden;
+}
+
+.album-canvas {
+	position: relative;
+	min-height: clamp(620px, 68vw, 900px);
+	padding: 40px 32px 28px;
+	border-radius: 26px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.83), rgba(255, 250, 252, 0.66));
+	border: 1px solid rgba(212, 151, 174, 0.2);
+	box-shadow: 0 20px 44px rgba(118, 79, 101, 0.12);
+}
+
+.album-petal-layer {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.album-petal-layer.back {
+	z-index: 2;
+}
+
+.album-petal-layer.front {
+	z-index: 9;
+}
+
+.album-petal {
+	position: absolute;
+	top: -8%;
+	width: 10px;
+	height: 7px;
+	border-radius: 75% 32% 70% 35%;
+	background: radial-gradient(circle at 40% 40%, #ffe2ee 0, #f6b7d3 72%, #ea91be 100%);
+	opacity: 0.42;
+	filter: blur(0.1px);
+	animation: albumPetalFall linear forwards;
+}
+
+.album-petal-layer.back .album-petal {
+	opacity: 0.24;
+	filter: blur(0.3px);
+}
+
+@keyframes albumPetalFall {
+	0% {
+		transform: translate3d(0, -6%, 0) rotate(0deg);
+	}
+
+	40% {
+		transform: translate3d(18px, 42vh, 0) rotate(145deg);
+	}
+
+	100% {
+		transform: translate3d(-24px, 92vh, 0) rotate(320deg);
+	}
+}
+
+.album-tree {
+	position: absolute;
+	left: 0;
+	bottom: 8px;
+	width: 100%;
+	max-width: none;
+	height: auto;
+	opacity: 0.94;
+	transform: translateY(calc(var(--parallax-shift, 0px) * -0.12));
+	filter: drop-shadow(0 20px 30px rgba(77, 45, 38, 0.18));
+	pointer-events: auto;
+	z-index: 3;
+}
+
+.tree-hover-zone {
+	position: absolute;
+	left: 30%;
+	bottom: 60px;
+	width: 180px;
+	height: 390px;
+	border-radius: 120px;
+	z-index: 8;
+}
+
+.album-branch {
+	position: absolute;
+	height: 2px;
+	transform-origin: left center;
+	background: linear-gradient(90deg, rgba(101, 69, 53, 0.78), rgba(145, 102, 77, 0.5) 70%, transparent);
+	opacity: 0.78;
+	pointer-events: none;
+	z-index: 5;
+}
+
+.branch-1 {
+	left: 30%;
+	top: 68%;
+	width: 195px;
+	transform: rotate(-18deg);
+}
+
+.branch-2 {
+	left: 33%;
+	top: 56%;
+	width: 265px;
+	transform: rotate(-7deg);
+}
+
+.branch-3 {
+	left: 38%;
+	top: 41%;
+	width: 275px;
+	transform: rotate(7deg);
+}
+
+.branch-4 {
+	left: 43%;
+	top: 62%;
+	width: 255px;
+	transform: rotate(-20deg);
+}
+
+.branch-5 {
+	left: 47%;
+	top: 49%;
+	width: 230px;
+	transform: rotate(-2deg);
+}
+
+.memory-hanger {
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	width: var(--card-size);
+	height: calc(var(--drop) + var(--card-size) + 48px);
+	margin-left: var(--offset-x, 0px);
+	margin-top: var(--offset-y, 0px);
+	transform: translate(-50%, -8px);
+	transform-origin: 50% 0;
+	z-index: 6;
+	transition: filter 0.34s ease, opacity 0.34s ease;
+	pointer-events: none;
+}
+
+.fx-hanger-wind {
+	animation: hangerSway var(--wind-duration, 6.4s) ease-in-out infinite;
+	animation-delay: var(--delay, 0s);
+}
+
+.depth-back {
+	z-index: 4;
+}
+
+.depth-mid {
+	z-index: 6;
+}
+
+.depth-front {
+	z-index: 7;
+}
+
+.hanger-wire {
+	position: absolute;
+	left: 50%;
+	top: 0;
+	width: 2px;
+	height: var(--drop);
+	border-radius: 10px;
+	transform: translateX(-50%) rotate(var(--wire-tilt));
+	transform-origin: top center;
+	pointer-events: none;
+}
+
+.hanger-wire::after {
+	content: "";
+	position: absolute;
+	left: -3px;
+	top: 12px;
+	width: 12px;
+	height: calc(var(--drop) - 18px);
+	border-left: 2px solid rgba(165, 120, 95, 0.35);
+	border-radius: 60% 0 0 55%;
+	opacity: 0.85;
+}
+
+.wood-clip {
+	position: absolute;
+	left: 50%;
+	top: calc(var(--drop) - 10px);
+	width: 20px;
+	height: 14px;
+	border-radius: 4px;
+	background: linear-gradient(180deg, #d8b695, #c69873);
+	border: 1px solid rgba(151, 110, 84, 0.35);
+	box-shadow: 0 2px 6px rgba(95, 61, 42, 0.2);
+	transform: translateX(-50%);
+	z-index: 2;
+	pointer-events: none;
+}
+
+.memory-card {
+	position: absolute;
+	left: 50%;
+	top: var(--drop);
+	width: var(--card-size);
+	height: var(--card-size);
+	border: none;
+	padding: 0;
+	cursor: pointer;
+	background: transparent;
+	transform: translateX(-50%) rotate(var(--tilt));
+	transform-origin: 50% 0;
+	border-radius: clamp(16px, 2.2vw, 24px);
+	overflow: hidden;
+	transition: transform 0.35s ease, filter 0.35s ease;
+	pointer-events: auto;
+}
+
+.memory-card :is(img, picture) {
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: cover;
+	border-radius: inherit;
+	border: 2px solid rgba(255, 255, 255, 0.95);
+	box-shadow: 0 13px 24px rgba(120, 76, 101, 0.2);
+	transition: transform 0.38s ease, box-shadow 0.38s ease;
+}
+
+.memory-hanger:nth-of-type(2n) .memory-card :is(img, picture) {
+	border-color: rgba(255, 228, 240, 0.96);
+}
+
+.memory-card .overlay {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: radial-gradient(circle at 28% 30%, rgba(255, 255, 255, 0.12), rgba(248, 200, 220, 0.24));
+	transition: opacity 0.3s ease;
+}
+
+.memory-caption {
+	position: absolute;
+	left: 50%;
+	top: calc(var(--drop) + var(--card-size) + 12px);
+	transform: translateX(-50%);
+	font-size: 0.78rem;
+	line-height: 1.3;
+	letter-spacing: 0.03em;
+	padding: 4px 8px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.78);
+	color: #73535e;
+	white-space: nowrap;
+	box-shadow: 0 6px 12px rgba(143, 97, 117, 0.12);
+	pointer-events: none;
+}
+
+
+.fx-hanger-wind.is-gusting {
+	animation: hangerGust 1.75s ease-in-out 1;
+	animation-delay: calc(var(--delay, 0s) * 0.42);
+}
+
+
+
+.memory-hanger:hover .memory-card,
+.memory-card:hover {
+	transform: translateX(-50%) rotate(var(--tilt)) scale(1.04);
+}
+
+.memory-card:hover :is(img, picture) {
+	box-shadow: 0 22px 34px rgba(120, 76, 101, 0.29);
+}
+
+.memory-card:hover .overlay {
+	opacity: 0.6;
+}
+
+.album-tree:hover~.fx-hanger-wind,
+.tree-hover-zone:hover~.fx-hanger-wind {
+	animation: hangerGust 1.9s ease-in-out infinite;
+	animation-delay: var(--delay, 0s);
+}
+
+.album-canvas.focus-mode .album-item {
+	opacity: 0.42;
+	filter: blur(1.4px) saturate(0.8);
+}
+
+.album-canvas.focus-mode .album-item.is-active {
+	opacity: 1;
+	filter: none;
+	z-index: 4;
+}
+
+@keyframes hangerSway {
+	0% {
+		transform: translate(-50%, -8px) rotate(calc(var(--wind-angle, 1.1deg) * -1));
+	}
+
+	45% {
+		transform: translate(-50%, -9px) rotate(var(--wind-angle, 1.1deg));
+	}
+
+	100% {
+		transform: translate(-50%, -8px) rotate(calc(var(--wind-angle, 1.1deg) * -1));
+	}
+}
+
+@keyframes hangerGust {
+	0% {
+		transform: translate(-50%, -8px) rotate(calc(var(--gust-angle, 2.3deg) * -1));
+	}
+
+	50% {
+		transform: translate(-50%, -10px) rotate(var(--gust-angle, 2.3deg));
+	}
+
+	100% {
+		transform: translate(-50%, -8px) rotate(calc(var(--gust-angle, 2.3deg) * -1));
+	}
+}
+
+.hanger-1 {
+	--x: 16%;
+	--y: 38%;
+	--offset-x: 0px;
+	--offset-y: 0px;
+	--drop: 70px;
+	--card-size: 30%;
+	--tilt: -3deg;
+	--wire-tilt: -2deg;
+	--delay: 0.1s;
+	--wind-duration: 6.5s;
+	--wind-angle: 1deg;
+	--gust-angle: 2.4deg;
+}
+
+.hanger-2 {
+	--x: 30%;
+	--y: 30%;
+	--offset-x: 0px;
+	--offset-y: 0px;
+	--drop: 86px;
+	--card-size: 30%;
+	--tilt: 3deg;
+	--wire-tilt: 1.5deg;
+	--delay: 0.2s;
+	--wind-duration: 7.1s;
+	--wind-angle: 1.3deg;
+	--gust-angle: 2.7deg;
+}
+
+.hanger-3 {
+	--x: 44%;
+	--y: 26%;
+	--offset-x: 0px;
+	--offset-y: 0px;
+	--drop: 78px;
+	--card-size: 30%;
+	--tilt: -2deg;
+	--wire-tilt: -1deg;
+	--delay: 0.28s;
+	--wind-duration: 6.2s;
+	--wind-angle: 1.1deg;
+	--gust-angle: 2.5deg;
+}
+
+.hanger-4 {
+	--x: 58%;
+	--y: 30%;
+	--offset-x: 0px;
+	--offset-y: 0px;
+	--drop: 88px;
+	--card-size: 30%;
+	--tilt: 4deg;
+	--wire-tilt: 2deg;
+	--delay: 0.14s;
+	--wind-duration: 7.6s;
+	--wind-angle: 1.45deg;
+	--gust-angle: 2.9deg;
+}
+
+.hanger-5 {
+	--x: 72%;
+	--y: 34%;
+	--offset-x: 0px;
+	--offset-y: 0px;
+	--drop: 72px;
+	--card-size: 30%;
+	--tilt: -3deg;
+	--wire-tilt: -2deg;
+	--delay: 0.31s;
+	--wind-duration: 6.8s;
+	--wind-angle: 1.15deg;
+	--gust-angle: 2.6deg;
+}
+
+.hanger-6 {
+	--x: 22%;
+	--y: 48%;
+	--offset-x: 0px;
+	--offset-y: 0px;
+	--drop: 78px;
+	--card-size: 30%;
+	--tilt: 3deg;
+	--wire-tilt: 1deg;
+	--delay: 0.24s;
+	--wind-duration: 7.3s;
+	--wind-angle: 1.25deg;
+	--gust-angle: 2.8deg;
+}
+
+.hanger-7 {
+	--x: 38%;
+	--y: 46%;
+	--offset-x: 0px;
+	--offset-y: 0px;
+	--drop: 70px;
+	--card-size: 30%;
+	--tilt: -2deg;
+	--wire-tilt: -1deg;
+	--delay: 0.24s;
+	--wind-duration: 6.4s;
+	--wind-angle: 1.05deg;
+	--gust-angle: 2.5deg;
+}
+
+.hanger-8 {
+	--x: 52%;
+	--y: 48%;
+	--offset-x: 0px;
+	--offset-y: 0px;
+	--drop: 82px;
+	--card-size: 30%;
+	--tilt: 3deg;
+	--wire-tilt: 1deg;
+	--delay: 0.24s;
+	--wind-duration: 7.5s;
+	--wind-angle: 1.4deg;
+	--gust-angle: 2.9deg;
+}
+
+.hanger-9 {
+	--x: 66%;
+	--y: 50%;
+	--offset-x: 0px;
+	--offset-y: 0px;
+	--drop: 76px;
+	--card-size: 30%;
+	--tilt: -3deg;
+	--wire-tilt: -1.5deg;
+	--delay: 0.24s;
+	--wind-duration: 6.7s;
+	--wind-angle: 1.2deg;
+	--gust-angle: 2.7deg;
+}
+
+.hanger-10 {
+	--x: 80%;
+	--y: 46%;
+	--offset-x: 0px;
+	--offset-y: 0px;
+	--drop: 72px;
+	--card-size: 30%;
+	--tilt: 3deg;
+	--wire-tilt: 1deg;
+	--delay: 0.24s;
+	--wind-duration: 7s;
+	--wind-angle: 1.25deg;
+	--gust-angle: 2.8deg;
+}
+
+.rsvp-card {
+	max-width: 760px;
+	margin: 0 auto;
+	background: rgba(255, 255, 255, 0.87);
+	border: 1px solid rgba(231, 84, 128, 0.14);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-soft);
+	padding: 42px 28px;
+	text-align: center;
+}
+
+.rsvp-intro {
+	max-width: 520px;
+	margin: 0 auto 20px;
+	line-height: 1.8;
+	color: #6d505d;
+}
+
+.rsvp-card.success {
+	box-shadow: 0 16px 36px rgba(105, 168, 118, 0.18);
+	border-color: rgba(105, 168, 118, 0.32);
+}
+
+.wish-form {
+	display: grid;
+	gap: 14px;
+	text-align: left;
+}
+
+.wish-form label span {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 0.9rem;
+}
+
+.wish-form input,
+.wish-form select,
+.wish-form textarea {
+	width: 100%;
+	border: 1px solid rgba(231, 84, 128, 0.24);
+	border-radius: 16px;
+	padding: 12px 14px;
+	font-family: inherit;
+	font-size: 0.95rem;
+	background: #fff;
+	outline: none;
+	transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wish-form input:focus,
+.wish-form select:focus,
+.wish-form textarea:focus {
+	border-color: rgba(231, 84, 128, 0.65);
+	box-shadow: 0 0 0 4px rgba(231, 84, 128, 0.1);
+}
+
+.wish-form select {
+	appearance: none;
+	background-image: linear-gradient(45deg, transparent 50%, #a26e82 50%), linear-gradient(135deg, #a26e82 50%, transparent 50%);
+	background-position: calc(100% - 18px) calc(1.05em + 1px), calc(100% - 12px) calc(1.05em + 1px);
+	background-size: 6px 6px, 6px 6px;
+	background-repeat: no-repeat;
+}
+
+.wish-form textarea {
+	resize: none;
+	min-height: 128px;
+}
+
+.btn-gradient {
+	margin-top: 8px;
+	color: #fff;
+	background: linear-gradient(120deg, #e75480, #ef7ea1, #f6a8c3);
+	background-size: 180% 180%;
+}
+
+.btn-gradient:hover {
+	background-position: 100% 50%;
+	transform: translateY(-2px);
+}
+
+.form-message {
+	min-height: 18px;
+	font-size: 0.9rem;
+	color: #7e2c4a;
+}
+
+.rsvp-actions {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.view-details-btn {
+	background: #fff;
+	border: 1px solid rgba(231, 84, 128, 0.36);
+	color: #9b4665;
+	padding: 8px 14px;
+	border-radius: 999px;
+	font-size: 0.88rem;
+	cursor: pointer;
+	transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.view-details-btn:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 14px rgba(134, 82, 106, 0.14);
+}
+
+.wish-summary {
+	margin-top: 18px;
+	padding: 12px 14px;
+	border-radius: 14px;
+	background: rgba(255, 245, 250, 0.72);
+	border: 1px solid rgba(231, 84, 128, 0.2);
+	font-size: 0.9rem;
+	color: #7e5364;
+}
+
+.wish-list {
+	margin-top: 12px;
+	display: grid;
+	gap: 10px;
+	max-height: 260px;
+	overflow: auto;
+	padding-right: 4px;
+}
+
+.wish-item {
+	background: rgba(255, 255, 255, 0.9);
+	border: 1px solid rgba(233, 170, 196, 0.34);
+	border-radius: 14px;
+	padding: 10px 12px;
+}
+
+.wish-item-text {
+	font-size: 0.92rem;
+	line-height: 1.55;
+	color: #5e3f4c;
+}
+
+.wish-item-author {
+	margin-top: 6px;
+	font-size: 0.84rem;
+	color: #93657a;
+	text-align: right;
+}
+
+.detail-tabs {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+
+.detail-tab-btn {
+	flex: 1;
+	padding: 8px 12px;
+	border: 1px solid rgba(231, 84, 128, 0.3);
+	border-radius: 999px;
+	background: #fff;
+	color: #9b4665;
+	font-size: 0.88rem;
+	cursor: pointer;
+	transition: background 0.2s, color 0.2s;
+}
+
+.detail-tab-btn.active {
+	background: linear-gradient(120deg, #e75480, #ef7ea1);
+	color: #fff;
+	border-color: transparent;
+}
+
+.detail-tab-count {
+	display: inline-block;
+	background: rgba(255, 255, 255, 0.3);
+	border-radius: 999px;
+	padding: 0 7px;
+	font-size: 0.82em;
+	margin-left: 4px;
+	font-weight: 600;
+}
+
+.detail-tab-btn:not(.active) .detail-tab-count {
+	background: rgba(231, 84, 128, 0.12);
+	color: #e75480;
+}
+
+.detail-tab-panel[hidden] {
+	display: none;
+}
+
+.rsvp-success-popup {
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(34, 20, 28, 0.52);
+	backdrop-filter: blur(3px);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.26s ease;
+}
+
+.rsvp-success-popup.open {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.rsvp-success-card {
+	width: min(90vw, 380px);
+	background: #fff;
+	border-radius: 20px;
+	padding: 36px 28px 28px;
+	text-align: center;
+	box-shadow: 0 22px 40px rgba(33, 20, 30, 0.28);
+	border: 1px solid rgba(228, 178, 199, 0.5);
+}
+
+.rsvp-success-icon {
+	width: 60px;
+	height: 60px;
+	margin: 0 auto 16px;
+	background: linear-gradient(135deg, #e75480, #f6a8c3);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #fff;
+	font-size: 1.8rem;
+	line-height: 1;
+}
+
+.rsvp-success-title {
+	font-family: "Marcellus", serif;
+	font-size: 1.25rem;
+	color: #634553;
+	margin-bottom: 10px;
+}
+
+.rsvp-success-msg {
+	font-size: 0.95rem;
+	color: #7e5364;
+	margin-bottom: 20px;
+	line-height: 1.6;
+}
+
+.detail-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 42;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(34, 20, 28, 0.52);
+	backdrop-filter: blur(3px);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.26s ease;
+}
+
+.detail-modal.open {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.detail-modal-card {
+	width: min(94vw, 860px);
+	max-height: min(86vh, 760px);
+	overflow: auto;
+	background: #fff;
+	border-radius: 20px;
+	padding: 16px;
+	box-shadow: 0 22px 40px rgba(33, 20, 30, 0.28);
+	border: 1px solid rgba(228, 178, 199, 0.5);
+}
+
+.detail-modal-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.detail-modal-title {
+	font-family: "Marcellus", serif;
+	font-size: 1.3rem;
+	color: #634553;
+}
+
+.detail-modal-close {
+	border: none;
+	background: rgba(255, 233, 243, 0.95);
+	color: #9e4b6d;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	cursor: pointer;
+	font-size: 1.15rem;
+	line-height: 1;
+}
+
+.detail-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.92rem;
+	color: #5f4451;
+	background: #fff;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.detail-table th,
+.detail-table td {
+	border: 1px solid rgba(223, 194, 206, 0.72);
+	padding: 8px 10px;
+	text-align: left;
+	vertical-align: top;
+}
+
+.detail-table th {
+	background: rgba(255, 243, 248, 0.94);
+	color: #805266;
+	font-weight: 600;
+}
+
+.thankyou {
+	padding-top: 28px;
+}
+
+.gift {
+	padding-top: 30px;
+}
+
+.gift-card {
+	position: relative;
+	max-width: 820px;
+	margin: 0 auto;
+	padding: 26px;
+	border-radius: 34px;
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(255, 247, 251, 0.82));
+	box-shadow: 0 14px 30px rgba(115, 82, 99, 0.12);
+	overflow: hidden;
+}
+
+.gift-inner {
+	position: relative;
+	border: 2px solid rgba(245, 165, 180, 0.76);
+	border-radius: 30px;
+	padding: 38px 30px 32px;
+	background: rgba(255, 255, 255, 0.52);
+}
+
+.gift-inner::after {
+	content: "";
+	position: absolute;
+	inset: 8px;
+	border: 2px solid rgba(245, 165, 180, 0.62);
+	border-radius: 24px;
+	pointer-events: none;
+}
+
+.gift-corner-flower {
+	position: absolute;
+	top: 10px;
+	right: 20px;
+	width: clamp(66px, 9vw, 104px);
+	height: auto;
+	filter: drop-shadow(0 6px 12px rgba(195, 113, 146, 0.3));
+	z-index: 2;
+}
+
+.gift-note {
+	max-width: 560px;
+	margin: 0 auto 22px;
+	line-height: 1.8;
+	text-align: center;
+	color: #6f5662;
+}
+
+.gift-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	position: relative;
+	z-index: 1;
+}
+
+.gift-info {
+	background: rgba(255, 255, 255, 0.8);
+	border: 1px solid rgba(240, 170, 193, 0.5);
+	border-radius: 16px;
+	padding: 18px 16px;
+	box-shadow: 0 8px 16px rgba(141, 96, 120, 0.08);
+}
+
+.gift-info h3 {
+	font-family: "Cormorant Garamond", serif;
+	font-size: 1.32rem;
+	font-weight: 700;
+	margin-bottom: 8px;
+	color: #6f4457;
+}
+
+.gift-info p {
+	font-size: 0.93rem;
+	line-height: 1.75;
+	color: #624a55;
+}
+
+.gift-qr {
+	margin-top: 12px;
+	display: grid;
+	justify-items: center;
+	gap: 8px;
+	padding-top: 10px;
+	border-top: 1px dashed rgba(229, 152, 180, 0.5);
+}
+
+.gift-qr :is(img, picture) {
+	width: 132px;
+	height: 132px;
+	padding: 8px;
+	border-radius: 14px;
+	background: #fff;
+	border: 1px solid rgba(232, 164, 190, 0.5);
+	box-shadow: 0 6px 12px rgba(139, 96, 120, 0.12);
+}
+
+.gift-qr span {
+	font-size: 0.8rem;
+	letter-spacing: 0.03em;
+	color: #835c6d;
+	text-align: center;
+}
+
+.thankyou-card {
+	max-width: 780px;
+	margin: 0 auto;
+	padding: 46px 30px;
+	border-radius: 24px;
+	text-align: center;
+	background: linear-gradient(170deg, rgba(255, 255, 255, 0.9), rgba(255, 245, 250, 0.82));
+	border: 1px solid rgba(231, 84, 128, 0.15);
+	box-shadow: 0 14px 28px rgba(112, 74, 93, 0.1);
+	position: relative;
+	overflow: hidden;
+}
+
+.thankyou-card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at 15% 20%, rgba(245, 192, 214, 0.2), transparent 38%), radial-gradient(circle at 85% 82%, rgba(255, 220, 234, 0.28), transparent 45%);
+	pointer-events: none;
+}
+
+.thankyou-card > * {
+	position: relative;
+	z-index: 1;
+}
+
+.thankyou-card p {
+	max-width: 620px;
+	margin: 0 auto 12px;
+	line-height: 1.9;
+}
+
+.thankyou-sign {
+	margin-top: 12px;
+	font-family: "Great Vibes", cursive;
+	font-size: clamp(2rem, 4vw, 2.6rem);
+	color: #77485a;
+}
+
+.section-fx,
+.fx-story,
+.fx-event,
+.fx-timeline,
+.fx-album,
+.fx-rsvp,
+.fx-gift,
+.fx-thankyou {
+	transition: transform 0.85s ease, opacity 0.85s ease, filter 0.85s ease;
+}
+
+.fx-story .story-image,
+.fx-story .story-content {
+	transition: transform 0.9s ease, opacity 0.9s ease;
+}
+
+.fx-story .story-image {
+	transform: translateX(-28px) rotate(-1.5deg);
+	opacity: 0;
+}
+
+.fx-story .story-content {
+	transform: translateX(28px);
+	opacity: 0;
+}
+
+.fx-story.in-view .story-image,
+.fx-story.in-view .story-content {
+	transform: none;
+	opacity: 1;
+}
+
+.fx-event .event-card {
+	transform: perspective(1000px) rotateX(10deg) scale(0.96);
+	opacity: 0;
+	transition: transform 0.85s ease, opacity 0.85s ease;
+}
+
+.fx-event.in-view .event-card {
+	transform: perspective(1000px) rotateX(0deg) scale(1);
+	opacity: 1;
+}
+
+.fx-timeline .timeline-track {
+	transform: translateY(26px);
+	opacity: 0;
+	transition: transform 0.85s ease, opacity 0.85s ease;
+}
+
+.fx-timeline .timeline-card {
+	transition: transform 0.7s ease, box-shadow 0.4s ease, opacity 0.7s ease;
+	opacity: 0;
+	transform: translateY(18px);
+}
+
+.fx-timeline.in-view .timeline-track {
+	transform: none;
+	opacity: 1;
+}
+
+.fx-timeline.in-view .timeline-card {
+	opacity: 1;
+	transform: none;
+}
+
+.fx-timeline.in-view .timeline-card:nth-child(1) {
+	transition-delay: 0.04s;
+}
+
+.fx-timeline.in-view .timeline-card:nth-child(2) {
+	transition-delay: 0.12s;
+}
+
+.fx-timeline.in-view .timeline-card:nth-child(3) {
+	transition-delay: 0.2s;
+}
+
+.fx-timeline.in-view .timeline-card:nth-child(4) {
+	transition-delay: 0.28s;
+}
+
+.fx-album .album-tree {
+	transition: transform 1s ease, opacity 1s ease;
+	opacity: 0.82;
+	transform: scale(0.95) translateY(24px) translateY(calc(var(--parallax-shift, 0px) * -0.12));
+}
+
+.fx-album.in-view .album-tree {
+	opacity: 0.94;
+	transform: scale(1) translateY(calc(var(--parallax-shift, 0px) * -0.12));
+}
+
+.fx-rsvp .rsvp-card {
+	opacity: 0;
+	transform: translateY(24px) scale(0.97);
+	transition: transform 0.85s ease, opacity 0.85s ease, box-shadow 0.6s ease;
+}
+
+.fx-rsvp.in-view .rsvp-card {
+	opacity: 1;
+	transform: none;
+	box-shadow: 0 18px 34px rgba(139, 94, 116, 0.16);
+}
+
+.fx-gift .gift-card {
+	opacity: 0;
+	transform: translateY(24px) scale(0.98);
+	transition: transform 0.85s ease, opacity 0.85s ease;
+}
+
+.fx-gift .gift-inner,
+.fx-gift .gift-inner::after {
+	transition: opacity 0.9s ease, transform 0.9s ease;
+	opacity: 0;
+	transform: scale(0.97);
+}
+
+.fx-gift.in-view .gift-card,
+.fx-gift.in-view .gift-inner,
+.fx-gift.in-view .gift-inner::after {
+	opacity: 1;
+	transform: none;
+}
+
+.fx-thankyou .thankyou-card {
+	opacity: 0;
+	transform: translateY(24px);
+	transition: transform 0.85s ease, opacity 0.85s ease;
+}
+
+.fx-thankyou .thankyou-sign {
+	opacity: 0;
+	transform: translateY(12px) scale(0.95);
+	transition: transform 0.9s ease 0.2s, opacity 0.9s ease 0.2s;
+}
+
+.fx-thankyou.in-view .thankyou-card,
+.fx-thankyou.in-view .thankyou-sign {
+	opacity: 1;
+	transform: none;
+}
+
+.music-fab {
+	position: fixed;
+	left: 16px;
+	bottom: 16px;
+	z-index: 30;
+	border: none;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.92);
+	box-shadow: 0 10px 22px rgba(97, 63, 79, 0.24);
+	color: #5e3d4b;
+	display: grid;
+	place-items: center;
+	font-size: 1.35rem;
+	cursor: pointer;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.music-fab:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 12px 24px rgba(97, 63, 79, 0.28);
+}
+
+.music-fab .music-icon {
+	display: inline-block;
+	line-height: 1;
+	transform-origin: 50% 50%;
+}
+
+.music-fab.is-playing {
+	background: rgba(255, 236, 244, 0.95);
+}
+
+.music-fab.is-playing .music-icon {
+	animation: musicSpin 2.2s linear infinite;
+}
+
+@keyframes musicSpin {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.reveal {
+	opacity: 0;
+	transform: translateY(30px);
+	transition: opacity 0.85s ease, transform 0.85s ease, filter 0.85s ease;
+	will-change: transform, opacity;
+}
+
+.fade-up {
+	filter: blur(8px);
+}
+
+.slide-left {
+	transform: translateX(-42px);
+}
+
+.slide-right {
+	transform: translateX(42px);
+}
+
+.reveal.show {
+	opacity: 1;
+	transform: translate(0, 0);
+	filter: blur(0);
+}
+
+.memory-hanger.reveal {
+	opacity: 0;
+	filter: blur(2px);
+	transform: translate(-50%, 14px);
+}
+
+.memory-hanger.reveal.show {
+	opacity: 1;
+	filter: blur(0);
+	transform: translate(-50%, -8px);
+	animation: hangerBloomIn 0.8s cubic-bezier(0.23, 1.06, 0.34, 1) both;
+	animation-delay: var(--delay, 0s);
+}
+
+.memory-hanger.fx-hanger-wind.reveal.show {
+	animation: hangerBloomIn 0.8s cubic-bezier(0.23, 1.06, 0.34, 1) both, hangerSway var(--wind-duration, 6.4s) ease-in-out infinite;
+	animation-delay: var(--delay, 0s), calc(var(--delay, 0s) + 0.75s);
+}
+
+@keyframes hangerBloomIn {
+	0% {
+		transform: translate(-50%, 18px);
+	}
+
+	70% {
+		transform: translate(-50%, -10px);
+	}
+
+	100% {
+		transform: translate(-50%, -8px);
+	}
+}
+
+@media (max-width: 960px) {
+	.two-col {
+		grid-template-columns: 1fr;
+	}
+
+	.event-grid,
+	.timeline-track {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.intro-box {
+		min-height: 480px;
+	}
+
+	.intro-box-inner {
+		padding: 42px 22px;
+	}
+
+	.album-canvas {
+		min-height: 680px;
+	}
+
+	.album-tree {
+		left: 0;
+		bottom: 6px;
+		width: 100%;
+		max-width: none;
+		opacity: 0.9;
+	}
+
+	.tree-hover-zone {
+		left: 28%;
+		bottom: 44px;
+		width: 145px;
+		height: 300px;
+	}
+
+	.hanger-6 {
+		--x: 54%;
+	}
+
+	.memory-caption {
+		font-size: 0.72rem;
+	}
+}
+
+@media (max-width: 900px) {
+	.album .container {
+		overflow-x: auto;
+		overflow-y: visible;
+		padding-bottom: 6px;
+	}
+
+	.album-mobile-tools {
+		display: flex;
+		justify-content: flex-end;
+		margin: -14px 0 10px;
+	}
+
+	.album-canvas {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		min-height: 0;
+		min-width: 0;
+		padding: 24px 12px 18px;
+	}
+
+	.album-petal-layer {
+		display: none;
+	}
+
+	.album-tree,
+	.fx-album .album-tree,
+	.fx-album.in-view .album-tree {
+		position: relative;
+		left: 50%;
+		bottom: auto;
+		width: min(86vw, 420px);
+		max-width: 420px;
+		display: block;
+		margin: 0 0 6px;
+		opacity: 0.94;
+		transform: translateX(-50%) !important;
+	}
+
+	.tree-hover-zone,
+	.album-branch {
+		display: none;
+	}
+
+	.memory-hanger {
+		position: relative;
+		left: auto;
+		top: auto;
+		width: 100%;
+		height: auto;
+		display: grid;
+		grid-template-columns: 34px 90px 1fr;
+		align-items: center;
+		gap: 12px;
+		padding: 8px 10px;
+		border-radius: 18px;
+		background: rgba(255, 255, 255, 0.76);
+		transform: none !important;
+		animation: none !important;
+	}
+
+	.memory-hanger::before {
+		content: "❀";
+		font-size: 1.1rem;
+		text-align: center;
+		color: #d77da0;
+	}
+
+	.hanger-wire,
+	.wood-clip {
+		display: none;
+	}
+
+	.memory-card {
+		position: static;
+		transform: none;
+		width: 90px;
+		height: 90px;
+	}
+
+	.memory-card :is(img, picture),
+	.memory-card .overlay {
+		grid-column: 2;
+		grid-row: 1;
+		width: 90px;
+		height: 90px;
+		border-radius: 16px;
+	}
+
+	.memory-caption {
+		position: static;
+		transform: none;
+		box-shadow: none;
+		padding: 0;
+		background: transparent;
+		font-size: 0.8rem;
+		line-height: 1.5;
+		white-space: normal;
+		text-align: left;
+	}
+
+	.memory-card:hover {
+		transform: translateY(-2px);
+	}
+
+	.memory-hanger.reveal {
+		transform: translateY(8px);
+	}
+
+	.memory-hanger.reveal.show {
+		transform: translateY(0);
+		animation: none;
+	}
+
+	.album-canvas.landscape-mode {
+		display: block;
+		min-width: 760px;
+		min-height: 620px;
+		padding: 32px 26px 20px;
+	}
+
+	.album-canvas.landscape-mode .memory-hanger {
+		--card-size: 20%;
+		--drop: 72px;
+	}
+
+	.album-canvas.landscape-mode .hanger-1 {
+		--x: 16%;
+		--y: 67%;
+	}
+
+	.album-canvas.landscape-mode .hanger-2 {
+		--x: 25%;
+		--y: 48%;
+	}
+
+	.album-canvas.landscape-mode .hanger-3 {
+		--x: 35%;
+		--y: 62%;
+	}
+
+	.album-canvas.landscape-mode .hanger-4 {
+		--x: 47%;
+		--y: 54%;
+	}
+
+	.album-canvas.landscape-mode .hanger-5 {
+		--x: 37%;
+		--y: 34%;
+	}
+
+	.album-canvas.landscape-mode .hanger-6 {
+		--x: 46%;
+		--y: 30%;
+	}
+
+	.album-canvas.landscape-mode .hanger-7 {
+		--x: 59%;
+		--y: 24%;
+	}
+
+	.album-canvas.landscape-mode .hanger-8 {
+		--x: 64%;
+		--y: 48%;
+	}
+
+	.album-canvas.landscape-mode .hanger-9 {
+		--x: 71%;
+		--y: 33%;
+	}
+
+	.album-canvas.landscape-mode .hanger-10 {
+		--x: 76%;
+		--y: 55%;
+	}
+
+	.album-canvas.landscape-mode .album-petal-layer {
+		display: block;
+	}
+
+	.album-canvas.landscape-mode .album-tree,
+	.album-canvas.landscape-mode .fx-album .album-tree,
+	.album-canvas.landscape-mode .fx-album.in-view .album-tree {
+		position: absolute;
+		left: 0;
+		bottom: 8px;
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		opacity: 0.94;
+		transform: translateY(calc(var(--parallax-shift, 0px) * -0.12)) !important;
+	}
+
+	.album-canvas.landscape-mode .tree-hover-zone {
+		display: block;
+		left: 30%;
+		bottom: 50px;
+		width: 160px;
+		height: 320px;
+	}
+
+	.album-canvas.landscape-mode .album-branch {
+		display: block;
+	}
+
+	.album-canvas.landscape-mode .memory-hanger {
+		position: absolute;
+		left: var(--x);
+		top: var(--y);
+		width: var(--card-size);
+		height: calc(var(--drop) + var(--card-size) + 48px);
+		display: block;
+		padding: 0;
+		border-radius: 0;
+		background: transparent;
+		transform: translate(-50%, -8px) !important;
+	}
+
+	.album-canvas.landscape-mode .memory-hanger::before {
+		display: none;
+	}
+
+	.album-canvas.landscape-mode .hanger-wire,
+	.album-canvas.landscape-mode .wood-clip {
+		display: block;
+	}
+
+	.album-canvas.landscape-mode .memory-card {
+		position: absolute;
+		left: 50%;
+		top: var(--drop);
+		width: var(--card-size);
+		height: var(--card-size);
+		transform: translateX(-50%) rotate(var(--tilt));
+	}
+
+	.album-canvas.landscape-mode .memory-card :is(img, picture),
+	.album-canvas.landscape-mode .memory-card .overlay {
+		width: 100%;
+		height: 100%;
+		grid-column: auto;
+		grid-row: auto;
+		border-radius: inherit;
+	}
+
+	.album-canvas.landscape-mode .memory-caption {
+		position: absolute;
+		left: 50%;
+		top: calc(var(--drop) + var(--card-size) + 12px);
+		transform: translateX(-50%);
+		box-shadow: 0 6px 12px rgba(143, 97, 117, 0.12);
+		padding: 4px 8px;
+		background: rgba(255, 255, 255, 0.78);
+		font-size: 0.78rem;
+		line-height: 1.3;
+		white-space: nowrap;
+		max-width: 140px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		text-align: center;
+	}
+
+	.album-canvas.landscape-mode .memory-hanger.reveal {
+		transform: translate(-50%, 14px) !important;
+	}
+
+	.album-canvas.landscape-mode .memory-hanger.reveal.show {
+		transform: translate(-50%, -8px) !important;
+		animation: hangerBloomIn 0.8s cubic-bezier(0.23, 1.06, 0.34, 1) both;
+		animation-delay: var(--delay, 0s);
+	}
+
+	.album-canvas.landscape-mode .memory-hanger.fx-hanger-wind.reveal.show {
+		animation: hangerBloomIn 0.8s cubic-bezier(0.23, 1.06, 0.34, 1) both, hangerSway var(--wind-duration, 6.4s) ease-in-out infinite !important;
+		animation-delay: var(--delay, 0s), calc(var(--delay, 0s) + 0.75s);
+	}
+
+	.album-mobile-modal {
+		position: fixed;
+		inset: 0;
+		z-index: 35;
+		background: rgba(244, 248, 255, 0.97);
+		display: none;
+	}
+
+	.album-mobile-modal.open {
+		display: block;
+	}
+
+	.album-mobile-modal-head {
+		height: 58px;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		padding: 10px 14px;
+	}
+
+	.album-mobile-modal-content {
+		height: calc(100vh - 58px);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: auto;
+		padding: 10px;
+	}
+
+	.album-mobile-modal-content .album-canvas {
+		margin: 0;
+	}
+}
+
+@media (max-width: 640px) {
+	.hero {
+		padding-bottom: 40px;
+	}
+
+	.hero-banner {
+		height: 34vh;
+	}
+
+	.intro-box-wrap {
+		margin-top: -44px;
+	}
+
+	.intro-box {
+		min-height: 420px;
+		padding: 14px;
+	}
+
+	.intro-box-inner {
+		padding: 32px 16px;
+	}
+
+	.hero-sakura-inline {
+		width: min(230px, 86%);
+		margin-bottom: 12px;
+	}
+
+	.hero-countdown {
+		gap: 6px;
+		width: 100%;
+	}
+
+	.countdown-item {
+		padding: 8px 4px;
+	}
+
+	.countdown-item strong {
+		font-size: 1.4rem;
+	}
+
+	.countdown-item span {
+		font-size: 0.72rem;
+	}
+
+	.intro-decor {
+		display: none;
+	}
+
+	.love-story,
+	.event,
+	.timeline,
+	.album,
+	.rsvp,
+	.gift,
+	.thankyou {
+		padding: 72px 0;
+	}
+
+	.gift-card {
+		padding: 18px;
+	}
+
+	.gift-inner {
+		padding: 34px 20px 24px;
+	}
+
+	.gift-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.gift-corner-flower {
+		top: 8px;
+		right: 12px;
+		width: 72px;
+	}
+
+	.gift-qr :is(img, picture) {
+		width: 118px;
+		height: 118px;
+	}
+
+	.event-card,
+	.rsvp-card {
+		padding: 30px 18px;
+	}
+
+	.event-grid,
+	.timeline-track {
+		grid-template-columns: 1fr;
+	}
+
+	.timeline-track::before,
+	.timeline-icon::after {
+		display: none;
+	}
+
+	.album-tree,
+	.fx-album .album-tree,
+	.fx-album.in-view .album-tree {
+		width: min(88vw, 390px);
+	}
+
+
+	.music-fab {
+		left: 12px;
+		bottom: 12px;
+		width: 46px;
+		height: 46px;
+		font-size: 1.2rem;
+	}
+}
+
+.sakura-album {
+	position: relative;
+	padding: 56px 36px 64px;
+	border-radius: 28px;
+	background:
+		radial-gradient(circle at 18% 22%, rgba(255, 220, 235, 0.45), transparent 48%),
+		radial-gradient(circle at 82% 78%, rgba(255, 232, 242, 0.5), transparent 50%),
+		linear-gradient(180deg, rgba(255, 248, 251, 0.92) 0%, rgba(255, 242, 247, 0.88) 60%, rgba(255, 245, 249, 0.92) 100%);
+	border: 1px solid rgba(212, 151, 174, 0.22);
+	box-shadow: 0 22px 48px rgba(118, 79, 101, 0.12);
+	overflow: hidden;
+}
+
+.sakura-album::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: url("https://i.postimg.cc/1tsqkLDs/hoanhdao1.png");
+	background-repeat: no-repeat;
+	background-position: center bottom;
+	background-size: 110% auto;
+	opacity: 0.18;
+	pointer-events: none;
+	z-index: 0;
+	filter: blur(0.3px);
+}
+
+.sakura-album-petals {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 1;
+	overflow: hidden;
+}
+
+.sakura-album-branch {
+	position: absolute;
+	width: clamp(120px, 20vw, 240px);
+	height: auto;
+	pointer-events: none;
+	opacity: 0.85;
+	filter: drop-shadow(0 8px 18px rgba(195, 113, 146, 0.22));
+	z-index: 2;
+}
+
+.sakura-branch-tl {
+	top: -22px;
+	left: -28px;
+	transform: rotate(-12deg);
+}
+
+.sakura-branch-br {
+	bottom: -28px;
+	right: -28px;
+	transform: rotate(168deg);
+}
+
+.sakura-album-grid {
+	position: relative;
+	z-index: 3;
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 42px 22px;
+	padding: 12px 4px;
+}
+
+.polaroid {
+	position: relative;
+	background: #fffdfb;
+	padding: 12px 12px 14px;
+	border-radius: 4px;
+	box-shadow:
+		0 2px 4px rgba(120, 76, 101, 0.08),
+		0 14px 28px rgba(120, 76, 101, 0.16);
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+	will-change: transform;
+}
+
+.polaroid::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 245, 250, 0.5) 100%);
+	pointer-events: none;
+}
+
+.polaroid:hover {
+	transform: translateY(-6px) rotate(0deg) scale(1.025) !important;
+	box-shadow:
+		0 4px 8px rgba(120, 76, 101, 0.1),
+		0 22px 42px rgba(120, 76, 101, 0.24);
+	z-index: 4;
+}
+
+.polaroid-photo {
+	display: block;
+	position: relative;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	border: none;
+	padding: 0;
+	margin: 0;
+	border-radius: 2px;
+	overflow: hidden;
+	background: #f4e5ec;
+	cursor: pointer;
+}
+
+.polaroid-photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polaroid-photo:hover img {
+	transform: scale(1.05);
+}
+
+.polaroid-photo .overlay {
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.18), rgba(248, 200, 220, 0.16) 70%);
+	opacity: 0;
+	transition: opacity 0.35s ease;
+	pointer-events: none;
+}
+
+.polaroid-photo:hover .overlay {
+	opacity: 1;
+}
+
+.polaroid-caption {
+	margin-top: 12px;
+	text-align: center;
+	font-family: "Great Vibes", cursive;
+	font-size: 1.35rem;
+	line-height: 1.2;
+	color: #7a4c5d;
+	letter-spacing: 0.02em;
+}
+
+.washi-tape {
+	position: absolute;
+	z-index: 3;
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(255, 255, 255, 0.32) 0 6px,
+			rgba(255, 255, 255, 0) 6px 14px
+		),
+		linear-gradient(135deg, #f6b8d2, #f7cadd 50%, #ec9bbf);
+	box-shadow: 0 3px 6px rgba(165, 96, 124, 0.18);
+	opacity: 0.92;
+	pointer-events: none;
+}
+
+.washi-tape-top {
+	top: -10px;
+	left: 50%;
+	width: 64px;
+	height: 22px;
+	transform: translateX(-50%) rotate(-3deg);
+	border-radius: 2px;
+}
+
+.washi-tape-corner {
+	top: -8px;
+	left: -12px;
+	width: 58px;
+	height: 20px;
+	transform: rotate(-32deg);
+	border-radius: 2px;
+}
+
+.washi-tape-corner-r {
+	left: auto;
+	right: -12px;
+	transform: rotate(32deg);
+}
+
+.polaroid-tilt-1 { transform: rotate(-2.4deg); }
+.polaroid-tilt-2 { transform: rotate(1.8deg); margin-top: 22px; }
+.polaroid-tilt-3 { transform: rotate(-1.2deg); margin-top: -10px; }
+.polaroid-tilt-4 { transform: rotate(2.6deg); margin-top: 14px; }
+.polaroid-tilt-5 { transform: rotate(2.2deg); margin-top: -6px; }
+.polaroid-tilt-6 { transform: rotate(-2.8deg); margin-top: 18px; }
+.polaroid-tilt-7 { transform: rotate(1.4deg); margin-top: -8px; }
+.polaroid-tilt-8 { transform: rotate(-1.6deg); margin-top: 12px; }
+.polaroid-tilt-9 { transform: rotate(2.4deg); margin-top: 4px; }
+.polaroid-tilt-10 { transform: rotate(-2deg); margin-top: -6px; }
+
+.polaroid.reveal {
+	opacity: 0;
+	filter: blur(6px);
+}
+
+.polaroid.reveal.show {
+	opacity: 1;
+	filter: blur(0);
+	transition: opacity 0.7s ease, filter 0.7s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+@media (max-width: 1100px) {
+	.sakura-album-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.polaroid-tilt-9, .polaroid-tilt-10 {
+		display: none;
+	}
+}
+
+@media (max-width: 960px) {
+	.sakura-album {
+		padding: 44px 22px 50px;
+	}
+
+	.sakura-album-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 30px 20px;
+	}
+
+	.polaroid-tilt-9, .polaroid-tilt-10 {
+		display: block;
+	}
+
+	.polaroid-tilt-10 {
+		display: none;
+	}
+
+	.polaroid-caption {
+		font-size: 1.2rem;
+	}
+
+	.sakura-album-branch {
+		width: clamp(100px, 24vw, 180px);
+	}
+}
+
+@media (max-width: 640px) {
+	.sakura-album {
+		padding: 32px 16px 40px;
+		border-radius: 22px;
+	}
+
+	.sakura-album-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 22px 14px;
+	}
+
+	.polaroid-tilt-9, .polaroid-tilt-10 {
+		display: block;
+	}
+
+	.polaroid {
+		padding: 9px 9px 11px;
+	}
+
+	.polaroid-caption {
+		font-size: 1.1rem;
+		margin-top: 8px;
+	}
+
+	.washi-tape-top {
+		width: 50px;
+		height: 18px;
+	}
+
+	.washi-tape-corner {
+		width: 46px;
+		height: 16px;
+	}
+
+	.sakura-album-branch {
+		width: 100px;
+		opacity: 0.7;
+	}
+
+	.polaroid-tilt-1, .polaroid-tilt-3, .polaroid-tilt-5,
+	.polaroid-tilt-7, .polaroid-tilt-9 { margin-top: 0; }
+	.polaroid-tilt-2, .polaroid-tilt-4, .polaroid-tilt-6,
+	.polaroid-tilt-8, .polaroid-tilt-10 { margin-top: 18px; }
+}
+
+	/* ── Editor Mode ── */
+	html.editor-mode [data-image-editable] {
+		pointer-events: auto !important;
+		cursor: pointer !important;
+		opacity: 1 !important;
+		filter: none !important;
+	}
+	html.editor-mode .story-image,
+	html.editor-mode .hero-banner,
+	html.editor-mode .gift-corner-flower,
+	html.editor-mode .sakura-album-branch,
+	html.editor-mode .gift-qr {
+		pointer-events: none !important;
+	}
+	html.editor-mode .story-image img,
+	html.editor-mode .hero-banner img,
+	html.editor-mode .gift-qr img {
+		pointer-events: auto !important;
+		cursor: pointer !important;
+	}
+	html.editor-mode .album-item.polaroid-photo {
+		pointer-events: auto !important;
+		cursor: pointer !important;
+	}
+	html.editor-mode .polaroid {
+		transform: none !important;
+		margin-top: 0 !important;
+	}
+	html.editor-mode .reveal,
+	html.editor-mode .memory-hanger.reveal,
+	html.editor-mode .polaroid.reveal {
+		opacity: 1 !important;
+		filter: none !important;
+		transform: none !important;
+	}
+	html.editor-mode .fx-story .story-image,
+	html.editor-mode .fx-story .story-content,
+	html.editor-mode .fx-event .event-card,
+	html.editor-mode .fx-timeline .timeline-track,
+	html.editor-mode .fx-timeline .timeline-card,
+	html.editor-mode .fx-album .album-tree,
+	html.editor-mode .fx-rsvp .rsvp-card,
+	html.editor-mode .fx-gift .gift-card,
+	html.editor-mode .fx-gift .gift-inner,
+	html.editor-mode .fx-gift .gift-inner::after,
+	html.editor-mode .fx-thankyou .thankyou-card,
+	html.editor-mode .fx-thankyou .thankyou-sign {
+		opacity: 1 !important;
+		filter: none !important;
+		transform: none !important;
+	}
+
+/* === SAKURA FAMILY INVITE === */
+.sakura-invite-section {
+	padding: 64px 18px;
+	position: relative;
+	overflow: hidden;
+}
+.sakura-invite-section::before,
+.sakura-invite-section::after {
+	content: "🌸";
+	position: absolute;
+	font-size: 88px;
+	opacity: 0.09;
+	pointer-events: none;
+}
+.sakura-invite-section::before { top: 16px; left: 3%; }
+.sakura-invite-section::after  { bottom: 16px; right: 3%; transform: scaleX(-1); }
+
+.sakura-invite-card {
+	max-width: 600px;
+	margin: 0 auto;
+	background: var(--white);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-soft);
+	border: 1px solid rgba(248, 200, 220, 0.85);
+	overflow: hidden;
+}
+
+.sakura-families-top {
+	display: grid;
+	grid-template-columns: 1fr 44px 1fr;
+}
+
+.sakura-family-col {
+	padding: 22px 14px;
+	text-align: center;
+	line-height: 1.75;
+	font-size: 13.5px;
+	color: var(--ink);
+}
+.sakura-family-col:first-child {
+	background: rgba(248, 200, 220, 0.18);
+	border-right: 1px solid rgba(231, 84, 128, 0.14);
+}
+.sakura-family-col:last-child {
+	background: rgba(248, 200, 220, 0.06);
+}
+
+.sakura-family-center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(248, 200, 220, 0.12);
+	font-size: 20px;
+	border-left: 1px solid rgba(231, 84, 128, 0.14);
+}
+
+.sakura-family-lbl {
+	display: block;
+	font-family: "Marcellus", serif;
+	font-size: 11px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--pink-strong);
+	margin-bottom: 8px;
+}
+
+.sakura-family-place {
+	display: block;
+	margin-top: 5px;
+	font-size: 12.5px;
+	color: #b97097;
+	font-style: italic;
+}
+
+.sakura-invite-body {
+	border-top: 1px solid rgba(231, 84, 128, 0.2);
+	padding: 26px 24px 22px;
+	text-align: center;
+}
+
+.sakura-petals-row {
+	font-size: 15px;
+	letter-spacing: 8px;
+	color: var(--pink-soft);
+	margin-bottom: 12px;
+}
+
+.sakura-couple-names {
+	font-family: "Great Vibes", cursive;
+	font-size: clamp(30px, 6vw, 50px);
+	color: var(--ink);
+	font-weight: 400;
+	line-height: 1.25;
+	margin-bottom: 4px;
+}
+.sakura-names-and { color: var(--pink-strong); padding: 0 6px; }
+
+.sakura-invite-caption {
+	font-size: 14px;
+	color: #9a7080;
+	font-style: italic;
+	margin: 4px 0 2px;
+}
+.sakura-invite-kicker {
+	font-family: "Marcellus", serif;
+	font-size: 10.5px;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: var(--pink-strong);
+	margin: 0 0 18px;
+}
+
+.sakura-date-card {
+	background: linear-gradient(135deg, rgba(248, 200, 220, 0.13), rgba(255, 249, 243, 0.9));
+	border: 1px solid rgba(231, 84, 128, 0.16);
+	border-radius: 12px;
+	padding: 16px 14px 13px;
+}
+
+.sakura-time-line {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+	letter-spacing: 0.12em;
+	color: #b97097;
+	margin-bottom: 12px;
+}
+.sakura-time-sep { color: rgba(231, 84, 128, 0.38); }
+
+.sakura-date-nums {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+}
+.s-month-txt, .s-year-txt {
+	font-family: "Marcellus", serif;
+	font-size: 10.5px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: #b97097;
+}
+.s-day-num {
+	font-family: "Cormorant Garamond", serif;
+	font-size: clamp(42px, 9vw, 58px);
+	line-height: 1;
+	color: var(--pink-strong);
+	padding: 4px 12px;
+	border-top: 1.5px solid rgba(231, 84, 128, 0.4);
+	border-bottom: 1.5px solid rgba(231, 84, 128, 0.4);
+}
+
+.sakura-lunar {
+	font-size: 12px;
+	color: #b97097;
+	font-style: italic;
+	margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+	.sakura-family-col { padding: 16px 10px; font-size: 13px; }
+	.sakura-invite-body { padding: 20px 14px 18px; }
+	.sakura-families-top { grid-template-columns: 1fr 34px 1fr; }
+}
+
+
+.dc-sakura-card {
+	max-width: 560px;
+	margin: 0 auto;
+	background: var(--white);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-soft);
+	border: 1px solid rgba(248, 200, 220, 0.8);
+	overflow: hidden;
+	text-align: center;
+}
+.dc-sakura-header {
+	background: linear-gradient(135deg, rgba(248,200,220,0.22), rgba(255,249,243,0.9));
+	border-bottom: 1px solid rgba(231, 84, 128, 0.15);
+	padding: 26px 24px 18px;
+}
+.dc-sakura-title {
+	font-family: "Marcellus", serif;
+	font-size: clamp(1rem, 2.5vw, 1.5rem);
+	font-weight: 400;
+	letter-spacing: 0.26em;
+	text-transform: uppercase;
+	color: var(--pink-strong);
+	margin: 0 0 6px;
+}
+.dc-sakura-intro {
+	font-size: 14px;
+	color: #9a7080;
+	font-style: italic;
+}
+.dc-sakura-body {
+	padding: 24px 24px 20px;
+}
+.dc-sakura-swatches {
+	display: flex;
+	justify-content: center;
+	gap: 14px;
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+}
+.dc-sakura-dot {
+	display: inline-block;
+	width: 36px;
+	height: 36px;
+	border-radius: 999px;
+	border: 2.5px solid rgba(255,255,255,0.95);
+	box-shadow: 0 0 0 1px rgba(231,84,128,0.22), 0 5px 12px rgba(109,64,83,0.14);
+	cursor: default;
+}
+.dc-sakura-note {
+	font-size: 13.5px;
+	color: #9a7080;
+	font-style: italic;
+	margin: 0 0 16px;
+}
+.dc-sakura-btn {
+	display: inline-block;
+	padding: 8px 20px;
+	border: 1px solid rgba(231,84,128,0.4);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--pink-strong);
+	font-family: "Be Vietnam Pro", sans-serif;
+	font-size: 12px;
+	letter-spacing: 0.08em;
+	cursor: pointer;
+	transition: all 0.25s;
+}
+.dc-sakura-btn:hover {
+	background: var(--pink-strong);
+	color: #fff;
+	border-color: var(--pink-strong);
+}
+html:not(.editor-mode) .dc-sakura-btn {
+	display: none;
+}
+</style>
+</head>
+<body>
+<script>
+(function() {
+  try {
+    if (window.__htmlEditorHooked) {
+      document.documentElement.classList.add('editor-mode');
+    }
+  } catch(e) {}
+})();
+</script>
+    <div class="washi-texture" aria-hidden="true"></div>
+
+
+    <header class="hero section" id="hero">
+		<div class="hero-banner" aria-hidden="true">
+			<img src="https://i.postimg.cc/MGbrqnfn/background-sakura.jpg" alt="Nền hoa sakura" data-image-editable="hero_bg" />
+		</div>
+        <div class="container" data-editable="groom">
+            <div class="intro-box-wrap reveal fade-up" data-editable="groom_2">
+				<img class="intro-decor intro-decor-left couple_photo" src="https://i.postimg.cc/q7kKYP8s/sakura-img1.png" alt="" aria-hidden="true" data-image-editable="decor_left" />
+				<img class="intro-decor intro-decor-right couple_photo_2" src="https://i.postimg.cc/q7kKYP8s/sakura-img1.png" alt="" aria-hidden="true" data-image-editable="decor_right" />
+
+                <div class="intro-box" >
+                    <div class="intro-box-inner" >
+                        <h1 class="couple-name" data-editable="groom_5">Chí Linh <span data-editable="field">&amp;</span> Ngọc Anh</h1>
+                        <p class="hero-sub">Hôn lễ của chúng mình sẽ tổ chức vào ngày <span data-editdate="data-date" data-editdate-format="DD/MM/YYYY">26/12/2026</span></p>
+						<img class="hero-sakura-inline photo" src="https://i.postimg.cc/gcwgNhcG/sakura-img3.png" alt="Hoa sakura trang trí" data-image-editable="hero_sakura" />
+    
+                        <div class="hero-countdown" aria-label="Đếm ngược tới lễ cưới" data-wedding-date="2026-12-26T00:00:00">
+                            <div class="countdown-item">
+                                <strong id="countdownDays" class="field_1">0</strong>
+                                <span>Ngày</span>
+                            </div>
+                            <div class="countdown-item" >
+                                <strong id="countdownHours" class="field_2">0</strong>
+                                <span data-editable="time_3">Giờ</span>
+                            </div>
+                            <div class="countdown-item" >
+                                <strong id="countdownMinutes" class="field_4">0</strong>
+                                <span class="field_5">Phút</span>
+                            </div>
+                            <div class="countdown-item" >
+                                <strong id="countdownSeconds" class="field_7">0</strong>
+                                <span class="field_8">Giây</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="love-story section fx-story" id="story">
+            <div class="container two-col">
+                <div class="story-image reveal slide-left">
+					<img src="https://tuart.net/wp-content/uploads/2023/07/359342731_6515041151887793_3957708418309876819_n.jpg" alt="Khoảnh khắc kỷ niệm của cô dâu chú rể" data-image-editable="story_photo" />
+                </div>
+                <div class="story-content reveal slide-right" data-editable="love">
+                    <p class="section-kicker" data-editable="love_2">Our Love Story</p>
+                    <h2 data-editable="love_3">Câu chuyện tình yêu</h2>
+                    <div class="sakura-line"></div>
+                    <p data-editable="gift">
+                        Từ những lần gặp gỡ tình cờ, chúng mình đã cùng đi qua những mùa xuân đầu tiên,
+                        cùng lắng nghe tiếng gió và những cánh hoa sakura rơi. Tình yêu ấy lớn dần bằng sự
+                        thấu hiểu, chân thành và mong muốn nắm tay nhau thật lâu.
+                    </p>
+                    <p data-editable="groom_6">
+                        Ngày hôm nay, chúng mình chọn bắt đầu một hành trình mới, bình yên và tinh tế như chính
+                        vẻ đẹp của hoa anh đào.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FAMILY INVITE - SAKURA ===== -->
+        <section class="sakura-invite-section section reveal fade-up" id="families" aria-label="Gia đình hai bên">
+            <div class="sakura-invite-card">
+                <div class="sakura-families-top">
+                    <div class="sakura-family-col">
+                        <span class="sakura-family-lbl" data-editable="groom-family-label">Nhà Trai</span>
+                        <p data-editable="groom-father-name">Bố: Trần Đức Minh</p>
+                        <p data-editable="groom-mother-name">Mẹ: Nguyễn Thị Hoa</p>
+                        <span class="sakura-family-place" data-editable="groom-family-place">Hà Nội</span>
+                    </div>
+                    <div class="sakura-family-center" aria-hidden="true">🌸</div>
+                    <div class="sakura-family-col">
+                        <span class="sakura-family-lbl" data-editable="bride-family-label">Nhà Gái</span>
+                        <p data-editable="bride-father-name">Bố: Lê Văn Tuấn</p>
+                        <p data-editable="bride-mother-name">Mẹ: Vũ Thị Lan</p>
+                        <span class="sakura-family-place" data-editable="bride-family-place">Ninh Bình</span>
+                    </div>
+                </div>
+                <div class="sakura-invite-body">
+                    <p class="sakura-petals-row" aria-hidden="true">🌸 🌸 🌸</p>
+                    <h2 class="sakura-couple-names">
+                        <span data-editable="bride-name-2">Ngọc Lan</span>
+                        <span class="sakura-names-and">&amp;</span>
+                        <span data-editable="groom-name-2">Trọng Khang</span>
+                    </h2>
+                    <p class="sakura-invite-caption" data-editable="invite-sub">Trân trọng kính mời</p>
+                    <p class="sakura-invite-kicker" data-editable="invite-guest">Dự Lễ Thành Hôn</p>
+                    <div class="sakura-date-card">
+                        <div class="sakura-time-line">
+                            <span data-editable="time-label">Vào</span>
+                            <span class="sakura-time-sep">·</span>
+                            <span data-editable="time-hour">17:30</span>
+                            <span class="sakura-time-sep">·</span>
+                            <span data-editable="time-weekday">Thứ Bảy</span>
+                        </div>
+                        <div class="sakura-date-nums">
+                            <span class="s-month-txt" data-editable="calendar-month" data-editdate="data-date" data-editdate-format="THÁNG MM">THÁNG 12</span>
+                            <span class="s-day-num" data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD">26</span>
+                            <span class="s-year-txt" data-editable="calendar-year" data-editdate="data-date" data-editdate-format="NĂM YYYY">NĂM 2026</span>
+                        </div>
+                        <p class="sakura-lunar" data-editable="lunar-note">(Ngày 7 tháng 11 năm Bính Ngọ)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="after-story-bg" data-editable="groom_7">
+        <section class="event section fx-event" id="event">
+            <div class="container" data-editable="groom_8">
+                <div class="event-card reveal fade-up" data-editable="groom_9">
+                    <p class="section-kicker" data-editable="wedding_2">Wedding Ceremony</p>
+                    <h2 data-editable="groom_10">Thông tin lễ cưới</h2>
+                    <div class="event-grid" data-editable="date">
+                        <div class="event-item" data-editable="date_2">
+                            <span class="icon" aria-hidden="true" contenteditable="false">◷</span>
+                            <h3 data-editable="date_3">Ngày</h3>
+                            <p data-editable="event_date" data-editdate="data-date" data-editdate-format="DD/MM/YYYY"> 26/12/2026</p>
+                        </div>
+                        <div class="event-item" data-editable="time_4">
+                            <span class="icon" aria-hidden="true" contenteditable="false">◴</span>
+                            <h3 data-editable="time_5">Giờ</h3>
+                            <p data-editable="event_time">17:30 - 21:00</p>
+                        </div>
+                        <div class="event-item" data-editable="venue">
+                            <span class="icon" aria-hidden="true" contenteditable="false">⌂</span>
+                            <h3 data-editable="venue_2">Địa điểm</h3>
+                            <p data-editable="restaurant">Nhà hàng Sakura Garden, Hà Nội</p>
+                        </div>
+                    </div>
+                    <a class="btn btn-outline" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" data-edit-map-href="map" data-editable="button">Xem bản đồ</a>
+                    <div class="map-wrapper" style="margin-top: 24px; border-radius: 16px; overflow: hidden; aspect-ratio: 16/9; width: 100%;">
+                        <iframe data-edit-map="map" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.9269!2d105.8414!3d21.0069!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ac762f2b0b5b%3A0xe3a29e8e8f8c9a0e!2zSGFub2k!5e0!3m2!1svi!2s!4v1700000000000"
+                            width="100%" height="100%" style="border:0;" allowfullscreen=""
+                            title="Bản đồ địa điểm tổ chức">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline section fx-timeline" id="timeline">
+            <div class="container" data-editable="wedding_3">
+                <div class="timeline-head reveal fade-up" data-editable="wedding_4">
+                    <p class="section-kicker" data-editable="wedding_5">Wedding Schedule</p>
+                    <h2 data-editable="ceremony">Lịch Trình Buổi Lễ</h2>
+                </div>
+
+                <div class="timeline-track" aria-label="Lịch trình buổi lễ" data-editable="groom_11">
+                    <article class="timeline-card reveal fade-up">
+                        <span class="timeline-icon" aria-hidden="true" contenteditable="false"></span>
+                        <p class="timeline-time" data-editable="event_time_2">17:30</p>
+                        <h3 data-editable="field_9">Đón khách</h3>
+                        <p data-editable="timeline_desc_1">Đón tiếp người thân, bạn bè và check-in tại sảnh tiệc.</p>
+                    </article>
+
+                    <article class="timeline-card reveal fade-up">
+                        <span class="timeline-icon" aria-hidden="true" contenteditable="false"></span>
+                        <p class="timeline-time" data-editable="event_time_3">18:00</p>
+                        <h3 data-editable="ceremony_2">Làm lễ</h3>
+                        <p data-editable="field_10">Tiến hành nghi thức thành hôn và trao lời chúc phúc.</p>
+                    </article>
+
+                    <article class="timeline-card reveal fade-up">
+                        <span class="timeline-icon" aria-hidden="true" contenteditable="false"></span>
+                        <p class="timeline-time" data-editable="event_time_4">19:00</p>
+                        <h3 data-editable="field_11">Dùng tiệc</h3>
+                        <p data-editable="groom_12">Cùng nâng ly, thưởng thức tiệc cưới trong không khí ấm cúng.</p>
+                    </article>
+
+                    <article class="timeline-card reveal fade-up">
+                        <span class="timeline-icon" aria-hidden="true" contenteditable="false"></span>
+                        <p class="timeline-time" data-editable="event_time_5">20:30</p>
+                        <h3 data-editable="field_12">Giao lưu</h3>
+                        <p data-editable="groom_13">Chụp ảnh lưu niệm và giao lưu cùng cô dâu chú rể.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="album section fx-album" id="album">
+            <div class="container" data-editable="field_13">
+                <div class="album-head reveal fade-up" data-editable="field_14">
+                    <p class="section-kicker" data-editable="field_15">Memories</p>
+                    <h2 data-editable="field_16">Album kỷ niệm</h2>
+                </div>
+				<div class="album-mobile-tools" hidden></div>
+                <div class="sakura-album" id="albumCanvas">
+                    <div class="sakura-album-petals" id="albumPetalsFront" aria-hidden="true"></div>
+                    <img class="sakura-album-branch sakura-branch-tl" src="https://i.postimg.cc/dDyfbkKv/canhanhdao.png" alt="" aria-hidden="true" data-image-editable="sakura_branch_tl" />
+                    <img class="sakura-album-branch sakura-branch-br" src="https://i.postimg.cc/dDyfbkKv/canhanhdao.png" alt="" aria-hidden="true" data-image-editable="sakura_branch_br" />
+
+                    <div class="sakura-album-grid">
+                        <article class="polaroid polaroid-tilt-1 reveal fade-up">
+                            <span class="washi-tape washi-tape-top"></span>
+                            <button class="album-item polaroid-photo" data-src="https://tuart.net/wp-content/uploads/2020/12/DUC00578_resize.jpg" aria-label="Mở ảnh kỷ niệm 1">
+                                <img src="https://tuart.net/wp-content/uploads/2020/12/DUC00578_resize.jpg" alt="Ngày đầu hẹn hò" data-image-editable="album_photo_1" />
+                                <span class="overlay" aria-hidden="true"></span>
+                            </button>
+                            <p class="polaroid-caption" data-editable="date_4">Ngày đầu hẹn hò</p>
+                        </article>
+
+                        <article class="polaroid polaroid-tilt-2 reveal fade-up">
+                            <span class="washi-tape washi-tape-corner"></span>
+                            <button class="album-item polaroid-photo" data-src="https://tuart.net/wp-content/uploads/2020/12/DUC00538_2_resize.jpg" aria-label="Mở ảnh kỷ niệm 2">
+                                <img src="https://tuart.net/wp-content/uploads/2020/12/DUC00538_2_resize.jpg" alt="Nụ cười mùa xuân" data-image-editable="album_photo_2" />
+                                <span class="overlay" aria-hidden="true"></span>
+                            </button>
+                            <p class="polaroid-caption" data-editable="field_17">Nụ cười mùa xuân</p>
+                        </article>
+
+                        <article class="polaroid polaroid-tilt-3 reveal fade-up">
+                            <span class="washi-tape washi-tape-top"></span>
+                            <button class="album-item polaroid-photo" data-src="https://tuart.net/wp-content/uploads/2020/12/DUC00453_resize.jpg" aria-label="Mở ảnh kỷ niệm 3">
+                                <img src="https://tuart.net/wp-content/uploads/2020/12/DUC00453_resize.jpg" alt="Khoảnh khắc cầu hôn" data-image-editable="album_photo_3" />
+                                <span class="overlay" aria-hidden="true"></span>
+                            </button>
+                            <p class="polaroid-caption" data-editable="album_2">Khoảnh khắc cầu hôn</p>
+                        </article>
+
+                        <article class="polaroid polaroid-tilt-4 reveal fade-up">
+                            <span class="washi-tape washi-tape-corner washi-tape-corner-r"></span>
+                            <button class="album-item polaroid-photo" data-src="https://tuart.net/wp-content/uploads/2020/12/DUC00598_resize.jpg" aria-label="Mở ảnh kỷ niệm 4">
+                                <img src="https://tuart.net/wp-content/uploads/2020/12/DUC00598_resize.jpg" alt="Chiều bình yên" data-image-editable="album_photo_4" />
+                                <span class="overlay" aria-hidden="true"></span>
+                            </button>
+                            <p class="polaroid-caption" data-editable="field_18">Chiều bình yên</p>
+                        </article>
+
+                        <article class="polaroid polaroid-tilt-5 reveal fade-up">
+                            <span class="washi-tape washi-tape-top"></span>
+                            <button class="album-item polaroid-photo" data-src="https://tuart.net/wp-content/uploads/2020/12/DUC00650_resize.jpg" aria-label="Mở ảnh kỷ niệm 5">
+                                <img src="https://tuart.net/wp-content/uploads/2020/12/DUC00650_resize.jpg" alt="Chuyến đi đầu tiên" data-image-editable="album_photo_5" />
+                                <span class="overlay" aria-hidden="true"></span>
+                            </button>
+                            <p class="polaroid-caption" data-editable="field_19">Chuyến đi đầu tiên</p>
+                        </article>
+
+                        <article class="polaroid polaroid-tilt-6 reveal fade-up">
+                            <span class="washi-tape washi-tape-corner"></span>
+                            <button class="album-item polaroid-photo" data-src="https://tuart.net/wp-content/uploads/2020/12/DUC00492_resize.jpg" aria-label="Mở ảnh kỷ niệm 6">
+                                <img src="https://tuart.net/wp-content/uploads/2020/12/DUC00492_resize.jpg" alt="Chờ ngày chung đôi" data-image-editable="album_photo_6" />
+                                <span class="overlay" aria-hidden="true"></span>
+                            </button>
+                            <p class="polaroid-caption" data-editable="date_5">Chờ ngày chung đôi</p>
+                        </article>
+
+                        <article class="polaroid polaroid-tilt-7 reveal fade-up">
+                            <span class="washi-tape washi-tape-top"></span>
+                            <button class="album-item polaroid-photo" data-src="https://tuart.net/wp-content/uploads/2020/12/DUC00492_resize.jpg" aria-label="Mở ảnh kỷ niệm 7">
+                                <img src="https://tuart.net/wp-content/uploads/2020/12/DUC00492_resize.jpg" alt="Cùng nắm tay" data-image-editable="album_photo_7" />
+                                <span class="overlay" aria-hidden="true"></span>
+                            </button>
+                            <p class="polaroid-caption" data-editable="date_6">Cùng nắm tay</p>
+                        </article>
+
+                        <article class="polaroid polaroid-tilt-8 reveal fade-up">
+                            <span class="washi-tape washi-tape-corner washi-tape-corner-r"></span>
+                            <button class="album-item polaroid-photo" data-src="https://tuart.net/wp-content/uploads/2020/12/DUC00492_resize.jpg" aria-label="Mở ảnh kỷ niệm 8">
+                                <img src="https://tuart.net/wp-content/uploads/2020/12/DUC00492_resize.jpg" alt="Mùa hoa của mình" data-image-editable="album_photo_8" />
+                                <span class="overlay" aria-hidden="true"></span>
+                            </button>
+                            <p class="polaroid-caption" data-editable="date_7">Mùa hoa của mình</p>
+                        </article>
+
+                        <article class="polaroid polaroid-tilt-9 reveal fade-up">
+                            <span class="washi-tape washi-tape-top"></span>
+                            <button class="album-item polaroid-photo" data-src="https://tuart.net/wp-content/uploads/2020/12/DUC00492_resize.jpg" aria-label="Mở ảnh kỷ niệm 9">
+                                <img src="https://tuart.net/wp-content/uploads/2020/12/DUC00492_resize.jpg" alt="Hẹn nhau dưới tán hoa" data-image-editable="album_photo_9" />
+                                <span class="overlay" aria-hidden="true"></span>
+                            </button>
+                            <p class="polaroid-caption" data-editable="date_8">Hẹn dưới tán hoa</p>
+                        </article>
+
+                        <article class="polaroid polaroid-tilt-10 reveal fade-up">
+                            <span class="washi-tape washi-tape-corner"></span>
+                            <button class="album-item polaroid-photo" data-src="https://tuart.net/wp-content/uploads/2020/12/DUC00492_resize.jpg" aria-label="Mở ảnh kỷ niệm 10">
+                                <img src="https://tuart.net/wp-content/uploads/2020/12/DUC00492_resize.jpg" alt="Chờ ngày chung đôi" data-image-editable="album_photo_10" />
+                                <span class="overlay" aria-hidden="true"></span>
+                            </button>
+                            <p class="polaroid-caption" data-editable="date_9">Chờ ngày chung đôi</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+		<div class="album-mobile-modal" id="albumMobileModal" aria-hidden="true">
+			<div class="album-mobile-modal-head">
+				<button type="button" class="album-view-toggle" id="albumModalToggle" aria-label="Chuyen ve che do doc" aria-pressed="true">
+					<span class="icon-open" aria-hidden="true">⤢</span>
+					<span class="icon-close" aria-hidden="true">⤡</span>
+				</button>
+			</div>
+			<div class="album-mobile-modal-content" id="albumMobileModalContent"></div>
+		</div>
+        <section class="thankyou section fx-thankyou" id="thanks">
+            <div class="container" data-editable="groom_22">
+                <div class="thankyou-card reveal fade-up" data-editable="groom_23">
+                    <p class="section-kicker" data-editable="field_43">Thank You</p>
+                    <h2 data-editable="field_44">Lời Cảm Ơn &amp; Kết Thúc</h2>
+                    <p data-editable="family">
+                        Chúng mình chân thành cảm ơn gia đình, bạn bè và những người thân yêu đã luôn đồng hành,
+                        yêu thương và gửi lời chúc phúc cho ngày trọng đại này.
+                    </p>
+                    <p data-editable="date_10">
+                        Hy vọng sẽ được cùng bạn chia sẻ khoảnh khắc hạnh phúc trong ngày cưới.
+                        Trân trọng hẹn gặp bạn.
+                    </p>
+                    <p class="thankyou-sign" data-editable="groom_24">Chí Linh &amp; Ngọc Anh</p>
+                </div>
+            </div>
+        </section>
+        </div>
+    </main>
+
+
+	<div id="detail-modal" class="detail-modal" aria-hidden="true">
+		<div class="detail-modal-card" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+			<div class="detail-modal-head">
+				<h3 id="detail-modal-title" class="detail-modal-title">Danh sách xác nhận</h3>
+				<button type="button" id="detail-modal-close" class="detail-modal-close" aria-label="Đóng">×</button>
+			</div>
+			<div class="detail-tabs">
+				<button class="detail-tab-btn active" data-tab="attending">Tham dự <span id="tab-count-attending" class="detail-tab-count">0</span></button>
+				<button class="detail-tab-btn" data-tab="declined">Không tham dự <span id="tab-count-declined" class="detail-tab-count">0</span></button>
+			</div>
+			<div id="tab-panel-attending" class="detail-tab-panel">
+				<table class="detail-table" aria-label="Bảng tham dự">
+					<thead>
+						<tr>
+							<th>STT</th>
+							<th>Họ tên</th>
+							<th>SĐT</th>
+							<th>Số khách</th>
+							<th>Thời gian</th>
+						</tr>
+					</thead>
+					<tbody id="detail-tbody-attending"></tbody>
+				</table>
+			</div>
+			<div id="tab-panel-declined" class="detail-tab-panel" hidden>
+				<table class="detail-table" aria-label="Bảng không tham dự">
+					<thead>
+						<tr>
+							<th>STT</th>
+							<th>Họ tên</th>
+							<th>SĐT</th>
+							<th>Thời gian</th>
+						</tr>
+					</thead>
+					<tbody id="detail-tbody-declined"></tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+
+	<div id="rsvp-success-popup" class="rsvp-success-popup" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rsvp-success-title">
+		<div class="rsvp-success-card">
+			<div class="rsvp-success-icon">✓</div>
+			<h3 class="rsvp-success-title" id="rsvp-success-title">Đã gửi thành công!</h3>
+			<p class="rsvp-success-msg" id="rsvp-success-msg"></p>
+			<button type="button" class="btn btn-gradient" id="rsvp-success-close">Đóng</button>
+		</div>
+	</div>
+	<script>
+
+(function () {
+	// ── DOM Refs ──
+	const revealItems = document.querySelectorAll(".reveal");
+	const sectionFxItems = document.querySelectorAll(".fx-story, .fx-event, .fx-timeline, .fx-album, .fx-rsvp, .fx-gift, .fx-thankyou");
+	const countdownDaysEl = document.getElementById("countdownDays");
+	const countdownHoursEl = document.getElementById("countdownHours");
+	const countdownMinutesEl = document.getElementById("countdownMinutes");
+	const countdownSecondsEl = document.getElementById("countdownSeconds");
+
+	const albumButtons = document.querySelectorAll(".album-item");
+	const hangerItems = document.querySelectorAll(".fx-hanger-wind");
+	const albumCanvas = document.getElementById("albumCanvas");
+	const albumViewToggle = document.getElementById("albumViewToggle");
+	const albumModalToggle = document.getElementById("albumModalToggle");
+	const albumMobileModal = document.getElementById("albumMobileModal");
+	const albumMobileModalContent = document.getElementById("albumMobileModalContent");
+	const albumPetalsBack = document.getElementById("albumPetalsBack");
+	const albumPetalsFront = document.getElementById("albumPetalsFront");
+	const lightbox = document.getElementById("lightbox");
+	const lightboxImage = document.getElementById("lightboxImage");
+	const closeLightbox = document.getElementById("closeLightbox");
+	const prevImageBtn = document.getElementById("prevImage");
+	const nextImageBtn = document.getElementById("nextImage");
+
+	const rsvpForm = document.getElementById("rsvp-form") || document.getElementById("rsvpForm");
+	const rsvpCard = document.getElementById("rsvpCard");
+	const rsvpMessage = document.getElementById("rsvpMessage");
+	const wishesFeed = document.getElementById("wishList") || document.getElementById("confirmation-feed");
+	const confirmationTotal = document.getElementById("confirmation-total");
+	const detailModal = document.getElementById("detail-modal");
+	const detailModalClose = document.getElementById("detail-modal-close");
+	const detailOpenBtn = document.getElementById("rsvp-list-btn") || document.querySelector(".view-details-btn");
+	const tbodyAttending = document.getElementById("detail-tbody-attending");
+	const tbodyDeclined = document.getElementById("detail-tbody-declined");
+	const tabCountAttending = document.getElementById("tab-count-attending");
+	const tabCountDeclined = document.getElementById("tab-count-declined");
+	const successPopup = document.getElementById("rsvp-success-popup");
+	const successPopupMsg = document.getElementById("rsvp-success-msg");
+	const successPopupClose = document.getElementById("rsvp-success-close");
+	const wishSummary = document.querySelector(".wish-summary");
+
+	var currentIndex = 0;
+	var slideshowTimer = null;
+	var albumGustTimer = null;
+	var lastProximityGust = 0;
+	var ticking = false;
+	var isSubmitting = false;
+	const albumCanvasHomeParent = albumCanvas ? albumCanvas.parentElement : null;
+	const albumCanvasHomeNextSibling = albumCanvas ? albumCanvas.nextElementSibling : null;
+	var isAlbumModalOpen = false;
+
+	// ── API Helpers ──
+	function postJson(url, data) {
+		var fullUrl = url.indexOf('://') === -1 ? 'https://api.guine.vn' + url : url;
+		return fetch(fullUrl, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(data)
+		}).then(function(res) {
+			return res.json()['catch'](function() { return null; }).then(function(result) {
+				if (!res.ok || (result && result.status === false)) {
+					var errMsg = (result && (result.msg || result.message || result.error)) || ('Lỗi máy chủ ' + res.status);
+					throw new Error(errMsg);
+				}
+				return result;
+			});
+		});
+	}
+
+	function resolveSubdomainSlug() {
+		try {
+			var hostname = window.location.hostname;
+			var parts = hostname.split('.');
+			if (parts.length >= 3 && parts[parts.length - 1] !== 'localhost') {
+				return parts[0];
+			}
+		} catch (_) {}
+		return '';
+	}
+
+	function resolvePageSlugSafe() {
+		var slug = resolveSubdomainSlug();
+		if (slug) return slug;
+		try {
+			var q = new URLSearchParams(window.location.search);
+			slug = q.get('slug') || q.get('invitationSlug') || q.get('invitation_slug') || '';
+			if (slug) return slug;
+			var hash = window.location.hash;
+			var hashMatch = hash.match(/slug=([^&]+)/);
+			if (hashMatch) return decodeURIComponent(hashMatch[1]);
+		} catch (_) {}
+		var metaSlug = document.querySelector('meta[name="invitation-slug"]');
+		if (metaSlug && metaSlug.content) return metaSlug.content;
+		return 'dung-mau3';
+	}
+
+	function showNotification(message, isError) {
+		var toast = document.getElementById('temp-toast');
+		if (!toast) {
+			toast = document.createElement('div');
+			toast.id = 'temp-toast';
+			toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#27ae60;color:#fff;padding:12px 28px;border-radius:999px;z-index:9999;font-size:0.95rem;box-shadow:0 8px 24px rgba(0,0,0,0.18);transition:opacity 0.4s ease;pointer-events:none;';
+			document.body.appendChild(toast);
+		}
+		toast.style.background = isError ? '#e74c3c' : '#27ae60';
+		toast.textContent = message;
+		toast.style.opacity = '1';
+		setTimeout(function () { toast.style.opacity = '0'; }, 4000);
+	}
+
+	function firstNonEmpty() {
+		for (var i = 0; i < arguments.length; i++) {
+			var value = arguments[i];
+			if (value !== undefined && value !== null && String(value).trim()) {
+				return String(value).trim();
+			}
+		}
+		return '';
+	}
+
+	function normalizeLockFlag(value) {
+		if (value === undefined || value === null || value === '') return false;
+		if (typeof value === 'boolean') return value;
+		var str = String(value).toLowerCase();
+		return str === '1' || str === 'true' || str === 'yes' || str === 'password' || str === 'locked';
+	}
+
+	function getSessionPassword(slug, type) {
+		if (!slug || typeof sessionStorage === 'undefined') return '';
+		try {
+			return sessionStorage.getItem('invitation_' + slug + '_' + type) || '';
+		} catch (_) {
+			return '';
+		}
+	}
+
+	function storeSessionPassword(slug, type, value) {
+		if (!slug || !value || typeof sessionStorage === 'undefined') return;
+		try {
+			sessionStorage.setItem('invitation_' + slug + '_' + type, value);
+		} catch (_) {
+			// ignore
+		}
+	}
+
+	function resolvePasswordParams(overrides) {
+		var opts = overrides || {};
+		var slug = firstNonEmpty(opts.slug, resolvePageSlugSafe());
+		var wishesInput = document.getElementById('wishes-password-input');
+		var rsvpInput = document.getElementById('rsvp-password-input');
+		var wishesPassword = firstNonEmpty(
+			opts.passwordWishes,
+			opts.wishesPassword,
+			opts.password_wishes,
+			wishesInput && wishesInput.value,
+			getSessionPassword(slug, 'wishes')
+		);
+		var rsvpPassword = firstNonEmpty(
+			opts.passwordRsvp,
+			opts.rsvpPassword,
+			opts.password_rsvp,
+			rsvpInput && rsvpInput.value,
+			getSessionPassword(slug, 'rsvp')
+		);
+		return {
+			slug: slug,
+			passwordWishes: wishesPassword,
+			wishesPassword: wishesPassword,
+			passwordRsvp: rsvpPassword,
+			rsvpPassword: rsvpPassword,
+			password_wishes: wishesPassword,
+			password_rsvp: rsvpPassword
+		};
+	}
+
+	function appendPasswordParams(url, passwords) {
+		if (!url || !url.searchParams) return;
+		if (passwords.passwordWishes) url.searchParams.set('passwordWishes', passwords.passwordWishes);
+		if (passwords.passwordRsvp) url.searchParams.set('passwordRsvp', passwords.passwordRsvp);
+	}
+
+	function resolveApiPayload(responseData) {
+		var levelOne = (responseData && (responseData.data || responseData)) || {};
+		var nested = levelOne && levelOne.data;
+		if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
+			var payload = Object.assign({}, nested);
+			if (!Array.isArray(payload.wishes) && Array.isArray(levelOne.wishes)) payload.wishes = levelOne.wishes;
+			if (!Array.isArray(payload.rsvps) && Array.isArray(levelOne.rsvps)) payload.rsvps = levelOne.rsvps;
+			if (!Array.isArray(payload.wishes) && Array.isArray(responseData && responseData.wishes)) payload.wishes = responseData.wishes;
+			if (!Array.isArray(payload.rsvps) && Array.isArray(responseData && responseData.rsvps)) payload.rsvps = responseData.rsvps;
+			return payload;
+		}
+		if (levelOne && typeof levelOne === 'object' && !Array.isArray(levelOne)) {
+			var payloadLevel = Object.assign({}, levelOne);
+			if (!Array.isArray(payloadLevel.wishes) && Array.isArray(responseData && responseData.wishes)) payloadLevel.wishes = responseData.wishes;
+			if (!Array.isArray(payloadLevel.rsvps) && Array.isArray(responseData && responseData.rsvps)) payloadLevel.rsvps = responseData.rsvps;
+			return payloadLevel;
+		}
+		return levelOne;
+	}
+
+	function extractArrayFromAny(source, key) {
+		if (!source) return undefined;
+		if (Array.isArray(source)) return source;
+		if (typeof source !== 'object') return undefined;
+		if (Array.isArray(source[key])) return source[key];
+		var levelOne = source.data;
+		if (Array.isArray(levelOne)) return levelOne;
+		if (Array.isArray(levelOne && levelOne[key])) return levelOne[key];
+		if (Array.isArray(levelOne && levelOne.data)) return levelOne.data;
+		if (Array.isArray(levelOne && levelOne.data && levelOne.data[key])) return levelOne.data[key];
+		var queue = [source];
+		var seen = new Set();
+		while (queue.length) {
+			var current = queue.shift();
+			if (!current || typeof current !== 'object' || seen.has(current)) continue;
+			seen.add(current);
+			if (Array.isArray(current[key])) return current[key];
+			Object.keys(current).forEach(function(k) {
+				var value = current[k];
+				if (value && typeof value === 'object') queue.push(value);
+			});
+		}
+		return undefined;
+	}
+
+	function syncLockStatus(partial) {
+		var next = Object.assign({}, window.invitationLockStatus || {}, partial || {});
+		if (partial && partial.wishesLocked !== undefined) {
+			next.wishesLocked = normalizeLockFlag(partial.wishesLocked);
+			next.wishes_locked = normalizeLockFlag(partial.wishesLocked);
+		}
+		if (partial && partial.rsvpLocked !== undefined) {
+			next.rsvpLocked = normalizeLockFlag(partial.rsvpLocked);
+			next.rsvp_locked = normalizeLockFlag(partial.rsvpLocked);
+			next.rsvps_locked = normalizeLockFlag(partial.rsvpLocked);
+		}
+		window.invitationLockStatus = next;
+		if (next.slug) window.invitation_slug = next.slug;
+		if (next.uuid) window.invitation_uuid = next.uuid;
+		return next;
+	}
+
+	function resolveLockState(payload, invitation) {
+		var lockStatus = window.invitationLockStatus || {};
+		var wishesLockedRaw = firstNonEmpty(
+			payload && (payload.wishes_locked || payload.wishesLocked || payload.wishes_visibility),
+			invitation && (invitation.wishes_locked || invitation.wishesLocked || invitation.wishes_visibility),
+			lockStatus.wishes_locked,
+			lockStatus.wishesLocked
+		);
+		var rsvpLockedRaw = firstNonEmpty(
+			payload && (payload.rsvp_locked || payload.rsvps_locked || payload.rsvpLocked || payload.rsvpsLocked || payload.rsvp_visibility || payload.rsvps_visibility),
+			invitation && (invitation.rsvp_locked || invitation.rsvps_locked || invitation.rsvpLocked || invitation.rsvpsLocked || invitation.rsvp_visibility || invitation.rsvps_visibility),
+			lockStatus.rsvp_locked,
+			lockStatus.rsvps_locked,
+			lockStatus.rsvpLocked,
+			lockStatus.rsvpsLocked
+		);
+		var wishesPassword = firstNonEmpty(lockStatus.password_wishes, lockStatus.wishesPassword, lockStatus.passwordWishes);
+		var rsvpPassword = firstNonEmpty(lockStatus.password_rsvp, lockStatus.rsvpPassword, lockStatus.passwordRsvp);
+		var slug = firstNonEmpty(lockStatus.slug, resolvePageSlugSafe());
+		var hasWishesSession = !!getSessionPassword(slug, 'wishes');
+		var hasRsvpSession = !!getSessionPassword(slug, 'rsvp');
+		var wishesLocked = normalizeLockFlag(wishesLockedRaw);
+		var rsvpLocked = normalizeLockFlag(rsvpLockedRaw);
+		if (!wishesLockedRaw && wishesPassword) wishesLocked = true;
+		if (!rsvpLockedRaw && rsvpPassword) rsvpLocked = true;
+		if (hasWishesSession && wishesPassword) wishesLocked = false;
+		if (hasRsvpSession && rsvpPassword) rsvpLocked = false;
+		return { wishesLocked: !!wishesLocked, rsvpLocked: !!rsvpLocked };
+	}
+
+	function updateLockPanels(lockState) {
+		var state = lockState || resolveLockState({}, {});
+		if (rsvpForm) rsvpForm.style.display = '';
+		if (wishSummary) wishSummary.style.display = state.wishesLocked ? 'none' : '';
+		if (detailOpenBtn) detailOpenBtn.style.display = state.rsvpLocked ? 'none' : '';
+		return state;
+	}
+
+	function updateConfirmationTable() {
+		var lockState = updateLockPanels();
+		var wishesLocked = lockState ? lockState.wishesLocked : true;
+		var rsvpLocked = lockState ? lockState.rsvpLocked : true;
+		var rsvps = Array.isArray(window.__preloadedRsvps) ? window.__preloadedRsvps : [];
+		var wishes = Array.isArray(window.__preloadedWishes) ? window.__preloadedWishes : [];
+
+		if (tbodyAttending) tbodyAttending.innerHTML = '';
+		if (tbodyDeclined) tbodyDeclined.innerHTML = '';
+
+		if (!rsvpLocked) {
+			var attending = rsvps.filter(function(r) {
+				var s = r.status || r.attendance || '';
+				return s === 'attending' || s === 'yes';
+			});
+			var declined = rsvps.filter(function(r) {
+				var s = r.status || r.attendance || '';
+				return s === 'declined' || s === 'no' || s === 'not_attending';
+			});
+
+			if (tbodyAttending) {
+				attending.forEach(function(rsvp, index) {
+					var row = tbodyAttending.insertRow();
+					var guests = parseInt(rsvp.number_of_guests || rsvp.guests || 1, 10) || 1;
+					[index + 1, rsvp.guest_name || rsvp.name || 'Khách', rsvp.phone || '-', guests, rsvp.created_at || rsvp.timestamp || '-'].forEach(function(value) {
+						var td = document.createElement('td');
+						td.textContent = String(value);
+						row.appendChild(td);
+					});
+				});
+			}
+
+			if (tbodyDeclined) {
+				declined.forEach(function(rsvp, index) {
+					var row = tbodyDeclined.insertRow();
+					[index + 1, rsvp.guest_name || rsvp.name || 'Khách', rsvp.phone || '-', rsvp.created_at || rsvp.timestamp || '-'].forEach(function(value) {
+						var td = document.createElement('td');
+						td.textContent = String(value);
+						row.appendChild(td);
+					});
+				});
+			}
+
+			if (tabCountAttending) tabCountAttending.textContent = String(attending.length);
+			if (tabCountDeclined) tabCountDeclined.textContent = String(declined.length);
+		} else {
+			if (tabCountAttending) tabCountAttending.textContent = '0';
+			if (tabCountDeclined) tabCountDeclined.textContent = '0';
+		}
+
+		if (wishesFeed) {
+			wishesFeed.innerHTML = '';
+			if (!wishesLocked) {
+				wishes.forEach(function(w) {
+					var article = document.createElement('article');
+					article.className = 'wish-item';
+					var wishText = document.createElement('p');
+					wishText.className = 'wish-item-text';
+					wishText.textContent = w.message || '';
+					var author = document.createElement('p');
+					author.className = 'wish-item-author';
+					author.textContent = '— ' + (w.guest_name || w.name || 'Khách');
+					article.appendChild(wishText);
+					article.appendChild(author);
+					wishesFeed.appendChild(article);
+				});
+			}
+		}
+
+		if (confirmationTotal) {
+			var total = wishes.reduce(function(sum, item) {
+				var msg = item && item.message;
+				return sum + (msg && String(msg).trim() ? 1 : 0);
+			}, 0);
+			confirmationTotal.textContent = String(total);
+		}
+	}
+
+	function fetchCollectionBySlug(endpoint, slug, passwords) {
+		if (!slug) return Promise.resolve(undefined);
+		var url = new URL(endpoint);
+		url.searchParams.set('slug', slug);
+		appendPasswordParams(url, passwords || {});
+		return fetch(url.toString(), {
+			method: 'GET',
+			headers: { Accept: 'application/json' },
+			cache: 'no-store'
+		}).then(function(res) {
+			if (!res.ok) return undefined;
+			return res.text().then(function(text) {
+				if (!text) return undefined;
+				try { return JSON.parse(text); } catch (_) { return undefined; }
+			});
+		});
+	}
+
+	function refreshInvitationState(overrides) {
+		var params = resolvePasswordParams(overrides);
+		var slug = params.slug;
+		if (!slug) return Promise.resolve(null);
+		syncLockStatus({ slug: slug });
+
+		var inviteUrl = new URL('https://api.guine.vn/api/v1/wedding/invitation');
+		inviteUrl.searchParams.set('slug', slug);
+		appendPasswordParams(inviteUrl, params);
+
+		return fetch(inviteUrl.toString(), {
+			method: 'GET',
+			headers: { Accept: 'application/json' },
+			cache: 'no-store'
+		}).then(function(res) {
+			return res.text().then(function(text) {
+				var data = {};
+				if (text) {
+					try { data = JSON.parse(text); } catch (_) { data = {}; }
+				}
+				if (!res.ok || (data && data.status === false)) {
+					var message = (data && (data.msg || data.message || data.error)) || 'Không thể tải dữ liệu thiệp.';
+					throw new Error(message);
+				}
+				return data;
+			});
+		}).then(function(responseData) {
+			var payload = resolveApiPayload(responseData);
+			var invitation = (payload && (payload.invitation || (Array.isArray(payload) ? payload[0] : payload))) || {};
+			var collections = {
+				wishes: extractArrayFromAny(payload, 'wishes'),
+				rsvps: extractArrayFromAny(payload, 'rsvps')
+			};
+
+			var wishesPromise = Array.isArray(collections.wishes)
+				? Promise.resolve(undefined)
+				: fetchCollectionBySlug('https://api.guine.vn/api/v1/wedding/wishes', slug, params);
+			var rsvpPromise = Array.isArray(collections.rsvps)
+				? Promise.resolve(undefined)
+				: fetchCollectionBySlug('https://api.guine.vn/api/v1/wedding/rsvp', slug, params);
+
+			return Promise.all([wishesPromise, rsvpPromise]).then(function(results) {
+				if (!Array.isArray(collections.wishes)) collections.wishes = extractArrayFromAny(results[0], 'wishes');
+				if (!Array.isArray(collections.rsvps)) collections.rsvps = extractArrayFromAny(results[1], 'rsvps');
+				if (Array.isArray(collections.wishes)) window.__preloadedWishes = collections.wishes.slice();
+				if (Array.isArray(collections.rsvps)) window.__preloadedRsvps = collections.rsvps.slice();
+
+				var lockState = resolveLockState(payload, invitation);
+				syncLockStatus({
+					uuid: invitation && invitation.uuid,
+					slug: slug,
+					wishesLocked: lockState.wishesLocked,
+					rsvpLocked: lockState.rsvpLocked
+				});
+
+				if (!lockState.wishesLocked && params.passwordWishes) storeSessionPassword(slug, 'wishes', params.passwordWishes);
+				if (!lockState.rsvpLocked && params.passwordRsvp) storeSessionPassword(slug, 'rsvp', params.passwordRsvp);
+
+				updateConfirmationTable();
+				return lockState;
+			});
+		});
+	}
+
+	function showLockError(section, message) {
+		var targetId = section === 'rsvp' ? 'rsvp-lock-error' : 'wishes-lock-error';
+		var el = document.getElementById(targetId);
+		if (!el) return;
+		el.textContent = message || 'Mật khẩu không đúng, vui lòng thử lại.';
+		el.style.display = 'block';
+	}
+
+	function clearLockError(section) {
+		var targetId = section === 'rsvp' ? 'rsvp-lock-error' : 'wishes-lock-error';
+		var el = document.getElementById(targetId);
+		if (!el) return;
+		el.textContent = '';
+		el.style.display = 'none';
+	}
+
+	function closeDetailModal() {
+		if (!detailModal) return;
+		detailModal.classList.remove('open');
+		detailModal.setAttribute('aria-hidden', 'true');
+	}
+
+	function openDetailModal() {
+		if (!detailModal) return;
+		detailModal.classList.add('open');
+		detailModal.setAttribute('aria-hidden', 'false');
+	}
+
+	if (detailOpenBtn) detailOpenBtn.addEventListener('click', openDetailModal);
+	if (detailModalClose) detailModalClose.addEventListener('click', closeDetailModal);
+	if (detailModal) {
+		detailModal.addEventListener('click', function(event) {
+			if (event.target === detailModal) closeDetailModal();
+		});
+	}
+
+	document.addEventListener('keydown', function(event) {
+		if (event.key === 'Escape') {
+			closeDetailModal();
+			closeSuccessPopup();
+		}
+	});
+
+	document.querySelectorAll('.detail-tab-btn').forEach(function(btn) {
+		btn.addEventListener('click', function() {
+			var tab = btn.getAttribute('data-tab');
+			document.querySelectorAll('.detail-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+			document.querySelectorAll('.detail-tab-panel').forEach(function(p) { p.hidden = true; });
+			btn.classList.add('active');
+			var panel = document.getElementById('tab-panel-' + tab);
+			if (panel) panel.hidden = false;
+		});
+	});
+
+	function openSuccessPopup(message) {
+		if (successPopupMsg) successPopupMsg.textContent = message || '';
+		if (successPopup) {
+			successPopup.classList.add('open');
+			successPopup.setAttribute('aria-hidden', 'false');
+		}
+	}
+
+	function closeSuccessPopup() {
+		if (successPopup) {
+			successPopup.classList.remove('open');
+			successPopup.setAttribute('aria-hidden', 'true');
+		}
+	}
+
+	if (successPopupClose) successPopupClose.addEventListener('click', closeSuccessPopup);
+	if (successPopup) {
+		successPopup.addEventListener('click', function(event) {
+			if (event.target === successPopup) closeSuccessPopup();
+		});
+	}
+
+	window.handleUnlock = function(section) {
+		clearLockError(section);
+		return refreshInvitationState({
+			passwordWishes: (document.getElementById('wishes-password-input') || {}).value || '',
+			passwordRsvp: (document.getElementById('rsvp-password-input') || {}).value || ''
+		}).then(function(lockState) {
+			if (!lockState) return;
+			if (section === 'wishes' && lockState.wishesLocked) showLockError(section, 'Mật khẩu lời chúc không đúng.');
+			if (section === 'rsvp' && lockState.rsvpLocked) showLockError(section, 'Mật khẩu RSVP không đúng.');
+		}).catch(function() {
+			showLockError(section, 'Không thể xác thực, vui lòng thử lại.');
+		});
+	};
+
+	window.refreshInvitationState = refreshInvitationState;
+	window.fetchAndRenderWishes = updateConfirmationTable;
+
+	// ── Combined RSVP + Wishes Submit ──
+	window.handleSubmit = async function handleSubmit(event) {
+		if (event && event.preventDefault) event.preventDefault();
+		if (isSubmitting) return false;
+
+		var form = event && event.target ? event.target : rsvpForm;
+		if (!form) return false;
+
+		var guestName = String((form.querySelector('[name="guestName"]') || {}).value || '').trim();
+		var attendance = String((form.querySelector('[name="attendance"]') || {}).value || '').trim();
+		var phone = String((form.querySelector('[name="phone"]') || {}).value || '').trim();
+		var wishText = String((form.querySelector('[name="wish"]') || {}).value || '').trim();
+
+		if (!guestName || !attendance || !phone) {
+			if (rsvpMessage) rsvpMessage.textContent = 'Vui lòng nhập đầy đủ thông tin bắt buộc.';
+			return false;
+		}
+
+		isSubmitting = true;
+		var submitBtn = form.querySelector('button[type="submit"]');
+		var originalBtnText = submitBtn ? submitBtn.textContent : '';
+		if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Đang gửi...'; }
+		if (rsvpMessage) rsvpMessage.textContent = 'Đang gửi xác nhận...';
+		if (rsvpCard) rsvpCard.classList.remove('success');
+
+		try {
+			var slug = resolvePageSlugSafe();
+			var uuid = window.invitation_uuid || '';
+			if (!uuid && slug) {
+				try {
+					var invitationRes = await fetch('https://api.guine.vn/api/v1/wedding/invitation?slug=' + encodeURIComponent(slug), {
+						method: 'GET',
+						headers: { Accept: 'application/json' }
+					});
+					var invitationData = await invitationRes.json();
+					var invitationPayload = resolveApiPayload(invitationData);
+					var invitation = invitationPayload && invitationPayload.invitation;
+					if (invitation && invitation.uuid) {
+						uuid = invitation.uuid;
+						syncLockStatus({ uuid: uuid, slug: slug });
+					}
+				} catch (_) {
+					// fallback to current state
+				}
+			}
+
+			var apiStatus = (attendance === 'no' || attendance === 'declined' || attendance === 'not_attending' || attendance === 'false')
+				? 'declined'
+				: 'attending';
+
+			var rsvpPayload = {
+				invitation_uuid: uuid,
+				slug: slug,
+				guest_name: guestName,
+				phone: phone,
+				number_of_guests: 1,
+				message: null,
+				status: apiStatus,
+				event_types: []
+			};
+
+			var promises = [postJson('/api/v1/wedding/rsvp', rsvpPayload)];
+
+			if (wishText) {
+				var wishesPayload = {
+					invitation_uuid: uuid,
+					slug: slug,
+					guest_name: guestName,
+					message: wishText
+				};
+				promises.push(postJson('/api/v1/wedding/wishes', wishesPayload));
+			}
+
+			var results = await Promise.allSettled(promises);
+			var rsvpOk = results[0] && results[0].status === 'fulfilled';
+			var wishOk = !wishText || (results[1] && results[1].status === 'fulfilled');
+
+			if (!rsvpOk && !wishOk) {
+				throw new Error('Gửi thất bại, vui lòng thử lại.');
+			}
+
+			var successMsg;
+			if (rsvpOk && wishOk && wishText) {
+				successMsg = 'Cảm ơn ' + guestName + '! Đã ghi nhận tham dự và lời chúc của bạn.';
+			} else if (rsvpOk && !wishOk) {
+				successMsg = 'Đã ghi nhận RSVP, nhưng gửi lời chúc chưa thành công.';
+			} else {
+				var attendanceText = apiStatus === 'attending' ? 'Hẹn gặp bạn trong ngày cưới!' : 'Cảm ơn bạn đã gửi lời nhắn.';
+				successMsg = 'Cảm ơn ' + guestName + '! ' + attendanceText;
+			}
+
+			if (rsvpMessage) rsvpMessage.textContent = successMsg;
+			if (rsvpCard) rsvpCard.classList.add('success');
+			form.reset();
+			openSuccessPopup(successMsg);
+			refreshInvitationState({ slug: slug }).catch(function() {});
+
+		} catch (err) {
+			if (rsvpMessage) rsvpMessage.textContent = 'Lỗi: ' + (err.message || 'Vui lòng thử lại sau.');
+			showNotification(err.message || 'Có lỗi xảy ra, vui lòng thử lại.', true);
+		} finally {
+			isSubmitting = false;
+			if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalBtnText; }
+		}
+		return false;
+	};
+
+	// ── RSVP Form Listener ──
+	if (rsvpForm) {
+		rsvpForm.addEventListener('submit', function(event) {
+			window.handleSubmit(event);
+		});
+	}
+
+	refreshInvitationState({ slug: resolvePageSlugSafe() }).catch(function() {
+		updateConfirmationTable();
+	});
+
+	// ── Map Update Listener ──
+	window.addEventListener('message', function (event) {
+		try {
+			var data = event && event.data;
+			if (!data || data.type !== 'map:update') return;
+			var payload = data.payload || {};
+			var mapIframe = document.querySelector('iframe[data-edit-map="map"], iframe[data-edit-map]');
+			var mapLink = document.querySelector('[data-edit-map-href="map"], [data-edit-map-href]');
+			if (!mapIframe) return;
+			var newSrc = '';
+			var newHref = '';
+			if (payload.embedUrl) {
+				newSrc = payload.embedUrl;
+				newHref = payload.href || payload.embedUrl;
+			} else if (payload.lat !== undefined && payload.lng !== undefined) {
+				var zoom = payload.zoom !== undefined ? payload.zoom : 15;
+				newSrc = 'https://www.google.com/maps?q=' + payload.lat + ',' + payload.lng + '&z=' + zoom + '&output=embed';
+				newHref = 'https://www.google.com/maps?q=' + payload.lat + ',' + payload.lng;
+			} else if (payload.address) {
+				newSrc = 'https://www.google.com/maps?q=' + encodeURIComponent(payload.address) + '&output=embed';
+				newHref = 'https://www.google.com/maps?q=' + encodeURIComponent(payload.address);
+			}
+			if (newSrc && mapIframe.src !== newSrc) {
+				mapIframe.src = newSrc;
+			}
+			if (mapLink && newHref) {
+				mapLink.setAttribute('href', newHref);
+			}
+		} catch (e) {
+			console.warn('[MapUpdate] Error:', e);
+		}
+	});
+
+	// ── Countdown (DOM-based, compiler-updatable via data-editdate) ──
+	function parseCountdownDate(dateStr) {
+		if (!dateStr) return null;
+		var s = String(dateStr).trim();
+		var isoDateTime = s.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/);
+		if (isoDateTime) {
+			var isoYear = Number(isoDateTime[1]);
+			var isoMonth = Number(isoDateTime[2]) - 1;
+			var isoDay = Number(isoDateTime[3]);
+			var isoHour = Number(isoDateTime[4]);
+			var isoMinute = Number(isoDateTime[5]);
+			var isoSecond = Number(isoDateTime[6] || 0);
+			if (!isNaN(isoYear) && !isNaN(isoMonth) && !isNaN(isoDay)) {
+				return new Date(isoYear, isoMonth, isoDay, isoHour, isoMinute, isoSecond, 0);
+			}
+		}
+		var isoDate = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+		if (isoDate) {
+			var year = Number(isoDate[1]);
+			var month = Number(isoDate[2]) - 1;
+			var day = Number(isoDate[3]);
+			if (!isNaN(year) && !isNaN(month) && !isNaN(day) && month >= 0 && month <= 11 && day >= 1 && day <= 31) {
+				return new Date(year, month, day, 0, 0, 0, 0);
+			}
+		}
+		var slashDate = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+		if (slashDate) {
+			var slashDay = Number(slashDate[1]);
+			var slashMonth = Number(slashDate[2]) - 1;
+			var slashYear = Number(slashDate[3]);
+			if (!isNaN(slashYear) && !isNaN(slashMonth) && !isNaN(slashDay) && slashMonth >= 0 && slashMonth <= 11 && slashDay >= 1 && slashDay <= 31) {
+				return new Date(slashYear, slashMonth, slashDay, 0, 0, 0, 0);
+			}
+		}
+		return null;
+	}
+
+	function resolveWeddingDate() {
+		var now = new Date();
+		var fallback = new Date(now.getFullYear(), 11, 26, 0, 0, 0, 0);
+		var dateEl = document.getElementById('countdown-date');
+		var dateStr = dateEl ? dateEl.textContent.trim() : '';
+		var section = document.querySelector('.hero-countdown');
+		var attrDate = section ? section.getAttribute('data-wedding-date') || '' : '';
+		var dateSource = dateStr || attrDate || '';
+		var parsed = parseCountdownDate(dateSource);
+		var target = parsed || fallback;
+		if (parsed && target.getTime() <= Date.now()) {
+			target.setFullYear(target.getFullYear() + 1);
+		}
+		return target.getTime();
+	}
+
+	function updateWeddingDateSource() {
+		var section = document.querySelector('.hero-countdown');
+		var dateEl = document.getElementById('countdown-date');
+		if (!section && !dateEl) return;
+		var sourceNodes = document.querySelectorAll('[data-editdate="data-date"]');
+		for (var i = 0; i < sourceNodes.length; i++) {
+			var node = sourceNodes[i];
+			if (node === dateEl) continue;
+			var text = String(node.textContent || '').trim();
+			var parsed = parseCountdownDate(text);
+			if (!parsed) continue;
+			var year = parsed.getFullYear();
+			var month = String(parsed.getMonth() + 1).padStart(2, '0');
+			var day = String(parsed.getDate()).padStart(2, '0');
+			var isoDate = year + '-' + month + '-' + day;
+			if (dateEl) {
+				dateEl.textContent = isoDate;
+			}
+			if (section) {
+				section.setAttribute('data-wedding-date', isoDate + 'T00:00:00');
+			}
+			return;
+		}
+	}
+
+	function updateWeddingCountdown() {
+		updateWeddingDateSource();
+		var weddingDate = resolveWeddingDate();
+		var now = Date.now();
+		var diffMs = Math.max(0, weddingDate - now);
+		var totalSeconds = Math.floor(diffMs / 1000);
+		var days = Math.floor(totalSeconds / 86400);
+		var hours = Math.floor((totalSeconds % 86400) / 3600);
+		var minutes = Math.floor((totalSeconds % 3600) / 60);
+		var seconds = totalSeconds % 60;
+		var daysEl = document.getElementById('days') || document.getElementById('countdownDays');
+		var hoursEl = document.getElementById('hours') || document.getElementById('countdownHours');
+		var minutesEl = document.getElementById('minutes') || document.getElementById('countdownMinutes');
+		var secondsEl = document.getElementById('seconds') || document.getElementById('countdownSeconds');
+		if (daysEl) {
+			daysEl.innerText = days.toString().padStart(2, '0');
+			daysEl.textContent = days.toString().padStart(2, '0');
+		}
+		if (hoursEl) {
+			hoursEl.innerText = hours.toString().padStart(2, '0');
+			hoursEl.textContent = hours.toString().padStart(2, '0');
+		}
+		if (minutesEl) {
+			minutesEl.innerText = minutes.toString().padStart(2, '0');
+			minutesEl.textContent = minutes.toString().padStart(2, '0');
+		}
+		if (secondsEl) {
+			secondsEl.innerText = seconds.toString().padStart(2, '0');
+			secondsEl.textContent = seconds.toString().padStart(2, '0');
+		}
+	}
+
+	updateWeddingCountdown();
+	setInterval(updateWeddingCountdown, 1000);
+
+	// ── Reveal Observer ──
+	const revealObserver = new IntersectionObserver(
+		function (entries, observer) {
+			entries.forEach(function (entry) {
+				if (entry.isIntersecting) {
+					entry.target.classList.add("show");
+					observer.unobserve(entry.target);
+				}
+			});
+		},
+		{ threshold: 0.16 }
+	);
+	revealItems.forEach(function (item) { revealObserver.observe(item); });
+
+	// ── Section FX Observer ──
+	const sectionFxObserver = new IntersectionObserver(
+		function (entries) {
+			entries.forEach(function (entry) {
+				if (entry.isIntersecting) {
+					entry.target.classList.add("in-view");
+				} else {
+					entry.target.classList.remove("in-view");
+				}
+			});
+		},
+		{ threshold: 0.28, rootMargin: "0px 0px -10% 0px" }
+	);
+	sectionFxItems.forEach(function (section) { sectionFxObserver.observe(section); });
+
+	// ── Petal Field ──
+	// ── Resize ──
+	window.addEventListener("resize", function () {
+		syncAlbumViewToggleState();
+	});
+
+	// ── Album Toggle ──
+	function setAlbumToggleState(isLandscapeMode) {
+		[albumViewToggle, albumModalToggle].forEach(function (button) {
+			if (!button) return;
+			button.classList.toggle("is-landscape", isLandscapeMode);
+			button.setAttribute("aria-pressed", isLandscapeMode ? "true" : "false");
+			button.setAttribute("aria-label", isLandscapeMode ? "Chuyen ve che do doc" : "Chuyen sang che do ngang");
+		});
+	}
+
+	function tryLockLandscape() {
+		if (!window.screen || !window.screen.orientation || typeof window.screen.orientation.lock !== "function") return;
+		window.screen.orientation.lock("landscape").catch(function () {});
+	}
+
+	function tryUnlockOrientation() {
+		if (!window.screen || !window.screen.orientation || typeof window.screen.orientation.unlock !== "function") return;
+		window.screen.orientation.unlock();
+	}
+
+	function closeAlbumLandscapeModal() {
+		if (!albumCanvas) return;
+		if (albumCanvasHomeParent && albumCanvas.parentElement !== albumCanvasHomeParent) {
+			if (albumCanvasHomeNextSibling && albumCanvasHomeNextSibling.parentElement === albumCanvasHomeParent) {
+				albumCanvasHomeParent.insertBefore(albumCanvas, albumCanvasHomeNextSibling);
+			} else {
+				albumCanvasHomeParent.appendChild(albumCanvas);
+			}
+		}
+		albumCanvas.classList.remove("landscape-mode");
+		if (albumMobileModal) {
+			albumMobileModal.classList.remove("open");
+			albumMobileModal.setAttribute("aria-hidden", "true");
+		}
+		document.body.classList.remove("mobile-album-expanded");
+		isAlbumModalOpen = false;
+		setAlbumToggleState(false);
+		tryUnlockOrientation();
+	}
+
+	function openAlbumLandscapeModal() {
+		if (window.innerWidth > 900 || !albumCanvas || !albumMobileModal || !albumMobileModalContent) return;
+		albumCanvas.classList.add("landscape-mode");
+		albumMobileModalContent.appendChild(albumCanvas);
+		albumMobileModal.classList.add("open");
+		albumMobileModal.setAttribute("aria-hidden", "false");
+		document.body.classList.add("mobile-album-expanded");
+		isAlbumModalOpen = true;
+		setAlbumToggleState(true);
+		tryLockLandscape();
+	}
+
+	function syncAlbumViewToggleState() {
+		if (window.innerWidth > 900) {
+			closeAlbumLandscapeModal();
+			return;
+		}
+		setAlbumToggleState(isAlbumModalOpen);
+	}
+
+	if (albumViewToggle && albumCanvas) {
+		albumViewToggle.addEventListener("click", function () {
+			if (window.innerWidth > 900) return;
+			if (isAlbumModalOpen) { closeAlbumLandscapeModal(); return; }
+			openAlbumLandscapeModal();
+		});
+	}
+
+	if (albumModalToggle) {
+		albumModalToggle.addEventListener("click", function () { closeAlbumLandscapeModal(); });
+	}
+
+	if (albumMobileModal) {
+		albumMobileModal.addEventListener("click", function (event) {
+			if (event.target === albumMobileModal) closeAlbumLandscapeModal();
+		});
+	}
+
+	syncAlbumViewToggleState();
+
+	// ── Album Petals ──
+	function createAlbumPetal(layer) {
+		if (!layer) return;
+		var petal = document.createElement("span");
+		petal.className = "album-petal";
+		var left = Math.random() * 100;
+		var size = 7 + Math.random() * 8;
+		var duration = 11 + Math.random() * 9;
+		var delay = Math.random() * 1.5;
+		petal.style.left = left + "%";
+		petal.style.width = size + "px";
+		petal.style.height = (size * 0.68) + "px";
+		petal.style.animationDuration = duration + "s";
+		petal.style.animationDelay = "-" + delay + "s";
+		layer.appendChild(petal);
+		setTimeout(function () { petal.remove(); }, (duration + 1.2) * 1000);
+	}
+
+	function triggerAlbumGust() {
+		if (!albumCanvas) return;
+		hangerItems.forEach(function (item) {
+			item.classList.remove("is-gusting");
+			void item.offsetWidth;
+			item.classList.add("is-gusting");
+		});
+		if (albumGustTimer) clearTimeout(albumGustTimer);
+		albumGustTimer = setTimeout(function () {
+			hangerItems.forEach(function (item) { item.classList.remove("is-gusting"); });
+		}, 1750);
+	}
+
+	// ── Album Proximity ──
+	window.addEventListener("pointermove", function (event) {
+		var now = performance.now();
+		if (now - lastProximityGust < 620) return;
+		var isNearAnyPhoto = false;
+		albumButtons.forEach(function (button) {
+			var rect = button.getBoundingClientRect();
+			var cx = rect.left + rect.width / 2;
+			var cy = rect.top + rect.height / 2;
+			if (Math.hypot(event.clientX - cx, event.clientY - cy) < 130) isNearAnyPhoto = true;
+		});
+		if (isNearAnyPhoto) { lastProximityGust = now; triggerAlbumGust(); }
+	});
+
+	for (var k = 0; k < 5; k++) { createAlbumPetal(albumPetalsBack); }
+	for (var m = 0; m < 7; m++) { createAlbumPetal(albumPetalsFront); }
+
+	setInterval(function () {
+		createAlbumPetal(albumPetalsBack);
+		if (Math.random() > 0.45) createAlbumPetal(albumPetalsFront);
+	}, 1800);
+
+	// ── Parallax Scroll ──
+	window.addEventListener("scroll", function () {
+		if (ticking) return;
+		ticking = true;
+		window.requestAnimationFrame(function () {
+			var parallaxShift = Math.min(90, window.scrollY * 0.08);
+			document.documentElement.style.setProperty("--parallax-shift", parallaxShift + "px");
+			ticking = false;
+		});
+	});
+
+	// ── Lightbox ──
+	function getAlbumImageData(button) {
+		var image = button ? button.querySelector("img") : null;
+		var src = (image ? (image.getAttribute("src") || image.currentSrc || button.dataset.src || "") : (button ? (button.dataset.src || "") : "")).trim();
+		var alt = (image ? image.getAttribute("alt") : null) || (button ? button.getAttribute("aria-label") : null) || "Anh album phong to";
+		if (button && src) button.dataset.src = src;
+		return { src: src, alt: alt };
+	}
+
+	function getAlbumSources() {
+		return Array.from(albumButtons).map(function (button) { return getAlbumImageData(button); });
+	}
+
+	function showImage(index) {
+		var albumSources = getAlbumSources().filter(function (item) { return item.src; });
+		if (!albumSources.length || !lightboxImage) return;
+		currentIndex = (index + albumSources.length) % albumSources.length;
+		var currentImage = albumSources[currentIndex];
+		lightboxImage.classList.remove("visible");
+		requestAnimationFrame(function () {
+			lightboxImage.src = currentImage.src;
+			lightboxImage.alt = currentImage.alt;
+			lightboxImage.onload = function () { lightboxImage.classList.add("visible"); };
+		});
+	}
+
+	function startSlideshow() {
+		stopSlideshow();
+		slideshowTimer = setInterval(function () { showImage(currentIndex + 1); }, 4200);
+	}
+
+	function stopSlideshow() {
+		if (slideshowTimer) { clearInterval(slideshowTimer); slideshowTimer = null; }
+	}
+
+	function openLightbox(index) {
+		if (!lightbox) return;
+		lightbox.classList.add("open");
+		lightbox.setAttribute("aria-hidden", "false");
+		document.body.style.overflow = "hidden";
+		showImage(index);
+		startSlideshow();
+	}
+
+	function closeModal() {
+		if (!lightbox) return;
+		lightbox.classList.remove("open");
+		lightbox.setAttribute("aria-hidden", "true");
+		document.body.style.overflow = "";
+		stopSlideshow();
+		if (albumCanvas) albumCanvas.classList.remove("focus-mode");
+		albumButtons.forEach(function (button) { button.classList.remove("is-active"); });
+	}
+
+	albumButtons.forEach(function (button, index) {
+		button.addEventListener("mouseenter", triggerAlbumGust);
+		button.addEventListener("focus", triggerAlbumGust);
+		button.addEventListener("click", function () {
+			var imgData = getAlbumImageData(button);
+			if (!imgData.src) return;
+			if (albumCanvas) albumCanvas.classList.add("focus-mode");
+			albumButtons.forEach(function (item) { item.classList.remove("is-active"); });
+			button.classList.add("is-active");
+			setTimeout(function () { openLightbox(index); }, 120);
+		});
+	});
+
+	if (closeLightbox) closeLightbox.addEventListener("click", closeModal);
+
+	if (prevImageBtn) {
+		prevImageBtn.addEventListener("click", function () { showImage(currentIndex - 1); startSlideshow(); });
+	}
+
+	if (nextImageBtn) {
+		nextImageBtn.addEventListener("click", function () { showImage(currentIndex + 1); startSlideshow(); });
+	}
+
+	if (lightbox) {
+		lightbox.addEventListener("click", function (event) { if (event.target === lightbox) closeModal(); });
+	}
+
+	document.addEventListener("keydown", function (event) {
+		if (event.key === "Escape" && isAlbumModalOpen) { closeAlbumLandscapeModal(); return; }
+		if (!lightbox || !lightbox.classList.contains("open")) return;
+		if (event.key === "Escape") closeModal();
+		if (event.key === "ArrowLeft") { showImage(currentIndex - 1); startSlideshow(); }
+		if (event.key === "ArrowRight") { showImage(currentIndex + 1); startSlideshow(); }
+	});
+
+	
+
+})();
+
+</script>
+</body>
+
+</html>

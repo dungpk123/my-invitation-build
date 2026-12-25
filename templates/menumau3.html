@@ -1,0 +1,2815 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#f3d5de">
+    <meta name="description" content="">
+    <title>Menu</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="">
+    <meta property="og:site_name" content="">
+    <meta property="og:image" content="">
+    <meta property="og:image:secure_url" content="">
+    <meta property="og:image:alt" content="">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        :root {
+            --red: #9f2645;
+            --red-dark: #68172c;
+            --pink: #e9a8b8;
+            --blush: #f6dce2;
+            --paper: #fffaf7;
+            --ink: #3b2028;
+            --ratio: .707
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--ink);
+            background: #d991a5
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 15% 10%, rgba(255, 255, 255, .32), transparent 28%), linear-gradient(120deg, rgba(102, 18, 44, .12), transparent 50%), repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 4px)
+        }
+
+        .app {
+            position: relative;
+            width: 100%;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            padding: clamp(18px, 3vw, 42px)
+        }
+
+        .topbar {
+            height: 38px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            color: #fff;
+            margin-bottom: 12px
+        }
+
+        .topbar .edition {
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase
+        }
+
+        .topbar .edition::before {
+            content: "";
+            display: inline-block;
+            width: 36px;
+            height: 1px;
+            margin: 0 10px 3px 0;
+            background: rgba(255, 255, 255, .65)
+        }
+
+        .topbar .year {
+            font-family: Georgia, serif;
+            font-size: 11px;
+            letter-spacing: 2px
+        }
+
+        .workspace {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: minmax(260px, .72fr) minmax(330px, 1fr);
+            gap: clamp(20px, 4vw, 58px);
+            align-items: center;
+            justify-content: center;
+            max-width: 1150px;
+            width: 100%;
+            margin: auto
+        }
+
+        .board {
+            position: relative;
+            background: linear-gradient(100deg, #b56778, #934459);
+            padding: 14px;
+            border-radius: 3px;
+            box-shadow: 0 25px 55px rgba(75, 18, 38, .3), 0 4px 8px rgba(75, 18, 38, .22)
+        }
+
+        .board::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(255, 255, 255, .18);
+            pointer-events: none
+        }
+
+        .clip {
+            position: absolute;
+            z-index: 20;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 58px;
+            height: 28px;
+            border-radius: 9px 9px 4px 4px;
+            background: linear-gradient(90deg, #4c4547, #bfb7b5 25%, #4b4446 48%, #cfc7c4 72%, #4b4446);
+            box-shadow: 0 5px 5px rgba(42, 19, 25, .32)
+        }
+
+        .clip::before {
+            content: "";
+            position: absolute;
+            left: 20px;
+            top: -12px;
+            width: 18px;
+            height: 18px;
+            border: 4px solid #575052;
+            border-radius: 50%;
+            background: #aaa19f;
+            box-shadow: inset 0 0 0 3px #484244
+        }
+
+        .paper {
+            position: relative;
+            background: var(--paper);
+            box-shadow: inset 0 0 0 1px rgba(110, 55, 66, .12), 0 2px 5px rgba(55, 20, 29, .22)
+        }
+
+        .cover-board {
+            width: min(34vw, 385px);
+            justify-self: end
+        }
+
+        .cover-paper {
+            aspect-ratio: .72;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 42px;
+            text-align: center;
+            overflow: hidden
+        }
+
+        .cover-paper::before,
+        .cover-paper::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(159, 38, 69, .13);
+            border-radius: 50%
+        }
+
+        .cover-paper::before {
+            width: 250px;
+            height: 250px;
+            left: -150px;
+            top: -110px;
+            box-shadow: 0 0 0 32px rgba(159, 38, 69, .025)
+        }
+
+        .cover-paper::after {
+            width: 170px;
+            height: 170px;
+            right: -105px;
+            bottom: -80px
+        }
+
+        #logo {
+            display: none;
+            position: relative;
+            z-index: 2;
+            max-width: 105px;
+            max-height: 72px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 28px
+        }
+
+        .cover-kicker {
+            position: relative;
+            z-index: 2;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: var(--red);
+            text-transform: uppercase;
+            margin-bottom: 20px
+        }
+
+        h1 {
+            position: relative;
+            z-index: 2;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(35px, 4vw, 62px);
+            font-weight: 400;
+            line-height: .95;
+            color: var(--red-dark);
+            overflow-wrap: anywhere
+        }
+
+        #subtitle {
+            position: relative;
+            z-index: 2;
+            max-width: 250px;
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(159, 38, 69, .3);
+            font-size: 8px;
+            line-height: 1.8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #8d6570
+        }
+
+        .cover-footer {
+            position: absolute;
+            bottom: 28px;
+            left: 25px;
+            right: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: Georgia, serif;
+            font-size: 10px;
+            font-style: italic;
+            color: #9b727d
+        }
+
+        .cover-footer::before,
+        .cover-footer::after {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: rgba(159, 38, 69, .25)
+        }
+
+        .menu-board {
+            height: min(78dvh, 720px);
+            width: calc(min(78dvh, 720px) * var(--ratio) + 28px);
+            max-width: min(52vw, 610px);
+            justify-self: start
+        }
+
+        #stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--paper)
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            background: var(--paper);
+            opacity: 0;
+            transform: translateX(25px);
+            transition: opacity .42s, transform .55s cubic-bezier(.22, .61, .36, 1);
+            pointer-events: none
+        }
+
+        .slide.active {
+            z-index: 3;
+            opacity: 1;
+            transform: none;
+            pointer-events: auto
+        }
+
+        .slide.before {
+            transform: translateX(-25px)
+        }
+
+        .slide canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: var(--paper)
+        }
+
+        .page-tab {
+            position: absolute;
+            z-index: 25;
+            right: -31px;
+            top: 22%;
+            padding: 13px 8px;
+            background: var(--red-dark);
+            color: #fff;
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            writing-mode: vertical-rl;
+            box-shadow: 4px 5px 10px rgba(65, 15, 30, .2)
+        }
+
+        .controls {
+            position: absolute;
+            z-index: 30;
+            left: 50%;
+            bottom: -28px;
+            transform: translateX(-50%);
+            height: 54px;
+            display: flex;
+            align-items: center;
+            padding: 5px;
+            background: var(--paper);
+            border: 1px solid rgba(159, 38, 69, .2);
+            box-shadow: 0 9px 22px rgba(79, 21, 39, .2)
+        }
+
+        .nav-btn {
+            width: 44px;
+            height: 42px;
+            border: 0;
+            background: transparent;
+            color: var(--red);
+            font-size: 22px;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--red);
+            color: #fff
+        }
+
+        .nav-btn:disabled {
+            opacity: .25
+        }
+
+        #counter {
+            min-width: 82px;
+            text-align: center;
+            font-family: Georgia, serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--red-dark)
+        }
+
+        .progress {
+            position: absolute;
+            left: 5px;
+            right: 5px;
+            bottom: 0;
+            height: 2px;
+            background: var(--blush)
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0;
+            background: var(--red);
+            transition: width .35s
+        }
+
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            display: grid;
+            place-items: center;
+            background: #e3a1b2;
+            transition: .4s
+        }
+
+        #loading.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none
+        }
+
+        .loader {
+            text-align: center;
+            color: #fff
+        }
+
+        .loader-icon {
+            width: 46px;
+            height: 58px;
+            margin: 0 auto 17px;
+            border: 2px solid #fff;
+            transform: rotate(3deg);
+            animation: float 1.2s ease-in-out infinite
+        }
+
+        .loader p {
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-6px) rotate(-3deg)
+            }
+        }
+
+        #error {
+            display: none;
+            position: absolute;
+            inset: 0;
+            place-items: center;
+            background: var(--paper);
+            text-align: center;
+            color: var(--red);
+            line-height: 1.7
+        }
+
+        @media(max-width:700px) {
+            .app {
+                padding: max(13px, env(safe-area-inset-top)) 12px max(13px, env(safe-area-inset-bottom))
+            }
+
+            .topbar {
+                height: 27px;
+                margin: 0 4px 7px
+            }
+
+            .topbar .edition {
+                font-size: 7px
+            }
+
+            .topbar .year {
+                font-size: 9px
+            }
+
+            .workspace {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+                justify-content: flex-start
+            }
+
+            .cover-board {
+                width: 100%;
+                height: auto;
+                padding: 0;
+                background: transparent;
+                box-shadow: none;
+                order: 0
+            }
+
+            .cover-board::before,
+            .cover-board>.clip {
+                display: none
+            }
+
+            .cover-paper {
+                width: 100%;
+                height: 73px;
+                aspect-ratio: auto;
+                display: grid;
+                grid-template-columns: auto 1fr;
+                grid-template-rows: 1fr auto;
+                column-gap: 12px;
+                padding: 8px 12px;
+                background: rgba(255, 250, 247, .95);
+                text-align: left;
+                border-radius: 2px
+            }
+
+            .cover-paper::before,
+            .cover-paper::after,
+            .cover-footer,
+            .cover-kicker {
+                display: none
+            }
+
+            #logo {
+                grid-row: 1 / span 2;
+                display: none !important;
+                max-width: 54px;
+                max-height: 48px;
+                margin: 0
+            }
+
+            .cover-paper h1,
+            .cover-paper #subtitle {
+                align-self: center
+            }
+
+            #logo[src] {
+                display: block !important
+            }
+
+            h1 {
+                grid-column: 2;
+                align-self: end;
+                font-size: clamp(24px, 7.5vw, 34px);
+                line-height: 1;
+                text-align: center
+            }
+
+            #subtitle {
+                grid-column: 2;
+                max-width: none;
+                margin: 4px 0 0;
+                padding: 0;
+                border: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                text-align: center;
+                font-size: 6px;
+                line-height: 1.3
+            }
+
+            .menu-board {
+                order: 1;
+                height: auto;
+                width: min(91vw, calc(68dvh * var(--ratio) + 18px));
+                max-width: 91vw;
+                margin-top: 22px;
+                padding: 9px;
+                justify-self: auto;
+                box-shadow: 0 18px 35px rgba(75, 18, 38, .3), 0 3px 7px rgba(75, 18, 38, .2)
+            }
+
+            .menu-board>.clip {
+                width: 50px;
+                height: 24px;
+                top: -13px
+            }
+
+            .menu-board>.clip::before {
+                left: 17px;
+                width: 16px;
+                height: 16px
+            }
+
+            #stage {
+                width: 100%;
+                height: auto;
+                aspect-ratio: var(--ratio)
+            }
+
+            .page-tab {
+                right: -20px;
+                top: 18%;
+                padding: 9px 5px;
+                font-size: 5px
+            }
+
+            .controls {
+                bottom: -26px;
+                height: 48px
+            }
+
+            .nav-btn {
+                width: 42px;
+                height: 37px
+            }
+
+            #counter {
+                min-width: 76px;
+                font-size: 10px
+            }
+        }
+
+        @media(max-height:650px) and (max-width:700px) {
+            .cover-paper {
+                height: 60px
+            }
+
+            .menu-board {
+                width: min(82vw, calc(61dvh * var(--ratio) + 18px));
+                margin-top: 18px
+            }
+
+            .topbar {
+                display: none
+            }
+        }
+
+        .mobile-services {
+            display: none
+        }
+
+        @media(max-width:700px) {
+
+            html,
+            body {
+                height: auto;
+                min-height: 100%;
+                overflow-x: hidden;
+                overflow-y: auto
+            }
+
+            .app {
+                height: auto;
+                min-height: 100dvh
+            }
+
+            .workspace {
+                flex: none;
+                width: 100%;
+                min-height: 0;
+                justify-content: flex-start;
+                padding-bottom: 12px
+            }
+
+            .cover-board,
+            .menu-board {
+                flex: 0 0 auto;
+                padding: 20px;
+            }
+
+            .mobile-services {
+                width: min(92vw, 460px);
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                margin: 8px auto 28px;
+                padding-top: 20px;
+                border-top: 1px solid rgba(135, 69, 89, .16)
+            }
+
+            .services-heading {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                margin-bottom: 5px;
+                color: #9a5268;
+                font-size: 8px;
+                font-weight: 700;
+                letter-spacing: 4px;
+                text-transform: uppercase
+            }
+
+            .services-heading::before,
+            .services-heading::after {
+                content: "";
+                width: 30px;
+                height: 1px;
+                background: rgba(135, 69, 89, .28)
+            }
+
+            .service-card {
+                min-height: 82px;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                padding: 14px 17px;
+                border: 1px solid rgba(184, 93, 118, .2);
+                border-radius: 18px;
+                background: rgba(255, 253, 251, .72);
+                box-shadow: 0 9px 22px rgba(135, 69, 89, .08);
+                backdrop-filter: blur(8px)
+            }
+
+            .service-icon {
+                flex: 0 0 48px;
+                width: 48px;
+                height: 48px;
+                display: grid;
+                place-items: center;
+                border: 1px solid rgba(184, 93, 118, .38);
+                border-radius: 50%;
+                background: #fff8fa;
+                font-size: 21px
+            }
+
+            .service-card h3 {
+                margin-bottom: 4px;
+                color: #874559;
+                font-family: Georgia, "Times New Roman", serif;
+                font-size: 17px;
+                font-weight: 500
+            }
+
+            .service-card p {
+                color: #9a7b84;
+                font-size: 11px;
+                line-height: 1.45
+            }
+
+            .service-address {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                margin-top: 7px;
+                color: #a56b7c;
+                font-family: Georgia, serif;
+                font-size: 9px;
+                line-height: 1.6;
+                letter-spacing: 2px;
+                text-align: center;
+                text-transform: uppercase
+            }
+
+            .service-address::before,
+            .service-address::after {
+                content: "";
+                flex: 0 0 24px;
+                height: 1px;
+                background: rgba(135, 69, 89, .24)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .slide,
+            .loader-icon {
+                transition: none;
+                animation: none
+            }
+        }
+
+        /* Pastel pink palette and mobile fit */
+        :root {
+            --red: #b85d76;
+            --red-dark: #874559;
+            --pink: #edbecb;
+            --blush: #f8e8ed;
+            --paper: #fffdfb;
+            --ink: #553944
+        }
+
+        body {
+            background: #f1cbd6
+        }
+
+        body::before {
+            background:
+                radial-gradient(circle at 15% 10%, rgba(255, 255, 255, .62), transparent 30%),
+                linear-gradient(120deg, rgba(184, 93, 118, .07), transparent 55%),
+                repeating-linear-gradient(0deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 4px)
+        }
+
+        .topbar {
+            color: #874559
+        }
+
+        .topbar .edition::before {
+            background: rgba(135, 69, 89, .42)
+        }
+
+        .board {
+            background: linear-gradient(100deg, #e5afbd, #ce92a4);
+            box-shadow: 0 25px 55px rgba(112, 57, 75, .18), 0 4px 8px rgba(112, 57, 75, .14)
+        }
+
+        #loading {
+            background: #f1cbd6
+        }
+
+        @media(max-width:700px) {
+            body {
+                background: linear-gradient(160deg, #f9e8ed, #efc6d2);
+                overscroll-behavior: none
+            }
+
+            .app {
+                padding: max(10px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom))
+            }
+
+            .workspace {
+                align-items: center;
+                margin: 0 auto;
+                overflow: visible
+            }
+
+            .cover-paper {
+                height: 126px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                background: rgba(255, 253, 251, .94);
+                border-radius: 5px;
+                box-shadow: 0 5px 16px rgba(135, 69, 89, .08)
+            }
+
+            #logo {
+                position: static;
+                left: auto;
+                top: auto;
+                transform: none;
+                max-width: 108px;
+                max-height: 59px;
+                margin: 0 auto 8px
+            }
+
+            .cover-paper h1 {
+                font-size: clamp(30px, 9vw, 40px);
+                line-height: .95
+            }
+
+            .cover-paper #subtitle {
+                margin-top: 6px;
+                font-size: 7px
+            }
+
+            .menu-board {
+                width: min(90vw, calc(59dvh * var(--ratio) + 18px));
+                max-width: 90vw;
+                margin: clamp(58px, 10dvh, 88px) auto 30px;
+                background: linear-gradient(115deg, #e8b7c3, #d9a0b0);
+                box-shadow: 0 16px 32px rgba(112, 57, 75, .2), 0 3px 7px rgba(112, 57, 75, .12)
+            }
+
+            .page-tab {
+                right: -17px;
+                background: #a95b72;
+                box-shadow: 3px 4px 9px rgba(112, 57, 75, .13)
+            }
+
+            .controls {
+                bottom: -25px;
+                height: 46px;
+                border-radius: 3px;
+                box-shadow: 0 7px 18px rgba(112, 57, 75, .14)
+            }
+
+            .nav-btn {
+                width: 40px;
+                height: 35px
+            }
+
+            #counter {
+                min-width: 72px
+            }
+        }
+
+        @media(max-height:650px) and (max-width:700px) {
+            .cover-paper {
+                height: 100px
+            }
+
+            #logo {
+                max-width: 88px;
+                max-height: 46px;
+                margin-bottom: 5px
+            }
+
+            .cover-paper h1 {
+                font-size: 27px
+            }
+
+            .cover-paper #subtitle {
+                margin-top: 3px;
+                font-size: 6px
+            }
+
+            .menu-board {
+                width: min(82vw, calc(54dvh * var(--ratio) + 18px));
+                margin-top: 17px
+            }
+        }
+    </style>
+
+    <!-- GUINE_QR_EDITOR_HEAD -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        /* ═══ ROOT ═══ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased
+        }
+
+        /* ═══ EDITOR PAGE ═══ */
+        .mqe-editor-page {
+            background: radial-gradient(circle at top left, rgba(14, 165, 233, 0.14), transparent 28%), radial-gradient(circle at top right, rgba(251, 146, 60, 0.12), transparent 24%), linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #0f172a
+        }
+
+        /* ═══ HEADER ═══ */
+        .mqe-header {
+            min-height: 64px;
+            flex: 0 0 auto
+        }
+
+        .mqe-mobile-header {
+            min-height: 60px;
+            flex: 0 0 auto
+        }
+
+        /* ═══ SIDEBAR ═══ */
+        .mqe-sidebar {
+            box-shadow: 12px 0 32px rgba(148, 163, 184, 0.12);
+            min-height: 0;
+            box-sizing: border-box
+        }
+
+        .mqe-sidebar-scroll {
+            min-height: 0;
+            scrollbar-gutter: stable;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent
+        }
+
+        .mqe-sidebar-scroll::-webkit-scrollbar {
+            width: 4px
+        }
+
+        .mqe-sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent
+        }
+
+        .mqe-sidebar-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px
+        }
+
+        .mqe-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8
+        }
+
+        /* ═══ PREVIEW ═══ */
+        .mqe-preview {
+            position: relative;
+            min-width: 0;
+            min-height: 0
+        }
+
+        .mqe-preview iframe {
+            display: block;
+            border: none;
+            width: 100%;
+            height: 100%
+        }
+
+        .mqe-preview::-webkit-scrollbar {
+            width: 4px
+        }
+
+        .mqe-preview::-webkit-scrollbar-track {
+            background: transparent
+        }
+
+        .mqe-preview::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px
+        }
+
+        /* ═══ FIELD CONTROLS ═══ */
+        .mqe-field {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            box-sizing: border-box;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            padding: 10px 14px;
+            font-size: 14px;
+            line-height: 1.55;
+            color: #0f172a;
+            outline: none;
+            transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s
+        }
+
+        .mqe-field:focus {
+            border-color: #38b6ff;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(56, 182, 255, 0.14)
+        }
+
+        .mqe-textarea {
+            min-height: 80px;
+            resize: none;
+            overflow: hidden;
+            line-height: 1.6;
+            padding-top: 12px;
+            padding-bottom: 12px
+        }
+
+        /* ═══ TOGGLE ═══ */
+        .mqe-toggle {
+            width: 44px;
+            height: 24px;
+            border-radius: 999px;
+            appearance: none;
+            background: #cbd5e1;
+            position: relative;
+            transition: background-color 0.2s;
+            cursor: pointer;
+            flex-shrink: 0
+        }
+
+        .mqe-toggle::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+            transition: transform 0.2s
+        }
+
+        .mqe-toggle:checked {
+            background: #0ea5e9
+        }
+
+        .mqe-toggle:checked::after {
+            transform: translateX(20px)
+        }
+
+        .mqe-toggle:disabled {
+            cursor: not-allowed;
+            opacity: 0.45
+        }
+
+        /* ═══ SECTION CARD ═══ */
+        .mqe-section {
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+            margin-bottom: 12px;
+            transition: box-shadow 0.2s
+        }
+
+        .mqe-section:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04)
+        }
+
+        .mqe-section:last-child {
+            margin-bottom: 0
+        }
+
+        .mqe-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f1f5f9
+        }
+
+        .mqe-section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #0f172a
+        }
+
+        .mqe-section-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            font-size: 13px
+        }
+
+        .mqe-section-body {
+            padding: 14px 16px
+        }
+
+        /* ═══ EFFECT CARD ═══ */
+        .mqe-effect-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 6px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            text-align: center
+        }
+
+        .mqe-effect-card:hover {
+            border-color: #cbd5e1;
+            background: #f8fafc
+        }
+
+        .mqe-effect-card.active {
+            border-color: #3b82f6;
+            background: #eff6ff;
+            box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.18)
+        }
+
+        .mqe-effect-card .mqe-check {
+            display: none;
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: #3b82f6;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            align-items: center;
+            justify-content: center
+        }
+
+        .mqe-effect-card.active .mqe-check {
+            display: flex
+        }
+
+        /* ═══ MUSIC ═══ */
+        .mqe-music-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #fff;
+            transition: all 0.15s
+        }
+
+        .mqe-music-row:hover {
+            border-color: #cbd5e1
+        }
+
+        .mqe-music-row.active {
+            border-color: #f59e0b;
+            background: #fffbeb
+        }
+
+        .mqe-music-play {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+            color: #2563eb;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.15s
+        }
+
+        .mqe-music-play:hover {
+            background: #f1f5f9
+        }
+
+        .mqe-music-play.playing {
+            background: #f59e0b;
+            color: #fff;
+            border-color: #f59e0b
+        }
+
+        .mqe-music-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            padding: 3px;
+            background: #f1f5f9;
+            border-radius: 999px
+        }
+
+        .mqe-music-tab {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.15s
+        }
+
+        .mqe-music-tab.active {
+            background: #fff;
+            color: #0f172a;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08)
+        }
+
+        /* ═══ FILE CARD ═══ */
+        .mqe-file-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+            overflow: hidden
+        }
+
+        .mqe-file-thumb {
+            position: relative;
+            aspect-ratio: 5/4;
+            overflow: hidden;
+            border-bottom: 1px solid #e2e8f0
+        }
+
+        .mqe-file-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .mqe-file-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            transition: opacity 0.2s
+        }
+
+        .mqe-file-thumb:hover .mqe-file-overlay {
+            opacity: 1
+        }
+
+        .mqe-file-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            padding: 6px
+        }
+
+        .mqe-file-actions button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            border: none;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #475569;
+            cursor: pointer;
+            transition: background 0.15s;
+            font-size: 11px;
+            font-weight: 600
+        }
+
+        .mqe-file-actions button:hover {
+            background: #e2e8f0
+        }
+
+        .mqe-file-actions button.danger {
+            background: #fef2f2;
+            color: #dc2626
+        }
+
+        .mqe-file-actions button.danger:hover {
+            background: #fee2e2
+        }
+
+        /* ═══ LOGIN FAB ═══ */
+        #mqe-login-fab {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 999;
+            width: 56px;
+            height: 56px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            color: #fff;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s
+        }
+
+        #mqe-login-fab:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.5)
+        }
+
+        #mqe-login-fab:active {
+            transform: scale(0.96)
+        }
+
+        /* ═══ LOGIN MODAL ═══ */
+        #mqe-login-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center
+        }
+
+        #mqe-login-overlay.active {
+            display: flex
+        }
+
+        .mqe-login-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2)
+        }
+
+        /* ═══ VIEWER ═══ */
+        #mqe-viewer {
+            width: 100%;
+            min-height: 100vh;
+            overflow-y: auto;
+            background: radial-gradient(circle at 20% 30%, rgba(14, 165, 233, 0.08), transparent 40%), radial-gradient(circle at 80% 70%, rgba(251, 146, 60, 0.06), transparent 35%), linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%)
+        }
+
+        #mqe-viewer.hidden {
+            display: none
+        }
+
+        /* ═══ LOADING ═══ */
+        #mqe-loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            background: #f8fafc
+        }
+
+        #mqe-loading.hidden {
+            display: none
+        }
+
+        .mqe-spinner {
+            width: 36px;
+            height: 36px;
+            border: 3px solid #e2e8f0;
+            border-top-color: #0ea5e9;
+            border-radius: 999px;
+            animation: mqe-spin 0.8s linear infinite
+        }
+
+        @keyframes mqe-spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        /* ═══ BOTTOM NAV ═══ */
+        .mqe-bottom-nav {
+            position: fixed;
+            inset-x: 0;
+            bottom: 0;
+            z-index: 50;
+            border-top: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+            box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.08)
+        }
+
+        .mqe-nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 6px 2px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.15s;
+            flex: 1;
+            min-width: 0
+        }
+
+        .mqe-nav-btn:hover {
+            background: #f1f5f9
+        }
+
+        .mqe-nav-btn.active {
+            background: #f1f5f9;
+            color: #0f172a
+        }
+
+        .mqe-nav-btn svg {
+            width: 20px;
+            height: 20px
+        }
+
+        /* ═══ MOBILE SIDEBAR ═══ */
+        .mqe-mobile-sidebar {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: #fff;
+            display: none;
+            flex-direction: column
+        }
+
+        .mqe-mobile-sidebar.active {
+            display: flex
+        }
+
+        .mqe-mobile-sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0
+        }
+
+        /* ═══ OVERLAY ═══ */
+        .mqe-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 55;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            display: none
+        }
+
+        .mqe-overlay.active {
+            display: block
+        }
+
+        /* ═══ CONTACT ═══ */
+        .mqe-contact-row {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            background: #fff;
+            transition: all 0.15s
+        }
+
+        .mqe-contact-row.active {
+            background: #f8fafc;
+            border-color: #cbd5e1
+        }
+
+        .mqe-contact-expand {
+            margin-top: 8px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f8fafc
+        }
+
+        .mqe-color-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px
+        }
+
+        @media(max-width:767.98px) {
+            .mqe-editor-page {
+                background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%)
+            }
+
+            .mqe-preview iframe {
+                min-height: 500px !important
+            }
+        }
+    </style>
+    <!-- /GUINE_QR_EDITOR_HEAD -->
+
+</head>
+
+<body>
+    <div id="mqe-viewer">
+        <div id="loading">
+            <div class="loader">
+                <div class="loader-icon"></div>
+                <p>Preparing your menu</p>
+            </div>
+        </div>
+        <div class="app">
+            <div class="topbar"><span class="edition">Restaurant collection</span><span class="year">MMXXVI</span></div>
+            <main class="workspace">
+                <section class="board cover-board">
+                    <div class="clip"></div>
+                    <div class="paper cover-paper">
+                        <img id="logo" alt="Logo">
+                        <div class="cover-kicker">The house menu</div>
+                        <h1 id="title">Menu</h1>
+                        <p id="subtitle"></p>
+                        <div class="cover-footer" id="footer">Bon appétit</div>
+                    </div>
+                </section>
+                <section class="board menu-board">
+                    <div class="clip"></div>
+                    <div class="page-tab">Chef's selection</div>
+                    <div class="paper" id="stage"></div>
+                    <div id="error">Không thể tải menu.<br>Vui lòng thử lại sau.</div>
+                    <nav class="controls" aria-label="Điều hướng trang">
+                        <button class="nav-btn" id="prev" aria-label="Trang trước">←</button><span id="counter">01 /
+                            01</span><button class="nav-btn" id="next" aria-label="Trang sau">→</button>
+                        <div class="progress">
+                            <div id="progress-bar"></div>
+                        </div>
+                    </nav>
+                </section>
+            </main>
+
+        </div>
+        <script type="module">
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+            const $ = id => document.getElementById(id), stage = $("stage"), loading = $("loading"), counter = $("counter"), bar = $("progress-bar"), prevBtn = $("prev"), nextBtn = $("next"), error = $("error");
+            const SCALE = 1.5, slides = [], canvases = [], images = [], rendered = new Set(); let config, pdf, total = 0, index = 0;
+            try {
+                const host = location.hostname, uuid = host.endsWith(".qr.guine.vn") ? host.replace(".qr.guine.vn", "") : (window.__MENU__?.menu_uuid || "1124"); const res = await fetch(`https://api.guine.vn/api/v1/qr/guine_menu_online?menu_uuid=${encodeURIComponent(uuid)}`), json = await res.json(); if (!json.status) throw Error("Menu not found"); config = json.data;
+                if (config.type === "pdf") { pdf = await pdfjsLib.getDocument(config.files[0] + "?v=" + config.version).promise; total = pdf.numPages; const p = await pdf.getPage(1), v = p.getViewport({ scale: 1 }); document.documentElement.style.setProperty("--ratio", v.width / v.height) }
+                else { total = config.files.length; for (const file of config.files) { const img = new Image(); img.src = file + "?v=" + config.version; await img.decode(); images.push(img) } if (images[0]) document.documentElement.style.setProperty("--ratio", images[0].naturalWidth / images[0].naturalHeight) }
+            } catch (e) { loading.classList.add("hidden"); error.style.display = "grid"; console.error(e) }
+            if (config) { for (let i = 0; i < total; i++) { const s = document.createElement("div"), c = document.createElement("canvas"); s.className = "slide"; s.append(c); stage.append(s); slides.push(s); canvases.push(c) } applyConfig(); show(0); loading.classList.add("hidden") }
+            async function renderPage(i) { if (i < 0 || i >= total || rendered.has(i)) return; rendered.add(i); const c = canvases[i], ctx = c.getContext("2d"); if (config.type === "images") { const img = images[i]; c.width = img.naturalWidth; c.height = img.naturalHeight; ctx.drawImage(img, 0, 0) } else { const p = await pdf.getPage(i + 1), v = p.getViewport({ scale: SCALE }); c.width = v.width; c.height = v.height; await p.render({ canvasContext: ctx, viewport: v }).promise } }
+            function show(n) { index = Math.max(0, Math.min(total - 1, n)); slides.forEach((s, i) => s.className = `slide${i === index ? " active" : i < index ? " before" : ""}`); counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`; bar.style.width = `${(index + 1) / total * 100}%`; prevBtn.disabled = index === 0; nextBtn.disabled = index === total - 1; for (let d = 0; d < 3; d++) { renderPage(index + d); renderPage(index - d) } }
+            const next = () => show(index + 1), prev = () => show(index - 1); nextBtn.onclick = next; prevBtn.onclick = prev; document.onkeydown = e => { if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev() }; let sx = 0; stage.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true }); stage.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) (dx < 0 ? next : prev)() }, { passive: true });
+            function applyConfig() { const title = config.title || "Menu", desc = config.description || ""; document.title = title; $("title").textContent = title; $("subtitle").textContent = desc; $("footer").textContent = config.footer || "Bon appétit"; if (config.logo) { $("logo").src = config.logo; $("logo").style.display = "block" } const set = (q, v) => { const el = document.querySelector(q); if (el) el.content = v || "" }; set('meta[name="description"]', desc); set('meta[property="og:title"]', title); set('meta[property="og:description"]', desc); set('meta[property="og:url"]', location.href); set('meta[property="og:site_name"]', title); set('meta[property="og:image"]', config.image); set('meta[property="og:image:secure_url"]', config.image); set('meta[property="og:image:alt"]', title) }
+        </script>
+    </div>
+
+    <!-- GUINE_QR_EDITOR_RUNTIME_INJECTED -->
+
+    <!-- LOGIN FAB -->
+    <button id="mqe-login-fab" title="Đăng nhập để chỉnh sửa Menu">
+        <i data-feather="user"></i>
+    </button>
+
+    <!-- LOGIN OVERLAY -->
+    <div id="mqe-login-overlay">
+        <div class="mqe-login-card">
+            <div style="text-align:center;margin-bottom:24px;">
+                <div
+                    style="width:56px;height:56px;border-radius:999px;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;">
+                    <i data-feather="user" style="width:24px;height:24px;"></i>
+                </div>
+                <h2 style="margin:0 0 6px;font-size:22px;font-weight:800;color:#0f172a;">Đăng nhập</h2>
+                <p style="margin:0;color:#64748b;font-size:13px;">Đăng nhập để quản lý Menu QR</p>
+            </div>
+            <div style="margin-bottom:14px;">
+                <label
+                    style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#64748b;margin-bottom:6px;">Email</label>
+                <input type="email" id="mqe-email" placeholder="Nhập email..."
+                    style="width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;box-sizing:border-box;outline:none;">
+            </div>
+            <div style="margin-bottom:20px;">
+                <label
+                    style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#64748b;margin-bottom:6px;">Mật
+                    khẩu</label>
+                <input type="password" id="mqe-password" placeholder="Nhập mật khẩu..."
+                    style="width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;box-sizing:border-box;outline:none;"
+                    onkeypress="if(event.key==='Enter')document.getElementById('mqe-login-btn').click()">
+            </div>
+            <button id="mqe-login-btn"
+                style="width:100%;padding:14px;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(14,165,233,0.3);">Đăng
+                nhập</button>
+            <div style="text-align:center;margin-top:16px;">
+                <button onclick="document.getElementById('mqe-login-overlay').classList.remove('active')"
+                    style="background:none;border:none;color:#94a3b8;font-size:13px;cursor:pointer;">Để sau</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOADING -->
+    <div id="mqe-loading">
+        <div class="mqe-spinner"></div>
+        <span style="font-weight:700;color:#64748b;font-size:13px;">Đang tải dữ liệu Menu...</span>
+    </div>
+
+    <!-- EDITOR -->
+    <div id="mqe-editor" style="display:none;height:100vh;flex-direction:column;" class="w-full overflow-hidden">
+        <!-- HEADER DESKTOP -->
+        <header
+            class="mqe-header sticky top-0 z-40 hidden md:flex items-center justify-between gap-4 border-b border-slate-200 bg-white/95 px-6 backdrop-blur-sm">
+            <div class="flex min-w-0 items-center gap-4">
+                <button id="mqe-btn-back"
+                    class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors"
+                    title="Quay lại">
+                    <i data-feather="arrow-left" style="width:16px;height:16px;"></i>
+                </button>
+                <div class="min-w-0">
+                    <h1 class="truncate text-sm font-extrabold uppercase tracking-[0.16em] text-slate-900"
+                        id="mqe-header-title">MENU QR EDITOR</h1>
+                    <div class="mt-1 flex items-center gap-2">
+                        <span class="h-2 w-2 rounded-full bg-emerald-500" id="mqe-status-dot"></span>
+                        <span class="text-[11px] font-semibold text-emerald-600" id="mqe-status-text">Đã lưu</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="hidden md:inline-flex rounded-full bg-slate-100 p-0.5 border border-slate-200">
+                    <button id="mqe-btn-view-desktop"
+                        class="mqe-view-btn rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] transition-all !bg-slate-950 !text-white shadow-sm">Desktop</button>
+                    <button id="mqe-btn-view-mobile"
+                        class="mqe-view-btn rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] transition-all text-slate-600 hover:text-slate-900">Mobile</button>
+                </div>
+                <button id="mqe-btn-save"
+                    class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-bold uppercase tracking-[0.06em] bg-slate-950 text-white shadow-sm hover:bg-slate-800 transition-all">
+                    <i data-feather="save" style="width:14px;height:14px;"></i> Lưu
+                </button>
+                <button id="mqe-btn-import"
+                    class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-bold uppercase tracking-[0.06em] bg-slate-100 text-slate-700 hover:bg-white border border-slate-200 transition-all">
+                    <i data-feather="file" style="width:14px;height:14px;"></i> Nhập file
+                </button>
+                <button id="mqe-btn-preview"
+                    class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-bold uppercase tracking-[0.06em] bg-slate-100 text-slate-700 hover:bg-white border border-slate-200 transition-all">
+                    <i data-feather="eye" style="width:14px;height:14px;"></i> Xem trước
+                </button>
+                <button id="mqe-btn-publish"
+                    class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-bold uppercase tracking-[0.06em] bg-sky-500 text-white shadow-lg shadow-sky-500/25 hover:bg-sky-400 transition-all">
+                    <i data-feather="upload" style="width:14px;height:14px;"></i> Xuất bản
+                </button>
+            </div>
+        </header>
+
+        <!-- HEADER MOBILE -->
+        <header
+            class="mqe-mobile-header sticky top-0 z-30 flex items-center gap-2 border-b border-slate-200 bg-white/95 px-3 backdrop-blur-sm md:hidden">
+            <button id="mqe-btn-back-m"
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-700">
+                <i data-feather="arrow-left" style="width:18px;height:18px;"></i>
+            </button>
+            <div class="min-w-0 flex-1">
+                <div class="truncate text-xs font-bold uppercase tracking-[0.14em] text-slate-900"
+                    id="mqe-header-title-m">MENU QR EDITOR</div>
+                <div class="flex items-center gap-2 mt-1">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" id="mqe-status-dot-m"></span>
+                    <span class="text-[10px] font-semibold text-emerald-600" id="mqe-status-text-m">Đã lưu</span>
+                </div>
+            </div>
+            <button id="mqe-btn-publish-m"
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/30 hover:bg-emerald-600 transition-all">
+                <i data-feather="check" style="width:16px;height:16px;"></i>
+            </button>
+        </header>
+
+        <!-- MAIN -->
+        <div class="flex flex-1 overflow-hidden relative">
+            <!-- DESKTOP PREVIEW AREA -->
+            <div class="flex-1 flex flex-col overflow-hidden">
+                <div id="mqe-iframe-container" class="flex-1 flex items-center justify-center p-4 bg-slate-100/80"
+                    style="display:flex;">
+                    <iframe id="mqe-iframe" src="about:blank"
+                        class="w-full h-full border-0 rounded-2xl shadow-2xl shadow-slate-900/10 bg-white"
+                        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                        style="max-width:420px;"></iframe>
+                </div>
+                <div id="mqe-iframe-mobile-container"
+                    class="flex-1 flex items-center justify-center p-4 bg-slate-100/80" style="display:none;">
+                    <iframe id="mqe-iframe-m" src="about:blank"
+                        class="w-full h-full border-0 rounded-[32px] shadow-2xl shadow-slate-900/10 bg-white"
+                        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                        style="max-width:380px;"></iframe>
+                </div>
+            </div>
+            <!-- DESKTOP SIDEBAR -->
+            <div class="mqe-sidebar w-80 shrink-0 hidden md:flex flex-col border-l border-slate-200 bg-white/95">
+                <div class="mqe-sidebar-scroll flex-1 overflow-y-auto p-4 space-y-4" id="mqe-sidebar-scroll">
+                    <div style="text-align:center;padding:24px 0;color:#94a3b8;font-size:13px;">Đang tải...</div>
+                </div>
+            </div>
+            <!-- MOBILE OVERLAY -->
+            <div id="mqe-mobile-overlay" class="mqe-overlay" onclick="window.MQE.closeMobileSidebar()"></div>
+
+            <!-- MOBILE SIDEBAR -->
+            <div id="mqe-mobile-sidebar" class="mqe-mobile-sidebar">
+                <div class="mqe-mobile-sidebar-header">
+                    <h2 class="text-sm font-extrabold uppercase tracking-[0.14em] text-slate-900"
+                        id="mqe-mobile-sidebar-title">Thông tin</h2>
+                    <button onclick="window.MQE.closeMobileSidebar()"
+                        class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
+                        <i data-feather="x" style="width:16px;height:16px;"></i>
+                    </button>
+                </div>
+                <div class="flex-1 overflow-y-auto p-3" id="mqe-mobile-sidebar-content"></div>
+            </div>
+
+            <!-- MOBILE PREVIEW MODAL -->
+            <div id="mqe-mobile-preview-modal" class="fixed inset-0 z-[9999] flex flex-col bg-white md:hidden"
+                style="display:none;">
+                <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3 bg-slate-50">
+                    <h2 class="text-base font-bold text-slate-900">Xem trước Menu</h2>
+                    <button onclick="window.MQE.closeMobilePreviewModal()"
+                        class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors">
+                        <i data-feather="x" style="width:18px;height:18px;"></i>
+                    </button>
+                </div>
+                <div class="flex-1 overflow-hidden bg-slate-200/80">
+                    <iframe id="mqe-iframe-preview-m" src="about:blank" class="w-full h-full border-0"
+                        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAV -->
+        <div class="mqe-bottom-nav md:hidden" id="mqe-bottom-nav">
+            <div class="flex items-center gap-1 max-w-[640px] mx-auto">
+                <button class="mqe-nav-btn active" data-tab="info" onclick="window.MQE.selectMobileTab('info')">
+                    <i data-feather="info"></i><span>Thông tin</span>
+                </button>
+                <button class="mqe-nav-btn" data-tab="media" onclick="window.MQE.selectMobileTab('media')">
+                    <i data-feather="image"></i><span>Media</span>
+                </button>
+                <button class="mqe-nav-btn" data-tab="effects" onclick="window.MQE.selectMobileTab('effects')">
+                    <i data-feather="star"></i><span>Hiệu ứng</span>
+                </button>
+                <button class="mqe-nav-btn" onclick="window.MQE.handleSave()" style="color:#0ea5e9;">
+                    <i data-feather="save"></i><span>Lưu</span>
+                </button>
+                <button class="mqe-nav-btn" data-tab="items" onclick="window.MQE.selectMobileTab('items')">
+                    <i data-feather="list"></i><span>Món ăn</span>
+                </button>
+                <button class="mqe-nav-btn" data-tab="contact" onclick="window.MQE.selectMobileTab('contact')">
+                    <i data-feather="phone"></i><span>Liên hệ</span>
+                </button>
+                <button class="mqe-nav-btn" onclick="window.MQE.handleMobilePreview()" style="color:#10b981;">
+                    <i data-feather="eye"></i><span>Xem</span>
+                </button>
+            </div>
+        </div>
+    </div><!-- /mqe-editor -->
+
+    <!-- Hidden file inputs -->
+    <input type="file" id="mqe-file-logo" accept="image/*" class="hidden">
+    <input type="file" id="mqe-file-menu-files" accept=".pdf,image/*" multiple class="hidden">
+    <input type="file" id="mqe-file-replace" accept=".pdf,image/*" class="hidden">
+    <input type="file" id="mqe-file-music" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus,.weba" class="hidden">
+    <input type="file" id="mqe-file-import" accept=".html,.htm,.txt" class="hidden">
+
+    <!-- ═══ MAIN SCRIPT ═══ -->
+    <script>
+        (function () {
+            'use strict';
+
+            var API_BASE = 'https://api.guine.vn/api/v1';
+            var API_URL = 'https://api.guine.vn/api/v1/qr';
+
+            // ─── STATE ───
+            var state = {
+                token: localStorage.getItem('menuToken') || localStorage.getItem('userToken') || '',
+                isLoggedIn: false,
+                loading: true,
+                saving: false,
+                publishing: false,
+                dirty: false,
+                previewMode: 'desktop',
+                activeMobileTab: 'info',
+                mobileSidebarOpen: false,
+                menuRecord: null,
+                menuData: { "menu_uuid": "306eb29e-7ca0-4e89-aedb-d23be7225a35", "title": "34567", "description": "", "html_content": "\u003c!doctype html\u003e\n\u003chtml lang=\"vi\"\u003e\n\n\u003chead\u003e\n    \u003cmeta charset=\"utf-8\"\u003e\n    \u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"\u003e\n    \u003cmeta name=\"theme-color\" content=\"#f3d5de\"\u003e\n    \u003cmeta name=\"description\" content=\"\"\u003e\n    \u003ctitle\u003eMenu\u003c/title\u003e\n    \u003cmeta property=\"og:type\" content=\"website\"\u003e\n    \u003cmeta property=\"og:title\" content=\"\"\u003e\n    \u003cmeta property=\"og:description\" content=\"\"\u003e\n    \u003cmeta property=\"og:url\" content=\"\"\u003e\n    \u003cmeta property=\"og:site_name\" content=\"\"\u003e\n    \u003cmeta property=\"og:image\" content=\"\"\u003e\n    \u003cmeta property=\"og:image:secure_url\" content=\"\"\u003e\n    \u003cmeta property=\"og:image:alt\" content=\"\"\u003e\n    \u003cscript src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js\"\u003e\u003c/script\u003e\n    \u003cstyle\u003e\n        * {\n            box-sizing: border-box;\n            margin: 0;\n            padding: 0;\n            -webkit-tap-highlight-color: transparent\n        }\n\n        :root {\n            --red: #9f2645;\n            --red-dark: #68172c;\n            --pink: #e9a8b8;\n            --blush: #f6dce2;\n            --paper: #fffaf7;\n            --ink: #3b2028;\n            --ratio: .707\n        }\n\n        html,\n        body {\n            width: 100%;\n            height: 100%;\n            overflow: hidden\n        }\n\n        body {\n            font-family: Arial, Helvetica, sans-serif;\n            color: var(--ink);\n            background: #d991a5\n        }\n\n        body::before {\n            content: \"\";\n            position: fixed;\n            inset: 0;\n            pointer-events: none;\n            background: radial-gradient(circle at 15% 10%, rgba(255, 255, 255, .32), transparent 28%), linear-gradient(120deg, rgba(102, 18, 44, .12), transparent 50%), repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 4px)\n        }\n\n        .app {\n            position: relative;\n            width: 100%;\n            height: 100dvh;\n            display: flex;\n            flex-direction: column;\n            padding: clamp(18px, 3vw, 42px)\n        }\n\n        .topbar {\n            height: 38px;\n            display: flex;\n            align-items: flex-start;\n            justify-content: space-between;\n            color: #fff;\n            margin-bottom: 12px\n        }\n\n        .topbar .edition {\n            font-size: 8px;\n            font-weight: 700;\n            letter-spacing: 4px;\n            text-transform: uppercase\n        }\n\n        .topbar .edition::before {\n            content: \"\";\n            display: inline-block;\n            width: 36px;\n            height: 1px;\n            margin: 0 10px 3px 0;\n            background: rgba(255, 255, 255, .65)\n        }\n\n        .topbar .year {\n            font-family: Georgia, serif;\n            font-size: 11px;\n            letter-spacing: 2px\n        }\n\n        .workspace {\n            flex: 1;\n            min-height: 0;\n            display: grid;\n            grid-template-columns: minmax(260px, .72fr) minmax(330px, 1fr);\n            gap: clamp(20px, 4vw, 58px);\n            align-items: center;\n            justify-content: center;\n            max-width: 1150px;\n            width: 100%;\n            margin: auto\n        }\n\n        .board {\n            position: relative;\n            background: linear-gradient(100deg, #b56778, #934459);\n            padding: 14px;\n            border-radius: 3px;\n            box-shadow: 0 25px 55px rgba(75, 18, 38, .3), 0 4px 8px rgba(75, 18, 38, .22)\n        }\n\n        .board::before {\n            content: \"\";\n            position: absolute;\n            inset: 5px;\n            border: 1px solid rgba(255, 255, 255, .18);\n            pointer-events: none\n        }\n\n        .clip {\n            position: absolute;\n            z-index: 20;\n            top: -14px;\n            left: 50%;\n            transform: translateX(-50%);\n            width: 58px;\n            height: 28px;\n            border-radius: 9px 9px 4px 4px;\n            background: linear-gradient(90deg, #4c4547, #bfb7b5 25%, #4b4446 48%, #cfc7c4 72%, #4b4446);\n            box-shadow: 0 5px 5px rgba(42, 19, 25, .32)\n        }\n\n        .clip::before {\n            content: \"\";\n            position: absolute;\n            left: 20px;\n            top: -12px;\n            width: 18px;\n            height: 18px;\n            border: 4px solid #575052;\n            border-radius: 50%;\n            background: #aaa19f;\n            box-shadow: inset 0 0 0 3px #484244\n        }\n\n        .paper {\n            position: relative;\n            background: var(--paper);\n            box-shadow: inset 0 0 0 1px rgba(110, 55, 66, .12), 0 2px 5px rgba(55, 20, 29, .22)\n        }\n\n        .cover-board {\n            width: min(34vw, 385px);\n            justify-self: end\n        }\n\n        .cover-paper {\n            aspect-ratio: .72;\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            justify-content: center;\n            padding: 42px;\n            text-align: center;\n            overflow: hidden\n        }\n\n        .cover-paper::before,\n        .cover-paper::after {\n            content: \"\";\n            position: absolute;\n            border: 1px solid rgba(159, 38, 69, .13);\n            border-radius: 50%\n        }\n\n        .cover-paper::before {\n            width: 250px;\n            height: 250px;\n            left: -150px;\n            top: -110px;\n            box-shadow: 0 0 0 32px rgba(159, 38, 69, .025)\n        }\n\n        .cover-paper::after {\n            width: 170px;\n            height: 170px;\n            right: -105px;\n            bottom: -80px\n        }\n\n        #logo {\n            display: none;\n            position: relative;\n            z-index: 2;\n            max-width: 105px;\n            max-height: 72px;\n            width: auto;\n            height: auto;\n            object-fit: contain;\n            margin-bottom: 28px\n        }\n\n        .cover-kicker {\n            position: relative;\n            z-index: 2;\n            font-size: 8px;\n            font-weight: 700;\n            letter-spacing: 5px;\n            color: var(--red);\n            text-transform: uppercase;\n            margin-bottom: 20px\n        }\n\n        h1 {\n            position: relative;\n            z-index: 2;\n            font-family: Georgia, \"Times New Roman\", serif;\n            font-size: clamp(35px, 4vw, 62px);\n            font-weight: 400;\n            line-height: .95;\n            color: var(--red-dark);\n            overflow-wrap: anywhere\n        }\n\n        #subtitle {\n            position: relative;\n            z-index: 2;\n            max-width: 250px;\n            margin-top: 25px;\n            padding-top: 18px;\n            border-top: 1px solid rgba(159, 38, 69, .3);\n            font-size: 8px;\n            line-height: 1.8;\n            letter-spacing: 2px;\n            text-transform: uppercase;\n            color: #8d6570\n        }\n\n        .cover-footer {\n            position: absolute;\n            bottom: 28px;\n            left: 25px;\n            right: 25px;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            gap: 10px;\n            font-family: Georgia, serif;\n            font-size: 10px;\n            font-style: italic;\n            color: #9b727d\n        }\n\n        .cover-footer::before,\n        .cover-footer::after {\n            content: \"\";\n            width: 28px;\n            height: 1px;\n            background: rgba(159, 38, 69, .25)\n        }\n\n        .menu-board {\n            height: min(78dvh, 720px);\n            width: calc(min(78dvh, 720px) * var(--ratio) + 28px);\n            max-width: min(52vw, 610px);\n            justify-self: start\n        }\n\n        #stage {\n            position: relative;\n            width: 100%;\n            height: 100%;\n            overflow: hidden;\n            background: var(--paper)\n        }\n\n        .slide {\n            position: absolute;\n            inset: 0;\n            display: grid;\n            place-items: center;\n            background: var(--paper);\n            opacity: 0;\n            transform: translateX(25px);\n            transition: opacity .42s, transform .55s cubic-bezier(.22, .61, .36, 1);\n            pointer-events: none\n        }\n\n        .slide.active {\n            z-index: 3;\n            opacity: 1;\n            transform: none;\n            pointer-events: auto\n        }\n\n        .slide.before {\n            transform: translateX(-25px)\n        }\n\n        .slide canvas {\n            display: block;\n            width: 100%;\n            height: 100%;\n            background: var(--paper)\n        }\n\n        .page-tab {\n            position: absolute;\n            z-index: 25;\n            right: -31px;\n            top: 22%;\n            padding: 13px 8px;\n            background: var(--red-dark);\n            color: #fff;\n            font-size: 7px;\n            font-weight: 700;\n            letter-spacing: 2px;\n            text-transform: uppercase;\n            writing-mode: vertical-rl;\n            box-shadow: 4px 5px 10px rgba(65, 15, 30, .2)\n        }\n\n        .controls {\n            position: absolute;\n            z-index: 30;\n            left: 50%;\n            bottom: -28px;\n            transform: translateX(-50%);\n            height: 54px;\n            display: flex;\n            align-items: center;\n            padding: 5px;\n            background: var(--paper);\n            border: 1px solid rgba(159, 38, 69, .2);\n            box-shadow: 0 9px 22px rgba(79, 21, 39, .2)\n        }\n\n        .nav-btn {\n            width: 44px;\n            height: 42px;\n            border: 0;\n            background: transparent;\n            color: var(--red);\n            font-size: 22px;\n            cursor: pointer;\n            transition: .2s\n        }\n\n        .nav-btn:hover:not(:disabled) {\n            background: var(--red);\n            color: #fff\n        }\n\n        .nav-btn:disabled {\n            opacity: .25\n        }\n\n        #counter {\n            min-width: 82px;\n            text-align: center;\n            font-family: Georgia, serif;\n            font-size: 11px;\n            letter-spacing: 2px;\n            color: var(--red-dark)\n        }\n\n        .progress {\n            position: absolute;\n            left: 5px;\n            right: 5px;\n            bottom: 0;\n            height: 2px;\n            background: var(--blush)\n        }\n\n        #progress-bar {\n            height: 100%;\n            width: 0;\n            background: var(--red);\n            transition: width .35s\n        }\n\n        #loading {\n            position: fixed;\n            inset: 0;\n            z-index: 999;\n            display: grid;\n            place-items: center;\n            background: #e3a1b2;\n            transition: .4s\n        }\n\n        #loading.hidden {\n            opacity: 0;\n            visibility: hidden;\n            pointer-events: none\n        }\n\n        .loader {\n            text-align: center;\n            color: #fff\n        }\n\n        .loader-icon {\n            width: 46px;\n            height: 58px;\n            margin: 0 auto 17px;\n            border: 2px solid #fff;\n            transform: rotate(3deg);\n            animation: float 1.2s ease-in-out infinite\n        }\n\n        .loader p {\n            font-size: 8px;\n            font-weight: 700;\n            letter-spacing: 5px;\n            text-transform: uppercase\n        }\n\n        @keyframes float {\n            50% {\n                transform: translateY(-6px) rotate(-3deg)\n            }\n        }\n\n        #error {\n            display: none;\n            position: absolute;\n            inset: 0;\n            place-items: center;\n            background: var(--paper);\n            text-align: center;\n            color: var(--red);\n            line-height: 1.7\n        }\n\n        @media(max-width:700px) {\n            .app {\n                padding: max(13px, env(safe-area-inset-top)) 12px max(13px, env(safe-area-inset-bottom))\n            }\n\n            .topbar {\n                height: 27px;\n                margin: 0 4px 7px\n            }\n\n            .topbar .edition {\n                font-size: 7px\n            }\n\n            .topbar .year {\n                font-size: 9px\n            }\n\n            .workspace {\n                display: flex;\n                flex-direction: column;\n                gap: 0;\n                justify-content: flex-start\n            }\n\n            .cover-board {\n                width: 100%;\n                height: auto;\n                padding: 0;\n                background: transparent;\n                box-shadow: none;\n                order: 0\n            }\n\n            .cover-board::before,\n            .cover-board\u003e.clip {\n                display: none\n            }\n\n            .cover-paper {\n                width: 100%;\n                height: 73px;\n                aspect-ratio: auto;\n                display: grid;\n                grid-template-columns: auto 1fr;\n                grid-template-rows: 1fr auto;\n                column-gap: 12px;\n                padding: 8px 12px;\n                background: rgba(255, 250, 247, .95);\n                text-align: left;\n                border-radius: 2px\n            }\n\n            .cover-paper::before,\n            .cover-paper::after,\n            .cover-footer,\n            .cover-kicker {\n                display: none\n            }\n\n            #logo {\n                grid-row: 1 / span 2;\n                display: none !important;\n                max-width: 54px;\n                max-height: 48px;\n                margin: 0\n            }\n\n            .cover-paper h1,\n            .cover-paper #subtitle {\n                align-self: center\n            }\n\n            #logo[src] {\n                display: block !important\n            }\n\n            h1 {\n                grid-column: 2;\n                align-self: end;\n                font-size: clamp(24px, 7.5vw, 34px);\n                line-height: 1;\n                text-align: center\n            }\n\n            #subtitle {\n                grid-column: 2;\n                max-width: none;\n                margin: 4px 0 0;\n                padding: 0;\n                border: 0;\n                white-space: nowrap;\n                overflow: hidden;\n                text-overflow: ellipsis;\n                text-align: center;\n                font-size: 6px;\n                line-height: 1.3\n            }\n\n            .menu-board {\n                order: 1;\n                height: auto;\n                width: min(91vw, calc(68dvh * var(--ratio) + 18px));\n                max-width: 91vw;\n                margin-top: 22px;\n                padding: 9px;\n                justify-self: auto;\n                box-shadow: 0 18px 35px rgba(75, 18, 38, .3), 0 3px 7px rgba(75, 18, 38, .2)\n            }\n\n            .menu-board\u003e.clip {\n                width: 50px;\n                height: 24px;\n                top: -13px\n            }\n\n            .menu-board\u003e.clip::before {\n                left: 17px;\n                width: 16px;\n                height: 16px\n            }\n\n            #stage {\n                width: 100%;\n                height: auto;\n                aspect-ratio: var(--ratio)\n            }\n\n            .page-tab {\n                right: -20px;\n                top: 18%;\n                padding: 9px 5px;\n                font-size: 5px\n            }\n\n            .controls {\n                bottom: -26px;\n                height: 48px\n            }\n\n            .nav-btn {\n                width: 42px;\n                height: 37px\n            }\n\n            #counter {\n                min-width: 76px;\n                font-size: 10px\n            }\n        }\n\n        @media(max-height:650px) and (max-width:700px) {\n            .cover-paper {\n                height: 60px\n            }\n\n            .menu-board {\n                width: min(82vw, calc(61dvh * var(--ratio) + 18px));\n                margin-top: 18px\n            }\n\n            .topbar {\n                display: none\n            }\n        }\n\n        .mobile-services { display: none }\n\n        @media(max-width:700px) {\n            html, body {\n                height: auto;\n                min-height: 100%;\n                overflow-x: hidden;\n                overflow-y: auto\n            }\n\n            .app {\n                height: auto;\n                min-height: 100dvh\n            }\n\n            .workspace {\n                flex: none;\n                width: 100%;\n                min-height: 0;\n                justify-content: flex-start;\n                padding-bottom: 12px\n            }\n\n            .cover-board,\n            .menu-board { flex: 0 0 auto; padding: 20px;}\n\n            .mobile-services {\n                width: min(92vw, 460px);\n                display: flex;\n                flex-direction: column;\n                gap: 12px;\n                margin: 8px auto 28px;\n                padding-top: 20px;\n                border-top: 1px solid rgba(135, 69, 89, .16)\n            }\n\n            .services-heading {\n                display: flex;\n                align-items: center;\n                justify-content: center;\n                gap: 12px;\n                margin-bottom: 5px;\n                color: #9a5268;\n                font-size: 8px;\n                font-weight: 700;\n                letter-spacing: 4px;\n                text-transform: uppercase\n            }\n\n            .services-heading::before,\n            .services-heading::after {\n                content: \"\";\n                width: 30px;\n                height: 1px;\n                background: rgba(135, 69, 89, .28)\n            }\n\n            .service-card {\n                min-height: 82px;\n                display: flex;\n                align-items: center;\n                gap: 15px;\n                padding: 14px 17px;\n                border: 1px solid rgba(184, 93, 118, .2);\n                border-radius: 18px;\n                background: rgba(255, 253, 251, .72);\n                box-shadow: 0 9px 22px rgba(135, 69, 89, .08);\n                backdrop-filter: blur(8px)\n            }\n\n            .service-icon {\n                flex: 0 0 48px;\n                width: 48px;\n                height: 48px;\n                display: grid;\n                place-items: center;\n                border: 1px solid rgba(184, 93, 118, .38);\n                border-radius: 50%;\n                background: #fff8fa;\n                font-size: 21px\n            }\n\n            .service-card h3 {\n                margin-bottom: 4px;\n                color: #874559;\n                font-family: Georgia, \"Times New Roman\", serif;\n                font-size: 17px;\n                font-weight: 500\n            }\n\n            .service-card p {\n                color: #9a7b84;\n                font-size: 11px;\n                line-height: 1.45\n            }\n\n            .service-address {\n                display: flex;\n                align-items: center;\n                justify-content: center;\n                gap: 12px;\n                margin-top: 7px;\n                color: #a56b7c;\n                font-family: Georgia, serif;\n                font-size: 9px;\n                line-height: 1.6;\n                letter-spacing: 2px;\n                text-align: center;\n                text-transform: uppercase\n            }\n\n            .service-address::before,\n            .service-address::after {\n                content: \"\";\n                flex: 0 0 24px;\n                height: 1px;\n                background: rgba(135, 69, 89, .24)\n            }\n        }\n\n        @media(prefers-reduced-motion:reduce) {\n\n            .slide,\n            .loader-icon {\n                transition: none;\n                animation: none\n            }\n        }\n\n        /* Pastel pink palette and mobile fit */\n        :root {\n            --red: #b85d76;\n            --red-dark: #874559;\n            --pink: #edbecb;\n            --blush: #f8e8ed;\n            --paper: #fffdfb;\n            --ink: #553944\n        }\n\n        body {\n            background: #f1cbd6\n        }\n\n        body::before {\n            background:\n                radial-gradient(circle at 15% 10%, rgba(255, 255, 255, .62), transparent 30%),\n                linear-gradient(120deg, rgba(184, 93, 118, .07), transparent 55%),\n                repeating-linear-gradient(0deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 4px)\n        }\n\n        .topbar { color: #874559 }\n        .topbar .edition::before { background: rgba(135, 69, 89, .42) }\n\n        .board {\n            background: linear-gradient(100deg, #e5afbd, #ce92a4);\n            box-shadow: 0 25px 55px rgba(112, 57, 75, .18), 0 4px 8px rgba(112, 57, 75, .14)\n        }\n\n        #loading { background: #f1cbd6 }\n\n        @media(max-width:700px) {\n            body {\n                background: linear-gradient(160deg, #f9e8ed, #efc6d2);\n                overscroll-behavior: none\n            }\n\n            .app {\n                padding: max(10px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom))\n            }\n\n            .workspace {\n                align-items: center;\n                margin: 0 auto;\n                overflow: visible\n            }\n\n            .cover-paper {\n                height: 126px;\n                display: flex;\n                flex-direction: column;\n                align-items: center;\n                justify-content: center;\n                position: relative;\n                background: rgba(255, 253, 251, .94);\n                border-radius: 5px;\n                box-shadow: 0 5px 16px rgba(135, 69, 89, .08)\n            }\n\n            #logo {\n                position: static;\n                left: auto;\n                top: auto;\n                transform: none;\n                max-width: 108px;\n                max-height: 59px;\n                margin: 0 auto 8px\n            }\n\n            .cover-paper h1 {\n                font-size: clamp(30px, 9vw, 40px);\n                line-height: .95\n            }\n\n            .cover-paper #subtitle {\n                margin-top: 6px;\n                font-size: 7px\n            }\n\n            .menu-board {\n                width: min(90vw, calc(59dvh * var(--ratio) + 18px));\n                max-width: 90vw;\n                margin: clamp(58px, 10dvh, 88px) auto 30px;\n                background: linear-gradient(115deg, #e8b7c3, #d9a0b0);\n                box-shadow: 0 16px 32px rgba(112, 57, 75, .2), 0 3px 7px rgba(112, 57, 75, .12)\n            }\n\n            .page-tab {\n                right: -17px;\n                background: #a95b72;\n                box-shadow: 3px 4px 9px rgba(112, 57, 75, .13)\n            }\n\n            .controls {\n                bottom: -25px;\n                height: 46px;\n                border-radius: 3px;\n                box-shadow: 0 7px 18px rgba(112, 57, 75, .14)\n            }\n\n            .nav-btn { width: 40px; height: 35px }\n            #counter { min-width: 72px }\n        }\n\n        @media(max-height:650px) and (max-width:700px) {\n            .cover-paper { height: 100px }\n            #logo {\n                max-width: 88px;\n                max-height: 46px;\n                margin-bottom: 5px\n            }\n            .cover-paper h1 { font-size: 27px }\n            .cover-paper #subtitle {\n                margin-top: 3px;\n                font-size: 6px\n            }\n            .menu-board {\n                width: min(82vw, calc(54dvh * var(--ratio) + 18px));\n                margin-top: 17px\n            }\n        }\n    \u003c/style\u003e\n\u003c/head\u003e\n\n\u003cbody\u003e\n    \u003cdiv id=\"loading\"\u003e\n        \u003cdiv class=\"loader\"\u003e\n            \u003cdiv class=\"loader-icon\"\u003e\u003c/div\u003e\n            \u003cp\u003ePreparing your menu\u003c/p\u003e\n        \u003c/div\u003e\n    \u003c/div\u003e\n    \u003cdiv class=\"app\"\u003e\n        \u003cdiv class=\"topbar\"\u003e\u003cspan class=\"edition\"\u003eRestaurant collection\u003c/span\u003e\u003cspan class=\"year\"\u003eMMXXVI\u003c/span\u003e\u003c/div\u003e\n        \u003cmain class=\"workspace\"\u003e\n            \u003csection class=\"board cover-board\"\u003e\n                \u003cdiv class=\"clip\"\u003e\u003c/div\u003e\n                \u003cdiv class=\"paper cover-paper\"\u003e\n                    \u003cimg id=\"logo\" alt=\"Logo\"\u003e\n                    \u003cdiv class=\"cover-kicker\"\u003eThe house menu\u003c/div\u003e\n                    \u003ch1 id=\"title\"\u003eMenu\u003c/h1\u003e\n                    \u003cp id=\"subtitle\"\u003e\u003c/p\u003e\n                    \u003cdiv class=\"cover-footer\" id=\"footer\"\u003eBon appétit\u003c/div\u003e\n                \u003c/div\u003e\n            \u003c/section\u003e\n            \u003csection class=\"board menu-board\"\u003e\n                \u003cdiv class=\"clip\"\u003e\u003c/div\u003e\n                \u003cdiv class=\"page-tab\"\u003eChef's selection\u003c/div\u003e\n                \u003cdiv class=\"paper\" id=\"stage\"\u003e\u003c/div\u003e\n                \u003cdiv id=\"error\"\u003eKhông thể tải menu.\u003cbr\u003eVui lòng thử lại sau.\u003c/div\u003e\n                \u003cnav class=\"controls\" aria-label=\"Điều hướng trang\"\u003e\n                    \u003cbutton class=\"nav-btn\" id=\"prev\" aria-label=\"Trang trước\"\u003e←\u003c/button\u003e\u003cspan id=\"counter\"\u003e01 /\n                        01\u003c/span\u003e\u003cbutton class=\"nav-btn\" id=\"next\" aria-label=\"Trang sau\"\u003e→\u003c/button\u003e\n                    \u003cdiv class=\"progress\"\u003e\n                        \u003cdiv id=\"progress-bar\"\u003e\u003c/div\u003e\n                    \u003c/div\u003e\n                \u003c/nav\u003e\n            \u003c/section\u003e\n        \u003c/main\u003e\n        \n    \u003c/div\u003e\n    \u003cscript type=\"module\"\u003e\n        pdfjsLib.GlobalWorkerOptions.workerSrc = \"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js\";\n        const $ = id =\u003e document.getElementById(id), stage = $(\"stage\"), loading = $(\"loading\"), counter = $(\"counter\"), bar = $(\"progress-bar\"), prevBtn = $(\"prev\"), nextBtn = $(\"next\"), error = $(\"error\");\n        const SCALE = 1.5, slides = [], canvases = [], images = [], rendered = new Set(); let config, pdf, total = 0, index = 0;\n        try {\n            const host = location.hostname, uuid = host.endsWith(\".qr.guine.vn\") ? host.replace(\".qr.guine.vn\", \"\") : (window.__MENU__?.menu_uuid || \"1124\"); const res = await fetch(`https://api.guine.vn/api/v1/qr/guine_menu_online?menu_uuid=${encodeURIComponent(uuid)}`), json = await res.json(); if (!json.status) throw Error(\"Menu not found\"); config = json.data;\n            if (config.type === \"pdf\") { pdf = await pdfjsLib.getDocument(config.files[0] + \"?v=\" + config.version).promise; total = pdf.numPages; const p = await pdf.getPage(1), v = p.getViewport({ scale: 1 }); document.documentElement.style.setProperty(\"--ratio\", v.width / v.height) }\n            else { total = config.files.length; for (const file of config.files) { const img = new Image(); img.src = file + \"?v=\" + config.version; await img.decode(); images.push(img) } if (images[0]) document.documentElement.style.setProperty(\"--ratio\", images[0].naturalWidth / images[0].naturalHeight) }\n        } catch (e) { loading.classList.add(\"hidden\"); error.style.display = \"grid\"; console.error(e) }\n        if (config) { for (let i = 0; i \u003c total; i++) { const s = document.createElement(\"div\"), c = document.createElement(\"canvas\"); s.className = \"slide\"; s.append(c); stage.append(s); slides.push(s); canvases.push(c) } applyConfig(); show(0); loading.classList.add(\"hidden\") }\n        async function renderPage(i) { if (i \u003c 0 || i \u003e= total || rendered.has(i)) return; rendered.add(i); const c = canvases[i], ctx = c.getContext(\"2d\"); if (config.type === \"images\") { const img = images[i]; c.width = img.naturalWidth; c.height = img.naturalHeight; ctx.drawImage(img, 0, 0) } else { const p = await pdf.getPage(i + 1), v = p.getViewport({ scale: SCALE }); c.width = v.width; c.height = v.height; await p.render({ canvasContext: ctx, viewport: v }).promise } }\n        function show(n) { index = Math.max(0, Math.min(total - 1, n)); slides.forEach((s, i) =\u003e s.className = `slide${i === index ? \" active\" : i \u003c index ? \" before\" : \"\"}`); counter.textContent = `${String(index + 1).padStart(2, \"0\")} / ${String(total).padStart(2, \"0\")}`; bar.style.width = `${(index + 1) / total * 100}%`; prevBtn.disabled = index === 0; nextBtn.disabled = index === total - 1; for (let d = 0; d \u003c 3; d++) { renderPage(index + d); renderPage(index - d) } }\n        const next = () =\u003e show(index + 1), prev = () =\u003e show(index - 1); nextBtn.onclick = next; prevBtn.onclick = prev; document.onkeydown = e =\u003e { if (e.key === \"ArrowRight\") next(); if (e.key === \"ArrowLeft\") prev() }; let sx = 0; stage.addEventListener(\"touchstart\", e =\u003e sx = e.touches[0].clientX, { passive: true }); stage.addEventListener(\"touchend\", e =\u003e { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) \u003e 40) (dx \u003c 0 ? next : prev)() }, { passive: true });\n        function applyConfig() { const title = config.title || \"Menu\", desc = config.description || \"\"; document.title = title; $(\"title\").textContent = title; $(\"subtitle\").textContent = desc; $(\"footer\").textContent = config.footer || \"Bon appétit\"; if (config.logo) { $(\"logo\").src = config.logo; $(\"logo\").style.display = \"block\" } const set = (q, v) =\u003e { const el = document.querySelector(q); if (el) el.content = v || \"\" }; set('meta[name=\"description\"]', desc); set('meta[property=\"og:title\"]', title); set('meta[property=\"og:description\"]', desc); set('meta[property=\"og:url\"]', location.href); set('meta[property=\"og:site_name\"]', title); set('meta[property=\"og:image\"]', config.image); set('meta[property=\"og:image:secure_url\"]', config.image); set('meta[property=\"og:image:alt\"]', title) }\n    \u003c/script\u003e\n\u003c/body\u003e\n\n\u003c/html\u003e", "is_active": 0, "settings": { "open_effect": false, "open_effect_type": "none", "falling_effect": "none", "music_enabled": false, "music_url": "", "show_phone_button": false, "show_zalo_button": false, "show_whatsapp_button": false, "show_facebook_button": false, "show_booking_button": false, "show_booking_form": false, "show_cart": false, "show_order_request": false }, "files": [], "contact": {}, "contact_buttons": [] },
+                templateHtml: '',
+                renderedHtml: '',
+                features: null,
+                musicSourceTab: 'system',
+                systemMusic: [],
+                myMusicFiles: [],
+                previewMusicId: null,
+                previewAudio: null,
+                expandedContactIndex: null,
+                replaceFileIndex: null,
+                renderTimer: null
+            };
+
+            // Ensure settings object exists
+            if (!state.menuData.settings) state.menuData.settings = {};
+            if (!state.menuData.contact) state.menuData.contact = {};
+            if (!Array.isArray(state.menuData.files)) state.menuData.files = [];
+            if (!Array.isArray(state.menuData.contact_buttons)) state.menuData.contact_buttons = [];
+
+            // ─── DOM ───
+            var $ = function (id) { return document.getElementById(id) };
+            var dom = {};
+
+            // ─── HELPERS ───
+            var getAuthToken = function () {
+                if (!state.token) return '';
+                return state.token.indexOf('Bearer ') === 0 ? state.token : 'Bearer ' + state.token;
+            };
+
+            var normalizeMenuPayload = function (response) {
+                var candidates = [response && response.data && response.data.data, response && response.data && response.data.menu, response && response.data, response && response.menu, response];
+                for (var i = 0; i < candidates.length; i++) {
+                    var c = candidates[i];
+                    if (c && typeof c === 'object' && !Array.isArray(c)) return c;
+                }
+                return null;
+            };
+
+            var normalizeMenuData = function (data) {
+                return {
+                    menu_uuid: (data && data.menu_uuid) || '',
+                    title: (data && data.title) || '',
+                    description: (data && data.description) || '',
+                    address: (data && data.address) || '',
+                    footer: (data && data.footer) || '',
+                    logo: (data && data.logo) || '',
+                    type: (data && data.type) || 'png',
+                    files: Array.isArray(data && data.files) ? data.files : [],
+                    contact: (data && data.contact) || {},
+                    contact_buttons: Array.isArray(data && data.contact_buttons) ? data.contact_buttons : [],
+                    settings: {
+                        open_effect: (data && data.settings && data.settings.open_effect) || false,
+                        open_effect_type: (data && data.settings && data.settings.open_effect_type) || 'none',
+                        falling_effect: (data && data.settings && data.settings.falling_effect) || 'none',
+                        music_enabled: (data && data.settings && data.settings.music_enabled) || false,
+                        music_url: (data && data.settings && data.settings.music_url) || '',
+                        autoplay_music: (data && data.settings && data.settings.autoplay_music) || false,
+                        show_phone_button: (data && data.settings && data.settings.show_phone_button) ? 1 : 0,
+                        show_zalo_button: (data && data.settings && data.settings.show_zalo_button) ? 1 : 0,
+                        show_whatsapp_button: (data && data.settings && data.settings.show_whatsapp_button) ? 1 : 0,
+                        show_facebook_button: (data && data.settings && data.settings.show_facebook_button) ? 1 : 0,
+                        show_booking_button: (data && data.settings && data.settings.show_booking_button) ? 1 : 0,
+                        show_booking_form: (data && data.settings && data.settings.show_booking_form) ? 1 : 0,
+                        show_cart: (data && data.settings && data.settings.show_cart) ? 1 : 0,
+                        show_order_request: (data && data.settings && data.settings.show_order_request) ? 1 : 0,
+                        booking_url: (data && data.settings && data.settings.booking_url) || ''
+                    },
+                    template_url: (data && data.template_url) || '',
+                    html_content: (data && data.html_content) || '',
+                    is_active: (data && data.is_active) || false
+                };
+            };
+
+            var inferFileType = function (file) {
+                file = file || {};
+                var mime = String(file.type || file.mime_type || '').toLowerCase();
+                if (mime.indexOf('pdf') >= 0) return 'pdf';
+                if (mime.indexOf('png') >= 0) return 'png';
+                if (mime.indexOf('jpeg') >= 0 || mime.indexOf('jpg') >= 0) return 'jpg';
+                if (mime.indexOf('webp') >= 0) return 'webp';
+                if (mime.indexOf('gif') >= 0) return 'gif';
+                var name = String(file.name || file.url || '').toLowerCase();
+                if (name.indexOf('.pdf') >= 0) return 'pdf';
+                if (name.indexOf('.png') >= 0) return 'png';
+                if (name.indexOf('.jpg') >= 0 || name.indexOf('.jpeg') >= 0) return 'jpg';
+                if (name.indexOf('.webp') >= 0) return 'webp';
+                if (name.indexOf('.gif') >= 0) return 'gif';
+                return 'png';
+            };
+
+            var hasFeature = function (name) {
+                if (!state.features || !state.features.features) return true;
+                return !!state.features.features[name];
+            };
+
+            var setDirty = function (v) {
+                state.dirty = v;
+                var els = [
+                    { dot: 'mqe-status-dot', text: 'mqe-status-text' },
+                    { dot: 'mqe-status-dot-m', text: 'mqe-status-text-m' }
+                ];
+                els.forEach(function (pair) {
+                    var dot = $(pair.dot), text = $(pair.text);
+                    if (!dot || !text) return;
+                    if (v) {
+                        dot.className = dot.className.replace(/bg-emerald-500/, 'bg-amber-500 animate-pulse');
+                        text.className = text.className.replace(/text-emerald-600/, 'text-amber-600');
+                        text.textContent = 'Chưa lưu';
+                    } else {
+                        dot.className = dot.className.replace(/bg-amber-500 animate-pulse/, 'bg-emerald-500');
+                        text.className = text.className.replace(/text-amber-600/, 'text-emerald-600');
+                        text.textContent = 'Đã lưu';
+                    }
+                });
+            };
+
+            var updateHeaderTitle = function () {
+                var title = state.menuData.title || 'Menu QR Editor';
+                var h1 = $(('mqe-header-title'));
+                var h1m = $(('mqe-header-title-m'));
+                if (h1) h1.textContent = title;
+                if (h1m) h1m.textContent = title;
+            };
+
+            var escAttr = function (s) { return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;') };
+            var escHtml = function (s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') };
+
+            // ─── FILE UPLOAD ───
+            var getFileExt = function (name) {
+                var m = (String(name || '').match(/.(w+)$/) || [])[1];
+                return m ? m.toLowerCase() : 'jpg';
+            };
+            var uploadFile = async function (file, folder) {
+                folder = folder || 'menu-online';
+                var ext = getFileExt(file.name);
+                var uploadPayload = { size: file.size, ext: ext, folder: folder };
+                var presignRes = await fetch(API_BASE + '/system/upload', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': getAuthToken() }, body: JSON.stringify(uploadPayload) });
+                var presignJson = await presignRes.json();
+                if (!presignJson.status) throw new Error(presignJson.msg || 'Upload failed');
+                var uploadUrl = presignJson.data.upload_url;
+                var fileKey = presignJson.data.file_key;
+                var finalUrl = presignJson.data.final_url;
+                await fetch(uploadUrl, { method: 'PUT', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file });
+                var confirmPayload = { file_key: fileKey, name: String(file.name || '').replace(/.[^/.]+$/, '') || 'upload_' + Date.now() };
+                await fetch(API_BASE + '/system/confirmUpload', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': getAuthToken() }, body: JSON.stringify(confirmPayload) });
+                return finalUrl;
+            };
+
+            // ─── AUTH ───
+            var checkAuth = function () {
+                var hasToken = !!localStorage.getItem('menuToken') || !!localStorage.getItem('userToken');
+                if (hasToken) {
+                    state.token = localStorage.getItem('menuToken') || localStorage.getItem('userToken');
+                    state.isLoggedIn = true;
+                }
+                if (state.isLoggedIn) {
+                    showEditor();
+                } else {
+                    showLoginBtn();
+                }
+            };
+
+            var showModal = function () {
+                var o = $('mqe-login-overlay');
+                if (o) { o.classList.add('active'); var e = $('mqe-email'); if (e) e.focus(); }
+            };
+
+            var hideModal = function () {
+                var o = $('mqe-login-overlay');
+                if (o) o.classList.remove('active');
+            };
+
+            var handleLogin = async function () {
+                var email = $('mqe-email').value.trim();
+                var password = $('mqe-password').value;
+                if (!email || !password) { Swal.fire({ icon: 'warning', title: 'Vui lòng nhập email và mật khẩu' }); return; }
+                var btn = $('mqe-login-btn');
+                btn.disabled = true; btn.textContent = 'Đang đăng nhập...';
+                try {
+                    var res = await fetch(API_BASE + '/user/login', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, credentials: 'include', body: JSON.stringify({ user_name: email, password: password }) });
+                    var data = await res.json();
+                    if (data.code === 200 && data.Authorization) {
+                        state.token = data.Authorization;
+                        localStorage.setItem('menuToken', state.token);
+                        localStorage.setItem('userToken', state.token);
+                        state.isLoggedIn = true;
+                        hideModal();
+                        showEditor();
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'Đăng nhập thất bại', text: data.msg || 'Sai email hoặc mật khẩu' });
+                    }
+                } catch (err) {
+                    Swal.fire({ icon: 'error', title: 'Lỗi kết nối', text: 'Vui lòng thử lại.' });
+                } finally {
+                    btn.disabled = false; btn.textContent = 'Đăng nhập';
+                }
+            };
+
+            var showLoginBtn = function () {
+                var fab = $('mqe-login-fab'); if (fab) fab.style.display = 'flex';
+                var viewer = $('mqe-viewer'); if (viewer) viewer.classList.remove('hidden');
+                var ed = $('mqe-editor'); if (ed) ed.style.display = 'none';
+                var ld = $('mqe-loading'); if (ld) ld.classList.add('hidden');
+            };
+
+            var showEditor = function () {
+                var fab = $('mqe-login-fab'); if (fab) fab.style.display = 'none';
+                var viewer = $('mqe-viewer'); if (viewer) viewer.classList.add('hidden');
+                var ld = $('mqe-loading'); if (ld) ld.classList.remove('hidden');
+                var ed = $('mqe-editor'); if (ed) ed.style.display = 'flex';
+                fetchMenuData();
+            };
+
+            // ─── API ───
+            var fetchMenuData = async function () {
+                var initialHtml = state.menuData.html_content || '';
+                try {
+                    var urlParams = new URLSearchParams(window.location.search);
+                    var uuid = urlParams.get('menuUuid') || urlParams.get('menu_uuid') || '';
+                    var apiUrl = API_URL + '/menu_contents?_=' + Date.now();
+                    if (uuid) apiUrl += '&menu_uuid=' + encodeURIComponent(uuid);
+                    var res = await fetch(apiUrl, { headers: { Authorization: getAuthToken() } });
+                    var json = await res.json();
+                    var record = normalizeMenuPayload(json);
+                    if (record) {
+                        state.menuRecord = record;
+                        state.menuData = normalizeMenuData(record);
+                        state.features = record.features || null;
+                    }
+                } catch (err) {
+                    console.error('[MQE] Fetch error:', err);
+                }
+                // Luôn hiển thị editor (dù API lỗi hay không có dữ liệu mới)
+                updateHeaderTitle();
+                buildSidebar();
+                var ld = $('mqe-loading');
+                if (ld) ld.classList.add('hidden');
+                var ed = $('mqe-editor');
+                if (ed) ed.style.display = 'flex';
+                var htmlContent = state.menuData.html_content || initialHtml;
+                if (htmlContent) {
+                    var finalHtml = await resolveTemplateSource(htmlContent);
+                    if (!finalHtml || !finalHtml.trim()) { finalHtml = initialHtml; }
+                    if (finalHtml && finalHtml.trim()) { await initIframe(finalHtml); }
+                }
+            };
+
+            var saveMenu = async function (opts) {
+                opts = opts || {};
+                var publish = opts.publish || false;
+                if (!state.menuData.menu_uuid) { Swal.fire({ icon: 'error', title: 'Lỗi', text: 'Thiếu menu_uuid để lưu.' }); return; }
+                var payload = Object.assign({}, state.menuRecord || {});
+                payload.menu_uuid = state.menuData.menu_uuid;
+                payload.uuid = state.menuData.menu_uuid;
+                payload.title = state.menuData.title || '';
+                payload.description = state.menuData.description || '';
+                payload.address = state.menuData.address || '';
+                payload.footer = state.menuData.footer || '';
+                payload.logo = state.menuData.logo || '';
+                payload.type = state.menuData.type || 'png';
+                payload.files = state.menuData.files || [];
+                payload.contact = state.menuData.contact || {};
+                payload.contact_buttons = (state.menuData.contact_buttons || []).filter(function (b) { return b.enable; });
+                payload.settings = Object.assign({}, state.menuData.settings);
+                payload.html_content = state.menuData.html_content || '';
+                payload.is_active = state.menuData.is_active ? 1 : 0;
+                var res = await fetch(API_URL + '/menu_contents?menu_uuid=' + encodeURIComponent(state.menuData.menu_uuid), {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': getAuthToken() },
+                    body: JSON.stringify(payload)
+                });
+                var json = await res.json();
+                var normalized = normalizeMenuPayload(json) || payload;
+                state.menuRecord = normalized;
+                state.menuData = normalizeMenuData(normalized);
+                setDirty(false);
+            };
+
+            // ─── IFRAME ───
+            var resolveTemplateSource = async function (source) {
+                if (!source) return '';
+                if (/^https?:///i.test(source.trim())){
+    try {
+                        var res = await fetch(source, { cache: 'no-store' });
+                        var text = await res.text();
+                        try {
+                            var parsed = JSON.parse(text);
+                            var html = parsed.html_content || parsed.html_template || parsed.html || parsed.content || '';
+                            return html.trim() ? html : '';
+                        } catch (e) { return ''; }
+                    } catch (e) { console.warn('[MQE] resolveTemplateSource error:', e); return ''; }
+            }
+            return source;
+        };
+
+        var normalizeMenuFiles = function (files) {
+            return (Array.isArray(files) ? files : []).filter(function (f) { return f && typeof f === 'object'; }).map(function (f, i) {
+                return { name: f.name || '', url: f.url || '', type: f.type || 'png', order: f.order || i + 1, is_image: (f.type || '').toLowerCase() !== 'pdf' };
+            });
+        };
+
+        var renderMenuTemplate = function (templateHtml, menuData) {
+            if (!templateHtml || !menuData) return '';
+            var normalizedMenu = Object.assign({}, menuData);
+            normalizedMenu.files = normalizeMenuFiles(normalizedMenu.files);
+            var menuJsonString = JSON.stringify(normalizedMenu).replace(/</g, '\u003c').replace(/>/g, '\u003e');
+            var html = templateHtml;
+            html = html.replace(/{{menu}}/g, function () { return menuJsonString; });
+            var menuScriptRegex = /<script[^>]*id=["']?menu-data["']?[^>]*type=["']application/json["'][^>]*>[sS]*?</script>
+    /i;
+    if(menuScriptRegex.test(html)){
+    html=html.replace(menuScriptRegex,function(){return '
+    <script id="menu-data" type="application/json">'+menuJsonString+'</script>';});
+    }else{
+    html=html.replace(/</head>/i,function(){return '
+    <script id="menu-data" type="application/json">'+menuJsonString+'</script>
+    </head>';});
+    }
+    var interceptorScript='
+    <script>'+
+            'try{(function(){var d=document.getElementById("menu-data");if(!d)return;var m=null;try{m=JSON.parse(d.textContent)}catch(e){}' +
+                'if(!m)return;window.__MENU__=m;window.guineMenuData=m;' +
+                'var f=window.fetch.bind(window);window.fetch=function(i,o){var u=(typeof i==="string"?i:i&&i.url)||"";return u.indexOf("guine_menu_online")!==-1||u.indexOf("menu_contents")!==-1?Promise.resolve({ok:true,status:200,json:function(){return Promise.resolve({status:true,data:m})}}):f(i,o)};' +
+                'function a(s){var e=document.getElementById("guine-display-options-style")||function(){var x=document.createElement("style");x.id="guine-display-options-style";(document.head||document.body).appendChild(x);return x}();var c="";' +
+                'if(!s.show_categories)c+=".menu-category,.category-section,.dish-category,.guine-categories{display:none!important}";' +
+                'if(!s.show_dish_images)c+=".dish-image,.menu-item-image,.item-photo,.guine-dish-image{display:none!important}";' +
+                'if(!s.show_prices)c+=".dish-price,.menu-item-price,.price,.item-price,.guine-price{display:none!important}";' +
+                'if(!s.show_cart)c+=".shopping-cart,.cart-icon,.cart-button,.add-to-cart,.guine-cart,.cart-container,.cart-wrapper{display:none!important}";' +
+                'if(!s.show_order_request)c+=".order-button,.send-order,.request-order,.guine-order-btn{display:none!important}";' +
+                'if(!s.show_booking_button)c+=".booking-btn,.booking-button,.guine-booking-btn{display:none!important}";' +
+                'if(!s.show_booking_form)c+=".booking-form,.reservation-form,.guine-booking-form{display:none!important}";' +
+                'e.textContent=c;}a(m.settings||{});' +
+                'window.addEventListener("message",function(e){' +
+                'if(!e.data||e.data.__guine_type!=="GUINE_MENU_UPDATE")return;var n=e.data.menu;if(!n)return;m=n;window.__MENU__=n;window.guineMenuData=n;' +
+                'var el=document.getElementById("menu-data");if(el){try{el.textContent=JSON.stringify(n)}catch(e){}}' +
+                'try{window.dispatchEvent(new CustomEvent("guine:menu-update",{detail:n}));document.dispatchEvent(new CustomEvent("guine:menu-update",{detail:n}))}catch(e){}' +
+                'a(n.settings||{})})' +
+                '})()}catch(e){}</' + 'script>';
+            if (/(<script[^>]*type=["']module["'][^>]*>)/i.test(html)) {
+                html = html.replace(/(<script[^>]*type=["']module["'][^>]*>)/i, function (match) {
+                    return interceptorScript + '
+                    '+match;});
+                }else {
+                    html=html.replace(/</head >/i,function(){return interceptorScript+'
+</head > ';});
+  }
+        return html;
+};
+
+        var initIframe = async function (htmlSource) {
+            if (!htmlSource) return;
+            var content = await resolveTemplateSource(htmlSource);
+            state.templateHtml = content;
+            refreshIframes();
+        };
+
+        var refreshIframes = function () {
+            if (!state.templateHtml) return;
+            var content = renderMenuTemplate(state.templateHtml, state.menuData);
+            state.renderedHtml = content;
+            writeIframe($('mqe-iframe'), content);
+            writeIframe($('mqe-iframe-m'), content);
+            var iframeM = $('mqe-iframe-preview-m');
+            if (iframeM) { writeIframe(iframeM, content); }
+        };
+
+        var writeIframe = function (iframe, html) {
+            if (!iframe) return;
+            try { iframe.srcdoc = html; }
+            catch (e) { try { var doc = iframe.contentWindow.document; doc.open(); doc.write(html); doc.close(); } catch (e2) { console.warn('[MQE] writeIframe error:', e2); } }
+        };
+
+        var postMenuUpdate = function () {
+            var msg = { __guine_type: 'GUINE_MENU_UPDATE', menu: Object.assign({}, state.menuData) };
+            msg.menu.files = normalizeMenuFiles(msg.menu.files);
+            [$('mqe-iframe'), $('mqe-iframe-m'), $('mqe-iframe-preview-m')].forEach(function (f) {
+                if (f && f.contentWindow) try { f.contentWindow.postMessage(msg, '*'); } catch (e) { }
+            });
+            if (state.renderTimer) clearTimeout(state.renderTimer);
+            state.renderTimer = setTimeout(function () { state.renderTimer = null; refreshIframes(); }, 500);
+        };
+
+        // ─── SIDEBAR BUILD ───
+        var buildSidebar = function () {
+            var html = renderSidebarContent();
+            var desktopScroll = $('mqe-sidebar-scroll');
+            if (desktopScroll) desktopScroll.innerHTML = html;
+            var mobileContent = $('mqe-mobile-sidebar-content');
+            if (mobileContent) mobileContent.innerHTML = html;
+            feather.replace();
+            bindSidebarEvents();
+        };
+
+        var renderSidebarContent = function () {
+            var d = state.menuData;
+            var s = d.settings || {};
+            var files = Array.isArray(d.files) ? d.files : [];
+            var contactBtns = Array.isArray(d.contact_buttons) && d.contact_buttons.length > 0
+                ? d.contact_buttons
+                : [
+                    { type: 'phone', title: 'Số điện thoại', value: d.contact?.phone || '', enable: !!s.show_phone_button, style: { backgroundColor: '#fff', textColor: '#1f2937', iconColor: '#4CAF50', borderColor: '#E5E7EB', borderRadius: 14, borderWidth: 1, shadow: false, fontSize: 15, fontWeight: 600, paddingY: 14, paddingX: 18 } },
+                    { type: 'zalo', title: 'Zalo', value: d.contact?.zalo || '', enable: !!s.show_zalo_button, style: { backgroundColor: '#fff', textColor: '#1f2937', iconColor: '#0068FF', borderColor: '#E5E7EB', borderRadius: 14, borderWidth: 1, shadow: false, fontSize: 15, fontWeight: 600, paddingY: 14, paddingX: 18 } },
+                    { type: 'whatsapp', title: 'WhatsApp', value: d.contact?.whatsapp || '', enable: !!s.show_whatsapp_button, style: { backgroundColor: '#fff', textColor: '#1f2937', iconColor: '#25D366', borderColor: '#E5E7EB', borderRadius: 14, borderWidth: 1, shadow: false, fontSize: 15, fontWeight: 600, paddingY: 14, paddingX: 18 } },
+                    { type: 'facebook', title: 'Facebook', value: d.contact?.facebook || '', enable: !!s.show_facebook_button, style: { backgroundColor: '#fff', textColor: '#1f2937', iconColor: '#1877F2', borderColor: '#E5E7EB', borderRadius: 14, borderWidth: 1, shadow: false, fontSize: 15, fontWeight: 600, paddingY: 14, paddingX: 18 } },
+                ];
+            var html = '';
+            // ── INFO ──
+            html += '<section class="mqe-section">'
+                + '<div class="mqe-section-header"><div class="mqe-section-title">'
+                + '<span class="mqe-section-badge bg-sky-50 text-sky-600"><i data-feather="info" style="width:14px;height:14px;"></i></span>'
+                + 'Thông tin menu</div></div>'
+                + '<div class="mqe-section-body space-y-3">'
+                + '<div><label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#64748b;margin-bottom:5px;">Tên menu</label>'
+                + '<input type="text" id="mqe-input-title" class="mqe-field" value="' + escAttr(d.title) + '" placeholder="Tên menu..."></div>'
+                + '<div><label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#64748b;margin-bottom:5px;">Mô tả</label>'
+                + '<textarea id="mqe-input-desc" class="mqe-field mqe-textarea" rows="3" placeholder="Nhập mô tả...">' + escHtml(d.description) + '</textarea></div>'
+                + '<div><label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#64748b;margin-bottom:5px;">Footer</label>'
+                + '<textarea id="mqe-input-footer" class="mqe-field mqe-textarea" rows="2" placeholder="Chân trang...">' + escHtml(d.footer) + '</textarea></div>'
+                + '</div></section>';
+            // ── LOGO ──
+            if (hasFeature('menu_pdf_image')) {
+                html += '<section class="mqe-section">'
+                    + '<div class="mqe-section-header"><div class="mqe-section-title">'
+                    + '<span class="mqe-section-badge bg-violet-50 text-violet-600"><i data-feather="image" style="width:14px;height:14px;"></i></span>'
+                    + 'Logo</div>'
+                    + '<div style="display:flex;gap:6px;">'
+                    + '<button class="flex h-7 w-7 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-sky-600 hover:bg-sky-100 transition-colors" title="Tải từ máy tính" onclick="$('mqe - file - logo').click()">'
+                        + '<i data-feather="upload" style="width:13px;height:13px;"></i></button>'
+                        + '<button class="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-colors" title="Chọn từ thư viện" onclick="MQE.openMediaLibrary('logo')">'
+                            + '<i data-feather="folder" style="width:13px;height:13px;"></i></button></div></div>'
+                            + '<div class="mqe-section-body">'
+                            + (d.logo
+                                ? '<div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-2">'
+                                + '<img src="' + escAttr(d.logo) + '" alt="logo" class="h-14 w-14 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1">'
+                                + '<div class="min-w-0 flex-1"><div class="truncate text-sm font-semibold text-slate-800">' + escHtml(d.title || 'Logo hiện tại') + '</div>'
+                                + '<div class="text-xs text-slate-400">Đang hiển thị</div></div>'
+                                + '<button class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-rose-200 bg-white text-rose-500 hover:bg-rose-50 transition-colors" title="Xóa logo" onclick="MQE.removeLogo()">'
+                                + '<i data-feather="trash-2" style="width:13px;height:13px;"></i></button></div>'
+                                : '<button onclick="$('mqe - file - logo').click()" class="flex w-full items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-3 text-left text-sm text-slate-400 transition-colors hover:border-sky-300 hover:bg-sky-50/40">'
+                                    + '<i data-feather="image" style="width:16px;height:16px;color:#cbd5e1;"></i>'
+                                    + '<span>Chưa có logo — nhấn để tải lên</span></button>')
+                +'</div></section>';
+                // ── FILES ──
+                html += '<section class="mqe-section">'
+                    + '<div class="mqe-section-header"><div class="mqe-section-title">'
+                    + '<span class="mqe-section-badge bg-violet-50 text-violet-600"><i data-feather="file" style="width:14px;height:14px;"></i></span>'
+                    + 'Tệp menu</div>'
+                    + '<div style="display:flex;gap:6px;">'
+                    + '<button class="flex h-7 w-7 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-sky-600 hover:bg-sky-100 transition-colors" title="Tải từ máy tính" onclick="$('mqe - file - menu - files').click()">'
+                        + '<i data-feather="upload" style="width:13px;height:13px;"></i></button>'
+                        + '<button class="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-colors" title="Thêm từ thư viện" onclick="MQE.openMediaLibrary('file')">'
+                            + '<i data-feather="folder" style="width:13px;height:13px;"></i></button></div></div>'
+                            + '<div class="mqe-section-body">'
+                            + (files.length === 0
+                                ? '<div class="flex w-full flex-col gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-4 text-sm text-slate-400">'
+                                + '<div class="flex items-center gap-2"><i data-feather="file" style="width:16px;height:16px;color:#cbd5e1;"></i>'
+                                + '<span>Chưa có tệp menu</span></div>'
+                                + '<button onclick="$('mqe - file - menu - files').click()" style="margin-left:24px;padding:6px 12px;border-radius:8px;background:#f0f9ff;border:1px solid #bae6fd;color:#0284c7;font-size:12px;font-weight:600;cursor:pointer;">Tải từ máy</button></div>'
+      : '<div class="grid grid-cols-2 gap-3">'
+            + files.map(function (file, idx) {
+                var ft = inferFileType(file);
+                var isImg = ['png', 'jpg', 'jpeg', 'webp', 'gif'].includes(ft);
+                var thumb = isImg
+                    ? '<div class="mqe-file-thumb">'
+                    + '<img src="' + escAttr(file.url || '') + '" alt="' + escAttr(file.name || 'Ảnh ' + (idx + 1)) + '">'
+                    + '<div class="mqe-file-overlay"><div style="margin-bottom:8px;width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,0.9);display:flex;align-items:center;justify-content:center;color:#0ea5e9;"><i data-feather="upload" style="width:18px;height:18px;"></i></div>'
+                    + '<span style="color:#fff;font-size:11px;font-weight:600;">Thay thế</span></div>'
+                    + '<div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.7));padding:6px 8px;">'
+                    + '<p style="color:#fff;font-size:10px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escHtml(file.name || 'Ảnh ' + (idx + 1)) + '</p></div>'
+                    + '<span style="position:absolute;top:6px;right:6px;padding:2px 6px;border-radius:4px;background:rgba(59,130,246,0.9);color:#fff;font-size:9px;font-weight:700;">IMG</span></div>'
+                    : '<div style="display:flex;align-items:center;gap:10px;padding:12px;">'
+                    + '<div style="width:44px;height:44px;border-radius:10px;background:#fef2f2;display:flex;align-items:center;justify-content:center;color:#ef4444;flex-shrink:0;"><i data-feather="file-text" style="width:18px;height:18px;"></i></div>'
+                    + '<div style="min-width:0;flex:1;"><div style="font-size:13px;font-weight:600;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escHtml(file.name || 'Tệp ' + (idx + 1)) + '</div>'
+                    + '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;">' + ft + '</div></div>'
+                    + '<span style="padding:2px 6px;border-radius:4px;background:rgba(239,68,68,0.9);color:#fff;font-size:9px;font-weight:700;">FILE</span></div>';
+                return '<div class="mqe-file-card">'
+                    + thumb
+                    + '<div class="mqe-file-actions">'
+                    + '<button onclick="MQE.replaceFileFromLibrary(' + idx + ')" title="Thay từ thư viện">Thay</button>'
+                    + '<button onclick="MQE.openReplaceFilePicker(' + idx + ')" title="Tải tệp mới">Tải</button>'
+                    + '<button onclick="MQE.moveFile(' + idx + ',-1)"' + (idx === 0 ? ' disabled' : '') + ' title="Lên">▲</button>'
+                    + '<button onclick="MQE.moveFile(' + idx + ',1)"' + (idx === files.length - 1 ? ' disabled' : '') + ' title="Xuống">▼</button>'
+                    + '<button class="danger" onclick="MQE.removeFile(' + idx + ')" title="Xóa">✕</button>'
+                    + '</div></div>';
+            }).join('')
+            + '</div>')
+        +'</div></section>';
+        // ── MUSIC ──
+        html += '<section class="mqe-section">'
+            + '<div class="mqe-section-header"><div class="mqe-section-title">'
+            + '<span class="mqe-section-badge bg-amber-50 text-amber-600"><i data-feather="music" style="width:14px;height:14px;"></i></span>'
+            + 'Nhạc nền</div>'
+            + '<label style="display:flex;align-items:center;gap:8px;">'
+            + '<input type="checkbox" class="mqe-toggle" id="mqe-toggle-music"' + (s.music_enabled ? ' checked' : '') + '></label></div>'
+            + '<div class="mqe-section-body" id="mqe-music-section-body">'
+            + (s.music_enabled
+                ? '<div class="mqe-music-tabs" style="margin-bottom:10px;">'
+                + '<button class="mqe-music-tab' + (state.musicSourceTab === 'system' ? ' active' : '') + '" onclick="MQE.switchMusicTab('system')">Nhạc hệ thống</button>'
+                    + '<button class="mqe-music-tab' + (state.musicSourceTab === 'upload' ? ' active' : '') + '" onclick="MQE.switchMusicTab('upload')">Nhạc của tôi</button></div>'
+                        + '<div id="mqe-music-list" style="max-height:260px;overflow-y:auto;"><div style="text-align:center;padding:20px;color:#94a3b8;font-size:13px;">Đang tải...</div></div>'
+      : '<div class="flex items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-3 text-sm text-slate-400">'
+            + '<i data-feather="music" style="width:16px;height:16px;color:#cbd5e1;"></i>'
+            + '<span>Bật nhạc nền để chọn bài hát</span></div>')
+        +'</div></section>';
+        // ── EFFECTS (commented out - not yet implemented) ──
+        /*
+        // OPEN EFFECTS
+        var openEffectOptions=[...];
+        html+='<section>...Hiệu ứng mở...</section>';
+        // FALLING EFFECTS
+        html+='<section>...Hiệu ứng rơi...</section>';
+        */
+        // ── DISPLAY OPTIONS ──
+        html += '<section class="mqe-section">'
+            + '<div class="mqe-section-header"><div class="mqe-section-title">'
+            + '<span class="mqe-section-badge bg-violet-50 text-violet-600"><i data-feather="eye" style="width:14px;height:14px;"></i></span>'
+            + 'Tùy chọn hiển thị</div></div>'
+            + '<div class="mqe-section-body space-y-2">'
+            + '<label class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3 cursor-pointer hover:border-slate-300 transition-colors">'
+            + '<span class="text-sm font-medium text-slate-700">Giỏ hàng</span>'
+            + '<input type="checkbox" class="mqe-toggle"' + (s.show_cart ? ' checked' : '') + ' onchange="MQE.toggleSetting('show_cart',this.checked)"></label>'
+                + '<label class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3 cursor-pointer hover:border-slate-300 transition-colors">'
+                + '<span class="text-sm font-medium text-slate-700">Gửi yêu cầu đặt món</span>'
+                + '<input type="checkbox" class="mqe-toggle"' + (s.show_order_request ? ' checked' : '') + ' onchange="MQE.toggleSetting('show_order_request',this.checked)"></label>'
+                    + '<label class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3 cursor-pointer hover:border-slate-300 transition-colors">'
+                    + '<span class="text-sm font-medium text-slate-700">Nút Đặt bàn</span>'
+                    + '<input type="checkbox" class="mqe-toggle"' + (s.show_booking_button ? ' checked' : '') + ' onchange="MQE.toggleSetting('show_booking_button',this.checked)"></label>'
+                        + '<label class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3 cursor-pointer hover:border-slate-300 transition-colors">'
+                        + '<span class="text-sm font-medium text-slate-700">Form đặt bàn</span>'
+                        + '<input type="checkbox" class="mqe-toggle"' + (s.show_booking_form ? ' checked' : '') + ' onchange="MQE.toggleSetting('show_booking_form',this.checked)"></label>'
+                            + '</div></section>';
+        // ── CONTACT ──
+        var iconMap = { phone: '📞', zalo: '💬', whatsapp: '📱', facebook: '📘' };
+        var colorMap = { phone: '#4CAF50', zalo: '#0068FF', whatsapp: '#25D366', facebook: '#1877F2' };
+        var placeholderMap = { facebook: 'https://facebook.com/...', whatsapp: '+84 90xxxxxxx', zalo: '090xxxxxxx', phone: '090xxxxxxx' };
+        html += '<section class="mqe-section">'
+            + '<div class="mqe-section-header"><div class="mqe-section-title">'
+            + '<span class="mqe-section-badge bg-emerald-50 text-emerald-600"><i data-feather="phone" style="width:14px;height:14px;"></i></span>'
+            + 'Nút liên hệ</div></div>'
+            + '<div class="mqe-section-body space-y-2">'
+            + contactBtns.map(function (btn, idx) {
+                var eidx = state.expandedContactIndex;
+                var expandHtml = '';
+                if (btn.enable && eidx === idx) {
+                    expandHtml = '<div class="mqe-contact-expand">'
+                        + '<div class="mqe-color-grid" style="margin-bottom:10px;">'
+                        + '<div><label style="font-size:10px;font-weight:600;color:#64748b;display:block;margin-bottom:3px;">Nền</label>'
+                        + '<input type="color" value="' + (btn.style?.backgroundColor || '#fff') + '" onchange="MQE.updateContactStyle(' + idx + ','backgroundColor',this.value)" style="width:100%;height:32px;border:1px solid #e2e8f0;border-radius:6px;cursor:pointer;"></div>'
+                            + '<div><label style="font-size:10px;font-weight:600;color:#64748b;display:block;margin-bottom:3px;">Chữ</label>'
+                            + '<input type="color" value="' + (btn.style?.textColor || '#1f2937') + '" onchange="MQE.updateContactStyle(' + idx + ','textColor',this.value)" style="width:100%;height:32px;border:1px solid #e2e8f0;border-radius:6px;cursor:pointer;"></div>'
+                                + '<div><label style="font-size:10px;font-weight:600;color:#64748b;display:block;margin-bottom:3px;">Icon</label>'
+                                + '<input type="color" value="' + (btn.style?.iconColor || '#4CAF50') + '" onchange="MQE.updateContactStyle(' + idx + ','iconColor',this.value)" style="width:100%;height:32px;border:1px solid #e2e8f0;border-radius:6px;cursor:pointer;"></div>'
+                                    + '<div><label style="font-size:10px;font-weight:600;color:#64748b;display:block;margin-bottom:3px;">Viền</label>'
+                                    + '<input type="color" value="' + (btn.style?.borderColor || '#E5E7EB') + '" onchange="MQE.updateContactStyle(' + idx + ','borderColor',this.value)" style="width:100%;height:32px;border:1px solid #e2e8f0;border-radius:6px;cursor:pointer;"></div>'
+                                        + '</div>'
+                                        + '<div class="mqe-color-grid">'
+                                        + '<div><label style="font-size:10px;font-weight:600;color:#64748b;display:block;margin-bottom:3px;">Bo góc</label>'
+                                        + '<input type="number" min="0" max="50" value="' + (btn.style?.borderRadius || 14) + '" onchange="MQE.updateContactStyle(' + idx + ','borderRadius',+this.value)" class="mqe-field" style="min-height:36px;padding:6px 10px;"></div>'
+                                            + '<div><label style="font-size:10px;font-weight:600;color:#64748b;display:block;margin-bottom:3px;">Cỡ chữ</label>'
+                                            + '<input type="number" min="10" max="30" value="' + (btn.style?.fontSize || 15) + '" onchange="MQE.updateContactStyle(' + idx + ','fontSize',+this.value)" class="mqe-field" style="min-height:36px;padding:6px 10px;"></div>'
+                                                + '</div></div>';
+                }
+                return '<div class="mqe-contact-row' + (btn.enable ? ' active' : '') + '" id="mqe-contact-' + btn.type + '">'
+                    + '<div class="flex items-center justify-between gap-3">'
+                    + '<div class="flex items-center gap-2">'
+                    + '<span style="width:28px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:14px;background:' + colorMap[btn.type] + '15;color:' + colorMap[btn.type] + ';">' + iconMap[btn.type] + '</span>'
+                    + '<span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#64748b;">' + (btn.title || btn.type) + '</span></div>'
+                    + '<input type="checkbox" class="mqe-toggle"' + (btn.enable ? ' checked' : '') + ' onchange="MQE.toggleContact(''+btn.type+'',this.checked,' + idx + ')"></div>'
+                        + (btn.enable ? '<div style="margin-top:10px;display:flex;gap:8px;">'
+                            + '<input type="text" class="mqe-field" style="flex:1;" value="' + escAttr(btn.value) + '" placeholder="' + (placeholderMap[btn.type] || '') + '" onchange="MQE.updateContactValue(''+btn.type+'',this.value,' + idx + ')"></div>'
+                                + '<div style="margin-top:8px;">'
+                                + '<button onclick="MQE.toggleContactExpand(' + idx + ')" class="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-500 hover:border-slate-300 hover:bg-slate-50 transition-colors">'
+                                + '<span>Tùy chỉnh giao diện</span><span>' + (eidx === idx ? '▴' : '▾') + '</span></button>'
+                                + expandHtml + '</div>': '')
+            + '</div>';
+    }).join('')
+            + '</div></section>';
+        // ── MENU ITEMS ──
+        html += '<section class="mqe-section">'
+            + '<div class="mqe-section-header"><div class="mqe-section-title">'
+            + '<span class="mqe-section-badge bg-amber-50 text-amber-600"><i data-feather="list" style="width:14px;height:14px;"></i></span>'
+            + 'Món ăn</div></div>'
+            + '<div class="mqe-section-body">'
+            + '<p style="font-size:12px;color:#94a3b8;text-align:center;padding:16px 0;">Chức năng món ăn đang được phát triển</p>'
+            + '</div></section>';
+        return html;
+};
+
+        var bindSidebarEvents = function () {
+            var bindInput = function (id, key) {
+                var el = $(id); if (!el) return;
+                el.addEventListener('input', function (e) {
+                    state.menuData[key] = e.target.value;
+                    updateHeaderTitle(); setDirty(true); postMenuUpdate();
+                });
+            };
+            bindInput('mqe-input-title', 'title');
+            bindInput('mqe-input-desc', 'description');
+            bindInput('mqe-input-footer', 'footer');
+            var toggleMusic = $('mqe-toggle-music');
+            if (toggleMusic) {
+                toggleMusic.addEventListener('change', function (e) {
+                    state.menuData.settings.music_enabled = e.target.checked;
+                    setDirty(true); buildSidebar(); postMenuUpdate();
+                });
+            }
+        };
+
+        // ─── SIDEBAR ACTIONS ───
+        var removeLogo = function () { state.menuData.logo = ''; setDirty(true); buildSidebar(); postMenuUpdate(); };
+
+        var handleLogoPick = async function (e) {
+            var file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
+            try {
+                var url = await uploadFile(file, 'menu-online');
+                if (!url) throw new Error('Không nhận được URL logo.');
+                state.menuData.logo = url;
+                setDirty(true); buildSidebar(); postMenuUpdate();
+            } catch (err) {
+                Swal.fire({ icon: 'error', title: 'Lỗi', text: err.message || 'Không thể tải logo lên.' });
+            }
+        };
+
+        var handleMenuFilesPick = async function (e) {
+            var selectedFiles = Array.from(e.target.files || []); e.target.value = ''; if (!selectedFiles.length) return;
+            for (var i = 0; i < selectedFiles.length; i++) {
+                var file = selectedFiles[i];
+                try {
+                    var url = await uploadFile(file, 'menu-online');
+                    if (!url) continue;
+                    state.menuData.files.push({ name: file.name, url: url, type: inferFileType(file), order: state.menuData.files.length + 1 });
+                } catch (err) { console.warn('[MQE] Upload file error:', file.name, err); }
+            }
+            setDirty(true); buildSidebar(); postMenuUpdate();
+        };
+
+        var removeFile = function (idx) {
+            state.menuData.files.splice(idx, 1);
+            state.menuData.files.forEach(function (f, i) { f.order = i + 1; });
+            setDirty(true); buildSidebar(); postMenuUpdate();
+        };
+
+        var moveFile = function (idx, dir) {
+            var target = idx + dir; if (target < 0 || target >= state.menuData.files.length) return;
+            var temp = state.menuData.files[idx];
+            state.menuData.files[idx] = state.menuData.files[target];
+            state.menuData.files[target] = temp;
+            state.menuData.files.forEach(function (f, i) { f.order = i + 1; });
+            setDirty(true); buildSidebar(); postMenuUpdate();
+        };
+
+        var openReplaceFilePicker = function (idx) { state.replaceFileIndex = idx; $('mqe-file-replace').click(); };
+
+        var handleReplaceFile = async function (e) {
+            var file = e.target.files && e.target.files[0]; e.target.value = '';
+            if (!file || state.replaceFileIndex === null) return;
+            try {
+                var url = await uploadFile(file, 'menu-online');
+                if (!url) throw new Error('Không nhận được URL tệp.');
+                state.menuData.files[state.replaceFileIndex] = Object.assign({}, state.menuData.files[state.replaceFileIndex], { name: file.name, url: url, type: inferFileType(file) });
+                state.replaceFileIndex = null; setDirty(true); buildSidebar(); postMenuUpdate();
+            } catch (err) {
+                state.replaceFileIndex = null;
+                Swal.fire({ icon: 'error', title: 'Lỗi', text: err.message || 'Không thể thay tệp.' });
+            }
+        };
+
+        // ─── EFFECTS ───
+        var selectOpenEffect = function (id) {
+            state.menuData.settings.open_effect = id !== 'none';
+            state.menuData.settings.open_effect_type = id;
+            setDirty(true); buildSidebar(); postMenuUpdate();
+        };
+
+        var selectFallEffect = function (id) {
+            state.menuData.settings.falling_effect = id;
+            setDirty(true); buildSidebar(); postMenuUpdate();
+        };
+
+        // ─── SETTINGS ───
+        var toggleSetting = function (key, value) {
+            state.menuData.settings[key] = value ? 1 : 0;
+            setDirty(true); postMenuUpdate();
+        };
+
+        // ─── CONTACT ───
+        var toggleContact = function (type, enabled, idx) {
+            if (!state.menuData.contact_buttons || !state.menuData.contact_buttons.length) {
+                state.menuData.contact_buttons = [
+                    { type: 'phone', title: 'Số điện thoại', value: state.menuData.contact.phone || '', enable: false, style: { backgroundColor: '#fff', textColor: '#1f2937', iconColor: '#4CAF50', borderColor: '#E5E7EB', borderRadius: 14, borderWidth: 1, shadow: false, fontSize: 15, fontWeight: 600, paddingY: 14, paddingX: 18 } },
+                    { type: 'zalo', title: 'Zalo', value: state.menuData.contact.zalo || '', enable: false, style: { backgroundColor: '#fff', textColor: '#1f2937', iconColor: '#0068FF', borderColor: '#E5E7EB', borderRadius: 14, borderWidth: 1, shadow: false, fontSize: 15, fontWeight: 600, paddingY: 14, paddingX: 18 } },
+                    { type: 'whatsapp', title: 'WhatsApp', value: state.menuData.contact.whatsapp || '', enable: false, style: { backgroundColor: '#fff', textColor: '#1f2937', iconColor: '#25D366', borderColor: '#E5E7EB', borderRadius: 14, borderWidth: 1, shadow: false, fontSize: 15, fontWeight: 600, paddingY: 14, paddingX: 18 } },
+                    { type: 'facebook', title: 'Facebook', value: state.menuData.contact.facebook || '', enable: false, style: { backgroundColor: '#fff', textColor: '#1f2937', iconColor: '#1877F2', borderColor: '#E5E7EB', borderRadius: 14, borderWidth: 1, shadow: false, fontSize: 15, fontWeight: 600, paddingY: 14, paddingX: 18 } }
+                ];
+            }
+            var btn = state.menuData.contact_buttons.find(function (b) { return b.type === type; });
+            if (btn) btn.enable = enabled;
+            state.menuData.settings['show_' + type + '_button'] = enabled ? 1 : 0;
+            setDirty(true); buildSidebar(); postMenuUpdate();
+        };
+
+        var updateContactValue = function (type, value, idx) {
+            if (!state.menuData.contact_buttons) return;
+            var btn = state.menuData.contact_buttons.find(function (b) { return b.type === type; });
+            if (btn) btn.value = value;
+            state.menuData.contact[type] = value;
+            setDirty(true); postMenuUpdate();
+        };
+
+        var toggleContactExpand = function (idx) {
+            state.expandedContactIndex = state.expandedContactIndex === idx ? null : idx;
+            buildSidebar();
+        };
+
+        var updateContactStyle = function (idx, key, value) {
+            if (!state.menuData.contact_buttons || !state.menuData.contact_buttons[idx]) return;
+            if (!state.menuData.contact_buttons[idx].style) state.menuData.contact_buttons[idx].style = {};
+            state.menuData.contact_buttons[idx].style[key] = value;
+            setDirty(true); postMenuUpdate();
+        };
+
+        // ─── MUSIC ───
+        var switchMusicTab = function (tab) {
+            state.musicSourceTab = tab; buildSidebar();
+            if (tab === 'system') fetchSystemMusic(); else fetchMyMusic();
+        };
+
+        var fetchSystemMusic = async function () {
+            state.systemMusicLoading = true;
+            try {
+                var res = await fetch(API_BASE + '/wedding/music_get');
+                var json = await res.json();
+                var rows = (json && json.data && json.data.data) || (json && json.data) || [];
+                state.systemMusic = (Array.isArray(rows) ? rows : []).map(function (item, i) {
+                    var url = String(item.music_url || item.url || item.final_url || '').trim();
+                    if (!url) return null;
+                    return { id: item.id || url, url: url, title: item.title || ('Bài hát ' + (i + 1)), artist: item.artist || '' };
+                }).filter(Boolean);
+            } catch (e) { state.systemMusic = []; }
+            state.systemMusicLoading = false; renderMusicList();
+        };
+
+        var fetchMyMusic = async function () {
+            state.myMusicLoading = true;
+            try {
+                var res = await fetch(API_BASE + '/media/getAll?page=1&limit=100&folder=music', { headers: { Authorization: getAuthToken() } });
+                var json = await res.json();
+                var rows = (json && json.data && json.data.data) || (json && json.data) || [];
+                state.myMusicFiles = (Array.isArray(rows) ? rows : []).map(function (item, i) {
+                    var url = String(item.music_url || item.url || item.final_url || '').trim();
+                    if (!url) return null;
+                    return { id: item.id || url, url: url, title: item.title || ('Bài hát ' + (i + 1)), artist: item.artist || '' };
+                }).filter(Boolean);
+            } catch (e) { state.myMusicFiles = []; }
+            state.myMusicLoading = false; renderMusicList();
+        };
+
+        var renderMusicList = function () {
+            var listEl = $('mqe-music-list'); if (!listEl) return;
+            var tracks = state.musicSourceTab === 'system' ? state.systemMusic : state.myMusicFiles;
+            var currentUrl = (state.menuData.settings && state.menuData.settings.music_url) || '';
+            if (!tracks.length) {
+                listEl.innerHTML = '<div style="text-align:center;padding:20px;color:#94a3b8;font-size:13px;">' + (state.musicSourceTab === 'system' ? 'Không tìm thấy bài hát.' : 'Chưa có nhạc.') + '</div>';
+                return;
+            }
+            listEl.innerHTML = tracks.map(function (t) {
+                return '<div class="mqe-music-row ' + (currentUrl === t.url ? 'active' : '') + '">' +
+                    '<button class="mqe-music-play ' + (state.previewMusicId === t.id ? 'playing' : '') + '" onclick="window.MQE.previewMusic(\'' + escAttr(t.url) + '\',\'' + t.id + '\')">' +
+                    (state.previewMusicId === t.id ? '<i data-feather="pause" style="width:16px;height:16px;"></i>' : '<i data-feather="play" style="width:16px;height:16px;"></i>') +
+                    '</button>' +
+                    '<button style="flex:1;min-width:0;text-align:left;background:none;border:none;cursor:pointer;padding:0;" onclick="window.MQE.selectMusic(\'' + escAttr(t.url) + '\')">' +
+                    '<div style="font-size:13px;font-weight:600;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escHtml(t.title) + '</div>' +
+                    '<div style="font-size:11px;color:#94a3b8;">' + (currentUrl === t.url ? '✓ Đã chọn' : 'Sử dụng') + '</div>' +
+                    '</button>' +
+                    '</div>';
+            }).join('');
+            feather.replace();
+        };
+
+        var previewMusic = function (url, id) {
+            if (state.previewAudio && state.previewMusicId === id) {
+                state.previewAudio.pause(); state.previewAudio = null; state.previewMusicId = null; renderMusicList(); return;
+            }
+            if (state.previewAudio) { state.previewAudio.pause(); state.previewAudio = null; }
+            var audio = new Audio(url);
+            state.previewAudio = audio; state.previewMusicId = id;
+            audio.onended = function () { state.previewMusicId = null; state.previewAudio = null; renderMusicList(); };
+            audio.play().catch(function () { state.previewMusicId = null; state.previewAudio = null; renderMusicList(); });
+            renderMusicList();
+        };
+
+        var selectMusic = function (url) {
+            state.menuData.settings.music_enabled = true;
+            state.menuData.settings.music_url = url;
+            setDirty(true); buildSidebar(); postMenuUpdate();
+        };
+
+        // ─── PREVIEW MODE ───
+        var setPreviewMode = function (mode) {
+            state.previewMode = mode;
+            var btnD = $('mqe-btn-view-desktop'), btnM = $('mqe-btn-view-mobile');
+            if (btnD) btnD.className = 'mqe-view-btn rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] transition-all ' + (mode === 'desktop' ? '!bg-slate-950 !text-white shadow-sm' : 'text-slate-600 hover:text-slate-900');
+            if (btnM) btnM.className = 'mqe-view-btn rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] transition-all ' + (mode === 'mobile' ? '!bg-slate-950 !text-white shadow-sm' : 'text-slate-600 hover:text-slate-900');
+            var container = $('mqe-iframe-container'), mobileContainer = $('mqe-iframe-mobile-container');
+            if (container && mobileContainer) {
+                if (mode === 'desktop') { container.style.display = 'flex'; mobileContainer.style.display = 'none'; }
+                else { container.style.display = 'none'; mobileContainer.style.display = 'flex'; }
+            }
+        };
+
+        // ─── MOBILE TAB ───
+        var selectMobileTab = function (tab) {
+            state.activeMobileTab = tab;
+            if (tab === 'info' || tab === 'media' || tab === 'effects' || tab === 'items' || tab === 'contact') {
+                openMobileSidebar(tab);
+            }
+        };
+
+        var openMobileSidebar = function (tab) {
+            state.mobileSidebarOpen = true;
+            var sidebar = $('mqe-mobile-sidebar'), overlay = $('mqe-mobile-overlay');
+            var title = $('mqe-mobile-sidebar-title');
+            var tabLabels = { info: 'Thông tin', media: 'Media', effects: 'Hiệu ứng', items: 'Món ăn', contact: 'Liên hệ' };
+            if (title) title.textContent = tabLabels[tab] || 'Thông tin';
+            var desktopScroll = $('mqe-sidebar-scroll');
+            var content = $('mqe-mobile-sidebar-content');
+            if (desktopScroll && content) content.innerHTML = desktopScroll.innerHTML;
+            if (sidebar) sidebar.classList.add('active');
+            if (overlay) overlay.classList.add('active');
+            feather.replace();
+        };
+
+        var closeMobileSidebar = function () {
+            state.mobileSidebarOpen = false;
+            var sidebar = $('mqe-mobile-sidebar'), overlay = $('mqe-mobile-overlay');
+            if (sidebar) sidebar.classList.remove('active');
+            if (overlay) overlay.classList.remove('active');
+        };
+
+        // ─── MOBILE PREVIEW MODAL ───
+        var handleMobilePreview = function () {
+            var modal = $('mqe-mobile-preview-modal');
+            if (modal) modal.style.display = 'flex';
+            var iframeM = $('mqe-iframe-preview-m');
+            if (iframeM && state.renderedHtml) writeIframe(iframeM, state.renderedHtml);
+        };
+
+        var closeMobilePreviewModal = function () {
+            var modal = $('mqe-mobile-preview-modal');
+            if (modal) modal.style.display = 'none';
+        };
+
+        // ─── ACTIONS ───
+        var handleSave = async function () {
+            if (state.saving) return; state.saving = true;
+            try { await saveMenu({ publish: false }); Swal.fire({ icon: 'success', title: 'Đã lưu bản nháp' }); }
+            catch (err) { Swal.fire({ icon: 'error', title: 'Lỗi', text: err.message || 'Không thể lưu menu.' }); }
+            finally { state.saving = false; }
+        };
+
+        var handlePublish = async function () {
+            if (state.publishing) return; state.publishing = true;
+            try { await saveMenu({ publish: true }); Swal.fire({ icon: 'success', title: 'Đã xuất bản menu QR' }); }
+            catch (err) { Swal.fire({ icon: 'error', title: 'Lỗi', text: err.message || 'Không thể xuất bản.' }); }
+            finally { state.publishing = false; }
+        };
+
+        var handleImportFile = async function (e) {
+            var file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
+            try {
+                var text = await file.text();
+                state.menuData.html_content = text;
+                await initIframe(text);
+                setDirty(true); Swal.fire({ icon: 'success', title: 'Đã nhập file template' });
+            } catch (err) { Swal.fire({ icon: 'error', title: 'Lỗi', text: 'Không thể đọc file.' }); }
+        };
+
+        var handlePreviewWindow = function () {
+            if (!state.renderedHtml) return;
+            var blob = new Blob([state.renderedHtml], { type: 'text/html' });
+            var url = URL.createObjectURL(blob);
+            window.open(url, '_blank', 'noopener,noreferrer');
+            setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+        };
+
+        var handleBack = function () {
+            if (state.dirty) {
+                Swal.fire({ icon: 'warning', title: 'Bạn có thay đổi chưa lưu', text: 'Quay lại lúc này có thể làm mất dữ liệu.', showCancelButton: true, confirmButtonText: 'Vẫn quay lại', cancelButtonText: 'Ở lại' }).then(function (r) { if (r.isConfirmed) history.back(); });
+            } else { history.back(); }
+        };
+
+        // ─── MEDIA LIBRARY ───
+        var openMediaLibrary = async function (mode) {
+            try {
+                var res = await fetch(API_BASE + '/media/getAll?page=1&limit=60&_=' + Date.now(), { headers: { Authorization: getAuthToken() } });
+                var json = await res.json();
+                var items = (json && json.data && json.data.data) || (json && json.data) || [];
+                if (!items.length) {
+                    Swal.fire({ icon: 'info', title: 'Thư viện trống', text: 'Chưa có file trong thư viện. Vui lòng tải file lên trước.' });
+                    return;
+                }
+                var listHtml = '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:420px;overflow-y:auto;padding:4px;">';
+                items.forEach(function (item, i) {
+                    var url = item.url || item.final_url || '';
+                    var name = item.name || item.title || ('File ' + (i + 1));
+                    if (!url) return;
+                    listHtml += '<div class="mqe-media-item" data-url="' + escAttr(url) + '" data-name="' + escAttr(name) + '" style="cursor:pointer;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#fff;transition:all 0.15s;" onmouseover="this.style.borderColor='#38b6ff';this.style.boxShadow='0 0 0 2px rgba(56, 182, 255, 0.2)';" onmouseout="this.style.borderColor='#e2e8f0';this.style.boxShadow='none';">'
+                        + '<img src="' + escAttr(url) + '" style="width:100%;height:76px;object-fit:cover;display:block;background:#f1f5f9;" onerror="this.outerHTML=' < div style =\'width:100%;height:76px;display:flex;align-items:center;justify-content:center;background:#f1f5f9;color:#94a3b8;font-size:11px;\'>Không có ảnh</div>'">'
+                            + '<div style="padding:5px 7px;font-size:10px;font-weight:600;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-top:1px solid #f1f5f9;">' + escHtml(name) + '</div>'
+                            + '</div>';
+                });
+                listHtml += '</div>';
+                swalMediaCallback = function (url, name) {
+                    if (mode === 'logo') {
+                        state.menuData.logo = url;
+                    } else if (mode === 'file') {
+                        state.menuData.files.push({ name: name || 'Từ thư viện', url: url, type: inferFileType({ url: url }), order: state.menuData.files.length + 1 });
+                    }
+                    setDirty(true); buildSidebar(); postMenuUpdate();
+                };
+                Swal.fire({
+                    title: 'Chọn từ thư viện',
+                    html: listHtml,
+                    showCancelButton: false,
+                    confirmButtonText: 'Đóng',
+                    width: 580,
+                    didOpen: function () {
+                        document.querySelectorAll('.mqe-media-item').forEach(function (el, i) {
+                            el.addEventListener('click', function () {
+                                var url = this.getAttribute('data-url');
+                                var name = this.getAttribute('data-name');
+                                swalMediaCallback(url, name);
+                                Swal.close();
+                            });
+                        });
+                    },
+                    didClose: function () { swalMediaCallback = null; }
+                });
+            } catch (e) {
+                Swal.fire({ icon: 'error', title: 'Lỗi', text: 'Không thể tải thư viện media.' });
+            }
+        };
+        var swalMediaCallback = null;
+
+        // ─── INIT ───
+        var init = function () {
+            dom.loginOverlay = $('mqe-login-overlay');
+            dom.headerTitle = $('mqe-header-title');
+            dom.headerTitleM = $('mqe-header-title-m');
+            dom.statusDot = $('mqe-status-dot');
+            dom.statusText = $('mqe-status-text');
+            dom.statusDotM = $('mqe-status-dot-m');
+            dom.statusTextM = $('mqe-status-text-m');
+            dom.mobileSidebarContent = $('mqe-mobile-sidebar-content');
+
+            $('mqe-login-fab').addEventListener('click', function () {
+                if (state.isLoggedIn) { showEditor(); } else { showModal(); }
+            });
+            $('mqe-login-overlay').addEventListener('click', function (e) { if (e.target === $('mqe-login-overlay')) hideModal(); });
+            $('mqe-login-btn').addEventListener('click', handleLogin);
+            $('mqe-btn-back').addEventListener('click', handleBack);
+            $('mqe-btn-back-m').addEventListener('click', handleBack);
+            $('mqe-btn-save').addEventListener('click', handleSave);
+            $('mqe-btn-publish').addEventListener('click', handlePublish);
+            $('mqe-btn-publish-m').addEventListener('click', handlePublish);
+            $('mqe-btn-import').addEventListener('click', function () { $('mqe-file-import').click(); });
+            $('mqe-btn-preview').addEventListener('click', handlePreviewWindow);
+            $('mqe-btn-view-desktop').addEventListener('click', function () { setPreviewMode('desktop'); });
+            $('mqe-btn-view-mobile').addEventListener('click', function () { setPreviewMode('mobile'); });
+            $('mqe-file-logo').addEventListener('change', handleLogoPick);
+            $('mqe-file-menu-files').addEventListener('change', handleMenuFilesPick);
+            $('mqe-file-replace').addEventListener('change', handleReplaceFile);
+            $('mqe-file-import').addEventListener('change', handleImportFile);
+
+            document.addEventListener('keydown', function (e) {
+                if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); handleSave(); }
+            });
+            window.addEventListener('beforeunload', function (e) { if (state.dirty) { e.preventDefault(); e.returnValue = ''; } });
+            feather.replace();
+            checkAuth();
+        };
+
+        // ─── PUBLIC ───
+        window.MQE = {
+            init: init, handleSave: handleSave, handlePublish: handlePublish,
+            removeLogo: removeLogo, replaceFileFromLibrary: function (idx) { openMediaLibrary('file'); },
+            openReplaceFilePicker: openReplaceFilePicker, removeFile: removeFile, moveFile: moveFile,
+            selectOpenEffect: selectOpenEffect, selectFallEffect: selectFallEffect,
+            toggleSetting: toggleSetting, toggleContact: toggleContact, updateContactValue: updateContactValue,
+            toggleContactExpand: toggleContactExpand, updateContactStyle: updateContactStyle,
+            switchMusicTab: switchMusicTab, previewMusic: previewMusic, selectMusic: selectMusic,
+            openMediaLibrary: openMediaLibrary,
+            selectMobileTab: selectMobileTab, openMobileSidebar: openMobileSidebar, closeMobileSidebar: closeMobileSidebar,
+            handleMobilePreview: handleMobilePreview, closeMobilePreviewModal: closeMobilePreviewModal,
+            logout: function () { localStorage.removeItem('menuToken'); localStorage.removeItem('userToken'); state.token = ''; state.isLoggedIn = false; showLoginBtn(); }
+        };
+
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { window.MQE.init(); }); }
+        else { window.MQE.init(); }
+
+}) ();
+    </script>
+    <!-- /GUINE_QR_EDITOR_RUNTIME_INJECTED -->
+</body>
+
+</html>

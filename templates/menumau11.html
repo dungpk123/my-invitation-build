@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#aebed4">
+    <meta name="description" content="A curated hanging menu collection">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hanging Menu Gallery">
+    <meta property="og:description" content="A curated hanging menu collection">
+    <meta property="og:url" content="">
+    <meta property="og:site_name" content="Hanging Menu Gallery">
+    <meta property="og:image" content="">
+    <meta property="og:image:secure_url" content="">
+    <meta property="og:image:alt" content="Hanging Menu Gallery">
+    <title>Hanging Menu Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        :root {
+            --ratio: .707;
+            --ink: #142033;
+            --muted: #5d6c80;
+            --paper: #f7f5ef;
+            --blue: #9fb3cf;
+            --ease: cubic-bezier(.2, .78, .22, 1)
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden
+        }
+
+        body {
+            min-height: 100dvh;
+            color: var(--ink);
+            font-family: "DM Sans", Arial, sans-serif;
+            background: #aebed4
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background:
+                radial-gradient(circle at 50% 108%, rgba(255, 255, 255, .88), transparent 43%),
+                radial-gradient(circle at 12% 20%, rgba(255, 255, 255, .2), transparent 28%),
+                linear-gradient(145deg, #859bb9 0%, #a9bbd2 48%, #d5deea 100%)
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            opacity: .16;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")
+        }
+
+        .app {
+            position: relative;
+            width: 100%;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .topbar {
+            position: relative;
+            z-index: 30;
+            flex: 0 0 auto;
+            display: grid;
+            grid-template-columns: minmax(150px, 1fr) auto minmax(150px, 1fr);
+            align-items: center;
+            gap: 24px;
+            min-height: 105px;
+            padding: 18px clamp(26px, 4vw, 72px);
+            border-bottom: 1px solid rgba(20, 32, 51, .15);
+            background: rgba(232, 238, 246, .2);
+            backdrop-filter: blur(12px)
+        }
+
+        .brand {
+            display: contents
+        }
+
+        .monogram {
+            grid-column: 1;
+            grid-row: 1;
+            justify-self: start;
+            flex: 0 0 auto;
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(20, 32, 51, .42);
+            border-radius: 50%;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 18px
+        }
+
+        #logo {
+            display: none;
+            grid-column: 1;
+            grid-row: 1;
+            justify-self: start;
+            max-width: 94px;
+            max-height: 46px;
+            object-fit: contain
+        }
+
+        .brand-copy {
+            grid-column: 2;
+            grid-row: 1;
+            justify-self: center;
+            min-width: 0;
+            text-align: center
+        }
+
+        h1 {
+            overflow: hidden;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(30px, 2.7vw, 44px);
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: -.8px;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        #subtitle {
+            margin-top: 7px;
+            overflow: hidden;
+            color: var(--muted);
+            font-size: 7.5px;
+            font-weight: 600;
+            letter-spacing: 2.2px;
+            text-overflow: ellipsis;
+            text-transform: uppercase;
+            white-space: nowrap
+        }
+
+        .collection {
+            color: rgba(20, 32, 51, .72);
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-align: center;
+            text-transform: uppercase
+        }
+
+        #address {
+            grid-column: 3;
+            grid-row: 1;
+            justify-self: end;
+            max-width: 320px;
+            color: rgba(20, 32, 51, .66);
+            font-size: 7px;
+            font-weight: 600;
+            line-height: 1.6;
+            letter-spacing: 1.4px;
+            text-align: right;
+            text-transform: uppercase
+        }
+
+        .gallery {
+            position: relative;
+            flex: 1 1 auto;
+            min-height: 0;
+            perspective: 1600px
+        }
+
+        .gallery::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -11%;
+            height: 39%;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, .88), rgba(229, 235, 243, .44) 48%, transparent 75%);
+            filter: blur(10px)
+        }
+
+        .stage {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d
+        }
+
+        .stage::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: .12;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='60' viewBox='0 0 120 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2338495f' stroke-width='1'%3E%3Cpath d='M0 60C0 27 27 0 60 0s60 27 60 60'/%3E%3Cpath d='M15 60c0-25 20-45 45-45s45 20 45 45'/%3E%3Cpath d='M30 60c0-17 13-30 30-30s30 13 30 30'/%3E%3Cpath d='M45 60c0-8 7-15 15-15s15 7 15 15'/%3E%3C/g%3E%3C/svg%3E");
+            background-position: center top;
+            background-size: 120px 60px;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .9), transparent 72%);
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .9), transparent 72%)
+        }
+
+        .panel {
+            --shift: 0%;
+            --turn: 0deg;
+            --depth: 0px;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: min(27vw, calc(67dvh * var(--ratio)), 400px);
+            aspect-ratio: var(--ratio);
+            padding: 9px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(calc(-50% + var(--shift)), -47%) rotate(var(--turn)) translateZ(var(--depth)) scale(.84);
+            transform-origin: center top;
+            transition: opacity .5s ease, visibility .5s, transform .8s var(--ease), filter .6s ease;
+            background: linear-gradient(145deg, #fefefe, #d9dfe7);
+            box-shadow: 0 30px 45px rgba(38, 53, 75, .24), 0 8px 14px rgba(38, 53, 75, .15);
+            cursor: pointer;
+            filter: saturate(.86);
+            will-change: transform, opacity
+        }
+
+        .panel::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 4px);
+            width: 1px;
+            height: 32vh;
+            background: linear-gradient(rgba(31, 43, 60, .8), rgba(31, 43, 60, .42));
+            box-shadow: 2px 0 1px rgba(255, 255, 255, .14)
+        }
+
+        .panel::after {
+            content: "";
+            position: absolute;
+            z-index: 8;
+            left: calc(50% - 7px);
+            top: -8px;
+            width: 14px;
+            height: 14px;
+            border: 3px solid #38475b;
+            border-radius: 50%;
+            background: #aab8ca;
+            box-shadow: 0 2px 4px rgba(20, 32, 51, .3)
+        }
+
+        .panel.prev,
+        .panel.active,
+        .panel.next {
+            opacity: 1;
+            visibility: visible
+        }
+
+        .panel.prev {
+            --shift: -112%;
+            --turn: -7deg;
+            --depth: -80px;
+            z-index: 2
+        }
+
+        .panel.active {
+            --shift: 0%;
+            --turn: 0deg;
+            --depth: 30px;
+            z-index: 4;
+            transform: translate(calc(-50% + var(--shift)), -49%) rotate(var(--turn)) translateZ(var(--depth)) scale(1);
+            filter: none;
+            box-shadow: 0 42px 62px rgba(31, 46, 67, .3), 0 12px 22px rgba(31, 46, 67, .2);
+            animation: activeGlow 4.8s ease-in-out infinite
+        }
+
+        .panel.next {
+            --shift: 112%;
+            --turn: 7deg;
+            --depth: -80px;
+            z-index: 2
+        }
+
+        .stage.nav-next .panel.active {
+            animation: enterFromRight .82s var(--ease) both
+        }
+
+        .stage.nav-next .panel.prev {
+            animation: leaveToLeft .82s var(--ease) both
+        }
+
+        .stage.nav-prev .panel.active {
+            animation: enterFromLeft .82s var(--ease) both
+        }
+
+        .stage.nav-prev .panel.next {
+            animation: leaveToRight .82s var(--ease) both
+        }
+
+        .panel canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: var(--paper)
+        }
+
+        .panel .shine {
+            position: absolute;
+            inset: 9px;
+            z-index: 6;
+            overflow: hidden;
+            pointer-events: none
+        }
+
+        .panel .shine::before {
+            content: "";
+            position: absolute;
+            left: -80%;
+            top: -15%;
+            width: 55%;
+            height: 140%;
+            transform: rotate(16deg);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .17), transparent)
+        }
+
+        .panel.active .shine::before {
+            animation: gloss 5s 1s ease-in-out infinite
+        }
+
+        @keyframes gloss {
+            0%,
+            55% {
+                left: -80%
+            }
+
+            85%,
+            100% {
+                left: 130%
+            }
+        }
+
+        @keyframes activeGlow {
+            0%,
+            100% {
+                box-shadow: 0 38px 58px rgba(31, 46, 67, .28), 0 10px 20px rgba(31, 46, 67, .18), 0 0 0 1px rgba(255, 255, 255, .72)
+            }
+
+            50% {
+                box-shadow: 0 48px 72px rgba(31, 46, 67, .36), 0 16px 28px rgba(31, 46, 67, .24), 0 0 0 2px rgba(255, 255, 255, .9)
+            }
+        }
+
+        @keyframes enterFromRight {
+            0% {
+                opacity: .78;
+                transform: translate(62%, -47%) rotate(7deg) translateZ(-80px) scale(.84)
+            }
+
+            72% {
+                opacity: 1;
+                transform: translate(-51%, -49%) rotate(-1.2deg) translateZ(34px) scale(1.012)
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -49%) rotate(0) translateZ(30px) scale(1)
+            }
+        }
+
+        @keyframes leaveToLeft {
+            from {
+                opacity: 1;
+                transform: translate(-50%, -49%) rotate(0) translateZ(30px) scale(1)
+            }
+
+            to {
+                opacity: .86;
+                transform: translate(-162%, -47%) rotate(-7deg) translateZ(-80px) scale(.84)
+            }
+        }
+
+        @keyframes enterFromLeft {
+            0% {
+                opacity: .78;
+                transform: translate(-162%, -47%) rotate(-7deg) translateZ(-80px) scale(.84)
+            }
+
+            72% {
+                opacity: 1;
+                transform: translate(-49%, -49%) rotate(1.2deg) translateZ(34px) scale(1.012)
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -49%) rotate(0) translateZ(30px) scale(1)
+            }
+        }
+
+        @keyframes leaveToRight {
+            from {
+                opacity: 1;
+                transform: translate(-50%, -49%) rotate(0) translateZ(30px) scale(1)
+            }
+
+            to {
+                opacity: .86;
+                transform: translate(62%, -47%) rotate(7deg) translateZ(-80px) scale(.84)
+            }
+        }
+
+        .controls {
+            position: absolute;
+            z-index: 20;
+            left: 50%;
+            bottom: clamp(14px, 2vh, 24px);
+            display: grid;
+            grid-template-columns: 45px auto 45px;
+            align-items: center;
+            gap: 12px;
+            padding: 6px;
+            border: 1px solid rgba(20, 32, 51, .18);
+            border-radius: 999px;
+            background: rgba(240, 244, 249, .7);
+            box-shadow: 0 14px 35px rgba(44, 61, 84, .17);
+            backdrop-filter: blur(14px);
+            transform: translateX(-50%)
+        }
+
+        .controls button {
+            width: 45px;
+            height: 45px;
+            border: 0;
+            border-radius: 50%;
+            color: var(--ink);
+            font-size: 18px;
+            background: rgba(255, 255, 255, .7);
+            cursor: pointer;
+            transition: .25s
+        }
+
+        .controls button:hover:not(:disabled) {
+            color: #fff;
+            background: var(--ink);
+            transform: scale(1.05)
+        }
+
+        .controls button:disabled {
+            opacity: .25;
+            cursor: default
+        }
+
+        .counter {
+            min-width: 98px;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-align: center
+        }
+
+        .hint {
+            position: absolute;
+            z-index: 10;
+            right: clamp(24px, 4vw, 70px);
+            bottom: 26px;
+            color: rgba(20, 32, 51, .55);
+            font-size: 7px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase
+        }
+
+        .mobile-footer {
+            display: none
+        }
+
+        #loading,
+        #error {
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            display: grid;
+            place-items: center;
+            color: var(--ink);
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-align: center;
+            text-transform: uppercase;
+            background: #b5c4d7
+        }
+
+        #loading::before {
+            content: "";
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            border: 1px solid rgba(20, 32, 51, .16);
+            border-top-color: var(--ink);
+            border-radius: 50%;
+            animation: spin 1s linear infinite
+        }
+
+        #loading span {
+            transform: translateY(54px)
+        }
+
+        #loading.hidden {
+            display: none
+        }
+
+        #error {
+            display: none;
+            line-height: 1.9
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @media (max-width: 760px) {
+            .topbar {
+                display: block;
+                min-height: 82px;
+                padding: max(12px, env(safe-area-inset-top)) 18px 10px
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 13px
+            }
+
+            .monogram {
+                width: 42px;
+                height: 42px;
+                font-size: 18px
+            }
+
+            #logo {
+                max-width: 88px;
+                max-height: 46px
+            }
+
+            .brand-copy {
+                min-width: 0;
+                margin-left: auto;
+                margin-top: 0;
+                padding-right: 0;
+                text-align: right
+            }
+
+            h1 {
+                overflow: hidden;
+                font-family: "Playfair Display", Georgia, serif;
+                font-size: clamp(22px, 6.5vw, 29px);
+                font-style: italic;
+                font-weight: 600;
+                letter-spacing: -.4px;
+                text-overflow: ellipsis;
+                white-space: nowrap
+            }
+
+            #subtitle {
+                max-width: calc(100vw - 145px);
+                font-size: 6.5px
+            }
+
+            .collection {
+                display: none
+            }
+
+            .hint {
+                display: none
+            }
+
+            .panel {
+                top: 45%;
+                width: min(82vw, calc(65dvh * var(--ratio)), 410px);
+                padding: 6px;
+                transform: translate(calc(-50% + var(--shift)), -50%) rotate(var(--turn)) translateZ(var(--depth)) scale(.82)
+            }
+
+            .panel.prev {
+                --shift: -88%;
+                --turn: -6deg;
+                transform: translate(calc(-50% + var(--shift)), -47%) rotate(var(--turn)) translateZ(var(--depth)) scale(.82)
+            }
+
+            .panel.active {
+                --turn: 0deg;
+                transform: translate(-50%, -49%) rotate(var(--turn)) translateZ(30px) scale(1)
+            }
+
+            .panel.active::after {
+                border-color: #2f4057;
+                background: linear-gradient(145deg, #dbe4ef, #879bb5);
+                box-shadow: 0 3px 8px rgba(20, 32, 51, .4), 0 0 0 4px rgba(240, 245, 250, .26)
+            }
+
+            .panel.next {
+                --shift: 88%;
+                --turn: 6deg;
+                transform: translate(calc(-50% + var(--shift)), -47%) rotate(var(--turn)) translateZ(var(--depth)) scale(.82)
+            }
+
+            .panel::before {
+                height: 24vh
+            }
+
+            .panel .shine {
+                inset: 6px
+            }
+
+            .controls {
+                bottom: 80px;
+                grid-template-columns: 42px auto 42px;
+                gap: 8px;
+                padding: 4px
+            }
+
+            .controls button {
+                width: 42px;
+                height: 42px
+            }
+
+            .counter {
+                min-width: 82px;
+                font-size: 12px
+            }
+
+            #address {
+                display: none
+            }
+
+            .mobile-footer {
+                position: absolute;
+                z-index: 60;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                height: calc(40px + env(safe-area-inset-bottom));
+                min-height: 40px;
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                padding: 5px 14px max(5px, env(safe-area-inset-bottom));
+                overflow: hidden;
+                border-top: 1px solid rgba(20, 32, 51, .1);
+                background: linear-gradient(to top, rgba(231, 238, 247, .96), rgba(231, 238, 247, .72));
+                visibility: visible !important;
+                opacity: 1 !important;
+                backdrop-filter: blur(10px)
+            }
+
+            #mobile-address {
+                width: 100%;
+                overflow: hidden;
+                color: rgba(20, 32, 51, .74);
+                font-size: 8px;
+                font-weight: 600;
+                line-height: 1.45;
+                letter-spacing: 1.15px;
+                text-align: center;
+                text-overflow: ellipsis;
+                text-transform: uppercase;
+                white-space: nowrap
+            }
+
+            @keyframes enterFromRight {
+                0% { opacity: .78; transform: translate(38%, -47%) rotate(6deg) translateZ(-80px) scale(.82) }
+                72% { opacity: 1; transform: translate(-51%, -49%) rotate(-1.2deg) translateZ(34px) scale(1.012) }
+                100% { opacity: 1; transform: translate(-50%, -49%) rotate(0) translateZ(30px) scale(1) }
+            }
+
+            @keyframes leaveToLeft {
+                from { opacity: 1; transform: translate(-50%, -49%) rotate(0) translateZ(30px) scale(1) }
+                to { opacity: .86; transform: translate(-138%, -47%) rotate(-6deg) translateZ(-80px) scale(.82) }
+            }
+
+            @keyframes enterFromLeft {
+                0% { opacity: .78; transform: translate(-138%, -47%) rotate(-6deg) translateZ(-80px) scale(.82) }
+                72% { opacity: 1; transform: translate(-49%, -49%) rotate(1.2deg) translateZ(34px) scale(1.012) }
+                100% { opacity: 1; transform: translate(-50%, -49%) rotate(0) translateZ(30px) scale(1) }
+            }
+
+            @keyframes leaveToRight {
+                from { opacity: 1; transform: translate(-50%, -49%) rotate(0) translateZ(30px) scale(1) }
+                to { opacity: .86; transform: translate(38%, -47%) rotate(6deg) translateZ(-80px) scale(.82) }
+            }
+        }
+
+        @media (max-width: 760px) and (max-height: 680px) {
+            .topbar {
+                min-height: 70px;
+                padding-top: 8px;
+                padding-bottom: 7px
+            }
+
+            .brand-copy {
+                margin-top: 0
+            }
+
+            h1 {
+                font-size: 21px
+            }
+
+            .panel {
+                top: 44%;
+                width: min(72vw, calc(60dvh * var(--ratio)))
+            }
+
+            .controls {
+                bottom: 68px
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loading"><span>Hanging the collection</span></div>
+    <div id="error">Không thể tải nội dung menu.<br>Vui lòng thử lại sau.</div>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <div class="monogram" id="monogram">M</div>
+                <img id="logo" alt="Logo nhà hàng">
+                <div class="brand-copy">
+                    <h1 id="title">Menu Gallery</h1>
+                    <p id="subtitle">Fresh plates · thoughtful details</p>
+                </div>
+            </div>
+            <p id="address">Welcome to our restaurant</p>
+        </header>
+        <main class="gallery" id="gallery">
+            <div class="stage" id="stage"></div>
+            <nav class="controls" aria-label="Điều hướng trang menu">
+                <button id="prev" aria-label="Trang trước">&#8592;</button>
+                <span class="counter" id="counter">01 / 01</span>
+                <button id="next" aria-label="Trang sau">&#8594;</button>
+            </nav>
+            <p class="hint">Select a side panel to explore</p>
+        </main>
+        <footer class="mobile-footer">
+            <p id="mobile-address">Welcome to our restaurant</p>
+        </footer>
+    </div>
+    <script type="module">
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+        const $ = id => document.getElementById(id);
+        const loading = $("loading"), error = $("error"), gallery = $("gallery"), stage = $("stage");
+        const counter = $("counter"), prev = $("prev"), next = $("next");
+        const panels = [], canvases = [], images = [], rendered = new Set();
+        let config, pdf, total = 0, index = 0;
+
+        try {
+            const host = location.hostname;
+            const uuid = host.endsWith(".qr.guine.vn") ? host.replace(".qr.guine.vn", "") : (window.__MENU__?.menu_uuid || "1124");
+            const res = await fetch(`https://api.guine.vn/api/v1/qr/guine_menu_online?menu_uuid=${encodeURIComponent(uuid)}`);
+            const json = await res.json();
+            if (!json.status) throw Error("Menu not found");
+            config = json.data;
+            if (config.type === "pdf") {
+                pdf = await pdfjsLib.getDocument(config.files[0] + "?v=" + config.version).promise;
+                total = pdf.numPages;
+                const first = await pdf.getPage(1), viewport = first.getViewport({ scale: 1 });
+                document.documentElement.style.setProperty("--ratio", viewport.width / viewport.height);
+            } else {
+                total = config.files.length;
+                for (const file of config.files) {
+                    const img = new Image();
+                    img.src = file + "?v=" + config.version;
+                    await img.decode();
+                    images.push(img);
+                }
+                if (images[0]) document.documentElement.style.setProperty("--ratio", images[0].naturalWidth / images[0].naturalHeight);
+            }
+        } catch (e) {
+            loading.style.display = "none";
+            gallery.style.display = "none";
+            error.style.display = "grid";
+            console.error(e);
+        }
+
+        if (config) {
+            for (let i = 0; i < total; i++) {
+                const panel = document.createElement("article"), canvas = document.createElement("canvas"), shine = document.createElement("i");
+                panel.className = "panel";
+                panel.setAttribute("aria-label", `Trang menu ${i + 1}`);
+                shine.className = "shine";
+                panel.append(canvas, shine);
+                panel.onclick = () => {
+                    if (panel.classList.contains("prev")) show(index - 1);
+                    if (panel.classList.contains("next")) show(index + 1);
+                };
+                stage.append(panel);
+                panels.push(panel);
+                canvases.push(canvas);
+            }
+            applyConfig();
+            await show(0);
+            loading.classList.add("hidden");
+        }
+
+        async function render(i) {
+            if (i < 0 || i >= total || rendered.has(i)) return;
+            rendered.add(i);
+            const canvas = canvases[i], ctx = canvas.getContext("2d");
+            if (config.type === "images") {
+                const img = images[i];
+                canvas.width = img.naturalWidth;
+                canvas.height = img.naturalHeight;
+                ctx.drawImage(img, 0, 0);
+            } else {
+                const page = await pdf.getPage(i + 1), viewport = page.getViewport({ scale: 1.45 });
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                await page.render({ canvasContext: ctx, viewport }).promise;
+            }
+        }
+
+        async function show(n) {
+            const previousIndex = index;
+            const nextIndex = Math.max(0, Math.min(total - 1, n));
+            const direction = Math.sign(nextIndex - previousIndex);
+            if (!direction && panels.some(panel => panel.classList.contains("active"))) return;
+            index = nextIndex;
+            const nearby = [index - 1, index, index + 1];
+            if (index === 0 && total > 2) nearby.push(2);
+            if (index === total - 1 && total > 2) nearby.push(total - 3);
+            await Promise.all(nearby.map(render));
+            panels.forEach((panel, i) => {
+                let role = "";
+                if (i === index) role = "active";
+                else if (i === index - 1 || (index === 0 && total > 2 && i === 2)) role = "prev";
+                else if (i === index + 1 || (index === total - 1 && total > 2 && i === total - 3)) role = "next";
+                panel.className = `panel${role ? ` ${role}` : ""}`;
+            });
+            stage.classList.remove("nav-next", "nav-prev");
+            if (direction) {
+                void stage.offsetWidth;
+                stage.classList.add(direction > 0 ? "nav-next" : "nav-prev");
+                window.clearTimeout(show.animationTimer);
+                show.animationTimer = window.setTimeout(() => stage.classList.remove("nav-next", "nav-prev"), 860);
+            }
+            counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+            prev.disabled = index === 0;
+            next.disabled = index === total - 1;
+        }
+
+        const goNext = () => show(index + 1), goPrev = () => show(index - 1);
+        next.onclick = goNext;
+        prev.onclick = goPrev;
+        document.onkeydown = e => {
+            if (e.key === "ArrowRight") goNext();
+            if (e.key === "ArrowLeft") goPrev();
+        };
+
+        let startX = 0, startY = 0;
+        stage.addEventListener("touchstart", e => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        }, { passive: true });
+        stage.addEventListener("touchend", e => {
+            const dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
+            if (Math.abs(dx) > Math.abs(dy) * .7 && Math.abs(dx) > 40) (dx < 0 ? goNext : goPrev)();
+        }, { passive: true });
+
+        function applyConfig() {
+            const title = config.title || "Menu Gallery";
+            const desc = config.description || "Fresh plates · thoughtful details";
+            const address = config.footer || config.address || config.restaurant_address || "Welcome to our restaurant";
+            document.title = title;
+            $("title").textContent = title;
+            $("subtitle").textContent = desc;
+            $("address").textContent = address;
+            $("mobile-address").textContent = address;
+            $("monogram").textContent = title.trim().charAt(0).toUpperCase() || "M";
+            if (config.logo) {
+                $("logo").src = config.logo;
+                $("logo").style.display = "block";
+                $("monogram").style.display = "none";
+            }
+            setMeta('meta[name="description"]', desc);
+            setMeta('meta[property="og:title"]', title);
+            setMeta('meta[property="og:description"]', desc);
+            setMeta('meta[property="og:url"]', location.href);
+            setMeta('meta[property="og:site_name"]', title);
+            setMeta('meta[property="og:image"]', config.image);
+            setMeta('meta[property="og:image:secure_url"]', config.image);
+            setMeta('meta[property="og:image:alt"]', title);
+        }
+
+        function setMeta(selector, value) {
+            const element = document.querySelector(selector);
+            if (element) element.content = value || "";
+        }
+    </script>
+</body>
+
+</html>
