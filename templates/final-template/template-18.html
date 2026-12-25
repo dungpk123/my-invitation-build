@@ -1,0 +1,4422 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Thiệp cưới trực tuyến" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Be+Vietnam+Pro:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #b67a85;
+      --bg: #fbf7f4;
+      --surface: #fffaf6;
+      --text: #4f3a3f;
+      --muted: #8e767b;
+      --gold: #bf9966;
+      --border: #ead8d3;
+      --font-body: "Be Vietnam Pro", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-script: "Great Vibes", "Segoe Script", cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: auto;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-body);
+      background: radial-gradient(circle at top, #fffdfb 0%, var(--bg) 45%, #f7efec 100%);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .site-header,
+    .hero-content {
+      opacity: 1;
+      transform: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(182, 122, 133, 0.15);
+      z-index: 300;
+    }
+
+    #progress-bar {
+      height: 100%;
+      width: 100%;
+      background: var(--primary);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 250;
+      padding: 16px;
+      transform: translateZ(0);
+      will-change: transform;
+      backface-visibility: hidden;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .navbar {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: rgba(255, 250, 246, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      font-size: 2rem;
+      font-weight: 400;
+      white-space: nowrap;
+      font-family: var(--font-script);
+      color: #8d5966;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      font-size: 0.95rem;
+      position: relative;
+      transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(182, 122, 133, 0.2);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-block {
+      width: 100%;
+      border-radius: 14px;
+    }
+
+    .btn-nav-rsvp {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      display: inline-block;
+      font-weight: inherit;
+    }
+
+    .btn-nav-rsvp:hover {
+      box-shadow: none;
+      transform: none;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255, 250, 246, 0.62), rgba(255, 250, 246, 0.82)),
+        url('https://scr.vn/wp-content/uploads/2020/08/Album-c%C6%B0%E1%BB%9Bi-%C4%91%E1%BA%B9p-%E1%BB%9F-C%E1%BA%A7u-T%C3%ACnh-Y%C3%AAu-%C4%90%C3%A0-N%E1%BA%B5ng-1536x1024.jpg');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.04);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 120px 16px 40px;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .hero-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--primary);
+      font-size: 0.82rem;
+    }
+
+    .hero h1 {
+      margin: 8px 0 20px;
+      font-size: clamp(2.8rem, 8vw, 5.8rem);
+      line-height: 1.1;
+      font-family: var(--font-script);
+      color: #7f4f5b;
+      font-weight: 400;
+    }
+
+    .hero h1 span {
+      opacity: 0.75;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .hero-date {
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7f6268;
+    }
+
+    .hero-down {
+      font-size: 1.8rem;
+      opacity: 0.6;
+      animation: floatY 2s ease-in-out infinite;
+    }
+
+    .countdown {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .countdown div {
+      min-width: 64px;
+    }
+
+    .countdown b {
+      display: block;
+      font-size: clamp(1.4rem, 4vw, 2.4rem);
+      font-weight: 500;
+      font-family: var(--font-serif);
+    }
+
+    .countdown small {
+      text-transform: uppercase;
+      opacity: 0.7;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+    }
+
+    .countdown i {
+      opacity: 0.4;
+      font-style: normal;
+    }
+
+    section {
+      padding: 72px 18px;
+    }
+
+    .section-title,
+    .section-title-wrap h2 {
+      text-align: center;
+      font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      color: #7f4f5b;
+      font-weight: 600;
+    }
+
+    .section-title-wrap p,
+    .sub,
+    .location-addr {
+      text-align: center;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .quote {
+      text-align: center;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quote p {
+      margin: 0 auto;
+      max-width: 900px;
+      font-size: clamp(1.2rem, 2.8vw, 2rem);
+      font-style: italic;
+      color: #6c5459;
+      font-family: var(--font-serif);
+    }
+
+    .story,
+    .program,
+    .location,
+    .gallery,
+    .rsvp,
+    .gift,
+    .families {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .calendar,
+    .families,
+    .story,
+    .program {
+      background: linear-gradient(180deg, rgba(255, 250, 246, 0.95), rgba(255, 255, 255, 0.92));
+      border: none;
+      border-radius: 0;
+      color: var(--text);
+    }
+
+    .calendar {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 38px 24px;
+    }
+
+    .calendar-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .calendar-top h2 {
+      margin: 0;
+      font-family: var(--font-script);
+      font-size: clamp(1.7rem, 4.2vw, 2.8rem);
+      font-weight: 400;
+      color: #8d5966;
+    }
+
+    .calendar-top p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.8vw, 2.4rem);
+      color: #7f4f5b;
+      font-weight: 600;
+    }
+
+    .calendar-grid.minimal {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px 4px;
+    }
+
+    .calendar-day {
+      min-height: 34px;
+      display: grid;
+      place-items: center;
+      color: #7c656b;
+      font-size: clamp(1.2rem, 1.9vw, 1.9rem);
+      font-family: var(--font-serif);
+      font-weight: 600;
+      border: none;
+      background: transparent;
+    }
+
+    .calendar-day.empty {
+      color: transparent;
+    }
+
+    .calendar-day.highlight {
+      color: #7f4f5b;
+      font-weight: 700;
+    }
+
+    .calendar-heart {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      display: block;
+      background: var(--primary);
+      transform: rotate(-45deg);
+      margin-top: 2px;
+    }
+
+    .calendar-heart::before,
+    .calendar-heart::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .calendar-heart::before {
+      top: -12px;
+      left: 0;
+    }
+
+    .calendar-heart::after {
+      top: 0;
+      left: 12px;
+    }
+
+    .calendar-heart span {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-45%, -45%) rotate(45deg);
+      z-index: 1;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .families {
+      padding: 64px 24px;
+    }
+
+    .families-card {
+      position: relative;
+      max-width: 900px;
+      margin: 22px auto 0;
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 236, 241, 0.72), transparent 34%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 250, 246, 0.96));
+      box-shadow: 0 18px 36px rgba(182, 122, 133, 0.12);
+      overflow: hidden;
+    }
+
+    .families-card::before,
+    .families-card::after {
+      content: "";
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(191, 153, 102, 0.55), transparent);
+      pointer-events: none;
+    }
+
+    .families-card::before {
+      top: 18px;
+    }
+
+    .families-card::after {
+      bottom: 18px;
+    }
+
+    .families-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(18px, 4vw, 42px);
+      align-items: stretch;
+    }
+
+    .family-panel {
+      position: relative;
+      min-height: 190px;
+      padding: 24px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(234, 216, 211, 0.95);
+      background: rgba(255, 255, 255, 0.62);
+      text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
+
+    .family-panel::before {
+      content: "♡";
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin: -4px auto 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(182, 122, 133, 0.34);
+      color: var(--primary);
+      background: rgba(255, 250, 246, 0.9);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+    }
+
+    .family-label {
+      display: block;
+      margin-bottom: 10px;
+      color: #7f4f5b;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .family-parent {
+      margin: 5px 0;
+      color: #5d484d;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .family-place {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      color: #8e6f46;
+      background: rgba(191, 153, 102, 0.12);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .families-blessing {
+      margin: 26px auto 0;
+      max-width: 680px;
+      color: var(--muted);
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-style: italic;
+    }
+
+    .story {
+      padding: 64px 28px;
+    }
+
+    .story .section-title,
+    .program .section-title {
+      color: #7f4f5b;
+    }
+
+    .story-zigzag {
+      position: relative;
+      margin: 18px auto 0;
+      max-width: 980px;
+      padding-left: 8px;
+      overflow: hidden;
+    }
+
+    .story-zigzag::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(182, 122, 133, 0.45);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .story.visible .story-zigzag::before {
+      transform: scaleY(1);
+    }
+
+    .story-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 44px;
+      margin-bottom: 50px;
+    }
+
+    .story-row .story-text {
+      justify-self: end;
+    }
+
+    .story-row .story-image {
+      justify-self: start;
+    }
+
+    .story-row.reverse .story-text {
+      order: 2;
+    }
+
+    .story-row.reverse .story-image {
+      order: 1;
+    }
+
+    .story-row.reverse .story-text {
+      justify-self: start;
+    }
+
+    .story-row.reverse .story-image {
+      justify-self: end;
+    }
+
+    .story-text {
+      max-width: 340px;
+      transition: transform 0.3s ease;
+    }
+
+    .story-text h3 {
+      margin: 0;
+      color: var(--primary);
+      font-family: var(--font-serif);
+      font-size: 2rem;
+    }
+
+    .story-text time {
+      display: block;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #9a8086;
+      font-weight: 600;
+    }
+
+    .story-text p {
+      margin: 10px 0 0;
+      color: #5d484d;
+      line-height: 1.62;
+      font-size: 1.08rem;
+    }
+
+    .story-image {
+      width: min(100%, 260px);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 24px rgba(182, 122, 133, 0.12);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+      position: relative;
+      z-index: 6;
+      /* ensure images are above decorative layers */
+      pointer-events: auto;
+    }
+
+    .story-image img {
+      height: 140px;
+      filter: saturate(0.88);
+      transition: transform 0.35s ease, filter 0.35s ease;
+      pointer-events: auto;
+    }
+
+    /* Ensure any decorative pseudo-elements don't block clicks */
+    .story-image::before,
+    .story-image::after {
+      pointer-events: none;
+    }
+
+    .story-row:hover .story-image {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px rgba(182, 122, 133, 0.18);
+    }
+
+    .story-row:hover .story-image img {
+      transform: scale(1.05);
+      filter: saturate(1);
+    }
+
+    .story-row:hover .story-text {
+      transform: translateY(-2px);
+    }
+
+    .story-node {
+      position: absolute;
+      left: 50%;
+      top: 18px;
+      transform: translateX(-50%) scale(0.25);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 6px rgba(182, 122, 133, 0.15);
+      opacity: 0;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    .story-row.visible .story-node {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .program {
+      padding: 64px 24px;
+    }
+
+    .program-timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 26px auto 0;
+      overflow: hidden;
+    }
+
+    .program-timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(182, 122, 133, 0.45);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .program.visible .program-timeline::before {
+      transform: scaleY(1);
+    }
+
+    .program-event {
+      position: relative;
+      width: 50%;
+      margin-bottom: 24px;
+    }
+
+    .program-event.left {
+      left: 0;
+      padding-right: 28px;
+    }
+
+    .program-event.right {
+      left: 50%;
+      padding-left: 28px;
+    }
+
+    .program-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(182, 122, 133, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .program-card time {
+      color: var(--primary);
+      font-style: italic;
+      font-size: 1.45rem;
+      font-family: var(--font-serif);
+    }
+
+    .program-card h3 {
+      margin: 4px 0 6px;
+      color: #7f4f5b;
+      font-size: 1.55rem;
+      font-family: var(--font-serif);
+    }
+
+    .program-card p {
+      margin: 0;
+      color: #6f575c;
+      font-size: 1rem;
+    }
+
+    .program-icon {
+      position: absolute;
+      top: 50%;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--primary);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      background: var(--surface);
+      transform: translateY(-50%);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .program-event.left .program-icon {
+      right: -17px;
+    }
+
+    .program-event.right .program-icon {
+      left: -17px;
+    }
+
+    .program-event:hover .program-card {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px rgba(182, 122, 133, 0.18);
+    }
+
+    .program-event:hover .program-icon {
+      transform: translateY(-50%) scale(1.12);
+      box-shadow: 0 0 0 7px rgba(182, 122, 133, 0.14);
+      background: #fff;
+    }
+
+    .location-name {
+      text-align: center;
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin: 8px 0 4px;
+      font-family: var(--font-serif);
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .map-wrap {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .map-wrap .map-col {
+      flex: 1;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 420px;
+      border: 0;
+      filter: saturate(0.9) contrast(1.02);
+      display: block;
+    }
+
+    .gallery-slider {
+      margin-top: 18px;
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .gallery-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-slide {
+      min-width: 100%;
+      height: 460px;
+      object-fit: cover;
+      cursor: pointer;
+      filter: saturate(0.9);
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .gallery-slide:hover {
+      filter: saturate(1);
+      transform: scale(1.02);
+    }
+
+    .gallery-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(79, 58, 63, 0.38);
+      color: #fff;
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .gallery-btn:hover {
+      background: rgba(79, 58, 63, 0.58);
+      transform: translateY(-50%) scale(1.07);
+    }
+
+    .gallery-btn-prev {
+      left: 14px;
+    }
+
+    .gallery-btn-next {
+      right: 14px;
+    }
+
+    .rsvp {
+      max-width: 760px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 20px;
+    }
+
+    .rsvp-form {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .rsvp label {
+      display: grid;
+      gap: 6px;
+      font-size: 0.92rem;
+    }
+
+    .rsvp input,
+    .rsvp select,
+    .rsvp textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .rsvp input:focus,
+    .rsvp select:focus,
+    .rsvp textarea:focus {
+      outline: 2px solid rgba(238, 43, 108, 0.5);
+      border-color: transparent;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .loading-spinner {
+      border: 3px solid rgba(255, 255, 255, 0.45);
+      border-top-color: #fff;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .confirmation-feed {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .confirmation-message {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .confirmation-message:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(182, 122, 133, 0.12);
+    }
+
+    .confirmation-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .confirmation-name {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .confirmation-time {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .confirmation-message-text {
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 0.98rem;
+      padding: 10px 0;
+    }
+
+    .confirmation-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: #9a8086;
+      border-top: 1px solid rgba(182, 122, 133, 0.2);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .confirmation-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .modal-detail-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 450;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+
+    .modal-detail-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-detail-card {
+      width: min(95vw, 1000px);
+      max-height: 85vh;
+      padding: 24px;
+      border-radius: 18px;
+      background: #fff;
+      color: #111;
+      transform: scale(0.92);
+      transition: transform 0.4s;
+      overflow-y: auto;
+    }
+
+    .modal-detail-overlay.open .modal-detail-card {
+      transform: scale(1);
+    }
+
+    .modal-detail-close {
+      float: right;
+      font-size: 1.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #666;
+      border: none;
+      background: none;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      transition: color 0.2s;
+    }
+
+    .modal-detail-close:hover {
+      color: #000;
+    }
+
+    .modal-detail-card h3 {
+      margin: 0 0 20px 0;
+      color: var(--primary);
+      font-size: 1.6rem;
+      clear: both;
+    }
+
+    .modal-detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .modal-detail-table thead tr {
+      background: rgba(182, 122, 133, 0.12);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .modal-detail-table th {
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .modal-detail-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .modal-detail-table tbody tr:hover {
+      background: rgba(182, 122, 133, 0.06);
+    }
+
+    .view-details-btn {
+      margin-top: 24px;
+      display: inline-block;
+      padding: 12px 24px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: opacity 0.25s ease;
+    }
+
+    .view-details-btn:hover {
+      opacity: 0.9;
+    }
+
+    .lock-panel {
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 16px;
+      text-align: center;
+      margin: 16px 0 20px;
+      box-shadow: 0 10px 24px rgba(182, 122, 133, 0.12);
+    }
+
+    .lock-panel.hidden {
+      display: none;
+    }
+
+    .lock-panel h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      color: #7f4f5b;
+    }
+
+    .lock-panel p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    .lock-panel .lock-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .lock-panel input[type="password"] {
+      min-width: min(100%, 260px);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .lock-panel .lock-error {
+      color: #b23b4d;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .gift {
+      text-align: center;
+    }
+
+    .gift-card {
+      max-width: 480px;
+      margin: 0 auto;
+      border-radius: 16px;
+      padding: 22px;
+      border: 1px solid rgba(191, 153, 102, 0.45);
+      background: var(--surface);
+    }
+
+    .gift-card h3 {
+      margin-top: 0;
+    }
+
+    .qr-placeholder {
+      width: 220px;
+      height: 220px;
+      border: 2px dashed rgba(182, 122, 133, 0.35);
+      border-radius: 10px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      color: #a2858a;
+    }
+
+    .copy-box {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      margin: 8px 0;
+    }
+
+    .copy-box strong {
+      color: var(--text);
+      letter-spacing: 0.07em;
+    }
+
+    .copy-tooltip {
+      position: absolute;
+      left: 50%;
+      top: -34px;
+      transform: translateX(-50%);
+      background: #333;
+      color: #fff;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .copy-tooltip.show {
+      opacity: 1;
+    }
+
+    .thanks {
+      text-align: center;
+      background: linear-gradient(180deg, rgba(182, 122, 133, 0.12), rgba(255, 255, 255, 0));
+    }
+
+    .thanks h2 {
+      color: var(--primary);
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-family: var(--font-serif);
+    }
+
+    .thanks p {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+      font-style: italic;
+      color: #6f565b;
+      font-family: var(--font-serif);
+    }
+
+    .site-footer {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .site-footer h3 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-family: var(--font-script);
+      font-size: 2rem;
+      font-weight: 400;
+    }
+
+    .footer-links {
+      margin: 12px 0;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .site-footer small {
+      color: #9f858a;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+      transition: 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 42px), 0) scale(var(--reveal-scale, 0.95)) rotate(var(--reveal-rotate, 0deg));
+      transition:
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity, filter;
+    }
+
+    .reveal-item.visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    }
+
+    .reveal-left {
+      --reveal-x: -72px;
+      --reveal-y: 0px;
+      --reveal-scale: 0.96;
+    }
+
+    .reveal-right {
+      --reveal-x: 72px;
+      --reveal-y: 0px;
+      --reveal-scale: 0.96;
+    }
+
+    .reveal-up {
+      --reveal-x: 0px;
+      --reveal-y: 56px;
+      --reveal-scale: 0.94;
+    }
+
+    .reveal-down {
+      --reveal-x: 0px;
+      --reveal-y: -56px;
+      --reveal-scale: 0.94;
+    }
+
+    .reveal-pop {
+      --reveal-x: 0px;
+      --reveal-y: 0px;
+      --reveal-scale: 0.7;
+      --reveal-rotate: -10deg;
+    }
+
+    .petal {
+      position: fixed;
+      top: -10%;
+      z-index: 30;
+      pointer-events: none;
+      opacity: 0;
+      color: rgba(182, 122, 133, 0.36);
+      animation: falling linear infinite;
+    }
+
+    .petal-1 {
+      left: 10%;
+      font-size: 20px;
+    }
+
+    .petal-2 {
+      left: 20%;
+      font-size: 15px;
+    }
+
+    .petal-3 {
+      left: 35%;
+      font-size: 24px;
+    }
+
+    .petal-4 {
+      left: 50%;
+      font-size: 18px;
+    }
+
+    .petal-5 {
+      left: 65%;
+      font-size: 22px;
+    }
+
+    .petal-6 {
+      left: 80%;
+      font-size: 16px;
+    }
+
+    .petal-7 {
+      left: 90%;
+      font-size: 19px;
+    }
+
+    .petal:nth-child(2n) {
+      animation-duration: 8s;
+      animation-delay: 0s;
+    }
+
+    .petal:nth-child(2n+1) {
+      animation-duration: 12s;
+      animation-delay: 4s;
+    }
+
+    .petal:nth-child(3n) {
+      animation-duration: 15s;
+      animation-delay: 2s;
+    }
+
+    .petal:nth-child(4n) {
+      animation-duration: 10s;
+      animation-delay: 6s;
+    }
+
+    .heart-trail {
+      pointer-events: none;
+      position: fixed;
+      z-index: 9998;
+      font-size: 1.1rem;
+      animation: floatUp 1.2s ease-out forwards;
+      color: var(--primary);
+      text-shadow: 0 0 5px rgba(182, 122, 133, 0.55);
+    }
+
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 150;
+    }
+
+    html.editor-mode #fireworks-canvas {
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+
+    .modal-card {
+      width: min(92vw, 440px);
+      padding: 24px;
+      border-radius: 18px;
+      background: #fff;
+      color: #111;
+      text-align: center;
+      transform: scale(0.92);
+      transition: transform 0.4s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-overlay.open .modal-card {
+      transform: scale(1);
+    }
+
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes rotate {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes floatY {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0.8;
+        transform: translateY(0) scale(0.8) rotate(0deg);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(1.35) rotate(var(--rotation));
+      }
+    }
+
+    @keyframes falling {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(0deg) rotateX(0deg);
+      }
+
+      10% {
+        opacity: 0.85;
+      }
+
+      90% {
+        opacity: 0.55;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(100px, 110vh) rotate(360deg) rotateX(180deg);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        padding: 3px;
+        border-radius: 18px;
+        justify-content: center;
+      }
+
+      .brand {
+        text-align: center;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .countdown div {
+        min-width: 50px;
+      }
+
+      .calendar,
+      .families,
+      .story,
+      .program {
+        border-radius: 0;
+      }
+
+      .calendar {
+        padding: 28px 12px;
+      }
+
+      .calendar-top h2 {
+        font-size: clamp(1.4rem, 6.6vw, 2.1rem);
+      }
+
+      .calendar-top p {
+        font-size: clamp(1.25rem, 5.8vw, 1.9rem);
+      }
+
+      .calendar-day {
+        min-height: 30px;
+        font-size: 1.2rem;
+      }
+
+      .families {
+        padding: 46px 16px;
+      }
+
+      .families-card {
+        padding: 26px 14px;
+        border-radius: 18px;
+      }
+
+      .families-card::before,
+      .families-card::after {
+        left: 20px;
+        right: 20px;
+      }
+
+      .families-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .family-panel {
+        min-height: auto;
+        padding: 20px 14px;
+      }
+
+      .family-label {
+        font-size: 1.28rem;
+        letter-spacing: 0.12em;
+      }
+
+      .family-parent {
+        font-size: .95rem;
+      }
+
+      .family-place {
+        font-size: .98rem;
+      }
+
+      .families-blessing {
+        margin-top: 18px;
+        font-size: 1.08rem;
+      }
+
+      .story {
+        padding: 46px 16px;
+      }
+
+      .story-zigzag::before {
+        left: 10px;
+      }
+
+      .story-row,
+      .story-row.reverse {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 26px;
+        padding-left: 28px;
+      }
+
+      .story-row.reverse .story-text,
+      .story-row.reverse .story-image {
+        order: initial;
+      }
+
+      .story-node {
+        left: 10px;
+        top: 12px;
+        transform: scale(0.25);
+      }
+
+      .story-row.visible .story-node {
+        transform: scale(1);
+      }
+
+      .story-text,
+      .story-image {
+        max-width: 100%;
+        justify-self: start;
+      }
+
+      .program {
+        padding: 46px 16px;
+      }
+
+      .program-timeline::before {
+        left: 17px;
+      }
+
+      .program-event,
+      .program-event.left,
+      .program-event.right {
+        width: 100%;
+        left: 0;
+        padding: 0 0 0 40px;
+      }
+
+      .program-event.left .program-icon,
+      .program-event.right .program-icon {
+        left: 0;
+        right: auto;
+      }
+
+      .gallery-slide {
+        height: 260px;
+      }
+
+      .gallery-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 1.4rem;
+      }
+
+      .reveal-left,
+      .reveal-right {
+        --reveal-x: 0px;
+        --reveal-y: 48px;
+      }
+
+      .map-wrap {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .site-header,
+      .hero-content {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Editor Highlight Effect */
+    .editor-highlight-active {
+      animation: editor-pulse 0.6s ease-out !important;
+      outline: 3px solid #ff6b6b !important;
+      outline-offset: 2px !important;
+    }
+
+    @keyframes editor-pulse {
+      0% {
+        outline-offset: 8px;
+        opacity: 0.5;
+      }
+
+      100% {
+        outline-offset: 2px;
+        opacity: 1;
+      }
+    }
+
+    [data-editable]:hover {
+      cursor: cell;
+    }
+
+    /* Keep full layout while editing inside Ultimate HTML Editor iframe */
+    html.editor-mode .calendar {
+      padding: 44px 20px;
+    }
+
+    html.editor-mode .families {
+      padding: 64px 24px;
+    }
+
+    html.editor-mode .calendar-day {
+      min-height: 50px;
+      font-size: 1.7rem;
+    }
+
+    html.editor-mode .program {
+      padding: 72px 18px;
+    }
+
+    html.editor-mode .program-timeline::before {
+      left: 50%;
+    }
+
+    html.editor-mode .program-event,
+    html.editor-mode .program-event.left,
+    html.editor-mode .program-event.right {
+      width: 50%;
+      left: auto;
+      padding: 0;
+    }
+
+    html.editor-mode .program-event.left {
+      left: 0;
+      padding-right: 28px;
+    }
+
+    html.editor-mode .program-event.right {
+      left: 50%;
+      padding-left: 28px;
+    }
+
+    html.editor-mode .program-event.left .program-icon {
+      left: auto;
+      right: -17px;
+    }
+
+    html.editor-mode .program-event.right .program-icon {
+      right: auto;
+      left: -17px;
+    }
+
+    /* ────────────────────────────────────────────────
+     Editor-mode click-target hardening.
+     Ensure editable images (and the wrappers around them) can always
+     receive pointer events when this template is rendered inside the
+     Ultimate HTML editor. Decorative pseudo-elements, sibling absolute
+     overlays, faded reveal items, and slider transforms are all known
+     to swallow clicks before they reach the <img>.
+     ──────────────────────────────────────────────── */
+    html.editor-mode [data-image-editable] {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+      opacity: 1 !important;
+      filter: none !important;
+    }
+
+    html.editor-mode [data-image-editable] img,
+    html.editor-mode img[data-image-editable] {
+      pointer-events: auto !important;
+    }
+
+    /* Hero background lives in a position:absolute layer behind .hero-content,
+     which fills the full hero area and would intercept every click on
+     empty space. In editor mode, let clicks pass THROUGH the content
+     wrapper itself (so empty areas reach the editable background) while
+     keeping each editable child individually clickable. */
+    html.editor-mode .hero-content {
+      pointer-events: none !important;
+    }
+
+    html.editor-mode .hero-content [data-editable],
+    html.editor-mode .hero-content [data-image-editable],
+    html.editor-mode .hero-content [data-edit-rsvp],
+    html.editor-mode .hero-content [data-edit-wishes],
+    html.editor-mode .hero-content [data-editdate],
+    html.editor-mode .hero-content [data-editdate-trigger],
+    html.editor-mode .hero-content a,
+    html.editor-mode .hero-content button,
+    html.editor-mode .hero-content input,
+    html.editor-mode .hero-content textarea,
+    html.editor-mode .hero-content select {
+      pointer-events: auto !important;
+    }
+
+    /* Pseudo-elements that draw decorative lines through sections — these
+     sit on top of nearby images at left:50% in their parents and can eat
+     clicks even though they're only 1px wide (the hit-test box widens
+     after Edge applies any outline). Strip them in the editor. */
+    html.editor-mode .story-zigzag::before,
+    html.editor-mode .program-timeline::before,
+    html.editor-mode .nav-links a::after,
+    html.editor-mode .nav-links a:hover::after {
+      content: none !important;
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    /* Reveal items start at opacity:0 + translate3d which puts the
+     element OUT of its grid cell. The runtime forces them visible
+     once observed, but if the observer hasn't fired yet (initial
+     render in the editor), the image is invisible / off-screen.
+     Force-show in editor mode regardless. */
+    html.editor-mode .reveal-section,
+    html.editor-mode .reveal-item {
+      opacity: 1 !important;
+      filter: none !important;
+      transform: none !important;
+    }
+
+    /* Story node is a decorative dot anchored at left:50% of the row.
+     It can sit visually over the story-image. Push it below the image
+     so clicks on the image hit the image, not the dot. */
+    html.editor-mode .story-node {
+      z-index: 1 !important;
+      pointer-events: none !important;
+    }
+
+    /* The intro overlay covers the entire viewport with opacity until it
+     fades out. Inside the editor, never let it intercept pointer events
+     so users can interact with content underneath. */
+    html.editor-mode .intro-overlay,
+    html.editor-mode #intro-overlay {
+      pointer-events: none !important;
+      display: none !important;
+    }
+
+    /* Gallery slider: the .gallery-track uses translateX to switch slides,
+     pushing non-active slides off-screen. The non-visible slides still
+     count as "in viewport" for scrollIntoView. Make sure clicks on a
+     slide always work, and that gallery-btn buttons don't sit above the
+     image's full hit area (they keep their own z-index). */
+    html.editor-mode .gallery-slide {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+
+    html.editor-mode .gallery-track {
+      /* Prevent any inherited pointer-events:none from disabling slide clicks. */
+      pointer-events: auto !important;
+    }
+
+    /* Ensure the gallery navigation buttons are clickable inside the editor iframe */
+    html.editor-mode .gallery-slider {
+      overflow: hidden !important;
+      isolation: isolate !important;
+    }
+
+    html.editor-mode .gallery-track {
+      overflow: visible !important;
+      border-radius: 16px !important;
+    }
+
+    html.editor-mode .gallery-btn,
+    html.editor-mode .gallery-btn-prev,
+    html.editor-mode .gallery-btn-next {
+      pointer-events: auto !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      z-index: 9999 !important;
+    }
+
+    /* Falling petals are fixed-position decorations with high z-index.
+     Even though they have pointer-events:none in the base CSS, in the
+     editor we belt-and-suspenders this so flaky cascades can't break it. */
+    html.editor-mode .petal,
+    html.editor-mode .heart-trail,
+    html.editor-mode #fireworks-canvas,
+    html.editor-mode #fall-element {
+      pointer-events: none !important;
+    }
+
+
+
+    .dc-intro {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 22px;
+    }
+
+    .dc-swatches {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .dc-dot {
+      display: inline-block;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 0 1px rgba(182, 122, 133, 0.28), 0 6px 14px rgba(182, 122, 133, 0.18);
+      vertical-align: middle;
+      cursor: default;
+    }
+
+    .dc-note {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: 0 0 18px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .dc-edit-btn {
+      display: inline-block;
+      padding: 9px 22px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--primary);
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .dc-edit-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    html:not(.editor-mode) .dc-edit-btn {
+      display: none;
+    }
+
+    /* Image wrappers (e.g. .story-image, .gift-icon-wrapper, .qr-placeholder)
+     catch clicks on their border / padding before the inner editable <img>
+     can. The editor's click resolver then can't find a [data-image-editable]
+     ancestor and silently drops the click. Two-part fix:
+       1. Make the wrappers click-transparent in editor mode, so clicks
+          fall through to the inner image instead of stopping at the wrapper.
+       2. Stretch the inner image to fill the wrapper width so almost the
+          entire wrapper area resolves to a hit on the image (the wrapper's
+          1-pixel decorative border still won't, but that's negligible). */
+    html.editor-mode .story-image,
+    html.editor-mode .gift-icon-wrapper,
+    html.editor-mode .qr-placeholder {
+      pointer-events: none !important;
+    }
+
+    html.editor-mode .story-image>img,
+    html.editor-mode .story-image [data-image-editable],
+    html.editor-mode .gift-icon-wrapper>img,
+    html.editor-mode .gift-icon-wrapper [data-image-editable],
+    html.editor-mode .qr-placeholder>img,
+    html.editor-mode .qr-placeholder [data-image-editable] {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+      width: 100% !important;
+      display: block !important;
+    }
+
+    /* === FAMILIES INVITE CARD ENHANCEMENTS === */
+    .families-ornament {
+      text-align: center;
+      font-family: var(--font-serif);
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 0.35em;
+      margin: 22px 0 14px;
+      opacity: 0.9;
+    }
+
+    .families-couple-names {
+      text-align: center;
+      font-family: var(--font-script);
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      color: #7f4f5b;
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0 0 2px;
+    }
+
+    .families-and {
+      color: var(--gold);
+      padding: 0 10px;
+    }
+
+    .families-invite-sub {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: 6px 0 2px;
+    }
+
+    .families-invite-event {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 18px;
+    }
+
+    .families-date-block {
+      text-align: center;
+      border-top: 1px solid rgba(191, 153, 102, 0.22);
+      border-bottom: 1px solid rgba(191, 153, 102, 0.22);
+      padding: 16px 0 14px;
+      margin-bottom: 20px;
+    }
+
+    .families-time-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .families-dot {
+      color: var(--border);
+    }
+
+    .families-date-nums {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .fdn-month,
+    .fdn-year {
+      font-family: var(--font-serif);
+      font-size: 0.76rem;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .fdn-day {
+      font-family: var(--font-serif);
+      font-size: clamp(3.2rem, 7vw, 4.8rem);
+      line-height: 1;
+      color: #7f4f5b;
+      border-top: 2px solid rgba(191, 153, 102, 0.45);
+      border-bottom: 2px solid rgba(191, 153, 102, 0.45);
+      padding: 4px 22px;
+    }
+
+    .fdn-lunar {
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 10px;
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .gallery-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 10000;
+      flex-direction: column;
+    }
+
+    .gallery-lightbox.active {
+      display: flex;
+    }
+
+    .gallery-lightbox-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: flex-end;
+      padding: 18px 22px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent);
+      z-index: 10002;
+      pointer-events: none;
+    }
+
+    .gallery-lightbox-close {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      transition: background .3s;
+    }
+
+    .gallery-lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .gallery-lightbox-prev,
+    .gallery-lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 54px;
+      height: 54px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 40px;
+      cursor: pointer;
+      z-index: 10002;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .3s;
+    }
+
+    .gallery-lightbox-prev:hover,
+    .gallery-lightbox-next:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .gallery-lightbox-prev {
+      left: 20px;
+    }
+
+    .gallery-lightbox-next {
+      right: 20px;
+    }
+
+    .gallery-lightbox-content {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 84px;
+    }
+
+    .gallery-lightbox-content img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      animation: lightboxZoom .35s ease;
+    }
+
+    .gallery-lightbox-footer {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: 1rem;
+      z-index: 10002;
+    }
+
+    @keyframes lightboxZoom {
+      from {
+        opacity: 0;
+        transform: scale(.94);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width:768px) {
+
+      .gallery-lightbox-prev,
+      .gallery-lightbox-next {
+        width: 46px;
+        height: 46px;
+        font-size: 34px;
+      }
+
+      .gallery-lightbox-prev {
+        left: 10px;
+      }
+
+      .gallery-lightbox-next {
+        right: 10px;
+      }
+
+      .gallery-lightbox-content {
+        padding: 90px 24px 72px;
+      }
+    }
+  </style>
+
+  <!-- ========================================
+          SCRIPT: Editor Mode Detection
+          Adds editor-mode class so all html.editor-mode CSS fixes activate.
+          ======================================== -->
+  <script type="text/javascript">
+    (function () {
+      if (window.__htmlEditorHooked === true ||
+        (window.parent && window.parent !== window)) {
+        document.documentElement.classList.add('editor-mode');
+      }
+    })();
+  </script>
+
+  <!-- ========================================
+          SCRIPT: Editor Message Handler
+          ======================================== -->
+  <script type="text/javascript">
+    (function () {
+      if (window.__maudung1EditorScrollBound) return;
+      window.__maudung1EditorScrollBound = true;
+
+      function findElementByMessage(data) {
+        var key = (data && (data.id || data.selector)) ? String(data.id || data.selector).trim() : "";
+        if (!key) return null;
+
+        var selectors = [
+          '[data-image-editable="' + key + '"]',
+          '[data-editable="' + key + '"]',
+          '[data-guine-library-id="' + key + '"]',
+          '[data-edit-image="' + key + '"]',
+          '[data-image-id="' + key + '"]',
+          '[data-edit-map="' + key + '"]',
+          '[data-edit-rsvp="' + key + '"]',
+          '[data-edit-wishes="' + key + '"]'
+        ];
+
+        for (var i = 0; i < selectors.length; i++) {
+          try {
+            var matched = document.querySelector(selectors[i]);
+            if (matched) return matched;
+          } catch (_) { }
+        }
+
+        if (key.charAt(0) === "#" || key.charAt(0) === "." || key.indexOf("[") >= 0) {
+          try {
+            var fromSelector = document.querySelector(key);
+            if (fromSelector) return fromSelector;
+          } catch (_) { }
+        }
+
+        var byId = document.getElementById(key);
+        if (byId) return byId;
+
+        if (key.indexOf("auto-img-") === 0) {
+          var autoIdx = parseInt(key.replace("auto-img-", ""), 10);
+          if (!Number.isNaN(autoIdx)) {
+            var autoImgs = document.querySelectorAll("img");
+            if (autoImgs[autoIdx]) return autoImgs[autoIdx];
+          }
+        }
+
+        var imageIdxMatch = key.match(/^image_(\d+)$/);
+        if (imageIdxMatch) {
+          var idx = parseInt(imageIdxMatch[1], 10) - 1;
+          var imgs = document.querySelectorAll("img");
+          if (idx >= 0 && imgs[idx]) return imgs[idx];
+        }
+
+        var altKey = key.replace(/[_-]/g, " ").toLowerCase().trim();
+        if (altKey) {
+          var allImages = document.querySelectorAll("img");
+          for (var j = 0; j < allImages.length; j++) {
+            var alt = String(allImages[j].getAttribute("alt") || "").toLowerCase();
+            if (alt && (alt === altKey || alt.indexOf(altKey) >= 0)) {
+              return allImages[j];
+            }
+          }
+        }
+
+        return null;
+      }
+
+      function highlightElement(el) {
+        if (!el) return;
+        el.classList.remove("editor-highlight-active");
+        void el.offsetWidth;
+        el.classList.add("editor-highlight-active");
+        setTimeout(function () {
+          el.classList.remove("editor-highlight-active");
+        }, 1800);
+      }
+
+      function scrollToTarget(el) {
+        if (!el) return;
+
+        var slide = el.classList && el.classList.contains("gallery-slide")
+          ? el
+          : (el.closest ? el.closest(".gallery-slide") : null);
+
+        if (slide) {
+          var slides = Array.prototype.slice.call(document.querySelectorAll(".gallery-track .gallery-slide, #gallery-track .gallery-slide"));
+          var slideIndex = slides.indexOf(slide);
+          if (slideIndex >= 0 && typeof window.goToGallerySlide === "function") {
+            try { window.goToGallerySlide(slideIndex); } catch (_) { }
+          }
+
+          var gallery = document.getElementById("gallery");
+          if (gallery) {
+            gallery.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else {
+            slide.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+
+          setTimeout(function () {
+            try { slide.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) { }
+          }, 220);
+        } else {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        highlightElement(el);
+      }
+
+      window.addEventListener("message", function (event) {
+        try {
+          var data = event && event.data ? event.data : null;
+          if (!data) return;
+
+          if (
+            data.type !== "SCROLL_TO" &&
+            data.type !== "SCROLL_TO_IMAGE" &&
+            data.type !== "SCROLL_TO_ELEMENT" &&
+            data.type !== "REQUEST_HTML_ELEMENT_Y"
+          ) {
+            return;
+          }
+
+          var target = findElementByMessage(data);
+          if (!target) return;
+
+          scrollToTarget(target);
+        } catch (err) {
+          console.warn("Editor message handler error:", err);
+        }
+      });
+    })();
+  </script>
+
+  <!-- ========================================
+          SCRIPT: Iframe → Editor library sync
+          Notify the parent editor whenever an image inside the invitation is
+          clicked, so the "Thư viện ảnh" panel can scroll to that image's
+          entry. The editor listens for `IMAGE_CLICKED_IN_IFRAME` (see
+          src/pages/editor/hooks/useHtmlEditorMessageBridge.js).
+          ======================================== -->
+  <script type="text/javascript">
+    (function () {
+      function isInsideEditor() {
+        try {
+          return window.parent && window.parent !== window;
+        } catch (_) {
+          return false;
+        }
+      }
+      if (!isInsideEditor()) return;
+
+      function resolveClickedImageId(target) {
+        if (!target || typeof target.closest !== "function") return "";
+
+        // 1. Direct hit: the click target (or its closest match) has data-image-editable.
+        var direct = target.closest("[data-image-editable]");
+        if (direct) {
+          var directId = direct.getAttribute("data-image-editable");
+          if (directId) return directId;
+        }
+
+        // 2. Click on an <img> tag — use its own data-image-editable or climb.
+        if (target.tagName === "IMG") {
+          var selfId = target.getAttribute("data-image-editable");
+          if (selfId) return selfId;
+        }
+
+        // 3. Click landed on a wrapper (div, picture, figure, etc.) — look
+        //    INSIDE it for a child with data-image-editable.
+        var wrapperSelectors = [
+          "picture", "figure",
+          ".story-image", ".gallery-track", ".gallery-slider",
+          ".qr-placeholder", ".gift-icon-wrapper",
+          "[class*='image-wrap']", "[class*='img-wrap']"
+        ];
+        var wrapper = null;
+        for (var i = 0; i < wrapperSelectors.length; i++) {
+          wrapper = target.closest(wrapperSelectors[i]);
+          if (wrapper) break;
+        }
+        if (wrapper) {
+          var child = wrapper.querySelector("[data-image-editable]");
+          if (child) {
+            var childId = child.getAttribute("data-image-editable");
+            if (childId) return childId;
+          }
+        }
+
+        // 4. Fallback: climb ancestors to find any element with data-image-editable
+        //    (covers background-image cases like hero_bg).
+        var ancestor = target.closest("[data-image-editable]");
+        if (ancestor) {
+          return ancestor.getAttribute("data-image-editable") || "";
+        }
+        return "";
+      }
+
+      function notifyImageClick(imageId) {
+        if (!imageId) return;
+        try {
+          window.parent.postMessage(
+            { __html_editor: true, type: "IMAGE_CLICKED_IN_IFRAME", id: imageId },
+            "*"
+          );
+        } catch (_) { }
+      }
+
+      // Capture phase so we run before any custom click handler in the page
+      // (e.g. lightbox / gallery handlers) and aren't blocked by stopPropagation.
+      document.addEventListener(
+        "click",
+        function (e) {
+          var id = resolveClickedImageId(e.target);
+          if (id) notifyImageClick(id);
+        },
+        true
+      );
+
+      // Double-click → tell the editor to open the crop/edit panel.
+      // Reuses resolveClickedImageId() above, appends action:"edit" so the
+      // editor can distinguish "scroll-to" (click) from "open-crop" (dblclick).
+      document.addEventListener(
+        "dblclick",
+        function (e) {
+          var id = resolveClickedImageId(e.target);
+          if (!id) return;
+          try {
+            window.parent.postMessage(
+              { __html_editor: true, type: "IMAGE_CLICKED_IN_IFRAME", id: id, action: "edit" },
+              "*"
+            );
+          } catch (_) { }
+        },
+        true
+      );
+    })();
+  </script>
+
+</head>
+
+<body>
+  <div id="fall-element"></div>
+  <div class="hidden" data-editable="bride-name">Thanh Hằng</div>
+  <div class="hidden" data-editable="groom-name">Minh Trí</div>
+  <canvas id="fireworks-canvas"></canvas>
+  <div class="scroll-progress-wrap">
+    <div id="progress-bar"></div>
+  </div>
+
+  <header class="site-header">
+    <nav class="navbar">
+      <div class="brand" data-editable="field_12">❤ Hang &amp; Tri</div>
+      <div class="nav-links" data-editable="venue">
+        <a href="#hero" data-editable="field_13">Giới thiệu</a>
+        <a href="#story" data-editable="field_14">Câu chuyện</a>
+        <a href="#families" data-editable="family_nav">Gia đình</a>
+        <a href="#program" data-editable="timeline">Chương trình</a>
+        <a href="#location" data-editable="venue_2">Địa điểm</a>
+        <a href="#gallery" data-editable="album">Thư viện</a>
+      </div>
+    </nav>
+  </header>
+
+  <section id="hero" class="hero">
+    <div id="hero-parallax" class="hero-bg" data-image-editable="hero_bg"></div>
+    <div class="hero-content" data-editable="groom_4">
+      <p class="hero-kicker" data-editable="invite_2">Trân trọng báo tin</p>
+      <h1 data-editable="groom_5">Thanh Hằng <span data-editable="field_15">&amp;</span> Minh Trí</h1>
+      <div id="countdown" class="countdown" data-editable="date">
+        <div data-editable="date_2"><b id="days" data-editable="field_16">00</b><small
+            data-editable="date_3">Ngày</small></div>
+        <i data-editable="field_17">:</i>
+        <div data-editable="time"><b id="hours" data-editable="field_18">00</b><small data-editable="time_2">Giờ</small>
+        </div>
+        <i data-editable="field_19">:</i>
+        <div data-editable="field_20"><b id="minutes" data-editable="field_21">00</b><small
+            data-editable="field_22">Phút</small></div>
+        <i data-editable="field_23">:</i>
+        <div data-editable="field_24"><b id="seconds" data-editable="field_25">00</b><small
+            data-editable="field_26">Giây</small></div>
+      </div>
+      <p class="hero-date" data-editable="field_27" >16 . 06 . 2026</p>
+    </div>
+  </section>
+
+  <section class="quote reveal-section">
+    <p data-editable="love">“Đôi khi giữa cuộc sống bình dị, tình yêu lại viết nên câu chuyện cổ tích của riêng mình.”
+    </p>
+  </section>
+
+  <section class="calendar reveal-section">
+    <div class="calendar-top" data-editable="calendar-header">
+      <h2 data-editable="calendar-title">Our wedding day</h2>
+      <p data-editable="calendar-month" data-editdate="data-date" data-editdate-format="THÁNG MM"
+        data-editdate-value="16 . 06 . 2026">Tháng 06</p>
+      <span class="hidden" data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD"
+        data-editdate-value="16 . 06 . 2026">16</span>
+      <span class="hidden" data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY"
+        data-editdate-value="16 . 06 . 2026">2026</span>
+    </div>
+    <div class="calendar-grid minimal" id="calendar-grid"></div>
+  </section>
+
+  <section id="families" class="families reveal-section">
+    <div class="families-card">
+      <div class="families-grid">
+        <article class="family-panel">
+          <span class="family-label" data-editable="groom-family-label">Nhà Trai</span>
+          <p class="family-parent" data-editable="groom-father-name">Bố: Phùng Văn Minh</p>
+          <p class="family-parent" data-editable="groom-mother-name">Mẹ: Nguyễn Thị Vân</p>
+          <span class="family-place" data-editable="groom-family-place">Hà Nội</span>
+        </article>
+        <article class="family-panel">
+          <span class="family-label" data-editable="bride-family-label">Nhà Gái</span>
+          <p class="family-parent" data-editable="bride-father-name">Bố: Trần Văn Hải</p>
+          <p class="family-parent" data-editable="bride-mother-name">Mẹ: Hoàng Yến</p>
+          <span class="family-place" data-editable="bride-family-place">Ninh Bình</span>
+        </article>
+      </div>
+      <div class="families-ornament" aria-hidden="true">— ✦ —</div>
+
+      <h2 class="families-couple-names">
+        <span data-editable="bride-name-2">Thanh Hằng</span>
+        <span class="families-and">&amp;</span>
+        <span data-editable="groom-name-2">Minh Trí</span>
+      </h2>
+      <p class="families-invite-sub" data-editable="invite-sub">Trân trọng kính mời</p>
+      <p class="families-invite-event" data-editable="invite-guest">Dự Lễ Thành Hôn</p>
+      <div class="families-date-block">
+        <div class="families-time-row">
+          <span data-editable="time-label">Vào</span>
+          <span class="families-dot">·</span>
+          <span data-editable="time-hour">16:00</span>
+          <span class="families-dot">·</span>
+          <span data-editable="time-weekday">Thứ Ba</span>
+        </div>
+        <div class="families-date-nums">
+          <span class="fdn-month" data-editable="calendar-month" data-editdate="data-date"
+            data-editdate-format="THÁNG MM">THÁNG 06</span>
+          <span class="fdn-day" data-editable="calendar-day" data-editdate="data-date"
+            data-editdate-format="DD">16</span>
+          <span class="fdn-year" data-editable="calendar-year" data-editdate="data-date"
+            data-editdate-format="NĂM YYYY">NĂM 2026</span>
+        </div>
+        <p class="fdn-lunar" data-editable="lunar-note">(Ngày 12 tháng 5 năm Bính Ngọ)</p>
+      </div>
+
+      <p class="families-blessing" data-editable="family_blessing">Hai gia đình hân hoan kính mời quý vị đến chung vui
+        trong ngày hạnh phúc của đôi bạn trẻ.</p>
+    </div>
+  </section>
+
+  <section id="story" class="story reveal-section">
+    <h2 class="section-title" data-editable="love_2">Câu Chuyện Tình Yêu</h2>
+    <div class="story-zigzag" data-editable="groom_6">
+      <article class="story-row">
+        <div class="story-text" data-editable="groom_7">
+          <h3 data-editable="field_28">First Meeting</h3>
+          <time data-editable="story_time_1">Spring 2020</time>
+          <p data-editable="groom_8">Tình cờ ngồi chung bàn ở quán cà phê nhỏ, từ một cuộc trò chuyện ngắn thành hàng
+            giờ không muốn kết thúc.</p>
+        </div>
+        <div class="story-image"><img class="zoomable-image"
+            src="https://scr.vn/wp-content/uploads/2020/08/%E1%BA%A2nh-c%C6%B0%E1%BB%9Bi-tr%C3%AAn-b%C3%A1n-%C4%91%E1%BA%A3o-S%C6%A1n-Tr%C3%A0.jpg"
+            alt="First meeting" data-image-editable="couple_photo" /></div>
+        <div class="story-node"></div>
+      </article>
+
+      <article class="story-row reverse">
+        <div class="story-text" data-editable="venue_3">
+          <h3 data-editable="date_4">First Date</h3>
+          <time data-editable="story_time_2">Summer 2020</time>
+          <p data-editable="venue_4">Buổi hẹn đầu là một chiều đi dạo bên biển, nơi cả hai chia sẻ ước mơ và tin rằng
+            mình đã tìm đúng người.</p>
+        </div>
+        <div class="story-image"><img class="zoomable-image"
+            src="https://scr.vn/wp-content/uploads/2020/08/H%C3%ACnh-c%C6%B0%E1%BB%9Bi-si%C3%AAu-%C4%91%E1%BA%B9p-%E1%BB%9F-%C4%90%C3%A0-N%E1%BA%B5ng-1536x1068.jpg"
+            alt="First date" data-image-editable="couple_photo_2" /></div>
+        <div class="story-node"></div>
+      </article>
+
+      <article class="story-row">
+        <div class="story-text" data-editable="groom_9">
+          <h3 data-editable="field_29">The Proposal</h3>
+          <time data-editable="story_time_3">Winter 2024</time>
+          <p data-editable="groom_10">Giữa rừng thông se lạnh ở Đà Lạt, một câu hỏi giản dị đã mở ra chương mới đẹp nhất
+            của hai chúng mình.</p>
+        </div>
+        <div class="story-image"><img class="zoomable-image"
+            src="https://scr.vn/wp-content/uploads/2020/08/B%E1%BB%99-h%C3%ACnh-c%C6%B0%E1%BB%9Bi-c%E1%BB%B1c-ch%E1%BA%A5t-tr%C3%AAn-%C4%91%C3%A8o-H%E1%BA%A3i-V%C3%A2n-1536x945.jpg"
+            alt="Proposal" data-image-editable="photo" /></div>
+        <div class="story-node"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="program" class="program reveal-section">
+    <h2 class="section-title" data-editable="wedding_3">Chương Trình Lễ Cưới</h2>
+    <div class="program-timeline">
+      <article class="program-event right">
+        <div class="program-card">
+          <time data-editable="program_time_1">11:45 AM</time>
+          <h3 data-editable="welcome_3">Welcome Reception</h3>
+          <p data-editable="field_30">Đón khách và ổn định chỗ ngồi.</p>
+        </div>
+        <span class="program-icon">◌</span>
+      </article>
+
+      <article class="program-event left">
+        <div class="program-card">
+          <time data-editable="program_time_2">12:30 PM</time>
+          <h3 data-editable="ceremony_2">The Ceremony</h3>
+          <p data-editable="field_31">Nghi thức thành hôn và trao nhẫn cưới.</p>
+        </div>
+        <span class="program-icon">♡</span>
+      </article>
+
+      <article class="program-event right">
+        <div class="program-card">
+          <time data-editable="program_time_3">13:15 PM</time>
+          <h3 data-editable="album_2">Chụp ảnh lưu niệm</h3>
+          <p data-editable="family_2">Lưu giữ khoảnh khắc cùng gia đình, bạn bè.</p>
+        </div>
+        <span class="program-icon">⌂</span>
+      </article>
+
+      <article class="program-event left">
+        <div class="program-card">
+          <time data-editable="program_time_4">13:30 PM</time>
+          <h3 data-editable="wedding_5">Wedding Banquet</h3>
+          <p data-editable="field_32">Khai tiệc, giao lưu và chung vui.</p>
+        </div>
+        <span class="program-icon">✦</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="location" class="location reveal-section">
+    <h2 class="section-title" data-editable="venue_5">Địa Điểm</h2>
+    <p class="location-name" data-editable="groom_14">Mường Thanh Luxury Quảng Ninh Hotel</p>
+    <p class="location-addr" data-editable="field_33">Tổ 1, Khu 2, Phường Bãi Cháy, TP. Hạ Long, Quảng Ninh</p>
+    <div class="actions" data-editable="ceremony_3">
+      <a class="btn" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/9h4yW1H5jR9oA8C88"
+        data-edit-map-href="map" data-editable="ceremony_4">Mở Google Maps</a>
+      <a class="btn btn-outline" target="_blank" rel="noopener noreferrer"
+        href="https://www.google.com/maps/dir/?api=1&destination=Muong+Thanh+Luxury+Quang+Ninh+Hotel"
+        data-edit-map-href="map" data-editable="address">Chỉ đường</a>
+    </div>
+    <div class="map-wrap">
+      <div class="map-col">
+        <iframe title="Wedding location map" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+          data-edit-map="map"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.990422177531!2d107.03960417616668!3d20.952994990379234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314a5944122170c1%3A0xc3911c0f0a204618!2zTcaw4budbmcgVGhhbmggTHV4dXJ5IFF14bqjbmcgTmluaA!5e0!3m2!1svi!2s!4v1715421250321!5m2!1svi!2s"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery reveal-section">
+    <h2 class="section-title" data-editable="album_3">Thư Viện Ảnh</h2>
+    <div class="gallery-slider" id="gallery-slider">
+      <button
+        class="gallery-btn gallery-btn-prev"
+        id="gallery-prev"
+        type="button"
+        aria-label="Ảnh trước"
+        data-editor-allow-click="true"
+      >‹</button>
+      <div class="gallery-track" id="gallery-track">
+        <img class="gallery-slide zoomable-image"
+          src="https://scr.vn/wp-content/uploads/2020/08/H%C3%ACnh-c%C6%B0%E1%BB%9Bi-%C4%91%E1%BA%B9p-nh%C6%B0-c%E1%BB%95-t%C3%ADch-t%E1%BA%A1i-c%E1%BA%A7u-V%C3%A0ng.jpg"
+          alt="Engagement" data-image-editable="photo_2" />
+        <img class="gallery-slide zoomable-image"
+          src="https://scr.vn/wp-content/uploads/2020/08/H%C3%ACnh-c%C6%B0%E1%BB%9Bi-si%C3%AAu-%C4%91%E1%BA%B9p-%E1%BB%9F-%C4%90%C3%A0-N%E1%BA%B5ng-1536x1068.jpg"
+          alt="Engagement" data-image-editable="photo_3" />
+        <img class="gallery-slide zoomable-image"
+          src="https://scr.vn/wp-content/uploads/2020/08/B%E1%BB%99-h%C3%ACnh-c%C6%B0%E1%BB%9Bi-c%E1%BB%B1c-ch%E1%BA%A5t-tr%C3%AAn-%C4%91%C3%A8o-H%E1%BA%A3i-V%C3%A2n-1536x945.jpg"
+          alt="Engagement" data-image-editable="photo_4" />
+        <img class="gallery-slide zoomable-image"
+          src="https://scr.vn/wp-content/uploads/2020/08/H%C3%ACnh-c%C6%B0%E1%BB%9Bi-%C4%91%E1%BA%B9p-nh%C6%B0-c%E1%BB%95-t%C3%ADch-t%E1%BA%A1i-c%E1%BA%A7u-V%C3%A0ng.jpg"
+          alt="Engagement" data-image-editable="photo_5" />
+        <img class="gallery-slide zoomable-image"
+          src="https://scr.vn/wp-content/uploads/2020/08/H%C3%ACnh-c%C6%B0%E1%BB%9Bi-%C4%91%E1%BA%B9p-nh%C6%B0-c%E1%BB%95-t%C3%ADch-t%E1%BA%A1i-c%E1%BA%A7u-V%C3%A0ng.jpg"
+          alt="Engagement" data-image-editable="photo_6" />
+        <img class="gallery-slide zoomable-image"
+          src="https://scr.vn/wp-content/uploads/2020/08/B%E1%BB%99-h%C3%ACnh-c%C6%B0%E1%BB%9Bi-c%E1%BB%B1c-ch%E1%BA%A5t-tr%C3%AAn-%C4%91%C3%A8o-H%E1%BA%A3i-V%C3%A2n-1536x945.jpg"
+          alt="Engagement" data-image-editable="photo_7" />
+      </div>
+      <button class="gallery-btn gallery-btn-next" id="gallery-next" type="button" aria-label="Ảnh tiếp theo"
+        data-editor-allow-click="true">›</button>
+    </div>
+  </section>
+  <section class="thanks reveal-section">
+    <h2 data-editable="field_44">Lời Cảm Ơn</h2>
+    <p data-editable="gift_4">“Sự hiện diện của quý vị là món quà vô giá nhất đối với chúng mình.”</p>
+  </section>
+
+  <footer class="site-footer reveal-section">
+    <h3 data-editable="field_45">Hang &amp; Tri</h3>
+    <p data-editable="field_46">Cảm ơn bạn đã là một phần trong câu chuyện của chúng mình.</p>
+    <div class="footer-links" data-editable="address_2">
+      <a href="#hero" data-editable="field_47">Về đầu trang</a>
+      <a href="#rsvp" data-editable="date_6">Xác nhận ngay</a>
+      <a href="#location" data-editable="address_3">Chỉ đường</a>
+    </div>
+    <small data-editable="love_4">Tạo bằng yêu thương © 2026</small>
+  </footer>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="gallery-lightbox-header">
+      <button type="button" class="gallery-lightbox-close" id="galleryLightboxClose">&times;</button>
+    </div>
+    <button type="button" class="gallery-lightbox-prev" id="galleryLightboxPrev">&#8249;</button>
+    <button type="button" class="gallery-lightbox-next" id="galleryLightboxNext">&#8250;</button>
+    <div class="gallery-lightbox-content" id="galleryLightboxContent">
+      <img id="galleryLightboxImg" src="" alt="Gallery image">
+    </div>
+    <div class="gallery-lightbox-footer">
+      <span id="galleryLightboxCurrent">1</span> / <span id="galleryLightboxTotal">6</span>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    (function () {
+      var initAttr = 'data-maudung1-main-init';
+      if (document.documentElement && document.documentElement.getAttribute(initAttr) === '1') return;
+      if (document.documentElement) document.documentElement.setAttribute(initAttr, '1');
+
+
+      document.addEventListener('DOMContentLoaded', () => {
+        document.body.classList.add('page-ready');
+      });
+
+      function smoothScrollTo(targetY, duration = 1600) {
+        const startY = window.pageYOffset;
+        const distance = targetY - startY;
+        const startTime = performance.now();
+
+        function easeInOutCubic(t) {
+          return t < 0.5
+            ? 4 * t * t * t
+            : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function step(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = easeInOutCubic(progress);
+
+          window.scrollTo(0, startY + distance * eased);
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (event) => {
+          const targetId = anchor.getAttribute('href');
+          if (!targetId || targetId === '#') return;
+
+          const target = document.querySelector(targetId);
+          if (!target) return;
+
+          event.preventDefault();
+
+          const header = document.querySelector('.site-header');
+          const headerHeight = header ? header.offsetHeight : 0;
+          const targetY = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
+
+          smoothScrollTo(Math.max(0, targetY), 1700);
+        });
+      });
+
+      // Make story images clickable to scroll to their section (editor-friendly)
+      document.querySelectorAll('.story-image').forEach((imgWrap) => {
+        imgWrap.addEventListener('click', (e) => {
+          // Find the nearest story-row and scroll to it
+          const row = imgWrap.closest('.story-row');
+          if (!row) return;
+          const header = document.querySelector('.site-header');
+          const headerHeight = header ? header.offsetHeight : 0;
+          const targetY = row.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
+          smoothScrollTo(Math.max(0, targetY), 800);
+          e.stopPropagation();
+        });
+      });
+
+      let isPlaying = false;
+      function parseDateFromText(value) {
+        const match = String(value || '').match(/(\d{1,2})\D+(\d{1,2})\D+(\d{4})/);
+        if (!match) return null;
+
+        const day = Number(match[1]);
+        const month = Number(match[2]);
+        const year = Number(match[3]);
+        const parsedDate = new Date(year, month - 1, day, 0, 0, 0, 0);
+        if (Number.isNaN(parsedDate.getTime())) return null;
+        return parsedDate;
+      }
+
+      function getWeddingDateFromCalendarFields() {
+        const monthEl = document.querySelector('[data-editable="calendar-month"]');
+        const dayEl = document.querySelector('[data-editable="calendar-day"]');
+        const yearEl = document.querySelector('[data-editable="calendar-year"]');
+        if (!monthEl || !dayEl || !yearEl) return null;
+
+        const monthText = String(monthEl.textContent || '').trim().toUpperCase();
+        const dayText = String(dayEl.textContent || '').trim();
+        const yearText = String(yearEl.textContent || '').trim();
+
+        const monthMap = {
+          'THÁNG 01': 1, 'THÁNG 1': 1,
+          'THÁNG 02': 2, 'THÁNG 2': 2,
+          'THÁNG 03': 3, 'THÁNG 3': 3,
+          'THÁNG 04': 4, 'THÁNG 4': 4,
+          'THÁNG 05': 5, 'THÁNG 5': 5,
+          'THÁNG 06': 6, 'THÁNG 6': 6,
+          'THÁNG 07': 7, 'THÁNG 7': 7,
+          'THÁNG 08': 8, 'THÁNG 8': 8,
+          'THÁNG 09': 9, 'THÁNG 9': 9,
+          'THÁNG 10': 10,
+          'THÁNG 11': 11,
+          'THÁNG 12': 12
+        };
+
+        let month = monthMap[monthText];
+        if (!month) {
+          const parsedMonth = parseInt(monthText.replace(/\D/g, ''), 10);
+          if (parsedMonth >= 1 && parsedMonth <= 12) {
+            month = parsedMonth;
+          }
+        }
+
+        const day = parseInt(dayText.replace(/\D/g, ''), 10);
+        const year = parseInt(yearText.replace(/\D/g, ''), 10);
+        if (!month || !day || !year) return null;
+
+        const parsedDate = new Date(year, month - 1, day, 0, 0, 0, 0);
+        if (Number.isNaN(parsedDate.getTime())) return null;
+        return parsedDate;
+      }
+
+      function parseWeddingDateFromDom() {
+        const fromCalendarFields = getWeddingDateFromCalendarFields();
+        if (fromCalendarFields) return fromCalendarFields;
+
+        const heroDateEl = document.querySelector('.hero-date[data-editdate]');
+        const rawDate =
+          (heroDateEl && heroDateEl.getAttribute('data-editdate-value')) ||
+          (heroDateEl && heroDateEl.textContent) ||
+          '16 . 06 . 2026';
+
+        return parseDateFromText(rawDate) || new Date(2026, 5, 16, 0, 0, 0, 0);
+      }
+
+      let weddingDate = parseWeddingDateFromDom().getTime();
+
+      function syncWeddingDateFromDom() {
+        weddingDate = parseWeddingDateFromDom().getTime();
+      }
+
+      function updateCountdown() {
+        syncWeddingDateFromDom();
+        const now = Date.now();
+        const distance = Math.max(0, weddingDate - now);
+
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById('days').innerText = String(d).padStart(2, '0');
+        document.getElementById('hours').innerText = String(h).padStart(2, '0');
+        document.getElementById('minutes').innerText = String(m).padStart(2, '0');
+        document.getElementById('seconds').innerText = String(s).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      const revealSections = document.querySelectorAll('.reveal-section');
+      const heroParallax = document.getElementById('hero-parallax');
+      const isEditorMode = (() => {
+        try {
+          if (window.__htmlEditorHooked === true || document.getElementById('__html_editor_hook__')) {
+            return true;
+          }
+
+          let topHref = '';
+          let topSearch = '';
+          try {
+            topHref = String(window.top?.location?.href || '').toLowerCase();
+            topSearch = String(window.top?.location?.search || '');
+          } catch (e) {
+            topHref = String(window.location.href || '').toLowerCase();
+            topSearch = String(window.location.search || '');
+          }
+
+          const localParams = new URLSearchParams(window.location.search);
+          const topParams = new URLSearchParams(topSearch);
+          const isPreview = localParams.get('preview') === 'true' || topParams.get('preview') === 'true';
+
+          if (isPreview) return false;
+
+          return topHref.includes('ultimate-html-editor') || topHref.includes('editor');
+        } catch (e) {
+          return false;
+        }
+      })();
+
+      if (isEditorMode) {
+        document.documentElement.classList.add('editor-mode');
+        const fxCanvas = document.getElementById('fireworks-canvas');
+        if (fxCanvas) {
+          fxCanvas.style.pointerEvents = 'none';
+          fxCanvas.style.display = 'none';
+        }
+      }
+
+      // Force all sections visible immediately for editor compatibility
+      revealSections.forEach((section, index) => {
+        section.classList.add('visible');
+      });
+
+      const revealItemsObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add('visible');
+          const storyRow = entry.target.closest('.story-row');
+          if (storyRow) storyRow.classList.add('visible');
+          revealItemsObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+
+      function registerRevealItem(element, revealClass, delay = 0) {
+        if (!element) return;
+        element.classList.add('reveal-item', revealClass);
+        element.style.transitionDelay = `${delay}s`;
+        if (isEditorMode) {
+          element.classList.add('visible');
+          const storyRow = element.closest('.story-row');
+          if (storyRow) storyRow.classList.add('visible');
+          return;
+        }
+        revealItemsObserver.observe(element);
+      }
+
+      function setupRichRevealAnimations() {
+        const storyRows = document.querySelectorAll('.story-row');
+        storyRows.forEach((row, index) => {
+          const text = row.querySelector('.story-text');
+          const image = row.querySelector('.story-image');
+          const node = row.querySelector('.story-node');
+          const isReverse = row.classList.contains('reverse');
+          const baseDelay = index * 0.04;
+
+          registerRevealItem(text, isReverse ? 'reveal-right' : 'reveal-left', baseDelay);
+          registerRevealItem(image, isReverse ? 'reveal-left' : 'reveal-right', baseDelay + 0.08);
+          registerRevealItem(node, 'reveal-pop', baseDelay + 0.16);
+        });
+
+        const programEvents = document.querySelectorAll('.program-event');
+        programEvents.forEach((event, index) => {
+          const card = event.querySelector('.program-card');
+          const icon = event.querySelector('.program-icon');
+          const fromLeft = event.classList.contains('left');
+          const baseDelay = index * 0.05;
+
+          registerRevealItem(card, fromLeft ? 'reveal-left' : 'reveal-right', baseDelay);
+          registerRevealItem(icon, 'reveal-pop', baseDelay + 0.1);
+        });
+
+        registerRevealItem(document.querySelector('.location .location-name'), 'reveal-down', 0.02);
+        registerRevealItem(document.querySelector('.location .location-addr'), 'reveal-down', 0.08);
+        registerRevealItem(document.querySelector('.location .actions'), 'reveal-up', 0.14);
+        registerRevealItem(document.querySelector('.location .map-wrap'), 'reveal-up', 0.2);
+
+        registerRevealItem(document.querySelector('.gallery .gallery-slider'), 'reveal-up', 0.08);
+
+        registerRevealItem(document.querySelector('.rsvp .sub'), 'reveal-down', 0.04);
+        registerRevealItem(document.querySelector('.rsvp .rsvp-form'), 'reveal-up', 0.12);
+
+        registerRevealItem(document.querySelector('.gift .gift-card'), 'reveal-up', 0.08);
+        registerRevealItem(document.querySelector('.thanks h2'), 'reveal-down', 0.04);
+        registerRevealItem(document.querySelector('.thanks p'), 'reveal-up', 0.12);
+      }
+
+      setupRichRevealAnimations();
+
+      if (isEditorMode) {
+        document.querySelectorAll('.reveal-item').forEach((item) => item.classList.add('visible'));
+        document.querySelectorAll('.story-row').forEach((row) => row.classList.add('visible'));
+      }
+
+      window.addEventListener('scroll', () => {
+        const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = height > 0 ? winScroll / height : 0;
+
+        progressBar.style.transform = `scaleX(${scrolled})`;
+
+        const scrollY = window.pageYOffset;
+        if (scrollY < window.innerHeight) {
+          heroParallax.style.transform = `translateY(${scrollY * 0.4}px) scale(1.1)`;
+        }
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (isEditorMode) return;
+        if (Math.random() > 0.75) createHeartTrail(e.clientX, e.clientY);
+      });
+
+      function createHeartTrail(x, y) {
+        const heart = document.createElement('div');
+        heart.innerHTML = '❤';
+        heart.className = 'heart-trail';
+        heart.style.left = `${x - 10}px`;
+        heart.style.top = `${y - 10}px`;
+
+        const rotation = Math.random() * 60 - 30;
+        heart.style.setProperty('--rotation', `${rotation}deg`);
+        heart.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1200);
+      }
+
+      const canvas = document.getElementById('fireworks-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animationId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      class Particle {
+        constructor(x, y, color) {
+          this.x = x;
+          this.y = y;
+          this.color = color;
+          this.size = Math.random() * 3 + 1;
+
+          const velocity = Math.random() * 8 + 4;
+          const angle = Math.random() * Math.PI * 2;
+
+          this.speedX = Math.cos(angle) * velocity;
+          this.speedY = Math.sin(angle) * velocity;
+          this.alpha = 1;
+          this.decay = Math.random() * 0.015 + 0.005;
+        }
+
+        update() {
+          this.speedY += 0.05;
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.alpha -= this.decay;
+        }
+
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = this.alpha;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function createExplosion(x, y) {
+        const colors = ['#ee2b6c', '#d4af37', '#ffffff', '#ffccd5'];
+        for (let i = 0; i < 60; i++) {
+          particles.push(new Particle(x, y, colors[Math.floor(Math.random() * colors.length)]));
+        }
+      }
+
+      function animateFireworks() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+
+          if (particles[i].alpha <= 0) {
+            particles.splice(i, 1);
+            i--;
+          }
+        }
+
+        if (particles.length > 0) {
+          animationId = requestAnimationFrame(animateFireworks);
+        } else {
+          animationId = null;
+        }
+      }
+
+      function launchFireworks() {
+        let count = 0;
+
+        const interval = setInterval(() => {
+          createExplosion(
+            Math.random() * canvas.width,
+            Math.random() * canvas.height * 0.6 + canvas.height * 0.1
+          );
+
+          if (!animationId) animateFireworks();
+
+          count++;
+          if (count > 12) clearInterval(interval);
+        }, 300);
+      }
+
+      const rsvpForm = document.getElementById('rsvp-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const btnText = document.getElementById('btn-text');
+      const btnSpinner = document.getElementById('btn-spinner');
+      let isSubmitting = false;
+
+      // Render danh sách xác nhận / lời chúc từ data đã có sẵn (preloaded từ runtime
+      // editor) hoặc từ API public của thiệp. Không còn dùng localStorage để tránh
+      // dữ liệu lệch giữa các thiết bị.
+      function updateConfirmationTable() {
+        var feed = document.getElementById('confirmation-feed');
+        var detailTbody = document.getElementById('detail-tbody');
+        var totalElement = document.getElementById('confirmation-total');
+
+        var lockState = updateLockPanels();
+        var wishesLocked = lockState ? lockState.wishesLocked : true;
+        var rsvpLocked = lockState ? lockState.rsvpLocked : true;
+
+        var rsvps = Array.isArray(window.__preloadedRsvps) ? window.__preloadedRsvps : [];
+        var wishes = Array.isArray(window.__preloadedWishes) ? window.__preloadedWishes : [];
+
+        // Render RSVP list vào detailTbody (modal chi tiết) — chỉ khi RSVP unlocked
+        if (detailTbody) {
+          detailTbody.innerHTML = '';
+          if (!rsvpLocked) {
+            var attendingRsvps = rsvps.filter(function (r) {
+              var status = String(r && (r.status || r.attending || '') || '').toLowerCase();
+              return status === '' || status === 'attending' || status === 'yes' || status === '1' || status === 'true';
+            });
+            attendingRsvps.forEach(function (r, index) {
+              var row = detailTbody.insertRow();
+              var cells = [
+                index + 1,
+                r.guest_name || r.name || 'Khách',
+                r.phone || '-',
+                parseInt(r.number_of_guests || r.guests || 1, 10) || 1,
+                r.message || '-',
+                r.created_at || r.timestamp || '-'
+              ];
+              cells.forEach(function (val) {
+                var td = document.createElement('td');
+                td.textContent = String(val);
+                row.appendChild(td);
+              });
+            });
+          }
+        }
+
+        // Render wishes vào confirmation-feed — chỉ khi wishes unlocked
+        if (feed) {
+          feed.innerHTML = '';
+          if (!wishesLocked) {
+            wishes.forEach(function (w) {
+              var messageDiv = document.createElement('div');
+              messageDiv.className = 'confirmation-message';
+              messageDiv.innerHTML =
+                '<div class="confirmation-header">' +
+                '<span class="confirmation-name"></span>' +
+                '<span class="confirmation-time"></span>' +
+                '</div>' +
+                '<div class="confirmation-message-text"></div>' +
+                '<div class="confirmation-meta">' +
+                '<span>👥 <strong>1</strong> khách</span>' +
+                '</div>';
+              messageDiv.querySelector('.confirmation-name').textContent = w.guest_name || w.name || 'Khách';
+              messageDiv.querySelector('.confirmation-time').textContent = w.created_at || w.timestamp || '';
+              var msgEl = messageDiv.querySelector('.confirmation-message-text');
+              if (w.message) {
+                msgEl.textContent = w.message;
+              } else {
+                msgEl.innerHTML = '<em style="color: #9a8086;">Không có lời chúc</em>';
+              }
+              feed.appendChild(messageDiv);
+            });
+          }
+        }
+
+        // Tổng số lời chúc: đếm các bản ghi có message không rỗng
+        if (totalElement) {
+          var total = wishes.reduce(function (sum, w) {
+            var msg = w && (w.message || '');
+            return sum + (msg && String(msg).trim() ? 1 : 0);
+          }, 0);
+          totalElement.textContent = total;
+        }
+      }
+
+      window.fetchAndRenderWishes = updateConfirmationTable;
+
+      function normalizeLockFlag(value) {
+        if (typeof value === 'string') {
+          var normalized = value.trim().toLowerCase();
+          return normalized === 'true' || normalized === '1';
+        }
+        return value === true || value === 1;
+      }
+
+      function firstNonEmpty() {
+        for (var i = 0; i < arguments.length; i++) {
+          var value = arguments[i];
+          if (value !== undefined && value !== null && String(value).trim()) {
+            return String(value).trim();
+          }
+        }
+        return '';
+      }
+
+      function resolveSubdomainSlug() {
+        try {
+          var hostname = window.location.hostname;
+          var parts = hostname.split('.');
+          if (parts.length >= 3 && parts[parts.length - 1] !== 'localhost') {
+            return parts[0];
+          }
+        } catch (_) { }
+        return '';
+      }
+
+      function resolvePageSlugSafe() {
+        // 0) Global variable (set by chrome scripts or compile override)
+        var slug = window.invitation_slug || '';
+        if (slug) return slug;
+
+        // 1) Subdomain — nguồn truth trên .thieponline.net
+        slug = resolveSubdomainSlug();
+        if (slug) return slug;
+
+        try {
+          // 2) Query param
+          var q = new URLSearchParams(window.location.search);
+          slug = q.get('slug') || q.get('invitationSlug') || q.get('invitation_slug') || '';
+          if (slug) return slug;
+
+          // 3) Hash fragment
+          var hash = window.location.hash;
+          var hashMatch = hash.match(/slug=([^&]+)/);
+          if (hashMatch) return decodeURIComponent(hashMatch[1]);
+        } catch (_) { }
+
+        // 4) Meta tag (static fallback)
+        var metaSlug = document.querySelector('meta[name="invitation-slug"]');
+        if (metaSlug && metaSlug.content) return metaSlug.content;
+
+        // 5) Hardcode fallback
+        return 'dung-mau1';
+      }
+
+      function getSessionPassword(slug, type) {
+        if (!slug || typeof sessionStorage === 'undefined') return '';
+        try {
+          return sessionStorage.getItem('invitation_' + slug + '_' + type) || '';
+        } catch (_error) {
+          return '';
+        }
+      }
+
+      function storeSessionPassword(slug, type, value) {
+        if (!slug || !value || typeof sessionStorage === 'undefined') return;
+        try {
+          sessionStorage.setItem('invitation_' + slug + '_' + type, value);
+        } catch (_error) {
+          // ignore
+        }
+      }
+
+      function resolvePasswordParams(overrides) {
+        var opts = overrides || {};
+        var slug = firstNonEmpty(opts.slug, resolvePageSlugSafe());
+        var wishesInput = document.getElementById('wishes-password-input');
+        var rsvpInput = document.getElementById('rsvp-password-input');
+
+        var wishesPassword = firstNonEmpty(
+          opts.passwordWishes,
+          opts.wishesPassword,
+          opts.password_wishes,
+          wishesInput && wishesInput.value,
+          getSessionPassword(slug, 'wishes')
+        );
+
+        var rsvpPassword = firstNonEmpty(
+          opts.passwordRsvp,
+          opts.rsvpPassword,
+          opts.password_rsvp,
+          rsvpInput && rsvpInput.value,
+          getSessionPassword(slug, 'rsvp')
+        );
+
+        return {
+          slug: slug,
+          passwordWishes: wishesPassword,
+          wishesPassword: wishesPassword,
+          passwordRsvp: rsvpPassword,
+          rsvpPassword: rsvpPassword,
+          password_wishes: wishesPassword,
+          password_rsvp: rsvpPassword
+        };
+      }
+
+      function appendPasswordParams(url, passwords) {
+        if (!url || !url.searchParams) return;
+        if (passwords.passwordWishes) {
+          url.searchParams.set('passwordWishes', passwords.passwordWishes);
+        }
+        if (passwords.passwordRsvp) {
+          url.searchParams.set('passwordRsvp', passwords.passwordRsvp);
+        }
+      }
+
+      function resolveApiPayload(responseData) {
+        var levelOne = responseData && (responseData.data || responseData) || {};
+        var nested = levelOne && levelOne.data;
+
+        if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
+          var payload = Object.assign({}, nested);
+          if (!Array.isArray(payload.wishes) && Array.isArray(levelOne.wishes)) {
+            payload.wishes = levelOne.wishes;
+          }
+          if (!Array.isArray(payload.rsvps) && Array.isArray(levelOne.rsvps)) {
+            payload.rsvps = levelOne.rsvps;
+          }
+          if (!Array.isArray(payload.wishes) && Array.isArray(responseData && responseData.wishes)) {
+            payload.wishes = responseData.wishes;
+          }
+          if (!Array.isArray(payload.rsvps) && Array.isArray(responseData && responseData.rsvps)) {
+            payload.rsvps = responseData.rsvps;
+          }
+          return payload;
+        }
+
+        if (levelOne && typeof levelOne === 'object' && !Array.isArray(levelOne)) {
+          var payloadLevel = Object.assign({}, levelOne);
+          if (!Array.isArray(payloadLevel.wishes) && Array.isArray(responseData && responseData.wishes)) {
+            payloadLevel.wishes = responseData.wishes;
+          }
+          if (!Array.isArray(payloadLevel.rsvps) && Array.isArray(responseData && responseData.rsvps)) {
+            payloadLevel.rsvps = responseData.rsvps;
+          }
+          return payloadLevel;
+        }
+
+        return levelOne;
+      }
+
+      function extractArrayFromAny(source, key) {
+        if (!source) return undefined;
+        if (Array.isArray(source)) return source;
+        if (typeof source !== 'object') return undefined;
+
+        if (Array.isArray(source[key])) return source[key];
+        var levelOne = source.data;
+        if (Array.isArray(levelOne)) return levelOne;
+        if (Array.isArray(levelOne && levelOne[key])) return levelOne[key];
+        if (Array.isArray(levelOne && levelOne.data)) return levelOne.data;
+        if (Array.isArray(levelOne && levelOne.data && levelOne.data[key])) return levelOne.data[key];
+
+        var queue = [source];
+        var seen = new Set();
+        while (queue.length) {
+          var current = queue.shift();
+          if (!current || typeof current !== 'object') continue;
+          if (seen.has(current)) continue;
+          seen.add(current);
+
+          if (Array.isArray(current[key])) return current[key];
+
+          Object.keys(current).forEach(function (k) {
+            var value = current[k];
+            if (value && typeof value === 'object') queue.push(value);
+          });
+        }
+
+        return undefined;
+      }
+
+      function syncLockStatus(partial) {
+        var next = Object.assign({}, window.invitationLockStatus || {}, partial || {});
+
+        if (partial && partial.wishesLocked !== undefined) {
+          next.wishesLocked = normalizeLockFlag(partial.wishesLocked);
+          next.wishes_locked = normalizeLockFlag(partial.wishesLocked);
+        }
+        if (partial && partial.rsvpLocked !== undefined) {
+          next.rsvpLocked = normalizeLockFlag(partial.rsvpLocked);
+          next.rsvp_locked = normalizeLockFlag(partial.rsvpLocked);
+          next.rsvps_locked = normalizeLockFlag(partial.rsvpLocked);
+        }
+
+        window.invitationLockStatus = next;
+        if (next.slug) window.invitation_slug = next.slug;
+        if (next.uuid) window.invitation_uuid = next.uuid;
+        return next;
+      }
+
+      function resolveLockState(payload, invitation, collections) {
+        var lockStatus = window.invitationLockStatus || {};
+        var wishesLockedRaw = firstNonEmpty(
+          payload && (payload.wishes_locked || payload.wishesLocked || payload.wishes_visibility),
+          invitation && (invitation.wishes_locked || invitation.wishesLocked || invitation.wishes_visibility),
+          lockStatus.wishes_locked,
+          lockStatus.wishesLocked
+        );
+        var rsvpLockedRaw = firstNonEmpty(
+          payload && (payload.rsvp_locked || payload.rsvps_locked || payload.rsvpLocked || payload.rsvpsLocked || payload.rsvp_visibility || payload.rsvps_visibility),
+          invitation && (invitation.rsvp_locked || invitation.rsvps_locked || invitation.rsvpLocked || invitation.rsvpsLocked || invitation.rsvp_visibility || invitation.rsvps_visibility),
+          lockStatus.rsvp_locked,
+          lockStatus.rsvps_locked,
+          lockStatus.rsvpLocked,
+          lockStatus.rsvpsLocked
+        );
+
+        var wishesPassword = firstNonEmpty(
+          lockStatus.password_wishes,
+          lockStatus.wishesPassword,
+          lockStatus.passwordWishes
+        );
+        var rsvpPassword = firstNonEmpty(
+          lockStatus.password_rsvp,
+          lockStatus.rsvpPassword,
+          lockStatus.passwordRsvp
+        );
+
+        var slug = firstNonEmpty(lockStatus.slug, resolvePageSlugSafe());
+        var hasWishesSession = !!getSessionPassword(slug, 'wishes');
+        var hasRsvpSession = !!getSessionPassword(slug, 'rsvp');
+
+        var wishesLocked = normalizeLockFlag(wishesLockedRaw);
+        var rsvpLocked = normalizeLockFlag(rsvpLockedRaw);
+
+        if (wishesLockedRaw && String(wishesLockedRaw).toLowerCase() === 'password') {
+          wishesLocked = true;
+        }
+        if (rsvpLockedRaw && String(rsvpLockedRaw).toLowerCase() === 'password') {
+          rsvpLocked = true;
+        }
+
+        if (!wishesLockedRaw && wishesPassword) {
+          wishesLocked = true;
+        }
+        if (!rsvpLockedRaw && rsvpPassword) {
+          rsvpLocked = true;
+        }
+
+        if (hasWishesSession && wishesPassword) {
+          wishesLocked = false;
+        }
+        if (hasRsvpSession && rsvpPassword) {
+          rsvpLocked = false;
+        }
+
+        return { wishesLocked: !!wishesLocked, rsvpLocked: !!rsvpLocked };
+      }
+
+      function updateLockPanels(lockState) {
+        var state = lockState || resolveLockState({}, {}, {
+          wishes: window.__preloadedWishes,
+          rsvps: window.__preloadedRsvps
+        });
+
+        // RSVP form luôn hiện, không bị ẩn bởi mật khẩu
+        var rsvpForm = document.getElementById('rsvp-form');
+        if (rsvpForm) rsvpForm.style.display = '';
+
+        // Wishes feed: chỉ hiện khi wishes unlocked
+        var wishesFeed = document.getElementById('confirmation-feed');
+        if (wishesFeed) wishesFeed.style.display = state.wishesLocked ? 'none' : '';
+
+        // Nút Xem Bảng Chi Tiết: chỉ hiện khi RSVP unlocked
+        var detailsBtn = document.querySelector('.view-details-btn');
+        if (detailsBtn) detailsBtn.style.display = state.rsvpLocked ? 'none' : '';
+
+        return state;
+      }
+
+      function showLockError(section, message) {
+        var targetId = section === 'rsvp' ? 'rsvp-lock-error' : 'wishes-lock-error';
+        var el = document.getElementById(targetId);
+        if (!el) return;
+        el.textContent = message || 'Mật khẩu không đúng, vui lòng thử lại.';
+        el.style.display = 'block';
+      }
+
+      function clearLockError(section) {
+        var targetId = section === 'rsvp' ? 'rsvp-lock-error' : 'wishes-lock-error';
+        var el = document.getElementById(targetId);
+        if (!el) return;
+        el.textContent = '';
+        el.style.display = 'none';
+      }
+
+      function fetchCollectionBySlug(endpoint, slug, passwords) {
+        if (!slug) return Promise.resolve(undefined);
+        var url = new URL(endpoint);
+        url.searchParams.set('slug', slug);
+        appendPasswordParams(url, passwords || {});
+
+        return fetch(url.toString(), {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          cache: 'no-store'
+        })
+          .then(function (res) {
+            if (!res.ok) return undefined;
+            return res.text().then(function (text) {
+              if (!text) return undefined;
+              try {
+                return JSON.parse(text);
+              } catch (_error) {
+                return undefined;
+              }
+            });
+          });
+      }
+
+      function refreshInvitationState(overrides) {
+        var params = resolvePasswordParams(overrides);
+        var slug = params.slug;
+        if (!slug) return Promise.resolve(null);
+
+        syncLockStatus({ slug: slug });
+
+        var inviteUrl = new URL('https://api.guine.vn/api/v1/wedding/invitation');
+        inviteUrl.searchParams.set('slug', slug);
+        appendPasswordParams(inviteUrl, params);
+
+        return fetch(inviteUrl.toString(), {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          cache: 'no-store'
+        })
+          .then(function (res) {
+            return res.text().then(function (text) {
+              var data = {};
+              if (text) {
+                try {
+                  data = JSON.parse(text);
+                } catch (_error) {
+                  data = {};
+                }
+              }
+              if (!res.ok || (data && data.status === false)) {
+                var message = (data && (data.msg || data.message || data.error)) || 'Không thể tải dữ liệu thiệp.';
+                throw new Error(message);
+              }
+              return data;
+            });
+          })
+          .then(function (responseData) {
+            var payload = resolveApiPayload(responseData);
+            var invitation = payload && (payload.invitation || (Array.isArray(payload) ? payload[0] : payload)) || {};
+
+            var collections = {
+              wishes: extractArrayFromAny(payload, 'wishes'),
+              rsvps: extractArrayFromAny(payload, 'rsvps')
+            };
+
+            var wishesPromise = Array.isArray(collections.wishes)
+              ? Promise.resolve(undefined)
+              : fetchCollectionBySlug('https://api.guine.vn/api/v1/wedding/wishes', slug, params);
+
+            var rsvpPromise = Array.isArray(collections.rsvps)
+              ? Promise.resolve(undefined)
+              : fetchCollectionBySlug('https://api.guine.vn/api/v1/wedding/rsvp', slug, params);
+
+            return Promise.all([wishesPromise, rsvpPromise]).then(function (results) {
+              var wishesData = results[0];
+              var rsvpData = results[1];
+
+              if (!Array.isArray(collections.wishes)) {
+                collections.wishes = extractArrayFromAny(wishesData, 'wishes');
+              }
+              if (!Array.isArray(collections.rsvps)) {
+                collections.rsvps = extractArrayFromAny(rsvpData, 'rsvps');
+              }
+
+              if (Array.isArray(collections.wishes)) {
+                window.__preloadedWishes = collections.wishes.slice();
+              }
+              if (Array.isArray(collections.rsvps)) {
+                window.__preloadedRsvps = collections.rsvps.slice();
+              }
+
+              var lockState = resolveLockState(payload, invitation, collections);
+              syncLockStatus({
+                uuid: invitation && invitation.uuid,
+                slug: slug,
+                wishesLocked: lockState.wishesLocked,
+                rsvpLocked: lockState.rsvpLocked
+              });
+
+              if (!lockState.wishesLocked && params.passwordWishes) {
+                storeSessionPassword(slug, 'wishes', params.passwordWishes);
+              }
+              if (!lockState.rsvpLocked && params.passwordRsvp) {
+                storeSessionPassword(slug, 'rsvp', params.passwordRsvp);
+              }
+
+              updateLockPanels(lockState);
+              updateConfirmationTable();
+              return lockState;
+            });
+          })
+          .catch(function (error) {
+            console.error('Refresh invitation failed:', error);
+            throw error;
+          });
+      }
+
+      function handleUnlock(section) {
+        clearLockError(section);
+        return refreshInvitationState({
+          passwordWishes: document.getElementById('wishes-password-input')?.value || '',
+          passwordRsvp: document.getElementById('rsvp-password-input')?.value || ''
+        }).then(function (lockState) {
+          if (!lockState) return;
+          if (section === 'wishes' && lockState.wishesLocked) {
+            showLockError(section, 'Mật khẩu lời chúc không đúng.');
+          } else if (section === 'rsvp' && lockState.rsvpLocked) {
+            showLockError(section, 'Mật khẩu RSVP không đúng.');
+          }
+        }).catch(function () {
+          showLockError(section, 'Không thể xác thực, vui lòng thử lại.');
+        });
+      }
+
+      window.handleUnlock = handleUnlock;
+      window.__guineResolvePasswordParams = function (invitationContext) {
+        var params = resolvePasswordParams({ slug: invitationContext && invitationContext.slug });
+        return {
+          slug: params.slug,
+          passwordWishes: params.passwordWishes,
+          wishesPassword: params.passwordWishes,
+          passwordRsvp: params.passwordRsvp,
+          rsvpPassword: params.passwordRsvp,
+          password_wishes: params.passwordWishes,
+          password_rsvp: params.passwordRsvp
+        };
+      };
+      window.__guineRefreshInvitationState = function (options) {
+        return refreshInvitationState(options || {});
+      };
+
+      function openDetailModal() {
+        const modal = document.getElementById('detail-modal');
+        if (modal) {
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+        }
+      }
+
+      function closeDetailModal() {
+        const modal = document.getElementById('detail-modal');
+        if (modal) {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      // Đóng modal khi click bên ngoài
+      document.addEventListener('DOMContentLoaded', () => {
+        const modal = document.getElementById('detail-modal');
+        if (modal) {
+          modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+              closeDetailModal();
+            }
+          });
+        }
+      });
+
+      // Đóng modal bằng phím Escape
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeDetailModal();
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', () => {
+        var slug = resolvePageSlugSafe();
+        updateLockPanels();
+
+        if (slug) {
+          refreshInvitationState({ slug: slug }).catch(function () {
+            updateConfirmationTable();
+          });
+          return;
+        }
+
+        updateConfirmationTable();
+      });
+
+      // ========================================
+      // EDITOR INTEGRATION: Slug & Invitation Info
+      // ========================================
+      (function initEditorIntegration() {
+        // Resolve invitation slug from multiple sources
+        function resolvePageSlug() {
+          try {
+            // 0) Global variable (set by chrome scripts or compile override)
+            var slug = window.invitation_slug || '';
+            if (slug) return slug;
+
+            // 1) Subdomain — nguồn truth trên .thieponline.net
+            var hostname = window.location.hostname;
+            var parts = hostname.split('.');
+            if (parts.length >= 3 && parts[parts.length - 1] !== 'localhost') {
+              return parts[0];
+            }
+
+            // 2) Query param
+            var q = new URLSearchParams(window.location.search);
+            if (q.get('slug')) return q.get('slug');
+            if (q.get('invitationSlug')) return q.get('invitationSlug');
+            if (q.get('invitation_slug')) return q.get('invitation_slug');
+
+            // 3) Hash fragment
+            var hash = window.location.hash;
+            var hashMatch = hash.match(/slug=([^&]+)/);
+            if (hashMatch) return decodeURIComponent(hashMatch[1]);
+
+            // 4) Meta tag (static fallback)
+            var metaSlug = document.querySelector('meta[name="invitation-slug"]');
+            if (metaSlug && metaSlug.content) return metaSlug.content;
+
+            return 'dung-mau1';
+          } catch (e) {
+            console.warn('Error resolving slug:', e);
+            return 'dung-mau1';
+          }
+        }
+
+        // Store invitation info for editor
+        window.invitationInfo = {
+          slug: resolvePageSlug(),
+          uuid: window.invitation_uuid || null,
+          isEditorMode: window.location.search.includes('editor') || window.location.search.includes('preview')
+        };
+
+        // Expose for editor scripts
+        window.getInvitationSlug = resolvePageSlug;
+      })();
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+
+        setTimeout(() => {
+          particles = [];
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }, 500);
+      }
+
+      window.closeModal = closeModal;
+
+      function copyToClipboard(text, element) {
+        navigator.clipboard.writeText(text).then(() => {
+          const tooltip = element.querySelector('.copy-tooltip');
+          tooltip.classList.add('show');
+
+          setTimeout(() => {
+            tooltip.classList.remove('show');
+          }, 2000);
+        }).catch((err) => {
+          console.error('Failed to copy: ', err);
+        });
+      }
+
+      window.copyToClipboard = copyToClipboard;
+      window.openDetailModal = openDetailModal;
+      window.closeDetailModal = closeDetailModal;
+
+      let lastCalendarRenderKey = '';
+      let calendarSyncQueued = false;
+
+      function renderWeddingCalendar() {
+        const grid = document.getElementById('calendar-grid');
+        if (!grid) return;
+
+        const selectedDate = parseWeddingDateFromDom();
+        const selectedMonth = selectedDate.getMonth();
+        const selectedYear = selectedDate.getFullYear();
+        const weddingDay = selectedDate.getDate();
+        const firstDayOffset = new Date(selectedYear, selectedMonth, 1).getDay();
+        const daysInMonth = new Date(selectedYear, selectedMonth + 1, 0).getDate();
+        const expectedCellCount = firstDayOffset + daysInMonth;
+        const renderKey = `${selectedYear}-${selectedMonth}-${weddingDay}-${daysInMonth}-${firstDayOffset}`;
+
+        if (
+          renderKey === lastCalendarRenderKey &&
+          grid.querySelectorAll('.calendar-day').length >= expectedCellCount
+        ) {
+          return;
+        }
+
+        const calendarMonthLabel = document.querySelector('.calendar-top [data-editable="calendar-month"]');
+        if (calendarMonthLabel) {
+          calendarMonthLabel.textContent = `Tháng ${String(selectedMonth + 1).padStart(2, '0')}`;
+        }
+
+        let gridHTML = '';
+        for (let i = 0; i < firstDayOffset; i++) {
+          gridHTML += '<div class="calendar-day empty" aria-hidden="true"></div>';
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          if (day === weddingDay) {
+            gridHTML += `<div class="calendar-day highlight"><span class="calendar-heart"><span>${weddingDay}</span></span></div>`;
+          } else {
+            gridHTML += `<div class="calendar-day">${day}</div>`;
+          }
+        }
+
+        grid.innerHTML = gridHTML;
+        lastCalendarRenderKey = renderKey;
+      }
+
+      function queueCalendarSync() {
+        if (calendarSyncQueued) return;
+        calendarSyncQueued = true;
+        requestAnimationFrame(() => {
+          calendarSyncQueued = false;
+          syncWeddingDateFromDom();
+          renderWeddingCalendar();
+        });
+      }
+
+      function ensureWeddingCalendarRendered() {
+        const grid = document.getElementById('calendar-grid');
+        if (!grid) return;
+
+        const selectedDate = parseWeddingDateFromDom();
+        const expected =
+          new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1).getDay()
+          + new Date(selectedDate.getFullYear(), selectedDate.getMonth() + 1, 0).getDate();
+        const dayCount = grid.querySelectorAll('.calendar-day').length;
+
+        if (dayCount < expected) {
+          lastCalendarRenderKey = '';
+          queueCalendarSync();
+        }
+      }
+
+      function setupWeddingDateSync() {
+        const observeConfig = {
+          attributes: true,
+          childList: true,
+          characterData: true,
+          subtree: true
+        };
+
+        const watchTargets = [
+          document.querySelector('.hero-date[data-editdate]'),
+          document.querySelector('[data-editable="calendar-month"]'),
+          document.querySelector('[data-editable="calendar-day"]'),
+          document.querySelector('[data-editable="calendar-year"]')
+        ].filter(Boolean);
+
+        const syncObserver = new MutationObserver(() => {
+          queueCalendarSync();
+        });
+        watchTargets.forEach((target) => syncObserver.observe(target, observeConfig));
+
+        const calendarSection = document.querySelector('section.calendar');
+        if (calendarSection) {
+          const sectionObserver = new MutationObserver(() => {
+            ensureWeddingCalendarRendered();
+          });
+          sectionObserver.observe(calendarSection, { childList: true, subtree: true });
+        }
+
+        window.addEventListener('message', () => {
+          queueCalendarSync();
+        });
+
+        window.addEventListener('focus', () => {
+          ensureWeddingCalendarRendered();
+        });
+      }
+
+      setupWeddingDateSync();
+      queueCalendarSync();
+
+      if (isEditorMode) {
+        // Robust RAF-based recovery with exponential backoff – avoids setInterval fighting editor DOM rehydration
+        (function scheduleCalendarRecovery(delays) {
+          if (!delays || delays.length === 0) return;
+          var delay = delays[0];
+          var remaining = delays.slice(1);
+          setTimeout(function () {
+            ensureWeddingCalendarRendered();
+            if (remaining.length > 0) {
+              scheduleCalendarRecovery(remaining);
+            } else {
+              // After all timed attempts, use a single long-interval RAF check as final safety net
+              var lastCheck = 0;
+              function rafCheck(ts) {
+                if (ts - lastCheck >= 3000) {
+                  lastCheck = ts;
+                  ensureWeddingCalendarRendered();
+                }
+                requestAnimationFrame(rafCheck);
+              }
+              requestAnimationFrame(rafCheck);
+            }
+          }, delay);
+        })([0, 250, 800, 1600, 3500]);
+      } else {
+        renderWeddingCalendar();
+      }
+
+      const galleryTrack = document.getElementById('gallery-track');
+      const gallerySlides = Array.from(document.querySelectorAll('.gallery-slide'));
+      const galleryPrev = document.getElementById('gallery-prev');
+      const galleryNext = document.getElementById('gallery-next');
+
+      let currentGalleryIndex = 0;
+      let galleryTimer = null;
+
+      function updateGallerySlider() {
+        if (!galleryTrack || gallerySlides.length === 0) return;
+        galleryTrack.style.transform = `translateX(-${currentGalleryIndex * 100}%)`;
+      }
+
+      function goToGallerySlide(index) {
+        if (gallerySlides.length === 0) return;
+        currentGalleryIndex = (index + gallerySlides.length) % gallerySlides.length;
+        updateGallerySlider();
+      }
+      window.goToGallerySlide = goToGallerySlide;
+
+      function startGalleryAutoplay() {
+        if (gallerySlides.length <= 1) return;
+        stopGalleryAutoplay();
+        galleryTimer = setInterval(() => {
+          goToGallerySlide(currentGalleryIndex + 1);
+        }, 3500);
+      }
+
+      function stopGalleryAutoplay() {
+        if (galleryTimer) {
+          clearInterval(galleryTimer);
+          galleryTimer = null;
+        }
+      }
+
+      if (galleryPrev && galleryNext && galleryTrack) {
+        galleryPrev.addEventListener('click', () => {
+          goToGallerySlide(currentGalleryIndex - 1);
+          startGalleryAutoplay();
+        });
+
+        galleryNext.addEventListener('click', () => {
+          goToGallerySlide(currentGalleryIndex + 1);
+          startGalleryAutoplay();
+        });
+
+        galleryTrack.addEventListener('mouseenter', stopGalleryAutoplay);
+        galleryTrack.addEventListener('mouseleave', startGalleryAutoplay);
+
+        updateGallerySlider();
+        startGalleryAutoplay();
+      }
+
+      // Support editor iframe where clicks may be intercepted by the editor UI.
+      // Use capture-phase listeners to ensure the slide navigation runs even
+      // when the editor attaches its own handlers during click processing.
+      if (galleryPrev) {
+        galleryPrev.addEventListener('click', (e) => {
+          try {
+            goToGallerySlide(currentGalleryIndex - 1);
+            startGalleryAutoplay();
+            e.stopPropagation();
+          } catch (_) { }
+        }, true);
+      }
+      if (galleryNext) {
+        galleryNext.addEventListener('click', (e) => {
+          try {
+            goToGallerySlide(currentGalleryIndex + 1);
+            startGalleryAutoplay();
+            e.stopPropagation();
+          } catch (_) { }
+        }, true);
+      }
+
+      // ===== GALLERY LIGHTBOX (standard pattern from template-1) =====
+      (function () {
+        var lightboxEl = document.getElementById('galleryLightbox');
+        var lightboxImg = document.getElementById('galleryLightboxImg');
+        var lbCurrent = document.getElementById('galleryLightboxCurrent');
+        var lbTotal = document.getElementById('galleryLightboxTotal');
+        if (!lightboxEl || !lightboxImg) return;
+
+        function isEditorMode() {
+          return document.documentElement.classList.contains('editor-mode') || !!window.__htmlEditorHooked;
+        }
+
+        var galleryImages = [];
+        var currentIndex = 0;
+
+        function collectImages() {
+          galleryImages = [];
+          document.querySelectorAll('.gallery-slide').forEach(function (img) {
+            galleryImages.push({ el: img, src: img.currentSrc || img.src });
+          });
+        }
+
+        function updateLightboxImage() {
+          lightboxImg.style.animation = 'none';
+          void lightboxImg.offsetHeight;
+          lightboxImg.style.animation = 'lightboxZoom .35s ease';
+          lightboxImg.src = galleryImages[currentIndex] ? galleryImages[currentIndex].src : '';
+          if (lbCurrent) lbCurrent.textContent = currentIndex + 1;
+        }
+
+        function syncChromeHide() {
+          try {
+            if (typeof window.__guineSyncChromeLightbox === 'function') {
+              window.__guineSyncChromeLightbox();
+            } else {
+              var chromeRoot = document.getElementById('final-mobile-chrome');
+              var open = lightboxEl.classList.contains('active');
+              if (chromeRoot) {
+                if (open) chromeRoot.setAttribute('data-lightbox-open', 'true');
+                else chromeRoot.removeAttribute('data-lightbox-open');
+              }
+              if (document.body) {
+                if (open) document.body.setAttribute('data-lightbox-open', 'true');
+                else document.body.removeAttribute('data-lightbox-open');
+              }
+            }
+          } catch (_) { }
+        }
+
+        window.openGallery = function (idx) {
+          if (isEditorMode()) return;
+          if (!galleryImages.length) collectImages();
+          if (!galleryImages.length) return;
+          currentIndex = idx;
+          if (lbTotal) lbTotal.textContent = galleryImages.length;
+          updateLightboxImage();
+          lightboxEl.classList.add('active');
+          lightboxEl.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          stopGalleryAutoplay();
+          syncChromeHide();
+        };
+
+        window.closeGallery = function () {
+          lightboxEl.classList.remove('active');
+          lightboxEl.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+          startGalleryAutoplay();
+          syncChromeHide();
+        };
+
+        window.nextImage = function () {
+          if (!galleryImages.length) return;
+          currentIndex = (currentIndex + 1) % galleryImages.length;
+          updateLightboxImage();
+        };
+
+        window.prevImage = function () {
+          if (!galleryImages.length) return;
+          currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+          updateLightboxImage();
+        };
+
+        document.getElementById('galleryLightboxClose').addEventListener('click', window.closeGallery);
+        document.getElementById('galleryLightboxNext').addEventListener('click', window.nextImage);
+        document.getElementById('galleryLightboxPrev').addEventListener('click', window.prevImage);
+        document.getElementById('galleryLightboxContent').addEventListener('click', function (e) {
+          if (e.target === this) window.closeGallery();
+        });
+        lightboxEl.addEventListener('click', function (e) {
+          if (e.target === lightboxEl) window.closeGallery();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (!lightboxEl.classList.contains('active')) return;
+          if (e.key === 'Escape') window.closeGallery();
+          if (e.key === 'ArrowRight') window.nextImage();
+          if (e.key === 'ArrowLeft') window.prevImage();
+        });
+
+        collectImages();
+        galleryImages.forEach(function (item, idx) {
+          item.el.addEventListener('click', function () {
+            if (isEditorMode()) return;
+            window.openGallery(idx);
+          });
+        });
+      })();
+
+      // ========================================
+      // NOTIFICATION HELPER
+      // ========================================
+      function showNotification(message, isError) {
+        if (!isError && modal) {
+          var msgEl = document.getElementById('modal-msg');
+          if (msgEl) msgEl.textContent = message;
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+          return;
+        }
+        var toast = document.getElementById('temp-toast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'temp-toast';
+          toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e74c3c;color:#fff;padding:12px 24px;border-radius:8px;z-index:99999;font-size:14px;max-width:90vw;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:opacity 0.3s;pointer-events:none;';
+          document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.style.opacity = '1';
+        setTimeout(function () { toast.style.opacity = '0'; }, 3500);
+      }
+
+      // ========================================
+      // handleSubmit — RSVP form + combined Wishes
+      // ========================================
+      window.handleSubmit = async function handleSubmit(event) {
+        if (event && event.preventDefault) event.preventDefault();
+        if (isSubmitting) return false;
+
+        var form = document.getElementById('rsvp-form');
+        if (!form) return false;
+
+        if (form.checkValidity && !form.checkValidity()) {
+          if (form.reportValidity) form.reportValidity();
+          return false;
+        }
+
+        var guestName = (document.getElementById('rsvp-name')?.value || '').trim();
+        var phone = (document.getElementById('rsvp-phone')?.value || '').trim();
+        var statusEl = document.getElementById('rsvp-status');
+        var rawStatus = statusEl ? statusEl.value : 'yes';
+        var guests = parseInt(document.getElementById('rsvp-guests')?.value || '1', 10) || 1;
+        var message = (document.getElementById('rsvp-diet')?.value || '').trim();
+
+        if (!guestName) {
+          showNotification('Vui lòng nhập họ tên!', true);
+          return false;
+        }
+
+        isSubmitting = true;
+        if (submitBtn) submitBtn.disabled = true;
+        if (btnText) btnText.textContent = 'Đang gửi...';
+        if (btnSpinner) btnSpinner.classList.remove('hidden');
+
+        try {
+          // Resolve slug
+          var slug = resolvePageSlugSafe() || '';
+
+          // Resolve UUID: ưu tiên window.invitationLockStatus -> window.invitation_uuid -> fetch API
+          var uuid = '';
+          var lockStatus = window.invitationLockStatus || {};
+          if (lockStatus.uuid && lockStatus.uuid.indexOf('-') !== -1) {
+            uuid = lockStatus.uuid;
+          } else if (window.invitation_uuid && window.invitation_uuid.indexOf('-') !== -1) {
+            uuid = window.invitation_uuid;
+          }
+
+          if (!uuid && slug) {
+            try {
+              var resp = await fetch('https://api.guine.vn/api/v1/wedding/invitation?slug=' + encodeURIComponent(slug), {
+                method: 'GET',
+                headers: { Accept: 'application/json' }
+              });
+              var data = await resp.json();
+              var apiPayload = typeof resolveApiPayload === 'function' ? resolveApiPayload(data) : (data.data || data);
+              var invitation = apiPayload && apiPayload.invitation;
+              if (invitation && invitation.uuid && invitation.uuid.indexOf('-') !== -1) {
+                uuid = invitation.uuid;
+                if (typeof syncLockStatus === 'function') {
+                  syncLockStatus({ uuid: uuid, slug: slug });
+                }
+              }
+            } catch (e) {
+              console.warn('[handleSubmit] Cannot fetch UUID:', e);
+            }
+          }
+
+          // Resolve password params
+          var passwords = typeof resolvePasswordParams === 'function' ? resolvePasswordParams({ slug: slug }) : {};
+          var rsvpPassword = passwords.passwordRsvp || '';
+
+          // Build RSVP payload with all password aliases
+          var status = rawStatus === 'yes' ? 'attending' : 'declined';
+          var rsvpPayload = {
+            guest_name: guestName,
+            phone: phone,
+            number_of_guests: guests,
+            status: status,
+            message: message || null,
+            invitation_uuid: uuid,
+            slug: slug,
+            passwordRsvp: rsvpPassword,
+            password_rsvp: rsvpPassword,
+            rsvpPassword: rsvpPassword
+          };
+
+          if (message) {
+            // Has message → submit both RSVP + Wishes
+            var wishesPassword = passwords.passwordWishes || '';
+            var wishPayload = {
+              guest_name: guestName,
+              message: message,
+              invitation_uuid: uuid,
+              slug: slug,
+              passwordWishes: wishesPassword,
+              password_wishes: wishesPassword,
+              wishesPassword: wishesPassword
+            };
+
+            var results = await Promise.allSettled([
+              fetch('https://api.guine.vn/api/v1/wedding/rsvp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(rsvpPayload)
+              }),
+              fetch('https://api.guine.vn/api/v1/wedding/wishes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(wishPayload)
+              })
+            ]);
+
+            var rsvpOk = results[0].status === 'fulfilled' && results[0].value.ok;
+            var wishOk = results[1].status === 'fulfilled' && results[1].value.ok;
+
+            if (rsvpOk && wishOk) {
+              showNotification('Cảm ơn bạn đã xác nhận tham dự và gửi lời chúc!');
+              form.reset();
+            } else if (rsvpOk && !wishOk) {
+              showNotification('Xác nhận tham dự thành công, nhưng lời chúc gửi thất bại.');
+              form.reset();
+            } else if (!rsvpOk && wishOk) {
+              showNotification('Lời chúc đã gửi nhưng xác nhận tham dự thất bại!', true);
+            } else {
+              showNotification('Gửi thất bại, vui lòng thử lại!', true);
+            }
+          } else {
+            // No message → submit RSVP only
+            var response = await fetch('https://api.guine.vn/api/v1/wedding/rsvp', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(rsvpPayload)
+            });
+
+            if (response.ok) {
+              showNotification('Cảm ơn bạn đã xác nhận tham dự!');
+              form.reset();
+            } else {
+              try {
+                var errData = await response.json();
+                showNotification(errData.message || 'Gửi thất bại, vui lòng thử lại!', true);
+              } catch (_) {
+                showNotification('Gửi thất bại, vui lòng thử lại!', true);
+              }
+            }
+          }
+
+          // Refresh data after successful submit
+          if (slug && typeof refreshInvitationState === 'function') {
+            refreshInvitationState({ slug: slug }).catch(function (err) {
+              console.warn('[handleSubmit] Refresh failed:', err);
+            });
+          }
+        } catch (error) {
+          console.error('[handleSubmit] Error:', error);
+          showNotification('Gửi thất bại, vui lòng thử lại!', true);
+        } finally {
+          isSubmitting = false;
+          if (submitBtn) submitBtn.disabled = false;
+          if (btnText) btnText.textContent = 'Gửi xác nhận';
+          if (btnSpinner) btnSpinner.classList.add('hidden');
+        }
+
+        return false;
+      };
+
+      // MAP UPDATE LISTENER — realtime từ editor panel
+      // ========================================
+      window.addEventListener('message', function (event) {
+        try {
+          var data = event && event.data;
+          if (!data || data.type !== 'map:update') return;
+
+          var payload = data.payload || {};
+          var mapIframe = document.querySelector('iframe[data-edit-map="map"], iframe[data-edit-map]');
+          if (!mapIframe) return;
+
+          var newSrc = '';
+          if (payload.embedUrl) {
+            newSrc = payload.embedUrl;
+          } else if (payload.lat !== undefined && payload.lng !== undefined) {
+            var zoom = payload.zoom !== undefined ? payload.zoom : 15;
+            newSrc = 'https://www.google.com/maps?q=' + payload.lat + ',' + payload.lng + '&z=' + zoom + '&output=embed';
+          } else if (payload.address) {
+            newSrc = 'https://www.google.com/maps?q=' + encodeURIComponent(payload.address) + '&output=embed';
+          }
+
+          if (newSrc && mapIframe.src !== newSrc) {
+            mapIframe.src = newSrc;
+          }
+        } catch (e) {
+          console.warn('[MapUpdate] Error:', e);
+        }
+      });
+
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Thiệp sinh nhật 02</title>
+<meta name="description" content="Thiệp sinh nhật online>
+
+<!-- Fonts thực sự được dùng trong thiệp -->
+<link rel="stylesheet" href="https://cdn-resource.zenlove.me/fonts/webfonts/poetsenone/font.css">
+<link rel="stylesheet" href="https://cdn-resource.zenlove.me/fonts/webfonts/lora-regular/font.css">
+
+<style>
+/* =========================================================
+   1) RESET CƠ BẢN
+   ========================================================= */
+* , *::before, *::after { box-sizing: border-box; }
+html {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: "Lora Regular", "Lora", system-ui, sans-serif;
+  line-height: 1.425;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #fff;
+}
+img { max-width: 100%; height: auto; display: block; border-style: none; }
+a { text-decoration: none; color: inherit; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* =========================================================
+   2) KHUNG THIỆP (page-root-container)
+   ========================================================= */
+#zen-app-view {
+  position: relative;
+  max-width: 500px;
+  margin: 0 auto;
+  background: #fff;
+}
+.card-scroll {
+  position: relative;
+  overflow: visible;
+}
+
+#page-root-container {
+  position: relative;
+  width: 500px;
+  min-height: 6005px;
+  background-color: #fff;
+  overflow: hidden;
+}
+
+/* mỗi khối nội dung (text / ảnh) đều được định vị tuyệt đối bằng inline-style,
+   nên ở đây chỉ cần đảm bảo animation hiển thị full (không còn ẩn opacity:0 do JS chưa chạy) */
+[data-node-id] { opacity: 1 !important; }
+
+/* =========================================================
+   3) TEXT BOX
+   ========================================================= */
+.text-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+.text-box p, .text-box div { margin: 0; }
+
+/* =========================================================
+   4) PHOTO / ẢNH
+   ========================================================= */
+.photo-component {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.photo-bg-wrap {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+}
+
+/* =========================================================
+   5) ĐẾM NGƯỢC (COUNTDOWN FLIP CLOCK)
+   ========================================================= */
+.count-down { font-family: Arial, sans-serif; }
+.count-flip {
+  display: flex;
+  gap: 6px;
+}
+.c-com {
+  min-width: 64px;
+  padding: 6px 0;
+  text-align: center;
+}
+.c-wrap { display: flex; flex-direction: column; align-items: center; }
+.c-num { display: flex; }
+.c-num {
+  display: flex;
+  justify-content: center;
+}
+.c-num .curr-num {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.c-num .next-num { display: none; } /* chỉ dùng khi có animation lật số bằng JS */
+.c-text {
+  margin-top: 2px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   6) LỊCH (CALENDAR)
+   ========================================================= */
+.calendar-container { position: relative; overflow: hidden; }
+.calendar-frame { position: absolute; top: 0; left: 0; text-align: center; padding: 20px; width: 100%; height: 100%; display: flex; flex-direction: column; }
+.calendar-month { display: block; font-size: 1.3rem; letter-spacing: 0.1em; color: #ee4a84; margin-bottom: 10px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; text-align: center; flex: 1; }
+.calendar-grid span { font-size: 0.85rem; padding: 5px 0; color: #333; }
+.calendar-grid span:empty { visibility: hidden; }
+.calendar-grid .heart { background: #ee4a84; color: #fff; border-radius: 50%; font-weight: 500; position: relative; }
+.calendar-grid .heart::after { content: "♥"; position: absolute; top: -6px; right: -4px; font-size: 0.5rem; color: rgba(238,74,132,0.8); animation: beat 1.5s ease-in-out infinite; }
+@keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+.text-white { color: #fff; }
+
+/* =========================================================
+   7) NÚT (BUTTON BOX)
+   ========================================================= */
+.button-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+.button-box:hover { transform: translateY(-2px); }
+.button-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* =========================================================
+   9) BẢN ĐỒ
+   ========================================================= */
+.map-box { position: relative; width: 100%; height: 100%; }
+.map-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+.map-open-btn {
+  position: absolute;
+  bottom: 8px; left: 0; right: 0;
+  text-align: center;
+}
+.map-open-btn span {
+  display: inline-block;
+  background: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.map-close-btn {
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+
+/* =========================================================
+   10) THANH CÔNG CỤ - chỉ còn nút menu góc trên phải
+   ========================================================= */
+.toolbar-toggle-button {
+  position: fixed;
+  top: 12px; right: 12px;
+  z-index: 70;
+}
+
+/* =========================================================
+   12) WATERMARK
+   ========================================================= */
+.watermark {
+  position: fixed;
+  left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom));
+  text-align: center;
+  z-index: 40;
+  pointer-events: none;
+}
+.watermark-content {
+  display: inline-block;
+  background: rgba(255,255,255,.85);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: #888;
+}
+.watermark-link { color: #e54153; font-weight: 600; margin-left: 4px; pointer-events: auto; }
+
+/* =========================================================
+   13) HIỆU ỨNG (chỉ giữ các keyframes thực sự được dùng)
+   ========================================================= */
+@keyframes animation-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(3deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+/* =========================================================
+   14) RESPONSIVE
+   ========================================================= */
+@media (max-width: 520px) {
+  #zen-app-view { overflow: visible; }
+  #page-root-container {
+    width: 500px;
+    transform: scale(calc(100vw / 500px));
+    transform-origin: top left;
+    overflow: hidden;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="zen-app-view">
+  <div class="card-scroll">
+    <div id="page-root-container">
+
+      <!-- Address label -->
+      <div data-node-id="GBa29UuwZN" style="position:absolute; top:4151.3px; left:59px; width:167px;">
+        <div class="text-box" style="justify-content:flex-start;">
+          <div style="color:#ee4a84; font-size:34px; font-family:PoetsenOne;">Address /</div>
+        </div>
+      </div>
+
+      <!-- Thơ 1 -->
+      <div data-node-id="_n1YlYckAS" style="position:absolute; top:2314.94px; left:11.5px; width:475px;">
+        <div class="text-box" style="justify-content:flex-end;">
+          <div style="color:#000; font-size:19px; line-height:1.6; text-align:right;">
+            Mỗi tuổi một món quà,<div>mỗi bước lớn lên là một niềm vui.</div>
+            <div>Chúc con luôn khỏe mạnh và lớn lên bình an.</div>
+            <div>—</div>
+            <div>Mong những ngày tháng phía trước,</div>
+            <div>đôi mắt luôn chứa đầy trời sao và biển lớn,</div>
+            <div>trong tim cất giữ bao điều kỳ diệu và mộng mơ,</div>
+            <div>mãi mãi là mặt trời nhỏ lấp lánh ánh sáng.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Câu chúc trung tâm -->
+      <div data-node-id="eZTuIqYltQ" style="position:absolute; top:1216.79px; left:59.5px; width:475px;">
+        <div class="text-box" style="justify-content:center;">
+          <div style="color:#000; font-size:20px; line-height:1.6; text-align:center;">
+            Từ số đơn sang số đôi,<div>mỗi bước lớn lên là một huy chương,</div>
+            <div>mỗi tuổi mới là cánh cửa của vô hạn</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-node-id="6tFxYeVid2" style="position:absolute; top:1038.79px; left:11.5px; width:475px;">
+        <div class="text-box" style="justify-content:flex-end;">
+          <div style="color:#ee4a84; font-size:19px; font-weight:bold; text-align:right;">— Vũ Châu Anh</div>
+        </div>
+      </div>
+
+      <div data-node-id="9Kzub-LZpW" style="position:absolute; top:103.76px; left:12.5px; width:475px;">
+        <div class="text-box" style="justify-content:flex-end;">
+          <div style="color:#000; font-size:19px; text-align:right;">Có bánh cho bạn, có vui cho cả hai~</div>
+        </div>
+      </div>
+
+      <div data-node-id="hsICHKVg7K" style="position:absolute; top:54.56px; left:218.5px; width:200px;">
+        <div class="text-box" style="justify-content:flex-start;">
+          <div style="color:#cfcfcf; font-size:18px; font-family:Arial;" data-editable="event-date" data-editdate="data-date" data-editdate-format="DD · MM · YYYY" data-editdate-value="28 · 07 · 2026">28.07.2026</div>
+        </div>
+      </div>
+
+      <div data-node-id="F6ZmBLXKk9" style="position:absolute; top:18.26px; left:10px; width:475px;">
+        <div class="text-box" style="justify-content:flex-start;">
+          <div style="color:#000; font-size:19px;">Tuổi +1 · mở khóa một tuổi mới · vui vẻ không ngừng!</div>
+        </div>
+      </div>
+
+      <div data-node-id="LsvdDfMIrM" style="position:absolute; top:53.26px; left:8.5px; width:200px;">
+        <div class="text-box" style="justify-content:flex-start;">
+          <div style="color:#9acbe5; font-size:18px; font-family:Arial;">#BậtChếĐộSinhNhật 🎂</div>
+        </div>
+      </div>
+
+      <!-- Ảnh lớn đầu thiệp -->
+      <div data-node-id="ffSCWD3mI6" style="position:absolute; top:177.26px; left:50.07px; width:399.95px; height:532.9px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAwMTIwMjUtNS0xMy1rSFByRGZHWE5iMzZwRXdheEdHY2l5cFF3Undja2ZiS18xNzcwMTE1OTQ4X3NrMQ.jpeg');"></div></div>
+      </div>
+
+      <div data-node-id="rei-7gdrl_" style="position:absolute; top:136.69px; left:62.37px; width:115.6px; height:101.53px; transform:rotate(339.15deg);">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAxMDIwMjUtNS0xMy1rM0VUNHBlV0N5YWZEaVJFV3NLc2RON0JCaFJ0anRwYl8xNzcwMTE1OTQ3X2h1cg.png');"></div></div>
+      </div>
+
+      <div data-node-id="Yg-vTtLY2T" style="position:absolute; top:655.4px; left:212.49px; width:276.8px; height:95.78px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAwOTIwMjUtNS0xMy1lc3dRd3lmeVJ6akhCM2tHS1N5U3hkYUY1QmZrYUVGWF8xNzcwMTE1OTQ4X2YxeQ.png');"></div></div>
+      </div>
+
+      <div data-node-id="01g28gvWhw" style="position:absolute; top:768.65px; left:19.44px; width:146.78px; height:173.34px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAxMTIwMjUtNS0xMy1wTkI2UVpOeTZFczZCUW5TbjREQ1A4RVRkaDQ2aFpYZl8xNzcwMTE1OTQ4X2V4MA.png');"></div></div>
+      </div>
+
+      <!-- Thơ 2: lời mời -->
+      <div data-node-id="BcDl2AouAP" style="position:absolute; top:811px; left:11.5px; width:475px;">
+        <div class="text-box" style="justify-content:flex-end;">
+          <div style="color:#000; font-size:19px; line-height:1.6; text-align:right;">
+            Thời gian lặng lẽ trôi qua,<div>lại đến lúc mình 'nâng cấp' rồi.</div>
+            <div>Muốn mời người quý giá nhất là bạn</div>
+            <div>đến chứng kiến tuổi mới của mình~</div>
+            <div>Tại buổi hẹn sẽ có thật nhiều bất ngờ,</div>
+            <div>cùng món quà đặc biệt dành riêng cho bạn.</div>
+            <div>Chỉ chờ bạn đến thôi đó!</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-node-id="S9s_cWIQWw" style="position:absolute; top:1172.6px; left:99.1px; width:401px; height:245px;">
+        <div class="photo-component" style="-webkit-mask-image:url('https://cdn-resource.zenlove.me/resources/crop-shapes/014.png'); mask-image:url('https://cdn-resource.zenlove.me/resources/crop-shapes/014.png'); mask-size:100% 100%; mask-repeat:no-repeat;">
+          <div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAwODIwMjUtNS0xMy1OY3pLVHc2V0tzY2RiWnRKaXpDWk5lWDVLMzNBQjJTYl8xNzcwMTE1OTQ4X2o2MA.png?crop=0,0,640,640');"></div>
+        </div>
+      </div>
+
+      <div data-node-id="F7pnF_0Dzt" style="position:absolute; top:1119.11px; left:24.3px; width:277.7px; height:96.09px; transform:rotate(352.87deg);">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAwOTIwMjUtNS0xMy1lc3dRd3lmeVJ6akhCM2tHS1N5U3hkYUY1QmZrYUVGWF8xNzcwMTE1OTQ4X2YxeQ.png');"></div></div>
+      </div>
+
+      <div data-node-id="Wa5o1QIih9" style="position:absolute; top:1371.1px; left:-0.05px; width:350.9px; height:467.54px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAwMjIwMjUtNS0xMy0yakZwQkY1ZHdXa2hKVEF6d25BRTdFVERmWnBFcmM2VF8xNzcwMTE1OTQ4X3Y2eA.jpeg');"></div></div>
+      </div>
+
+      <div data-node-id="Lfqsu0R6Od" style="position:absolute; top:1336.2px; left:275.88px; width:134.99px; height:118.55px; transform:rotate(13.02deg);">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAxMjIwMjUtNS0xMy1rM0VUNHBlV0N5YWZEaVJFV3NLc2RON0JCYjhlODEwYjItMzdmXzE3NzAxMTU5NDdfbGJ2.png');"></div></div>
+      </div>
+
+      <!-- Đồng hồ đếm ngược -->
+      <div data-node-id="1v3wJ3nuxm" class="count-down" style="position:absolute; top:1516.79px; left:380px; width:85px;">
+        <div class="count-flip" style="flex-direction:column;">
+          <div class="c-com"><div class="c-wrap"><div class="c-num"><span class="curr-num" id="days" style="color:#ee4a84;">00</span></div><div class="c-text" style="color:#ee4a84;">Ngày</div></div></div>
+          <div class="c-com"><div class="c-wrap"><div class="c-num"><span class="curr-num" id="hours" style="color:#ee4a84;">00</span></div><div class="c-text" style="color:#ee4a84;">Giờ</div></div></div>
+          <div class="c-com"><div class="c-wrap"><div class="c-num"><span class="curr-num" id="minutes" style="color:#ee4a84;">00</span></div><div class="c-text" style="color:#ee4a84;">Phút</div></div></div>
+          <div class="c-com"><div class="c-wrap"><div class="c-num"><span class="curr-num" id="seconds" style="color:#ee4a84;">00</span></div><div class="c-text" style="color:#ee4a84;">Giây</div></div></div>
+        </div>
+      </div>
+
+      <div data-node-id="g9d9r3CsRn" style="position:absolute; top:1810.1px; left:-0.4px; width:349.8px; height:446.54px;">
+        <div class="photo-component" style="-webkit-mask-image:url('https://cdn-resource.zenlove.me/resources/crop-shapes/018.png'); mask-image:url('https://cdn-resource.zenlove.me/resources/crop-shapes/018.png'); mask-size:100% 100%; mask-repeat:no-repeat;">
+          <div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAwODIwMjUtNS0xMy1OY3pLVHc2V0tzY2RiWnRKaXpDWk5lWDVLMzNBQjJTYl8xNzcwMTE1OTQ4X2o2MA.png?crop=0,0,640,640');"></div>
+        </div>
+      </div>
+
+      <div data-node-id="YCwkKxdN4S" style="position:absolute; top:1852.53px; left:0.05px; width:332.28px; height:339.73px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAwMzIwMjUtNS0xMy1uY2VaTkd6dHI4S25HV1J6c1dRajI0UnhNYmZTNVJqYV8xNzcwMTE1OTQ4X3l6Mw.jpeg?crop=0,0,1080,1080');"></div></div>
+      </div>
+
+      <div data-node-id="1W9WhuCOHT" style="position:absolute; top:1911.83px; left:386.5px; width:74px; height:73.55px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAxMzIwMjUtNS0xMy1SanR4WlNjcGhXek5GanM0enkyVEZtbXpBNGloQUE1RV8xNzcwMTE1OTQ4X2lwMw.png?crop=192,21,170,170');"></div></div>
+      </div>
+
+      <div data-node-id="FDo_fBB8j2" style="position:absolute; top:1993.62px; left:387.5px; width:74px; height:73.55px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAxMzIwMjUtNS0xMy1SanR4WlNjcGhXek5GanM0enkyVEZtbXpBNGloQUE1RV8xNzcwMTE1OTQ4X2lwMw.png?crop=22,19,170,170');"></div></div>
+      </div>
+
+      <div data-node-id="1J8VHzdJv0" style="position:absolute; top:2075.41px; left:387.5px; width:74px; height:73.55px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAxMzIwMjUtNS0xMy1SanR4WlNjcGhXek5GanM0enkyVEZtbXpBNGloQUE1RV8xNzcwMTE1OTQ4X2lwMw.png?crop=363,19,170,170');"></div></div>
+      </div>
+
+      <div data-node-id="5vD-4rJgqz" style="position:absolute; top:2254.6px; left:-0.4px; width:339px;">
+        <div class="text-box" style="justify-content:center;">
+          <div style="color:#ee4a84; font-size:22px; font-weight:bold; line-height:1.6; text-align:center;">Mở khóa thành tựu 10 tuổi!</div>
+        </div>
+      </div>
+
+      <div data-node-id="ChGNj8yp32" style="position:absolute; top:2635.18px; left:32.44px; width:435.2px; height:579.87px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAwNDIwMjUtNS0xMy14UFI1c0FYa2hYeFpSRWs4SHcyeEdpek5IcGo1MzhzRl8xNzcwMTE1OTQ4X282cQ.jpeg');"></div></div>
+      </div>
+
+      <div data-node-id="STJMp74ikc" style="position:absolute; top:2591.85px; left:361.75px; width:145.92px; height:128.15px; transform:rotate(10.99deg);">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAxMDIwMjUtNS0xMy1rM0VUNHBlV0N5YWZEaVJFV3NLc2RON0JCaFJ0anRwYl8xNzcwMTE1OTQ3X2h1cg.png');"></div></div>
+      </div>
+
+      <div data-node-id="lNw1TWmiid" style="position:absolute; top:3146.36px; left:23.7px; width:69.1px; height:109.04px; transform:rotate(7.12deg);">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAxNDE3MTI1NjM2Nzc2NjEzYTVkZDM2M2JkXzE3NzAxMTU5NDdfbDFk.png');"></div></div>
+      </div>
+
+      <div data-node-id="N2YSl1nbtc" style="position:absolute; top:3145.54px; left:86.85px; width:88.54px; height:111px; transform:rotate(356.37deg);">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAxNTE3MTI1NjM2NzM2NjEzYTVkOWFlNzRlXzE3NzAxMTU5NDhfNDRu.png');"></div></div>
+      </div>
+
+      <div data-node-id="DEUFJ71UsH" style="position:absolute; top:3349.63px; left:11.5px; width:475px;">
+        <div class="text-box" style="justify-content:center;">
+          <div style="color:#000; font-size:18px; line-height:1.6; text-align:center;">
+            "Thanh tiến độ cuộc đời đã tải đến 10%.<div>Hành trình tiếp theo,</div>
+            <div>hãy mang theo dũng khí và đam mê</div>
+            <div>để gom nhặt thêm thật nhiều cầu vồng và điều kỳ diệu." 🌈✨</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-node-id="J0ArW8Rema" style="position:absolute; top:3526.73px; left:171.55px; width:156.9px; height:60.04px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAxMzIwMjUtNS0xMy1SanR4WlNjcGhXek5GanM0enkyVEZtbXpBNGloQUE1RV8xNzcwMTE1OTQ4X2lwMw.png');"></div></div>
+      </div>
+
+      <!-- Lịch sự kiện -->
+      <div data-node-id="y5iHgP5Yy2" style="position:absolute; top:3636px; left:37.5px; width:423px; height:375.39px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAwODIwMjUtNS0xMy1OY3pLVHc2V0tzY2RiWnRKaXpDWk5lWDVLMzNBQjJTYl8xNzcwMTE1OTQ4X2o2MA.png');"></div></div>
+      </div>
+
+      <div data-node-id="2274hWkNgW" style="position:absolute; top:3662.08px; left:61.4px; width:375.2px; height:323.25px; z-index:18;" class="calendar-container calendar-location" data-scroll data-editdate-trigger="data-date">
+        <span data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD" data-editdate-value="29 · 07 · 2026" style="display:none">29</span>
+        <span data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM" data-editdate-value="29 · 07 · 2026" style="display:none">07</span>
+        <span data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY" data-editdate-value="29 · 07 · 2026" style="display:none">2026</span>
+        <div class="calendar-frame" data-editdate-trigger="data-date">
+          <span class="calendar-month" data-editdate="data-date" data-editdate-format="MONTH_EN YYYY" data-editdate-value="29 · 07 · 2026">July 2026</span>
+          <div class="calendar-grid" data-editdate-trigger="data-date">
+            <span>CN</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span>
+            <span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+            <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+            <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+            <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+            <span>27</span><span>28</span><span class="heart">29</span><span>30</span><span>31</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Địa điểm / thời gian -->
+      <div data-node-id="jj85D1rbhg" style="position:absolute; top:4072.89px; left:106.2px; width:113.8px;">
+        <div class="text-box" style="justify-content:flex-start;">
+          <div style="color:#ee4a84; font-size:34px; font-family:PoetsenOne;">Time /</div>
+        </div>
+      </div>
+
+      <div data-node-id="amNrV3-wUJ" style="position:absolute; top:4075.36px; left:226px; width:239px;">
+        <div class="text-box" style="justify-content:flex-start;">
+          <div style="color:#000; font-size:19px;" data-editable="event-date" data-editdate="data-date" data-editdate-format="DD · MM · YYYY" data-editdate-value="29 · 07 · 2026">Thứ Bảy | 20.05.2050<div data-editable="event-time">Âm lịch 22/4 | 12:00 PM</div></div>
+        </div>
+      </div>
+
+      <div data-node-id="GBa29UuwZN-2" style="position:absolute; top:4151.3px; left:59px; width:167px;">
+        <div class="text-box" style="justify-content:flex-start;">
+          <div style="color:#ee4a84; font-size:34px; font-family:PoetsenOne;" data-editable="location-label">Address /</div>
+        </div>
+      </div>
+
+      <div data-node-id="-P9jL414aW" style="position:absolute; top:4153.77px; left:226px; width:413px;">
+        <div class="text-box" style="justify-content:flex-start;">
+          <div style="color:#000; font-size:19px;" data-editable="location-data-addr">Nhà hàng ZenLove<div data-editable="location-detail">Số 1 Lương Yên, HN</div></div>
+        </div>
+      </div>
+
+      <div data-node-id="L20IW0BK80" style="position:absolute; top:4270px; left:-0.2px; width:498.8px; height:332.36px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAwODIwMjUtNS0xMy1OY3pLVHc2V0tzY2RiWnRKaXpDWk5lWDVLMzNBQjJTYl8xNzcwMTE1OTQ4X2o2MA.png');"></div></div>
+      </div>
+
+      <div data-node-id="TZi5GEM8J1" style="position:absolute; top:4270px; left:0.05px; width:249px; height:331.77px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAwNTIwMjUtNS0xMy0zWkZXa0pTTTZLUUtKbnJDQWZaaGI0d2RGTldjYWtXTl8xNzcwMTE1OTQ4X2o1aQ.jpeg');"></div></div>
+      </div>
+
+      <!-- Bản đồ -->
+      <div data-node-id="L3dbFmFCfp" style="position:absolute; top:4279.31px; left:257.2px; width:232.1px; height:314.91px;">
+        <div class="map-box">
+          <iframe title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-edit-map="true"
+            src="https://maps.google.com/maps?q=zenlove%20thi%E1%BB%87p%20c%C6%B0%E1%BB%9Bi%20online&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+          <a class="map-open-btn" data-edit-map-href="true" href="https://www.google.com/maps/search/?api=1&query=zenlove+thi%E1%BB%87p+c%C6%B0%E1%BB%9Bi+online" target="_blank" rel="noopener"><span data-editable="invite-cta">Mở trong Google Map</span></a>
+          <div class="map-close-btn" title="Đóng bản đồ">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2m0 4V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2m0 4.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path>
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div data-node-id="M0mUzzBK-0" style="position:absolute; top:4553.46px; left:190.3px; width:119.4px; height:104.86px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAxMjIwMjUtNS0xMy1rM0VUNHBlV0N5YWZEaVJFV3NLc2RON0JCYjhlODEwYjItMzdmXzE3NzAxMTU5NDdfbGJ2.png');"></div></div>
+      </div>
+
+      <div data-node-id="IlgDhJPBvw" style="position:absolute; top:4796.31px; left:17px; width:466px;">
+        <div class="text-box" style="justify-content:center;">
+          <div style="color:#000; font-size:18px; line-height:1.6; text-align:center;">
+            "Mười tuổi là chương mới của hành trình trưởng thành,<div>mỗi trang đều nên được viết đầy những câu chuyện kỳ diệu."</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-node-id="w_dP8E3XhD" style="position:absolute; top:4930.38px; left:191.22px; width:117.64px; height:138.92px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAxMTIwMjUtNS0xMy1wTkI2UVpOeTZFczZCUW5TbjREQ1A4RVRkaDQ2aFpYZl8xNzcwMTE1OTQ4X2V4MA.png');"></div></div>
+      </div>
+
+      <div data-node-id="taVbnwohLu" style="position:absolute; top:5123px; left:32.04px; width:434px; height:578.27px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAwNjIwMjUtNS0xMy1DNWoyak1iemFSQTRQVEtweDhtU0h6SDNubUJDQ1FZR18xNzcwMTE1OTQ4Xzdyag.jpeg');"></div></div>
+      </div>
+
+      <div data-node-id="WABVqOvwNH" style="position:absolute; top:5702px; left:11.5px; width:475px;">
+        <div class="text-box" style="justify-content:center;">
+          <div style="color:#000; font-size:17px; line-height:1.8; text-align:center;">
+            "Trân trọng mời bạn đến dự tiệc sinh nhật 10 tuổi của mình!<div>Bánh kem và trò chơi đã sẵn sàng, chỉ đợi bạn đến quẩy cùng thôi!" 🎂🎉</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-node-id="W9CrPJDBqW" style="position:absolute; top:5832.4px; left:113px; width:273.5px; height:94.64px;">
+        <div class="photo-component"><div class="photo-bg-wrap" style="background-image:url('https://cdn.zenlove.me/templates/c4a6b120-6043-4570-9807-562f99f9be46/images/MDAwOTIwMjUtNS0xMy1lc3dRd3lmeVJ6akhCM2tHS1N5U3hkYUY1QmZrYUVGWF8xNzcwMTE1OTQ4X2YxeQ.png');"></div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function getEventDate() {
+    var dayEl = document.querySelector('[data-editable="calendar-day"]');
+    var monthEl = document.querySelector('[data-editable="calendar-month"]');
+    var yearEl = document.querySelector('[data-editable="calendar-year"]');
+    if (!dayEl || !monthEl || !yearEl) return null;
+    var day = Number(dayEl.textContent.trim());
+    var month = Number(monthEl.textContent.trim());
+    var year = Number(yearEl.textContent.trim());
+    if (!day || !month || !year) return null;
+
+    // Dùng constructor theo giờ địa phương để không bị lệch ngày do múi giờ.
+    var eventDate = new Date(year, month - 1, day, 0, 0, 0, 0);
+    return Number.isNaN(eventDate.getTime()) ? null : eventDate;
+  }
+  function updateCountdown() {
+    var target = getEventDate();
+    if (!target) return;
+    var remainingSeconds = Math.max(0, Math.floor((target.getTime() - Date.now()) / 1000));
+    var days = Math.floor(remainingSeconds / 86400);
+    var hours = Math.floor((remainingSeconds % 86400) / 3600);
+    var minutes = Math.floor((remainingSeconds % 3600) / 60);
+    var seconds = remainingSeconds % 60;
+
+    document.getElementById('days').textContent = String(days).padStart(2, '0');
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+  }
+  function updateCalendar() {
+    var target = getEventDate();
+    if (!target) return;
+    var monthEl = document.querySelector('.calendar-month');
+    var gridEl = document.querySelector('.calendar-grid');
+    if (!monthEl || !gridEl) return;
+    var year = target.getFullYear();
+    var month = target.getMonth();
+    var monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var firstDay = new Date(year, month, 1).getDay();
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+    var eventDay = target.getDate();
+    var html = '<span>CN</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span>';
+    for (var i = 0; i < firstDay; i++) html += '<span></span>';
+    for (var d = 1; d <= daysInMonth; d++) {
+      html += d === eventDay ? '<span class="heart">' + d + '</span>' : '<span>' + d + '</span>';
+    }
+    gridEl.innerHTML = html;
+    monthEl.textContent = monthNames[month] + ' ' + year;
+  }
+  updateCountdown();
+  updateCalendar();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <style>html { overflow-x: hidden; max-width: 100vw; } body { overflow-x: hidden; max-width: 100vw; }</style>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Julian & Elena's Wedding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sage-green': '#4f8e4b',
+            'blush-pink': '#F4D9D0',
+            'petal-white': '#FBFAF5',
+            'deep-botanical': '#2D4B3F',
+          },
+          fontFamily: {
+            cursive: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    [data-aos] {
+      opacity: 0;
+      transition-property: transform, opacity;
+      transition-timing-function: ease-out;
+    }
+
+    [data-aos="fade-up"] {
+      transform: translateY(30px);
+    }
+
+    [data-aos="fade-down"] {
+      transform: translateY(-30px);
+    }
+
+    [data-aos="fade-left"] {
+      transform: translateX(30px);
+    }
+
+    [data-aos="fade-right"] {
+      transform: translateX(-30px);
+    }
+
+    [data-aos="zoom-in"] {
+      transform: scale(0.7);
+    }
+
+    [data-aos="zoom-out"] {
+      transform: scale(1.2);
+    }
+
+    [data-aos="slide-up"] {
+      transform: translateY(100%);
+    }
+
+    [data-aos="grayscale"] {
+      filter: grayscale(100%);
+      transition-property: filter, transform;
+    }
+
+    .aos-animate {
+      opacity: 1 !important;
+      transform: translate(0) scale(1) !important;
+    }
+
+    .animate-kenburn {
+      animation: kenburn 15s 2s infinite alternate;
+    }
+
+    @keyframes kenburn {
+      0% {
+        scale: 1;
+      }
+
+      100% {
+        scale: 1.3;
+      }
+    }
+  </style>
+  <style data-purpose="floral-decorations">
+.floral-corner-tl {
+      position: absolute;
+      top: -100px;
+      left: -50px;
+      width: 250px;
+      height: 250px;
+      background: url(https://pinvite.io/_next/image?url=%2Fassets%2Fimages%2Ftemplates%2Fwedding%2Fwebsite%2Feucalyptus%2FheroRightTop.webp&w=828&q=75) no-repeat;
+      background-size: contain;
+      z-index: 10;
+      opacity: 0.8;
+      pointer-events: none;
+      transform: rotate(160deg); 
+    }
+
+    .floral-corner-br {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 250px;
+      height: 250px;
+      background: url(https://pinvite.io/_next/image?url=%2Fassets%2Fimages%2Ftemplates%2Fwedding%2Fwebsite%2Feucalyptus%2FheroRightBottom.webp&w=640&q=75) no-repeat;
+      background-size: contain;
+      transform: rotate(180deg);
+      z-index: 10;
+      opacity: 0.8;
+      pointer-events: none
+    }
+
+    .soft-overlay {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(2px)
+    }
+
+    .parallax-bg {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const animationObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const target = entry.target;
+
+              const delay = target.getAttribute("data-aos-delay") || "0";
+              const duration =
+                target.getAttribute("data-aos-duration") || "800";
+
+              target.style.transitionDelay = `${delay}ms`;
+              target.style.transitionDuration = `${duration}ms`;
+
+              target.classList.add("aos-animate");
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      document
+        .querySelectorAll("[data-aos]")
+        .forEach((el) => animationObserver.observe(el));
+    });
+  </script>
+
+  <style>
+img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+    }
+  </style>
+
+<!-- CSS Variables & Theme -->
+    <style>
+      :root {
+        --dominant: rgb(146, 131, 98);
+        --dominant-dark: rgb(120, 108, 80);
+        --dominant-light: rgb(170, 155, 120);
+        --blue-light: #e6eff8;
+        --blue-soft: #d4e4f4;
+        --blue-pastel: #c5d9e8;
+        --blue-button: var(--dominant);
+        --blue-button-hover: var(--dominant-dark);
+        --cream: #faf6f1;
+        --cream-light: #f5f0e8;
+        --beige: #e8dfd3;
+        --beige-dark: #d9cec0;
+        --text-dark: var(--dominant);
+        --text-primary: var(--dominant);
+        --text-secondary: var(--dominant-dark);
+        --text-muted: var(--dominant-light);
+        --heading-color: var(--dominant);
+        --white: #ffffff;
+        --accent: var(--dominant);
+        --accent-light: rgba(146, 131, 98, 0.2);
+        --accent-dark: var(--dominant-dark);
+        --accent-soft: rgba(146, 131, 98, 0.1);
+        --card-bg: rgba(255, 255, 255, 0.85);
+        --card-bg-light: rgba(255, 255, 255, 0.95);
+        --border-light: rgba(200, 210, 220, 0.4);
+        --border-subtle: rgba(180, 190, 200, 0.3);
+        --shadow-soft: 0 8px 30px rgba(45, 62, 80, 0.08);
+        --shadow-hover: 0 15px 40px rgba(45, 62, 80, 0.12);
+        --font-serif: "Cormorant Garamond", Georgia, serif;
+        --font-display: "Libre Baskerville", serif;
+        --font-script: "Dancing Script", cursive;
+        --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    </style>
+
+<!-- RSVP Disabled Styling -->
+    <style>
+      /* Styling for disabled form elements in RSVP form */
+      #rsvpForm input:disabled,
+      #rsvpForm textarea:disabled,
+      #rsvpForm select:disabled,
+      #rsvpForm button:disabled {
+        opacity: 0.55;
+        filter: grayscale(100%);
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+
+      /* Declined: mute optional blocks (stone-like), kill misleading label hover */
+      #rsvpForm.rsvp-form--declined div:has(input[name="event"][disabled]) {
+        opacity: 0.72;
+        filter: grayscale(1);
+        background-color: #fafaf9 !important;
+        border-color: #e7e5e4 !important;
+        transition: opacity 0.2s ease, filter 0.2s ease;
+      }
+
+      #rsvpForm.rsvp-form--declined label:has(input[name="event"][disabled]) {
+        opacity: 0.85;
+        filter: grayscale(1);
+        cursor: not-allowed !important;
+        pointer-events: none;
+        background-color: #fafaf9 !important;
+        border-color: #e7e5e4 !important;
+        box-shadow: none !important;
+        color: #78716c !important;
+      }
+
+      #rsvpForm.rsvp-form--declined div:has(> button[onclick*="changeGuests"][disabled]) {
+        opacity: 0.72;
+        filter: grayscale(1);
+        pointer-events: none;
+        cursor: not-allowed;
+        background-color: #fafaf9 !important;
+        border-color: #e7e5e4 !important;
+      }
+    </style>
+
+<!-- Section: Gallery Lightbox -->
+    <style>
+      /* ========================================
+   GALLERY LIGHTBOX
+   ======================================== */
+      .lightbox {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 10000;
+        flex-direction: column;
+      }
+
+      .lightbox.active {
+        display: flex;
+      }
+
+      /* Lightbox Header & Toolbar */
+      .lightbox-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        align-items: center;
+        padding: 15px 20px;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+        z-index: 10;
+        flex-wrap: wrap;
+      }
+
+      .lightbox-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .toolbar-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        border: none;
+        color: var(--white);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+      }
+
+      .toolbar-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+      }
+
+      .toolbar-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .toolbar-divider {
+        width: 1px;
+        height: 24px;
+        background: rgba(255, 255, 255, 0.3);
+        margin: 0 8px;
+      }
+
+      .zoom-level {
+        color: var(--white);
+        font-size: 0.9rem;
+        min-width: 50px;
+        text-align: center;
+      }
+
+      .lightbox-close {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        border: none;
+        color: var(--white);
+        font-size: 28px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+      }
+
+      .lightbox-close:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      /* Slideshow Progress */
+      .slideshow-progress {
+        position: absolute;
+        top: 70px;
+        left: 20px;
+        right: 20px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 2px;
+        overflow: hidden;
+        opacity: 0;
+        z-index: 1;
+        transition: opacity 0.3s;
+      }
+
+      .slideshow-progress.active {
+        opacity: 1;
+      }
+
+      .progress-bar {
+        height: 100%;
+        background: var(--accent);
+        width: 0%;
+        transition: width 0.1s linear;
+      }
+
+      /* Navigation Buttons */
+      .lightbox-prev,
+      .lightbox-next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: var(--white);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+        z-index: 10;
+      }
+
+      .lightbox-prev {
+        left: 20px;
+      }
+
+      .lightbox-next {
+        right: 20px;
+      }
+
+      .lightbox-prev:hover,
+      .lightbox-next:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      .lightbox-prev svg,
+      .lightbox-next svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      /* Content */
+      .lightbox-content {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 80px;
+        overflow: auto;
+      }
+
+      .lightbox-content img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+
+      }
+
+      
+
+      
+
+      /* Footer */
+      .lightbox-footer {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+      }
+
+      .lightbox-counter {
+        color: var(--white);
+        font-size: 1rem;
+        font-family: var(--font-display);
+        letter-spacing: 2px;
+      }
+
+      /* Mobile adjustments */
+      @media (max-width: 500px) {
+        .lightbox-content {
+          padding: 60px 50px;
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+          width: 40px;
+          height: 40px;
+        }
+
+        .toolbar-btn {
+          width: 36px;
+          height: 36px;
+        }
+      }
+    </style>
+
+    <style>
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .scroll-top {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 38px;
+        height: 38px;
+        background: var(--white);
+        border: 1px solid var(--beige-dark);
+        border-radius: 50%;
+        color: var(--text-secondary);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s var(--ease);
+        z-index: 999;
+      }
+
+      .scroll-top.visible {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .scroll-top:hover {
+        background: var(--accent);
+        color: var(--white);
+        transform: translateY(-3px);
+      }
+    </style>
+
+  <style data-purpose="wedding-calendar">
+    /* NT33 — botanical / save-the-date: soft card, script month, pill cells */
+    .nt33-calendar-wrap {
+      max-width: 26rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 1.5rem 1.35rem 1.75rem;
+      background: linear-gradient(
+        165deg,
+        rgba(251, 250, 245, 0.98) 0%,
+        rgba(244, 217, 208, 0.42) 55%,
+        rgba(251, 250, 245, 0.95) 100%
+      );
+      border: 1px solid rgba(167, 192, 166, 0.5);
+      border-radius: 2rem;
+      box-shadow: 0 14px 44px rgba(45, 75, 63, 0.1);
+    }
+
+    .nt33-calendar-wrap .calendar-month {
+      display: block;
+      margin-top: 20px;
+      font-family: "Great Vibes", cursive;
+      font-size: 2.35rem;
+      font-weight: 400;
+      color: #2d4b3f;
+      text-align: center;
+      margin-bottom: 0.35rem;
+      line-height: 1.15;
+    }
+
+    .nt33-calendar-wrap .calendar-month::after {
+      content: "";
+      display: block;
+      width: 4.5rem;
+      height: 2px;
+      margin: 0.65rem auto 0;
+      background: linear-gradient(90deg, transparent, #a7c0a6, transparent);
+      border-radius: 2px;
+    }
+
+    .nt33-calendar-wrap .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.45rem 0.32rem;
+      margin-top: 0.85rem;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.68rem;
+      text-align: center;
+      color: #2d4b3f;
+    }
+
+    @media (min-width: 501px) {
+      .nt33-calendar-wrap .calendar-grid {
+        gap: 0.55rem 0.4rem;
+        font-size: 0.78rem;
+      }
+    }
+
+    .nt33-calendar-wrap .calendar-grid span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.15rem;
+      padding: 0;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(167, 192, 166, 0.35);
+      font-weight: 500;
+    }
+
+    .nt33-calendar-wrap .calendar-grid span:empty {
+      min-height: 2.15rem;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    .nt33-calendar-wrap .calendar-grid span:nth-child(-n + 7) {
+      min-height: auto;
+      padding: 0.4rem 0 0.5rem;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #5c6b5b;
+    }
+
+    .nt33-calendar-wrap .calendar-grid span.heart {
+      background: linear-gradient(145deg, #b8d0b7, #8aad88);
+      color: #fff;
+      border-color: rgba(45, 75, 63, 0.15);
+      box-shadow: 0 5px 18px rgba(45, 75, 63, 0.2);
+      font-weight: 700;
+      transform: scale(1.06);
+    }
+  </style>
+
+  <style id="editor-hide-lists">
+    /* Hidden by default, shown only on public page */
+    body.in-html-editor #t33-wishes-list,
+    body.in-html-editor #t33RsvpModal,
+    body.in-html-editor [id$="-wishes-list"],
+    body.in-html-editor [id$="-modal-list"],
+    body.in-html-editor button[onclick*="RsvpModal"] {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
+</head>
+
+<body class="bg-petal-white font-sans text-stone-800 scroll-smooth">
+  <script>
+    (function () {
+      // Detect if running inside Ultimate HTML Editor iframe
+      function markEditorEnv() {
+        document.body.classList.add('in-html-editor');
+      }
+
+      // Method 1: postMessage from the editor (UPDATE_FEATURES has __html_editor: true)
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.__html_editor === true) {
+          markEditorEnv();
+        }
+      });
+
+      // Method 2: Check window.name or the parent context
+      try {
+        if (window.self !== window.top) {
+          // Running in an iframe, possibly inside the editor
+          // Add a short timeout to wait for a message from the editor
+          setTimeout(function () {
+            // If no message arrives after 500 ms while inside the editor iframe,
+            // check the sessionStorage flag that the editor may set
+            const isEditorIframe =
+              window.name === 'invitation-preview' ||
+              document.referrer.includes('/editor') ||
+              document.referrer.includes('/ultimate');
+            if (isEditorIframe) markEditorEnv();
+          }, 500);
+        }
+      } catch (e) {
+        // Cross-origin, ignore
+      }
+    })();
+  </script>
+    <div id="intro"></div>
+    <div id="fall-element"></div>
+<header class="relative flex items-center justify-center overflow-hidden bg-blush-pink/20">
+    <div class="floral-corner-tl"></div>
+    <div class="floral-corner-br"></div>
+    <div class="text-center z-20" style="padding: 20px 0">
+      <h2 class="text-[#b4003b] text-3xl md:text-4xl font-cursive mb-4" data-editable="field_title_savethedate"
+        data-aos="fade-up">Cherishing Our Wedding Day</h2>
+      <h1 class="text-5xl md:text-8xl font-serif text-deep-botanical mb-6 tracking-wide"
+        data-editable="field_couple_names" data-aos="fade-up" data-aos-delay="100">Julian </br>& Elena</h1>
+      <p class="text-l md:text-2xl font-light tracking-[0.2em] uppercase text-stone-600"  style="margin-top: 10px; font-weight: 400;" data-aos="fade-up"
+        data-aos-delay="200" data-editdate-trigger="data-date">
+        Day <span id="js-day" 
+        data-editable="calendar-day" 
+        data-editdate="data-date" 
+        data-editdate-format="DD" 
+        data-editdate-value="24 · 10 · 2026">
+        24</span> Month <span id="js-month" 
+        data-editable="calendar-month" 
+        data-editdate="data-date" 
+        data-editdate-format="MM" 
+        data-editdate-value="24 · 10 · 2026">
+        10</span> Year <span id="js-year" 
+        data-editable="calendar-year" 
+        data-editdate="data-date" 
+        data-editdate-format="YYYY" 
+        data-editdate-value="24 · 10 · 2026">2026</span>
+      </p>
+      <div class="flex justify-center space-x-4 md:space-x-8 mt-5" data-aos="fade-up" data-aos-delay="300">
+        <div id="TIMER_DAY" class="text-center">
+          <span id="days" class="block text-3xl md:text-5xl font-serif text-deep-botanical">00</span>
+          <span class="text-xs uppercase tracking-widest text-sage-green font-bold"
+            data-editable="field_label_days">Days</span>
+        </div>
+        <div id="TIMER_HOUR" class="text-center">
+          <span id="hours" class="block text-3xl md:text-5xl font-serif text-deep-botanical">00</span>
+          <span class="text-xs uppercase tracking-widest text-sage-green font-bold"
+            data-editable="field_label_hours">Hours</span>
+        </div>
+        <div id="TIMER_MIN" class="text-center">
+          <span id="minutes" class="block text-3xl md:text-5xl font-serif text-deep-botanical">00</span>
+          <span class="text-xs uppercase tracking-widest text-sage-green font-bold"
+            data-editable="field_label_mins">Minutes</span>
+        </div>
+        <div id="TIMER_SEC" class="text-center">
+          <span id="seconds" class="block text-3xl md:text-5xl font-serif text-deep-botanical">00</span>
+          <span class="text-xs uppercase tracking-widest text-sage-green font-bold"
+            data-editable="field_label_secs">Seconds</span>
+        </div>
+      </div>
+      <div
+        class="nt33-calendar-wrap"
+        data-aos="fade-up"
+        data-aos-delay="350"
+        data-purpose="wedding-calendar"
+      >
+        <span class="calendar-month" aria-live="polite"></span>
+        <div class="calendar-grid" data-editdate-trigger="data-date"></div>
+      </div>
+    </div>
+    <div class="absolute inset-0 opacity-30 pointer-events-none">
+      <img alt="" class="absolute top-1/4 left-10 animate-pulse w-12"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhBu-6Hv960lQ8l_tiRT-rjEkCiLEM-6Q1hLG3R_jj6lhJEs48VYLfg_EHDosmF7ue4kE1awvzLp9MZeKd_fum0bPv0bGA-Zmn6yN-2yJ9gJ7luVO_QmuSvrBcCtfZ3H87oasFBU9hHMhYoh3kjhAH7LUL6AUZSKwdyG4Vd2MBoyHT7jCp6v1uJNTkdt-mRCj9VSixaFcjRx6t9ZgNmU2jE7fwcQFJRr5vTKl8zFSBZjU4BcZ8sJBFpPmDzBxx_d7YI9sAk6iT2pM" />
+      <img alt="" class="absolute bottom-1/4 right-10 animate-bounce w-16"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPQVowoYRYR9ipTODfXN9oQqFOHkBYlJr6jSTV7ULP5xPmrK8bO8FueFR5XzXIK5_4XX4F4J-LIvD1LLG91o8Cm5HuwL4_K7A3obvrWk38mALVYyLsO2prxGVYXCCSK0EI8O6mdlEkP880aik2uyMG6ooxS8Mor7JCX4ZWJc2fzdWlmqoXim0zN4LASQp0eodATwqrUwpgXqkEiSC_EQfoy0AQk3sSwWIHSfL6YzTNpu8R0qH4obV7WXDA62pgmPB3BQEmygdxWik" />
+    </div>
+    <div id="js-hour" class="hidden">18:00</div>
+  </header>
+  <section class="py-14 px-4 bg-white relative" id="story">
+    <div class="max-w-4xl mx-auto text-center mb-16">
+      <h2 class="text-4xl md:text-6xl font-cursive text-sage-green mb-4" data-editable="field_story_header"
+        data-aos="fade-up">A Lifetime of Love</h2>
+      <div class="w-24 h-0.5 bg-blush-pink mx-auto"></div>
+    </div>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div class="relative group" data-purpose="story-image-container" data-aos="fade-right">
+        <picture class="aspect-square rounded-t-[100px] w-full object-cover shadow-xl"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxsC2Wgmjwfaq9uLg4EjbhLV3Fuh6E88GWovn2nKFEfZjTunoDPsTy_UXmcYS5o38KqM5GYpkf2qYOBd9QXlvKvYcpictUoXz_Zjd1PFQBzyoRzs5lNU-z_Q6n-HKx3u5lms_hl7mGe6-TjG8u6FYxtgWbRUnWhd-g9kP3b6-VVTyhZOALVCVoE1gyQkVHSVGo5b9Yjb9lzyG5gAk1X0OFhBeFWzMQ8aFZpRQG2L7540qJJ7ZXyNsx1KcZ4t6K4wH1e0mcuchzk6A" alt="" class="block size-full rounded-t-[100px] object-cover" /></picture>
+       
+        <div
+          class="absolute -bottom-6 -right-6 w-32 h-32 bg-petal-white p-2 border border-sage-green/30 rotate-3 hidden md:block">
+          <img alt="Small moment" class="w-full h-full object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuASwN_vnrRmeySESF2RvXP-FTV60tlXc_WIv155PCxcVfU5MdJ050hCk6BWRqMWlaHMa_N7RqEnXYyo6fatF1oc1nUhvdzwG6fWTPqe8nEwvnaSnwYeJxJx-2W1su5jJJf5aZHwocNqMaxUAZA3pttMmJodmsEw4ANi8MvJEh9rb1Rw1stDHEMBmCoos9m9gjLkxqWyg9boLayybDngOvkwntwF_4jya7FxW5Gp1Vo07ysTPK9tZ24D3azhvrMGG3pxCDlKrb98Pb0" />
+        </div>
+      </div>
+      <div class="space-y-6" data-aos="fade-left">
+        <h3 class="text-3xl font-serif text-deep-botanical italic" data-editable="field_story_title_1">The Day We First Met</h3>
+        <p class="text-stone-600 leading-relaxed italic" data-editable="field_story_quote_1">
+          “It began gently over a cup of coffee in a quiet corner of a bookshop...”
+        </p>
+        <p class="text-stone-600 leading-relaxed" data-editable="field_story_desc_1">
+          Through the passage of time and countless adventures, Julian and Elena found harmony in each other's souls. From radiant sunsets to peaceful mornings in their little garden, every moment led them to this beautiful beginning.
+        </p>
+        <div class="bg-blush-pink/10 p-8 border-l-4 border-sage-green">
+          <p class="font-serif italic text-lg text-stone-700" data-editable="field_story_final_quote">“In your garden, I found a flower that will bloom forever.”</p>
+        </div>
+      </div>
+
+      <div class="relative group" data-purpose="story-image-container" data-aos="fade-right">
+        <picture class="aspect-square rounded-t-[100px] w-full object-cover shadow-xl"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsnYKdPeUs4xg3QBFnhIHo_dFcEvky_g2HHJtoJE63GqOoIk_o9jY9k-eXC4-8ZFJP6rFgNRhOu34vafGqoNkJv2F9yr7qxTh1hzfqCSakuHfWw0Kh-PaxbMVu0FwptXDaNXpXD-Glqcm9kR7Q2KIsInjbXtfm8ZWCVXg2_2nXEJwhL28Jm7yviMrCY1Hpi77paVofRtcQ6JfYeclbpGVqEmeITWeSaNqxaPMQ53veF_es-AD9leHdw1RynA5LXjkAQUf-LNqzIyw" alt="" class="block size-full rounded-t-[100px] object-cover" /></picture>
+       
+      </div>
+      <div class="space-y-6" data-aos="fade-left">
+        <h3 class="text-3xl font-serif text-deep-botanical italic" data-editable="field_story_title_2">Challenges & Connection</h3>
+        <p class="text-stone-600 leading-relaxed italic" data-editable="field_story_quote_2">
+          “There were times when distance and misunderstandings left our hearts weary...”
+        </p>
+        <p class="text-stone-600 leading-relaxed" data-editable="field_story_desc_2">
+          Two challenging years taught us to cherish and understand each other more deeply. Quiet prayers helped us realize that we were the missing pieces in each other's lives, destined to walk together under love's protection.
+        </p>
+      </div>
+
+      <div class="relative group" data-purpose="story-image-container" data-aos="fade-right">
+        <picture class="aspect-square rounded-t-[100px] w-full object-cover shadow-xl"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsnYKdPeUs4xg3QBFnhIHo_dFcEvky_g2HHJtoJE63GqOoIk_o9jY9k-eXC4-8ZFJP6rFgNRhOu34vafGqoNkJv2F9yr7qxTh1hzfqCSakuHfWw0Kh-PaxbMVu0FwptXDaNXpXD-Glqcm9kR7Q2KIsInjbXtfm8ZWCVXg2_2nXEJwhL28Jm7yviMrCY1Hpi77paVofRtcQ6JfYeclbpGVqEmeITWeSaNqxaPMQ53veF_es-AD9leHdw1RynA5LXjkAQUf-LNqzIyw" alt="" class="block size-full rounded-t-[100px] object-cover" /></picture>
+      
+      </div>
+      <div class="space-y-6" data-aos="fade-left">
+        <h3 class="text-3xl font-serif text-deep-botanical italic" data-editable="field_story_title_3">Looking to the Future</h3>
+        <p class="text-stone-600 leading-relaxed italic" data-editable="field_story_quote_3">
+          “For richer or poorer, in sickness and in health...”
+        </p>
+        <p class="text-stone-600 leading-relaxed" data-editable="field_story_desc_3">
+          Today we stand here, ready to write our next chapter—not only for one wedding day, but for a marriage filled with compassion, respect, and everlasting love.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 px-4 bg-petal-white" id="timing">
+    <div class="max-w-screen-xl mx-auto">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-3xl font-serif text-deep-botanical uppercase tracking-widest mb-2"
+          data-editable="field_timing_header">Ceremony Schedule</h2>
+        <p class="text-sage-green font-cursive text-2xl" data-editable="field_timing_date">Saturday, October 24, 2026</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div
+          class="bg-white p-8 rounded-2xl shadow-sm text-center border-t-4 border-sage-green hover:shadow-md transition-shadow"
+          data-aos="fade-up">
+          <h4 class="text-xl font-serif text-deep-botanical mb-2" data-editable="field_event1_title">Wedding Ceremony</h4>
+          <p class="text-sage-green font-bold mb-4 text-xl" data-editable="field_event1_time">16:00 PM</p>
+          <p class="text-stone-500 text-xl" data-editable="field_event1_location">The Glass Conservatory<br />Green Willow Resort</p>
+        </div>
+        <div
+          class="bg-white p-8 rounded-2xl shadow-sm text-center border-t-4 border-blush-pink hover:shadow-md transition-shadow"
+          data-aos="fade-up" data-aos-delay="100">
+          <h4 class="text-xl font-serif text-deep-botanical mb-2" data-editable="field_event2_title">Cocktail Reception</h4>
+          <p class="text-sage-green font-bold mb-4 text-xl" data-editable="field_event2_time">17:30 PM</p>
+          <p class="text-stone-500 text-xl" data-editable="field_event2_desc">The Botanical Terrace<br />Appetizers & Welcome Drinks</p>
+        </div>
+        <div
+          class="bg-white p-8 rounded-2xl shadow-sm text-center border-t-4 border-sage-green hover:shadow-md transition-shadow"
+          data-aos="fade-up" data-aos-delay="200">
+          <h4 class="text-xl font-serif text-deep-botanical mb-2" data-editable="field_event3_title">Dinner & Dancing
+          </h4>
+          <p class="text-sage-green font-bold mb-4 text-xl" data-editable="field_event3_time">19:30 PM</p>
+          <p class="text-stone-500 text-xl" data-editable="field_event3_desc">Celebration Hall<br />Lively Music Until Midnight</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 px-4 bg-petal-white" id="venue">
+    <div class="max-w-screen-xl mx-auto">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-3xl font-serif text-deep-botanical uppercase tracking-widest"
+          data-editable="field_venue_header">Ceremony Venue</h2>
+        <p class="text-sage-green font-cursive text-3xl"style="margin-top: 15px;"
+          data-editable="field_venue_subtitle">Directions for Guests</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div class="ml-10 space-y-6" data-aos="fade-right">
+          <h3 class="text-3xl font-serif text-deep-botanical"
+            data-editable="field_venue_title">Ceremony Schedule</h3>
+          <p class="location-addr location-addr-text text-stone-600 leading-relaxed" data-editable="location-addr">Green Willow Resort, Tuscany, Italy</p>
+          <p class="text-stone-500 leading-relaxed" data-editable="field_venue_note">Guests will gather in the main lobby at 3:30 PM.</p>
+          <a
+          data-edit-map-href="map" 
+          href="https://maps.google.com/maps?q=Tuscany%20Italy&output=embed" target="_blank"
+            class="inline-flex items-center justify-center px-8 py-3 bg-sage-green text-white rounded-full hover:bg-deep-botanical transition-colors duration-300"
+            data-editable="field_venue_btn">View Map</a>
+        </div>
+        <div class="overflow-hidden rounded-3xl shadow-xl" data-aos="fade-left">
+          <iframe
+            data-edit-map="map"
+            src="https://maps.google.com/maps?q=Tuscany%20Italy&output=embed"
+            class="w-full h-80 border-0"
+            title="Venue Map"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white overflow-hidden" id="gallery">
+    <div class="max-w-screen-xl mx-auto px-4">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-3xl font-serif text-deep-botanical uppercase tracking-widest"
+          data-editable="field_gallery_title">Cherished Moments</h2>
+      </div>
+      <div class="gallery-masonry grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="gallery-img w-full cursor-pointer" data-aos="zoom-in" onclick="openGallery(0)">
+          <picture class="w-full aspect-square rounded-lg shadow-sm overflow-hidden"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV-21iJ5q5qzcW7G-NcJPNshPxqc8Q0ER3zcylsHRWR4tZ-VIEURltle_mpn2ft7dsRd99xLEja3ZdQZ2KpPQF2qp7c5A6ZXVaRUK6zvPKz1W8WKQo65bNNk4C3nBI6sQrT6LxqM1xT2M1cP419cveVF3vuhq6sygcaGAxrF3g_sJBDB6ESLE2h9rBDAQCIyixlM3-EBMEX7oGZgn0qDMGGi3yGiNzzrx640ayCDYU542MSpGiXlDxZ_aMA4i_RECdIT6ao7QxZzI" alt="" class="block size-full rounded-lg object-cover" /></picture>
+        </div>
+        <div class="gallery-img w-full cursor-pointer" data-aos="zoom-in" data-aos-delay="100" onclick="openGallery(1)">
+          <picture class="w-full aspect-square rounded-lg shadow-sm overflow-hidden"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUMHSbrnsfxTTGgYlgPsnR3HSlxOs1eLaVM5zWyFAJrYe-LsBHCaExmkLVBjUEN9Y53NgxQQJ7qsRD7sOadQHVI99RwXyAX4Ys2RCj96PKXqunfpBiUtfirhabx7fNM9loi44PW0DkL3bpQBGDE51Wg2p8fCfRcNNugnaR651NInmlbH9QxutJePUSkM0LYcICm1XuzjGUrVTAfr2Umo9fhLucRTsWd8k9f3rfNpXm4J97D6E40WQkdMBnF1jZrhzhna24o6yX8WE" alt="" class="block size-full rounded-lg object-cover" /></picture>
+        </div>
+        <div class="gallery-img w-full cursor-pointer" data-aos="zoom-in" data-aos-delay="200" onclick="openGallery(2)">
+          <picture class="w-full aspect-square rounded-lg shadow-sm overflow-hidden"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxehxdxl_hiSXv8peuwcQlVbbyCbJucjyQkOMH1BDYM1XTeDw2XlNcmmGKQE5SyR_rpQG3ViS14HdoI5vevoAIqEFbWJwoioN7LBLbO5rNuxkL-uVLoLE8rkPDt-QU3wIPd6WxUon5qDYNW0jB1IWMM1-JeZYXWz7hFi0dwMdQcV5G11vYc5gU-7EIDOn-E6dvEwBzAKHmpkkVh88rFuJQmlAppNvueqBGGdytXtRQhfUyeWbZC3Qw1f1eQ2cgeIFBlK2uyYfa8fE" alt="" class="block size-full rounded-lg object-cover" /></picture>
+        </div>
+        <div class="gallery-img w-full cursor-pointer" data-aos="zoom-in" data-aos-delay="300" onclick="openGallery(3)">
+          <picture class="w-full aspect-square rounded-lg shadow-sm overflow-hidden"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV-21iJ5q5qzcW7G-NcJPNshPxqc8Q0ER3zcylsHRWR4tZ-VIEURltle_mpn2ft7dsRd99xLEja3ZdQZ2KpPQF2qp7c5A6ZXVaRUK6zvPKz1W8WKQo65bNNk4C3nBI6sQrT6LxqM1xT2M1cP419cveVF3vuhq6sygcaGAxrF3g_sJBDB6ESLE2h9rBDAQCIyixlM3-EBMEX7oGZgn0qDMGGi3yGiNzzrx640ayCDYU542MSpGiXlDxZ_aMA4i_RECdIT6ao7QxZzI" alt="" class="block size-full rounded-lg object-cover" /></picture>
+        </div>
+        <div class="gallery-img w-full cursor-pointer" data-aos="zoom-in" data-aos-delay="400" onclick="openGallery(4)">
+          <picture class="w-full aspect-square rounded-lg shadow-sm overflow-hidden"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUMHSbrnsfxTTGgYlgPsnR3HSlxOs1eLaVM5zWyFAJrYe-LsBHCaExmkLVBjUEN9Y53NgxQQJ7qsRD7sOadQHVI99RwXyAX4Ys2RCj96PKXqunfpBiUtfirhabx7fNM9loi44PW0DkL3bpQBGDE51Wg2p8fCfRcNNugnaR651NInmlbH9QxutJePUSkM0LYcICm1XuzjGUrVTAfr2Umo9fhLucRTsWd8k9f3rfNpXm4J97D6E40WQkdMBnF1jZrhzhna24o6yX8WE" alt="" class="block size-full rounded-lg object-cover" /></picture>
+        </div>
+        <div class="gallery-img w-full cursor-pointer" data-aos="zoom-in" data-aos-delay="500" onclick="openGallery(5)">
+          <picture class="w-full aspect-square rounded-lg shadow-sm overflow-hidden"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxehxdxl_hiSXv8peuwcQlVbbyCbJucjyQkOMH1BDYM1XTeDw2XlNcmmGKQE5SyR_rpQG3ViS14HdoI5vevoAIqEFbWJwoioN7LBLbO5rNuxkL-uVLoLE8rkPDt-QU3wIPd6WxUon5qDYNW0jB1IWMM1-JeZYXWz7hFi0dwMdQcV5G11vYc5gU-7EIDOn-E6dvEwBzAKHmpkkVh88rFuJQmlAppNvueqBGGdytXtRQhfUyeWbZC3Qw1f1eQ2cgeIFBlK2uyYfa8fE" alt="" class="block size-full rounded-lg object-cover" /></picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEGIN: FAQ Section -->
+  <section class="py-14 px-4 bg-petal-white" id="SECTION_FAQ">
+    <div class="max-w-screen-xl mx-auto">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-3xl font-serif text-deep-botanical uppercase tracking-widest mb-2"
+          data-editable="faq_kicker">Questions & Details</h2>
+        <p class="text-sage-green font-cursive text-2xl" data-editable="faq_title">A Few Things to Know</p>
+      </div>
+      <div class="max-w-[80rem] mx-auto">
+        <details class="group border-b border-sage-green/30" data-aos="fade-up" data-aos-delay="100">
+          <summary class="flex items-center justify-between py-5 cursor-pointer list-none font-sans text-lg md:text-xl text-stone-700 hover:text-sage-green transition-colors" data-editable="faq_q1">
+            When should I RSVP?
+            <span class="text-sage-green text-2xl font-light transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="pb-5 text-base text-stone-500 leading-relaxed font-sans" data-editable="faq_a1">
+            Please send your RSVP by August 1, 2026 so we have enough time to finalize seating, dinner, and all the details that will make the evening feel effortless.
+          </p>
+        </details>
+        <details class="group border-b border-sage-green/30" data-aos="fade-up" data-aos-delay="150">
+          <summary class="flex items-center justify-between py-5 cursor-pointer list-none font-sans text-lg md:text-xl text-stone-700 hover:text-sage-green transition-colors" data-editable="faq_q2">
+            What should I wear?
+            <span class="text-sage-green text-2xl font-light transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="pb-5 text-base text-stone-500 leading-relaxed font-sans" data-editable="faq_a2">
+            Black tie or elegant formal attire is perfect for our evening celebration. Think timeless silhouettes in black, ivory, champagne, or deep jewel tones.
+          </p>
+        </details>
+        <details class="group border-b border-sage-green/30" data-aos="fade-up" data-aos-delay="200">
+          <summary class="flex items-center justify-between py-5 cursor-pointer list-none font-sans text-lg md:text-xl text-stone-700 hover:text-sage-green transition-colors" data-editable="faq_q3">
+            Can I bring a plus-one?
+            <span class="text-sage-green text-2xl font-light transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="pb-5 text-base text-stone-500 leading-relaxed font-sans" data-editable="faq_a3">
+            If a plus-one has been reserved for you, it will be indicated on your invitation. Because our celebration is intentionally intimate, we kindly ask that only named guests attend.
+          </p>
+        </details>
+        <details class="group border-b border-sage-green/30" data-aos="fade-up" data-aos-delay="250">
+          <summary class="flex items-center justify-between py-5 cursor-pointer list-none font-sans text-lg md:text-xl text-stone-700 hover:text-sage-green transition-colors" data-editable="faq_q4">
+            Are children invited?
+            <span class="text-sage-green text-2xl font-light transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="pb-5 text-base text-stone-500 leading-relaxed font-sans" data-editable="faq_a4">
+            Unless children are specifically named on your invitation, our reception will be an adults-only evening. We hope this gives everyone the chance to relax and enjoy the full celebration.
+          </p>
+        </details>
+        <details class="group border-b border-sage-green/30" data-aos="fade-up" data-aos-delay="300">
+          <summary class="flex items-center justify-between py-5 cursor-pointer list-none font-sans text-lg md:text-xl text-stone-700 hover:text-sage-green transition-colors" data-editable="faq_q5">
+            When should I arrive?
+            <span class="text-sage-green text-2xl font-light transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="pb-5 text-base text-stone-500 leading-relaxed font-sans" data-editable="faq_a5">
+            Please arrive around 30 minutes before the ceremony so you have time to find your seat, enjoy a welcome drink, and settle in before we begin at 4:00 PM.
+          </p>
+        </details>
+        <details class="group border-b border-sage-green/30" data-aos="fade-up" data-aos-delay="350">
+          <summary class="flex items-center justify-between py-5 cursor-pointer list-none font-sans text-lg md:text-xl text-stone-700 hover:text-sage-green transition-colors" data-editable="faq_q6">
+            Will transportation be available?
+            <span class="text-sage-green text-2xl font-light transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="pb-5 text-base text-stone-500 leading-relaxed font-sans" data-editable="faq_a6">
+            Transportation details between recommended hotels and the venue will be shared closer to the wedding date. Final pickup and return information will be sent to guests in advance.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <!-- END: FAQ Section -->
+
+      <section id="SECTION_THANKYOU" class="py-14">
+        <div class="wrapper text-center">
+          <div data-aos="fade-up">
+            <h2 class="text-[2rem] font-serif md:text-[5rem] mb-[2rem]" data-editable="field_thankyou_1">Thank You</h2>
+            <p class="text-[1.3rem] text-[#555555] max-w-[60rem] mx-auto" data-editable="field_thankyou_2" data-aos="fade-up" data-aos-delay="200">
+              Your presence is an honor and the most precious gift to us on our special day. Thank you sincerely!
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Thank You Section End -->
+<footer class="py-12 bg-deep-botanical text-petal-white text-center">
+    <p class="font-cursive text-4xl mb-4" data-editable="field_footer_names">Julian & Elena</p>
+    <p class="text-xl tracking-[0.3em] uppercase opacity-60 mb-8" data-editable="field_footer_date">October 24 • 2026
+    </p>
+    <p class="text-xl opacity-40" data-editable="field_footer_credit">Designed with All Our Love.</p>
+  </footer>
+
+  <div class="lightbox" id="galleryLightbox">
+      <div class="lightbox-header">
+        <div class="lightbox-counter">
+          <span id="currentIndex">1</span> / <span id="totalImages">6</span>
+        </div>
+        <button class="lightbox-close" onclick="closeGallery()" aria-label="Close gallery">&times;</button>
+      </div>
+
+      <button class="lightbox-prev" onclick="prevImage()" aria-label="Previous image">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+      <button class="lightbox-next" onclick="nextImage()" aria-label="Next image">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+
+      <div class="lightbox-content" id="lightboxContent">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+      <span id="toastMessage"></span>
+    </div>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const galleryItems = document.querySelectorAll(
+          ".gallery-masonry .gallery-img img",
+        );
+        const galleryImages = Array.from(galleryItems).map((img) => img.src);
+        let currentImageIndex = 0;
+
+        let isSlideshow = false;
+        let slideshowInterval = null;
+        const SLIDESHOW_TIME = 3000;
+
+        window.openGallery = function (index) {
+          currentImageIndex = index;
+
+          const lightbox = document.getElementById("galleryLightbox");
+          const img = document.getElementById("lightboxImg");
+          const totalSpan = document.getElementById("totalImages");
+          const currentSpan = document.getElementById("currentIndex");
+          img.src = galleryImages[currentImageIndex];
+
+          totalSpan.textContent = galleryImages.length;
+          currentSpan.textContent = currentImageIndex + 1;
+
+          lightbox.classList.add("active");
+          document.body.style.overflow = "hidden";
+        };
+
+        window.closeGallery = function () {
+          const lightbox = document.getElementById("galleryLightbox");
+          lightbox.classList.remove("active");
+          document.body.style.overflow = "";
+
+          if (isSlideshow) toggleSlideshow();
+        };
+        window.nextImage = function () {
+          currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+          updateLightboxImage();
+        };
+        window.prevImage = function () {
+          currentImageIndex =
+            (currentImageIndex - 1 + galleryImages.length) %
+            galleryImages.length;
+          updateLightboxImage();
+        };
+
+        function updateLightboxImage() {
+          const img = document.getElementById("lightboxImg");
+          const currentSpan = document.getElementById("currentIndex");
+          img.style.animation = "none";
+          img.offsetHeight;
+          img.style.animation = "lightboxZoom 0.4s ease";
+          img.src = galleryImages[currentImageIndex];
+          currentSpan.textContent = currentImageIndex + 1;
+        }
+
+        document.addEventListener("keydown", function (e) {
+          const lightbox = document.getElementById("galleryLightbox");
+          if (lightbox.classList.contains("active")) {
+            if (e.key === "Escape") closeGallery();
+            if (e.key === "ArrowRight") nextImage();
+            if (e.key === "ArrowLeft") prevImage();
+
+          }
+        });
+
+        document
+          .getElementById("galleryLightbox")
+          ?.addEventListener("click", function (e) {
+            if (
+              e.target.classList.contains("lightbox-content") ||
+              e.target.classList.contains("lightbox")
+            ) {
+              closeGallery();
+            }
+          });
+      });
+
+    </script>
+    <script src="/js/main.js"></script>
+
+    <script src="/public/assets/js/fall-effect-manager.js"></script>
+    <script src="/public/assets/js/opening-effect-manager.js"></script>
+
+    <script>
+      // ===== MAP LISTENER (postMessage from editor) =====
+      window.addEventListener('message', function (event) {
+        try {
+          var data = event && event.data;
+          if (!data || data.type !== 'map:update') return;
+          var payload = data.payload || {};
+          var mapIframe = document.querySelector('iframe[data-edit-map="map"]');
+          if (!mapIframe) return;
+          var newSrc = '';
+          if (payload.embedUrl) {
+            newSrc = payload.embedUrl;
+          } else if (payload.lat !== undefined && payload.lng !== undefined) {
+            var zoom = payload.zoom !== undefined ? payload.zoom : 15;
+            newSrc = 'https://www.google.com/maps?q=' + payload.lat + ',' + payload.lng + '&z=' + zoom + '&output=embed';
+          } else if (payload.address) {
+            newSrc = 'https://www.google.com/maps?q=' + encodeURIComponent(payload.address) + '&output=embed';
+          }
+          if (newSrc && mapIframe.src !== newSrc) {
+            mapIframe.src = newSrc;
+          }
+        } catch (e) {
+          console.warn('[MapUpdate] Error:', e);
+        }
+      });
+
+      (function () {
+        var lastAddress = '';
+
+        function normalizeText(value) {
+          return String(value || '').replace(/\s+/g, ' ').trim();
+        }
+
+        function buildEmbedUrl(address) {
+          return 'https://www.google.com/maps?q=' + encodeURIComponent(address) + '&output=embed';
+        }
+
+        function buildSearchUrl(address) {
+          return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
+        }
+
+        function readEditorMapAddress() {
+          try {
+            if (!window.parent || window.parent === window || !window.parent.document) return '';
+            var inputs = Array.prototype.slice.call(window.parent.document.querySelectorAll('input, textarea'));
+            for (var i = 0; i < inputs.length; i += 1) {
+              var input = inputs[i];
+              var value = normalizeText(input.value);
+              if (!value) continue;
+              var labelText = normalizeText(
+                (input.closest('label, div, section, aside, form') || {}).textContent || ''
+              ).toLowerCase();
+              var placeholder = normalizeText(input.getAttribute('placeholder') || '').toLowerCase();
+              if (
+                placeholder.indexOf('địa chỉ') !== -1 ||
+                placeholder.indexOf('dia chi') !== -1 ||
+                labelText.indexOf('địa chỉ hiển thị') !== -1 ||
+                labelText.indexOf('dia chi hien thi') !== -1
+              ) {
+                return value;
+              }
+            }
+          } catch (e) {}
+          return '';
+        }
+
+        function syncFromEditorPanel() {
+          var address = readEditorMapAddress();
+          if (!address || address === lastAddress) return;
+          lastAddress = address;
+
+          var mapIframe = document.querySelector('iframe[data-edit-map="map"]');
+          var mapLink = document.querySelector('[data-edit-map-href="map"]');
+          var embedUrl = buildEmbedUrl(address);
+          var searchUrl = buildSearchUrl(address);
+          if (mapIframe && mapIframe.getAttribute('src') !== embedUrl) {
+            mapIframe.setAttribute('src', embedUrl);
+          }
+          if (mapLink && mapLink.getAttribute('href') !== searchUrl) {
+            mapLink.setAttribute('href', searchUrl);
+          }
+        }
+
+        setInterval(syncFromEditorPanel, 400);
+        window.addEventListener('focus', syncFromEditorPanel);
+      })();
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const galleryItems = document.querySelectorAll(".gallery-masonry .gallery-img img");
+        const galleryImages = Array.from(galleryItems).map((img) => img.src).filter(Boolean);
+        let currentImageIndex = 0;
+        let currentScale = 1;
+        let isSlideshow = false; let slideshowInterval = null; const SLIDESHOW_TIME = 3000;
+        window.openGallery = function (index) { if (!galleryImages.length) return; currentImageIndex = index; currentScale = 1; const lightbox = document.getElementById("galleryLightbox"); const img = document.getElementById("lightboxImg"); const totalSpan = document.getElementById("totalImages"); const currentSpan = document.getElementById("currentIndex"); img.src = galleryImages[currentImageIndex]; totalSpan.textContent = galleryImages.length; currentSpan.textContent = currentImageIndex + 1;lightbox.classList.add("active"); document.body.style.overflow = "hidden"; };
+        window.closeGallery = function () { const lightbox = document.getElementById("galleryLightbox"); lightbox.classList.remove("active"); document.body.style.overflow = ""; if (isSlideshow) window.toggleSlideshow(); };
+        window.nextImage = function () { currentImageIndex = (currentImageIndex + 1) % galleryImages.length; updateLightboxImage(); };
+        window.prevImage = function () { currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length; updateLightboxImage(); };
+        function updateLightboxImage() { const img = document.getElementById("lightboxImg"); const currentSpan = document.getElementById("currentIndex"); img.style.animation = "none"; img.offsetHeight; img.style.animation = "lightboxZoom 0.4s ease"; img.src = galleryImages[currentImageIndex]; currentSpan.textContent = currentImageIndex + 1; }
+
+        // Next Image
+        window.nextImage = function () {
+          currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+          updateLightboxImage();
+        };
+
+        // Previous Image
+        window.prevImage = function () {
+          currentImageIndex =
+            (currentImageIndex - 1 + galleryImages.length) %
+            galleryImages.length;
+          updateLightboxImage();
+        };
+
+        // Update Lightbox Image
+        function updateLightboxImage() {
+          const img = document.getElementById("lightboxImg");
+          const currentSpan = document.getElementById("currentIndex");
+
+          img.style.animation = "none";
+          img.offsetHeight;
+          img.style.animation = "lightboxZoom 0.4s ease";
+
+          img.src = galleryImages[currentImageIndex];
+          currentSpan.textContent = currentImageIndex + 1;
+        }
+
+
+        // Download Image
+        window.downloadImage = function () {
+          const img = document.getElementById("lightboxImg");
+          const link = document.createElement("a");
+          link.href = img.src;
+          link.download = "wedding-photo.jpg";
+          link.click();
+        };
+
+        // Toggle Slideshow
+        window.toggleSlideshow = function () {
+          const btn = document.getElementById("slideshowBtn");
+          const progress = document.getElementById("slideshowProgress");
+          const progressBar = document.getElementById("progressBar");
+
+          isSlideshow = !isSlideshow;
+
+          if (isSlideshow) {
+            btn.querySelector(".play-icon").style.display = "none";
+            btn.querySelector(".pause-icon").style.display = "block";
+            progress.classList.add("active");
+            progressBar.style.width = "0%";
+
+            let progressValue = 0;
+            slideshowInterval = setInterval(() => {
+              progressValue += 100 / (SLIDESHOW_TIME / 100);
+              progressBar.style.width = `${progressValue}%`;
+
+              if (progressValue >= 100) {
+                nextImage();
+                progressValue = 0;
+                progressBar.style.width = "0%";
+              }
+            }, 100);
+          } else {
+            btn.querySelector(".play-icon").style.display = "block";
+            btn.querySelector(".pause-icon").style.display = "none";
+            progress.classList.remove("active");
+            progressBar.style.width = "0%";
+
+            if (slideshowInterval) {
+              clearInterval(slideshowInterval);
+              slideshowInterval = null;
+            }
+          }
+        };
+
+        // Keyboard controls
+        document.addEventListener("keydown", function (e) {
+          const lightbox = document.getElementById("galleryLightbox");
+          if (lightbox.classList.contains("active")) {
+            if (e.key === "Escape") closeGallery();
+            if (e.key === "ArrowRight") nextImage();
+            if (e.key === "ArrowLeft") prevImage();
+
+          }
+        });
+
+        // Close on background click
+        document
+          .getElementById("galleryLightbox")
+          ?.addEventListener("click", function (e) {
+            if (
+              e.target.classList.contains("lightbox-content") ||
+              e.target.classList.contains("lightbox")
+            ) {
+              closeGallery();
+            }
+          });
+      });
+    </script>
+
+<!-- ========================================
+         SCRIPT: Scroll to Top Button
+         ======================================== -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+        window.addEventListener("scroll", () => {
+          scrollTopBtn?.classList.toggle("visible", window.scrollY > 500);
+        });
+
+        scrollTopBtn?.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    </script>
+
+  <!-- ========================================
+         SCRIPT: Calendar & Countdown
+         ======================================== -->
+    <script>
+      (function () {
+        function getWeddingDateTime() {
+          var dayEl = document.querySelector('[data-editable="calendar-day"]');
+          var monthEl = document.querySelector('[data-editable="calendar-month"]');
+          var yearEl = document.querySelector('[data-editable="calendar-year"]');
+          if (!dayEl || !monthEl || !yearEl) return null;
+          var day = parseInt(dayEl.textContent.trim(), 10);
+          var month = parseInt(monthEl.textContent.trim(), 10) - 1;
+          var year = parseInt(yearEl.textContent.trim(), 10);
+          if (isNaN(day) || isNaN(month) || isNaN(year)) return null;
+          return new Date(year, month, day, 0, 0, 0);
+        }
+
+        function updateCalendar() {
+          var weddingDate = getWeddingDateTime();
+          if (!weddingDate) return;
+          var calendarMonthEl = document.querySelector(".nt33-calendar-wrap .calendar-month");
+          var calendarGridEl = document.querySelector(".nt33-calendar-wrap .calendar-grid");
+          if (!calendarMonthEl || !calendarGridEl) return;
+          var year = weddingDate.getFullYear();
+          var month = weddingDate.getMonth();
+          var monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+          calendarMonthEl.textContent = monthNames[month] + " " + year;
+          var firstDay = new Date(year, month, 1).getDay();
+          var daysInMonth = new Date(year, month + 1, 0).getDate();
+          var weddingDay = weddingDate.getDate();
+          var gridHTML = "<span>CN</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span>";
+          for (var i = 0; i < firstDay; i++) { gridHTML += "<span></span>"; }
+          for (var d = 1; d <= daysInMonth; d++) {
+            if (d === weddingDay) { gridHTML += '<span class="heart">' + d + '</span>'; }
+            else { gridHTML += "<span>" + d + "</span>"; }
+          }
+          calendarGridEl.innerHTML = gridHTML;
+        }
+
+        function parseDateText(text) {
+          var raw = String(text || "").trim();
+          var m = raw.match(/(\d{1,2})\D+(\d{1,2})\D+(\d{4})/);
+          if (!m) return null;
+          return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10), 0, 0, 0);
+        }
+
+        function readDateText(el) {
+          if (!el) return "";
+          return el.textContent || el.getAttribute("data-editdate-value") || "";
+        }
+
+        function getTargetDate() {
+          var day = document.querySelector('[data-editdate="data-date"][data-editdate-format="DD"]');
+          var month = document.querySelector('[data-editdate="data-date"][data-editdate-format="MM"]');
+          var year = document.querySelector('[data-editdate="data-date"][data-editdate-format="YYYY"]');
+          var composed = [readDateText(day), readDateText(month), readDateText(year)].join(" ");
+          return parseDateText(composed) || new Date(2026, 9, 24, 0, 0, 0);
+        }
+
+        function setText(id, value) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = String(Math.max(0, Math.floor(value)));
+        }
+
+        function updateCountdown() {
+          var target = getTargetDate().getTime();
+          var distance = Math.max(0, target - Date.now());
+          setText('days', distance / 86400000);
+          setText('hours', (distance % 86400000) / 3600000);
+          setText('minutes', (distance % 3600000) / 60000);
+          setText('seconds', (distance % 60000) / 1000);
+        }
+
+        updateCalendar();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        window.addEventListener('load', function () { updateCalendar(); updateCountdown(); });
+        window.addEventListener('message', function (event) {
+          var data = event && event.data;
+          if (!data || typeof data !== 'object') return;
+          if (data.type === 'GUINE_DATE_UPDATED' || data.type === 'UPDATE_DATE_FIELD' || data.type === 'template-field-update') {
+            setTimeout(function () { updateCalendar(); updateCountdown(); }, 60);
+          }
+        });
+      })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,2409 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>Clara & Henry — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Gilda+Display&family=Italianno&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #f6f1e7;
+      --paper: #fffdf8;
+      --sand: #e8dfd0;
+      --champ: #c8af88;
+      --taupe: #9a8873;
+      --ink: #39342f;
+      --muted: #7e756c;
+      --line: #ded4c4;
+      --shadow: 0 28px 70px rgba(74, 62, 47, .12)
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--ivory);
+      line-height: 1.7;
+      overflow-x: hidden
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover
+    }
+
+    [data-image-editable] {
+      cursor: pointer
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer
+    }
+
+    .shell {
+      width: min(1240px, calc(100% - 48px));
+      margin: auto
+    }
+
+    .section {
+      padding: 102px 0;
+      scroll-margin-top: 86px
+    }
+
+    .eyebrow {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .27em;
+      text-transform: uppercase;
+      color: var(--taupe)
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 0 22px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase
+    }
+
+    .btn.light {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line)
+    }
+
+    /* header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(255, 253, 248, .96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(57, 52, 47, .08)
+    }
+
+    .topbar-inner {
+      width: min(1400px, calc(100% - 44px));
+      min-height: 76px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 28px;
+      align-items: center
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: "Gilda Display", serif;
+      font-size: 12px;
+      background: var(--paper)
+    }
+
+    .brand-text {
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase
+    }
+
+    .nav {
+      justify-self: center;
+      display: flex;
+      gap: clamp(22px, 3vw, 44px)
+    }
+
+    .nav a {
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      color: #746c63;
+      padding: 28px 0 25px;
+      position: relative
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      right: 50%;
+      bottom: 19px;
+      height: 1px;
+      background: var(--champ);
+      transition: .2s
+    }
+
+    .nav a:hover::after {
+      left: 0;
+      right: 0
+    }
+
+    .header-date {
+      font-family: "Gilda Display", serif;
+      font-size: 11px;
+      letter-spacing: .12em
+    }
+
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: transparent;
+      font-size: 24px
+    }
+
+    /* hero */
+    .hero {
+      background: var(--paper);
+   
+    }
+
+    .hero-grid {
+      width: min(1320px, calc(100% - 52px));
+      margin: auto;
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1.35fr) minmax(360px, .65fr);
+      gap: 24px;
+      min-height: 700px
+    }
+
+    .hero-date-rail {
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 12px;
+      background: #faf6ee
+    }
+
+    .hero-date-rail .vertical {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 8px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .hero-date {
+      font-family: "Gilda Display", serif;
+      font-size: 30px;
+      line-height: 1.2;
+      text-align: center
+    }
+
+    .hero-date span {
+      display: block
+    }
+
+    .hero-photo {
+      position: relative;
+      min-height: 700px;
+      overflow: hidden;
+      background: #e4dbcf;
+      box-shadow: var(--shadow)
+    }
+
+    .hero-photo img {
+      position: absolute;
+      inset: 0;
+      height: 100%
+    }
+
+    .hero-photo-tag {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      background: rgba(255, 253, 248, .92);
+      padding: 10px 13px;
+      font-size: 8px;
+      letter-spacing: .16em;
+      text-transform: uppercase
+    }
+
+    .hero-card {
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      padding: 48px 42px;
+      display: flex;
+      align-items: center
+    }
+
+    .hero-note {
+      font-family: "Italianno", cursive;
+      color: var(--taupe);
+      font-size: 30px
+    }
+
+    .hero-title {
+      font-family: "Gilda Display", serif;
+      font-size: clamp(58px, 6vw, 88px);
+      line-height: .85;
+      font-weight: 400;
+      letter-spacing: -.035em
+    }
+
+    .hero-title .amp {
+      display: block;
+      font-family: "Italianno", cursive;
+      color: var(--champ);
+      font-size: .68em;
+      line-height: .9;
+      margin: .08em 0
+    }
+
+    .hero-place {
+      margin-top: 26px;
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .hero-time {
+      margin-top: 24px
+    }
+
+    .hero-time span {
+      display: block;
+      font-size: 8px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--taupe)
+    }
+
+    .hero-time strong {
+      font-family: "Gilda Display", serif;
+      font-size: 28px;
+      font-weight: 400
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 28px
+    }
+
+    /* countdown */
+    .countdown-band {
+      background: var(--ink);
+      color: #fff;
+      padding: 26px 0
+    }
+
+    .countdown {
+      width: min(850px, calc(100% - 44px));
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr)
+    }
+
+    .count {
+      text-align: center;
+      position: relative
+    }
+
+    .count:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 1px;
+      background: rgba(255, 255, 255, .16)
+    }
+
+    .count strong {
+      font-family: "Gilda Display", serif;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1
+    }
+
+    .count span {
+      display: block;
+      margin-top: 7px;
+      font-size: 8px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #d8d0c5
+    }
+
+    /* headings */
+    .section-head {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 34px;
+      align-items: end;
+      margin-bottom: 56px
+    }
+
+    .section-no {
+      font-family: "Gilda Display", serif;
+      font-size: 78px;
+      line-height: .8;
+      color: rgba(154, 136, 115, .2)
+    }
+
+    .section-copy h2 {
+      font-family: "Gilda Display", serif;
+      font-size: clamp(46px, 5.5vw, 72px);
+      line-height: 1;
+      font-weight: 400
+    }
+
+    .section-copy p {
+      max-width: 610px;
+      margin-top: 15px;
+      color: var(--muted)
+    }
+
+    /* couple */
+    .couple {
+      background: var(--ivory)
+    }
+
+    .couple-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px
+    }
+
+    .person {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      min-height: 470px
+    }
+
+    .person:nth-child(2) {
+      grid-template-columns: 1.1fr .9fr
+    }
+
+    .person:nth-child(2) .person-photo {
+      order: 2
+    }
+
+    .person-photo {
+      min-height: 470px;
+      overflow: hidden;
+      background: #e4dbcf
+    }
+
+    .person-photo img {
+      height: 100%
+    }
+
+    .person-copy {
+      padding: 42px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center
+    }
+
+    .person-role {
+      font-size: 8px;
+      letter-spacing: .21em;
+      text-transform: uppercase;
+      color: var(--taupe)
+    }
+
+    .person-name {
+      font-family: "Gilda Display", serif;
+      font-size: 50px;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 10px
+    }
+
+    .person-script {
+      font-family: "Italianno", cursive;
+      font-size: 29px;
+      color: var(--taupe)
+    }
+
+    .person-copy p {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    /* note */
+    .note {
+      background: var(--paper)
+    }
+
+    .note-card {
+      max-width: 980px;
+      margin: auto;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 68px 0;
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 58px
+    }
+
+    .note-monogram {
+      font-family: "Italianno", cursive;
+      color: var(--champ);
+      font-size: 110px;
+      line-height: .8
+    }
+
+    .note-copy h2 {
+      font-family: "Gilda Display", serif;
+      font-size: 52px;
+      font-weight: 400;
+      line-height: 1
+    }
+
+    .note-copy p {
+      margin-top: 16px;
+      color: var(--muted)
+    }
+
+    .note-sign {
+      margin-top: 22px;
+      font-family: "Italianno", cursive;
+      color: var(--taupe);
+      font-size: 36px
+    }
+
+    /* story */
+    .story {
+      background: #efe8dc
+    }
+
+    .story-list {
+      display: grid;
+      gap: 24px
+    }
+
+    .chapter {
+      display: grid;
+      grid-template-columns: 100px 1fr 1fr;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      min-height: 390px
+    }
+
+    .chapter:nth-child(even) .chapter-photo {
+      order: 3
+    }
+
+    .chapter:nth-child(even) .chapter-copy {
+      order: 2
+    }
+
+    .chapter-no {
+      display: grid;
+      place-items: center;
+      border-right: 1px solid var(--line);
+      font-family: "Gilda Display", serif;
+      font-size: 42px;
+      color: var(--champ)
+    }
+
+    .chapter-photo {
+      min-height: 390px;
+      overflow: hidden
+    }
+
+    .chapter-photo img {
+      height: 100%
+    }
+
+    .chapter-copy {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center
+    }
+
+    .chapter-copy time {
+      font-size: 9px;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      color: var(--taupe)
+    }
+
+    .chapter-copy h3 {
+      font-family: "Gilda Display", serif;
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 1;
+      margin: 12px 0 14px
+    }
+
+    .chapter-copy p {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    /* wedding */
+    .wedding {
+      background: #faf6ee
+    }
+
+    .schedule {
+      border-top: 1px solid var(--line)
+    }
+
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 150px 220px 1fr;
+      gap: 30px;
+      align-items: center;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .schedule-time {
+      font-family: "Gilda Display", serif;
+      font-size: 34px
+    }
+
+    .schedule-label {
+      font-size: 8px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--taupe)
+    }
+
+    .schedule-desc h3 {
+      font-family: "Gilda Display", serif;
+      font-size: 26px;
+      font-weight: 400
+    }
+
+    .schedule-desc p {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    /* venue */
+    .venue {
+      background: var(--paper)
+    }
+
+    .venue-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      min-height: 590px;
+      border: 1px solid var(--line);
+      background: var(--ivory)
+    }
+
+    .venue-map-wrap,
+    .venue-map {
+      min-height: 590px
+    }
+
+    .venue-map {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block
+    }
+
+    .venue-card {
+      padding: 54px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center
+    }
+
+    .venue-card h2 {
+      font-family: "Gilda Display", serif;
+      font-size: 54px;
+      font-weight: 400;
+      line-height: 1;
+      margin: 12px 0 20px
+    }
+
+    .venue-name {
+      font-family: "Gilda Display", serif;
+      font-size: 28px
+    }
+
+    .venue-address {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px
+    }
+
+    .venue-card p {
+      margin-top: 18px;
+      color: var(--muted)
+    }
+
+    .venue-card .btn {
+      align-self: flex-start;
+      margin-top: 24px
+    }
+
+    /* gallery */
+    .gallery-section {
+      background: var(--ink);
+      color: #fff
+    }
+
+    .gallery-section .section-copy h2 {
+      color: #fff
+    }
+
+    .gallery-section .section-copy p {
+      color: #d5cec5
+    }
+
+    .gallery-section .eyebrow {
+      color: #d8c8b0
+    }
+
+    .gallery-slider {
+      max-width: 980px;
+      margin: auto
+    }
+
+    .gallery-viewport {
+      position: relative;
+      height: 560px;
+      overflow: hidden;
+      background: #282521;
+      border: 1px solid rgba(255, 255, 255, .14)
+    }
+
+    .gallery-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform .7s ease
+    }
+
+    .gallery-slide {
+      flex: 0 0 100%;
+      height: 100%
+    }
+
+    .gallery-slide img {
+      height: 100%;
+      cursor: zoom-in
+    }
+
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: 50%;
+      background: rgba(255, 253, 248, .94);
+      color: var(--ink);
+      display: grid;
+      place-items: center
+    }
+
+    .gallery-prev {
+      left: 16px
+    }
+
+    .gallery-next {
+      right: 16px
+    }
+
+    .gallery-counter {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      background: rgba(57, 52, 47, .72);
+      padding: 9px 12px;
+      font-family: "Gilda Display", serif;
+      font-size: 12px
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .gallery-thumb {
+      position: relative;
+      aspect-ratio: 4/3;
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: #2a2723;
+      opacity: .5;
+      overflow: hidden
+    }
+
+    .gallery-thumb.is-active {
+      opacity: 1;
+      border-color: #fff
+    }
+
+    .gallery-thumb-preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none
+    }
+
+    .gallery-thumb-number {
+      position: absolute;
+      right: 5px;
+      bottom: 4px;
+      color: #fff;
+      font-family: "Gilda Display", serif;
+      font-size: 10px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
+      pointer-events: none
+    }
+
+    .gallery-note {
+      text-align: center;
+      margin-top: 12px;
+      color: #c7beb4;
+      font-size: 8px;
+      letter-spacing: .15em;
+      text-transform: uppercase
+    }
+
+    /* faq */
+    .faq {
+      background: var(--ivory)
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 70px
+    }
+
+    .faq-intro h2 {
+      font-family: "Gilda Display", serif;
+      font-size: 52px;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 10px
+    }
+
+    .faq-intro p {
+      margin-top: 15px;
+      color: var(--muted)
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      position: relative;
+      padding-right: 30px;
+      font-family: "Gilda Display", serif;
+      font-size: 21px
+    }
+
+    summary::-webkit-details-marker {
+      display: none
+    }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      color: var(--taupe);
+      font-family: "DM Sans", sans-serif
+    }
+
+    details[open] summary::after {
+      content: "−"
+    }
+
+    details p {
+      padding-top: 10px;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    /* footer */
+    .footer {
+      position: relative;
+      min-height: 560px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      text-align: center;
+      color: #fff
+    }
+
+    .footer-bg {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      z-index: 0
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(44, 41, 37, .58);
+      z-index: 1;
+      pointer-events: none
+    }
+
+    .footer-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      padding: 70px 24px
+    }
+
+    .footer h2 {
+      font-family: "Italianno", cursive;
+      font-size: clamp(78px, 9vw, 120px);
+      font-weight: 400;
+      line-height: .85
+    }
+
+    .footer p {
+      margin-top: 20px;
+      color: #ece6dc
+    }
+
+    .footer-sign {
+      margin-top: 24px;
+      font-family: "Gilda Display", serif;
+      font-size: 23px
+    }
+
+    /* lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: none;
+      place-items: center;
+      background: rgba(30, 28, 25, .95);
+      padding: 20px
+    }
+
+    .lightbox.active {
+      display: grid
+    }
+
+    .lightbox img {
+      max-width: min(1080px, 94vw);
+      max-height: 90vh;
+      width: auto;
+      object-fit: contain
+    }
+
+    .lightbox-close {
+      position: absolute;
+      right: 22px;
+      top: 16px;
+      background: transparent;
+      border: 0;
+      color: #fff;
+      font-size: 34px
+    }
+
+    /* responsive */
+    @media(max-width:1050px) {
+      .hero-grid {
+        grid-template-columns: 110px 1fr
+      }
+
+      .hero-card {
+        grid-column: 1/-1;
+        min-height: 360px
+      }
+
+      .hero-photo {
+        min-height: 600px
+      }
+
+      .couple-grid,
+      .venue-grid,
+      .faq-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:760px) {
+      .shell {
+        width: min(100% - 28px, 640px)
+      }
+
+      .section {
+        padding: 76px 0
+      }
+
+      .topbar-inner {
+        width: calc(100% - 24px);
+        min-height: 68px;
+        grid-template-columns: 1fr auto
+      }
+
+      .brand-text,
+      .header-date {
+        display: none
+      }
+
+      .menu-btn {
+        display: block
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        left: auto;
+        right: 12px;
+        top: 68px;
+        width: min(170px, calc(100vw - 24px));
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 16px 14px;
+        background: var(--paper);
+        border: 1px solid var(--line)
+      }
+
+      .nav.open {
+        display: flex
+      }
+
+      .nav a {
+        padding: 12px 3px;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .nav a::after {
+        display: none
+      }
+
+      .hero {
+        padding: 28px 0 46px
+      }
+
+      .hero-grid {
+        width: calc(100% - 24px);
+        grid-template-columns: 1fr
+      }
+
+      .hero-date-rail {
+        order: 2;
+        min-height: 90px;
+        flex-direction: row;
+        padding: 16px 18px
+      }
+
+      .hero-date-rail .vertical {
+        writing-mode: initial;
+        transform: none
+      }
+
+      .hero-date {
+        display: flex;
+        gap: 7px;
+        font-size: 20px
+      }
+
+      .hero-date span {
+        display: inline
+      }
+
+      .hero-photo {
+        order: 1;
+        min-height: 460px
+      }
+
+      .hero-card {
+        order: 3;
+        padding: 34px 28px
+      }
+
+      .hero-title {
+        font-size: 58px
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 10px
+      }
+
+      .section-no {
+        font-size: 54px
+      }
+
+      .person,
+      .person:nth-child(2) {
+        grid-template-columns: 1fr
+      }
+
+      .person:nth-child(2) .person-photo {
+        order: initial
+      }
+
+      .person-photo {
+        min-height: 380px
+      }
+
+      .note-card {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 46px 0
+      }
+
+      .note-monogram {
+        font-size: 82px
+      }
+
+      .chapter {
+        grid-template-columns: 70px 1fr
+      }
+
+      .chapter-no {
+        grid-row: 1/span 2
+      }
+
+      .chapter-photo,
+      .chapter-copy {
+        grid-column: 2
+      }
+
+      .chapter-photo {
+        min-height: 300px
+      }
+
+      .chapter-copy {
+        padding: 28px 24px
+      }
+
+      .chapter:nth-child(even) .chapter-photo,
+      .chapter:nth-child(even) .chapter-copy {
+        order: initial
+      }
+
+      .schedule-row {
+        grid-template-columns: 90px 1fr;
+        gap: 18px
+      }
+
+      .schedule-desc {
+        grid-column: 2;
+        grid-row: 1/span 2
+      }
+
+      .venue-map-wrap,
+      .venue-map {
+        min-height: 430px
+      }
+
+      .venue-card {
+        padding: 40px 26px
+      }
+
+      .gallery-viewport {
+        height: 430px
+      }
+
+      .gallery-thumbs {
+        grid-template-columns: repeat(6, 100px);
+        overflow-x: auto;
+        padding-bottom: 8px
+      }
+
+      .gallery-thumb {
+        min-width: 100px
+      }
+    }
+
+    @media(max-width:430px) {
+      .hero-photo {
+        min-height: 390px
+      }
+
+      .hero-title {
+        font-size: 50px
+      }
+
+      .count strong {
+        font-size: 30px
+      }
+
+      .person-photo {
+        min-height: 330px
+      }
+
+      .chapter-photo {
+        min-height: 250px
+      }
+
+      .gallery-viewport {
+        height: 360px
+      }
+
+      .gallery-arrow {
+        width: 42px;
+        height: 42px
+      }
+    }
+  </style>
+
+  <style id="requested-three-fixes-final">
+    /* =========================================================
+   CHỈ SỬA 3 PHẦN:
+   1. C&H nằm gọn trong vòng tròn
+   2. 4 ảnh Love Story bằng nhau
+   3. Thêm 1 ảnh vào khoảng trắng phần With Grateful Hearts
+   ========================================================= */
+
+    /* 1) HEADER C&H */
+    .brand-mark {
+      width: 44px !important;
+      height: 44px !important;
+      min-width: 44px !important;
+      min-height: 44px !important;
+
+      padding: 0 !important;
+
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 1px !important;
+
+      white-space: nowrap !important;
+      overflow: hidden !important;
+
+      font-size: 10px !important;
+      line-height: 1 !important;
+    }
+
+    .brand-mark>span {
+      display: inline-block !important;
+      flex: 0 0 auto !important;
+      line-height: 1 !important;
+    }
+
+    .brand-amp {
+      font-family: "Italianno", cursive !important;
+      font-size: 15px !important;
+      line-height: 1 !important;
+      color: var(--champ) !important;
+      transform: translateY(1px) !important;
+    }
+
+    /* 2) 4 ẢNH LOVE STORY BẰNG NHAU */
+    .story-list {
+      align-items: stretch !important;
+    }
+
+    .chapter {
+      min-height: 390px !important;
+    }
+
+    .chapter-photo {
+      height: 390px !important;
+      min-height: 390px !important;
+      max-height: 390px !important;
+
+      overflow: hidden !important;
+    }
+
+    .chapter-photo img {
+      width: 100% !important;
+      height: 100% !important;
+
+      object-fit: cover !important;
+      object-position: center !important;
+    }
+
+    /* 3) ẢNH TRONG KHOẢNG TRẮNG "WITH GRATEFUL HEARTS" */
+    .note-left-visual {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+    }
+
+    .note-left-visual .note-monogram {
+      flex: 0 0 auto;
+    }
+
+    .note-photo-slot {
+      position: relative;
+
+      width: 100%;
+      height: 330px;
+      min-height: 330px;
+
+      margin-top: 26px;
+
+      overflow: hidden;
+
+      background: #eee5d8;
+      border: 1px solid var(--line);
+    }
+
+    .note-photo-slot img {
+      display: block;
+
+      width: 100% !important;
+      height: 100% !important;
+
+      object-fit: cover !important;
+      object-position: center !important;
+
+      filter: none !important;
+      opacity: 1 !important;
+    }
+
+    /* Mobile: vẫn giữ layout gốc, chỉ resize 2 phần mới */
+    @media(max-width:760px) {
+      .brand-mark {
+        width: 44px !important;
+        height: 44px !important;
+      }
+
+      .chapter-photo {
+        height: 300px !important;
+        min-height: 300px !important;
+        max-height: 300px !important;
+      }
+
+      .note-photo-slot {
+        height: 300px;
+        min-height: 300px;
+        margin-top: 18px;
+      }
+    }
+
+    @media(max-width:430px) {
+      .chapter-photo {
+        height: 260px !important;
+        min-height: 260px !important;
+        max-height: 260px !important;
+      }
+
+      .note-photo-slot {
+        height: 260px;
+        min-height: 260px;
+      }
+    }
+  </style>
+
+  <style id="mobile-layout-polish">
+    @media(max-width:760px) {
+      body {
+        background: var(--paper);
+      }
+
+      .topbar-inner {
+        width: calc(100% - 16px);
+      }
+
+      .menu-btn {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        line-height: 1;
+      }
+
+      .nav {
+        right: 8px;
+        top: 68px;
+        width: 172px;
+        z-index: 30;
+        box-shadow: 0 18px 45px rgba(57, 52, 47, .13);
+      }
+
+      .hero {
+        padding: 0 0 34px;
+      }
+
+      .hero-grid {
+        width: calc(100% - 8px);
+        gap: 14px;
+        min-height: 0;
+      }
+
+      .hero-photo {
+        min-height: 0;
+        height: clamp(360px, 108vw, 500px);
+        box-shadow: none;
+      }
+
+      .hero-photo-tag {
+        left: 22px;
+        bottom: 22px;
+        max-width: calc(100% - 44px);
+        line-height: 1.3;
+      }
+
+      .hero-date-rail {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        min-height: 90px;
+        padding: 18px;
+        align-items: center;
+      }
+
+      .hero-date-rail .vertical {
+        max-width: none;
+        min-width: 0;
+        line-height: 1.45;
+        letter-spacing: .18em;
+        text-align: center;
+      }
+
+      .hero-date-rail .vertical:last-child {
+        text-align: center;
+        justify-self: stretch;
+        overflow-wrap: break-word;
+      }
+
+      .hero-date {
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        font-size: 21px;
+      }
+
+      .hero-card {
+        min-height: 0;
+        padding: 42px 28px 38px;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .hero-card>div {
+        width: 100%;
+      }
+
+      .hero-title {
+        font-size: clamp(50px, 15vw, 58px);
+        letter-spacing: 0;
+      }
+
+      .hero-note {
+        font-size: 28px;
+        line-height: 1;
+      }
+
+      .hero-place,
+      .hero-time {
+        margin-top: 24px;
+      }
+
+      .hero-actions {
+        gap: 8px;
+        justify-content: center;
+      }
+
+      .btn {
+        min-height: 42px;
+        padding: 0 16px;
+        letter-spacing: .13em;
+      }
+
+      .countdown {
+        width: calc(100% - 24px);
+      }
+
+      .count strong {
+        font-size: 32px;
+      }
+
+      .count span {
+        font-size: 7px;
+        letter-spacing: .14em;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .section-head {
+        margin-bottom: 34px;
+      }
+
+      .section-copy h2,
+      .faq-intro h2,
+      .venue-card h2 {
+        font-size: clamp(38px, 12vw, 48px);
+      }
+
+      .person {
+        min-height: 0;
+      }
+
+      .person-copy {
+        padding: 32px 26px 36px;
+      }
+
+      .person-name {
+        font-size: 44px;
+      }
+
+      .note-card {
+        gap: 22px;
+      }
+
+      .note-photo-slot {
+        height: 280px;
+        min-height: 280px;
+      }
+
+      .chapter {
+        grid-template-columns: 56px 1fr;
+        min-height: 0 !important;
+      }
+
+      .chapter-no {
+        font-size: 30px;
+      }
+
+      .chapter-copy {
+        padding: 26px 22px 30px;
+      }
+
+      .chapter-copy h3 {
+        font-size: 34px;
+      }
+
+      .schedule-row {
+        grid-template-columns: 76px 1fr;
+        gap: 14px;
+        padding: 24px 0;
+      }
+
+      .schedule-time {
+        font-size: 29px;
+      }
+
+      .schedule-label {
+        line-height: 1.4;
+      }
+
+      .venue-grid {
+        min-height: 0;
+      }
+
+      .venue-map-wrap,
+      .venue-map {
+        min-height: 340px;
+      }
+
+      .gallery-viewport {
+        height: 390px;
+      }
+
+      .gallery-section .section-head {
+        margin-bottom: 28px;
+      }
+
+      .faq-grid {
+        gap: 30px;
+      }
+
+      summary {
+        font-size: 20px;
+        line-height: 1.25;
+      }
+
+      .footer {
+        min-height: 460px;
+      }
+    }
+
+    @media(max-width:430px) {
+      .shell {
+        width: calc(100% - 24px);
+      }
+
+      .hero-grid {
+        width: calc(100% - 8px);
+      }
+
+      .hero-photo {
+        height: clamp(360px, 112vw, 430px);
+      }
+
+      .hero-date-rail {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        padding: 17px;
+      }
+
+      .hero-date-rail .vertical {
+        font-size: 7px;
+        letter-spacing: .15em;
+      }
+
+      .hero-date {
+        font-size: 19px;
+        gap: 6px;
+      }
+
+      .hero-card {
+        padding: 40px 28px 34px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .countdown-band {
+        padding: 22px 0;
+      }
+
+      .count strong {
+        font-size: 28px;
+      }
+
+      .count span {
+        font-size: 6px;
+        letter-spacing: .1em;
+      }
+
+      .person-photo {
+        min-height: 300px;
+      }
+
+      .note-photo-slot {
+        height: 240px;
+        min-height: 240px;
+      }
+
+      .chapter-photo {
+        height: 240px !important;
+        min-height: 240px !important;
+        max-height: 240px !important;
+      }
+
+      .chapter-copy h3 {
+        font-size: 31px;
+      }
+
+      .venue-map-wrap,
+      .venue-map {
+        min-height: 300px;
+      }
+
+      .gallery-viewport {
+        height: 330px;
+      }
+
+      .gallery-arrow {
+        width: 38px;
+        height: 38px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand"><span class="brand-mark">
+          <span id="brandFirstInitial" data-editable="couple-initial-one">C</span>
+          <span class="brand-amp">&</span>
+          <span id="brandSecondInitial" data-editable="couple-initial-two">H</span>
+        </span><span class="brand-text">THE WEDDING</span></a>
+      <nav class="nav" id="navMenu"><a href="#couple">Couple</a><a href="#story">Story</a><a href="#wedding">Wedding
+          Day</a><a href="#venue">Venue</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a></nav>
+      <!-- PHẦN MINI-DATE ĐÃ ĐƯỢC SỬA THEO YÊU CẦU (giống cấu trúc data-editdate của HTML 2) -->
+      <div class="header-date" id="miniDate" data-editdate-trigger="data-date">
+        <span id="js-day" data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD" data-editdate-value="20 · 01 · 2027">20</span>
+        <span class="divider-dot"> · </span>
+        <span id="js-month" data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM" data-editdate-value="20 · 01 · 2027">01</span>
+        <span class="divider-dot"> · </span>
+        <span id="js-year" data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY" data-editdate-value="20 · 01 · 2027">2027</span>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-grid">
+        <aside class="hero-date-rail">
+          <div class="vertical">Save The Date</div>
+          <p class="hero-date" data-editdate-trigger="data-date">
+            <span id="js-day" data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD"
+              data-editdate-value="20 / 06 / 2027">20</span>
+            <span id="js-month" data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM"
+              data-editdate-value="20 / 06 / 2027">06</span>
+            <span id="js-year" data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY"
+              data-editdate-value="20 / 06 / 2027">2027</span>
+          </p>
+          <div class="vertical">Santa Barbara · California</div>
+        </aside>
+        <div class="hero-photo">
+          <img data-image-editable="ivory-hero-main"
+            src="https://tuart.net/wp-content/uploads/2025/12/589923598_1222728356339763_5494048496911508297_n.jpg"
+            alt="Wedding couple">
+          <div class="hero-photo-tag" data-editable="hero-photo-tag">our favorite beginning</div>
+        </div>
+        <div class="hero-card">
+          <div>
+            <div class="hero-note" data-editable="hero-note">Together, beautifully.</div>
+            <h1 class="hero-title"><span id="heroFirstName" data-editable="couple-first-name">Clara</span><span
+                class="amp">&</span><span id="heroSecondName" data-editable="couple-second-name">Henry</span></h1>
+            <div class="hero-place" id="heroVenueText">Seabrook House · Santa Barbara, California</div>
+            <div class="hero-time"><span data-editable="hero-time-label">Ceremony</span><strong id="weddingTime"
+                data-editable="wedding-time">11:30 AM</strong></div>
+            <div class="hero-actions"><a class="btn" href="#wedding">Wedding Day</a><a class="btn light"
+                href="#venue">View Venue</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="countdown-band">
+      <div class="countdown">
+        <div class="count"><strong id="days">00</strong><span>Days</span></div>
+        <div class="count"><strong id="hours">00</strong><span>Hours</span></div>
+        <div class="count"><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div class="count"><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+    </section>
+
+    <section class="section couple" id="couple">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-no">01</div>
+          <div class="section-copy">
+            <div class="eyebrow" data-editable="couple-kicker">Meet The Couple</div>
+            <h2 data-editable="couple-heading">Two people,<br>one quiet certainty.</h2>
+            <p data-editable="couple-intro">A clean ivory introduction to the two people at the heart of the day.</p>
+          </div>
+        </div>
+        <div class="couple-grid">
+          <article class="person">
+            <div class="person-photo"><img data-image-editable="ivory-groom-portrait"
+                src="https://tuart.net/wp-content/uploads/2025/12/588647061_1222728249673107_3149309302239398980_n.jpg"
+                alt="Groom portrait"></div>
+            <div class="person-copy">
+              <div class="person-role" data-editable="groom-role">The Groom</div>
+              <h3 class="person-name" data-editable="groom-name">Henry</h3>
+              <div class="person-script" data-editable="groom-script">steady heart, easy smile</div>
+              <p data-editable="groom-copy">Thoughtful, calm and quietly adventurous, Henry believes the best days are
+                the ones shared with the people who matter most.</p>
+            </div>
+          </article>
+          <article class="person">
+            <div class="person-photo"><img data-image-editable="ivory-bride-portrait"
+                src="https://tuart.net/wp-content/uploads/2025/12/589823817_1222728369673095_3541718093303924617_n.jpg"
+                alt="Bride portrait"></div>
+            <div class="person-copy">
+              <div class="person-role" data-editable="bride-role">The Bride</div>
+              <h3 class="person-name" data-editable="bride-name">Clara</h3>
+              <div class="person-script" data-editable="bride-script">warm soul, joyful spirit</div>
+              <p data-editable="bride-copy">Curious, kind and full of heart, Clara notices the little details that turn
+                ordinary days into something worth remembering.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section note">
+      <div class="shell">
+        <div class="note-card">
+          <div class="note-left-visual">
+            <div class="note-monogram">C&H</div>
+
+            <div class="note-photo-slot">
+              <img data-image-editable="ivory-note-left-photo"
+                src="https://tuart.net/wp-content/uploads/2025/12/589818723_1222728306339768_8969264515083868265_n.jpg"
+                alt="Wedding couple">
+            </div>
+          </div>
+          <div class="note-copy">
+            <div class="eyebrow" data-editable="invite-kicker">With Grateful Hearts</div>
+            <h2 data-editable="invite-heading">We would love to celebrate with you.</h2>
+            <p data-editable="invite-copy-1">Somewhere between long conversations, quiet mornings and unforgettable
+              adventures, we found something extraordinary in each other.</p>
+            <p data-editable="invite-copy-2">Now we invite you to share the day we begin our next chapter as husband and
+              wife.</p>
+            <div class="note-sign">With love, <span id="signatureFirstName">Clara</span> & <span
+                id="signatureSecondName">Henry</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story" id="story">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-no">02</div>
+          <div class="section-copy">
+            <div class="eyebrow" data-editable="story-kicker">Our Time Together</div>
+            <h2 data-editable="story-heading">The chapters<br>that led us here.</h2>
+            <p data-editable="story-intro">Each milestone has its own editable photo, date and story.</p>
+          </div>
+        </div>
+        <div class="story-list">
+          <article class="chapter">
+            <div class="chapter-no">01</div>
+            <div class="chapter-photo"><img data-image-editable="ivory-story-1"
+                src="https://tuart.net/wp-content/uploads/2025/12/588522568_1222728586339740_2740566984018284418_n.jpg"
+                alt=""></div>
+            <div class="chapter-copy"><time data-editable="story-date-1">February 14, 2023</time>
+              <h3 data-editable="story-title-1">The First Hello</h3>
+              <p data-editable="story-copy-1">A simple conversation lasted longer than either of us expected, and before
+                the night ended neither of us wanted it to be the last.</p>
+            </div>
+          </article>
+          <article class="chapter">
+            <div class="chapter-no">02</div>
+            <div class="chapter-photo"><img data-image-editable="ivory-story-2"
+                src="https://tuart.net/wp-content/uploads/2024/08/454496822_8137646862960539_1741187069971390791_n.jpg"
+                alt=""></div>
+            <div class="chapter-copy"><time data-editable="story-date-2">March 10, 2023</time>
+              <h3 data-editable="story-title-2">Our First Date</h3>
+              <p data-editable="story-copy-2">Coffee turned into dinner, dinner turned into long walks, and the ordinary
+                began to feel unexpectedly special.</p>
+            </div>
+          </article>
+          <article class="chapter">
+            <div class="chapter-no">03</div>
+            <div class="chapter-photo"><img data-image-editable="ivory-story-3"
+                src="https://tuart.net/wp-content/uploads/2024/08/454659279_8137647416293817_2025446118556634672_n.jpg"
+                alt=""></div>
+            <div class="chapter-copy"><time data-editable="story-date-3">August 27, 2023</time>
+              <h3 data-editable="story-title-3">It Felt Like Home</h3>
+              <p data-editable="story-copy-3">There was no grand announcement, just a quiet certainty that being
+                together had become the place we wanted to return to.</p>
+            </div>
+          </article>
+          <article class="chapter">
+            <div class="chapter-no">04</div>
+            <div class="chapter-photo"><img data-image-editable="ivory-story-4"
+                src="https://tuart.net/wp-content/uploads/2024/08/454409274_8137642176294341_7693789183878877235_n-1.jpg" alt="">
+            </div>
+            <div class="chapter-copy"><time data-editable="story-date-4">December 12, 2025</time>
+              <h3 data-editable="story-title-4">One Beautiful Question</h3>
+              <p data-editable="story-copy-4">On a quiet winter evening, Henry asked the question that turned every
+                shared plan into a promise.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wedding" id="wedding">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-no">03</div>
+          <div class="section-copy">
+            <div class="eyebrow" data-editable="wedding-kicker">Wedding Day</div>
+            <h2 data-editable="wedding-heading">A simple rhythm<br>for the day.</h2>
+            <p id="weddingDateLong">Sunday, June 20, 2027</p>
+          </div>
+        </div>
+        <div class="schedule">
+          <div class="schedule-row">
+            <div class="schedule-time">5:00</div>
+            <div class="schedule-label">Guest Arrival</div>
+            <div class="schedule-desc">
+              <h3 data-editable="event-title-1">Welcome Drinks</h3>
+              <p data-editable="event-copy-1">Arrive, settle in and enjoy a quiet drink before the ceremony begins.</p>
+            </div>
+          </div>
+          <div class="schedule-row">
+            <div class="schedule-time">5:30</div>
+            <div class="schedule-label">Ceremony</div>
+            <div class="schedule-desc">
+              <h3 data-editable="event-title-2">The Vows</h3>
+              <p data-editable="event-copy-2">An intimate ceremony surrounded by the people we love most.</p>
+            </div>
+          </div>
+          <div class="schedule-row">
+            <div class="schedule-time">6:30</div>
+            <div class="schedule-label">Dinner</div>
+            <div class="schedule-desc">
+              <h3 data-editable="event-title-3">Dinner & Toasts</h3>
+              <p data-editable="event-copy-3">Seasonal dinner, heartfelt toasts and a table filled with laughter.</p>
+            </div>
+          </div>
+          <div class="schedule-row">
+            <div class="schedule-time">8:00</div>
+            <div class="schedule-label">Evening</div>
+            <div class="schedule-desc">
+              <h3 data-editable="event-title-4">Dancing</h3>
+              <p data-editable="event-copy-4">Music, lights and one unforgettable evening together.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section venue" id="venue">
+      <div class="shell">
+        <div class="venue-grid">
+          <div class="venue-map-wrap"><iframe class="venue-map" data-edit-map="map" title="Wedding venue map"
+              src="https://www.google.com/maps?q=Santa%20Barbara%20California&output=embed" allowfullscreen
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <div class="venue-card">
+            <div class="eyebrow" data-editable="venue-kicker">Venue</div>
+            <h2 data-editable="venue-heading">A place worth remembering.</h2>
+            <div class="venue-name" id="venueDisplayName" data-editable="venue-name">Seabrook House</div>
+            <div class="venue-address" id="venueDisplayAddress">Santa Barbara, California</div>
+            <p data-editable="venue-copy">An intimate estate with open lawns, old trees and an evening breeze coming in
+              from the ocean.</p><a class="btn" data-edit-map-href="map" data-editable="map_link" target="_blank"
+              rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Santa+Barbara+California">Open In
+              Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-no">04</div>
+          <div class="section-copy">
+            <div class="eyebrow" data-editable="gallery-kicker">Gallery</div>
+            <h2 data-editable="gallery-heading">A quiet collection<br>of our favorite frames.</h2>
+            <p data-editable="gallery-intro">Choose a thumbnail, use the arrows, or swipe on mobile.</p>
+          </div>
+        </div>
+        <div class="gallery-slider" id="gallerySlider">
+          <div class="gallery-viewport">
+            <div class="gallery-track" id="galleryTrack">
+              <div class="gallery-slide"><img class="gallery-main-img"
+                  src="https://tuart.net/wp-content/uploads/2024/08/454496822_8137646862960539_1741187069971390791_n.jpg"
+                  alt=""></div>
+              <div class="gallery-slide"><img class="gallery-main-img"
+                  src="https://tuart.net/wp-content/uploads/2024/08/454659279_8137647416293817_2025446118556634672_n.jpg"
+                  alt=""></div>
+              <div class="gallery-slide"><img class="gallery-main-img"
+                  src="https://tuart.net/wp-content/uploads/2024/08/454409274_8137642176294341_7693789183878877235_n-1.jpg"
+                  alt=""></div>
+              <div class="gallery-slide"><img class="gallery-main-img"
+                  src="https://tuart.net/wp-content/uploads/2025/09/510537935_698367579484680_4177299514122312563_n.jpg"
+                  alt=""></div>
+              <div class="gallery-slide"><img class="gallery-main-img"
+                  src="https://tuart.net/wp-content/uploads/2025/09/510993874_698367419484696_7705881591179024254_n-1.jpg"
+                  alt=""></div>
+              <div class="gallery-slide"><img class="gallery-main-img"
+                  src="https://tuart.net/wp-content/uploads/2025/09/510993874_698367419484696_7705881591179024254_n-2.jpg"
+                  alt=""></div>
+            </div>
+            <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button">←</button>
+            <button class="gallery-arrow gallery-next" id="galleryNext" type="button">→</button>
+            <div class="gallery-counter"><span id="galleryCurrent">01</span> / 06</div>
+          </div>
+          <div class="gallery-thumbs" id="galleryThumbs">
+            <button class="gallery-thumb is-active" type="button" data-slide="0"><img class="gallery-thumb-preview"
+                data-image-editable="ivory-gallery-1"
+                src="https://tuart.net/wp-content/uploads/2024/08/454496822_8137646862960539_1741187069971390791_n.jpg"
+                alt=""><span class="gallery-thumb-number">01</span></button>
+            <button class="gallery-thumb" type="button" data-slide="1"><img class="gallery-thumb-preview"
+                data-image-editable="ivory-gallery-2"
+                src="https://tuart.net/wp-content/uploads/2024/08/454659279_8137647416293817_2025446118556634672_n.jpg"
+                alt=""><span class="gallery-thumb-number">02</span></button>
+            <button class="gallery-thumb" type="button" data-slide="2"><img class="gallery-thumb-preview"
+                data-image-editable="ivory-gallery-3"
+                src="https://tuart.net/wp-content/uploads/2024/08/454409274_8137642176294341_7693789183878877235_n-1.jpg"
+                alt=""><span class="gallery-thumb-number">03</span></button>
+            <button class="gallery-thumb" type="button" data-slide="3"><img class="gallery-thumb-preview"
+                data-image-editable="ivory-gallery-4"
+                src="https://tuart.net/wp-content/uploads/2025/09/510537935_698367579484680_4177299514122312563_n.jpg"
+                alt=""><span class="gallery-thumb-number">04</span></button>
+            <button class="gallery-thumb" type="button" data-slide="4"><img class="gallery-thumb-preview"
+                data-image-editable="ivory-gallery-5"
+                src="https://tuart.net/wp-content/uploads/2025/09/510993874_698367419484696_7705881591179024254_n-1.jpg"
+                alt=""><span class="gallery-thumb-number">05</span></button>
+            <button class="gallery-thumb" type="button" data-slide="5"><img class="gallery-thumb-preview"
+                data-image-editable="ivory-gallery-6"
+                src="https://tuart.net/wp-content/uploads/2025/09/510993874_698367419484696_7705881591179024254_n-2.jpg"
+                alt=""><span class="gallery-thumb-number">06</span></button>
+          </div>
+          <div class="gallery-note" data-editable="gallery-note">Auto play on published page · editing mode stays still.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="shell faq-grid">
+        <div class="faq-intro">
+          <div class="eyebrow" data-editable="faq-kicker">Good To Know</div>
+          <h2 data-editable="faq-heading">A few helpful details.</h2>
+          <p data-editable="faq-intro">Everything guests usually ask before the day arrives.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary data-editable="faq-q-1">What time should I arrive?</summary>
+            <p data-editable="faq-a-1">Please arrive 20–30 minutes before the ceremony so you have time to settle in
+              comfortably.</p>
+          </details>
+          <details>
+            <summary data-editable="faq-q-2">What should I wear?</summary>
+            <p data-editable="faq-a-2">Semi-formal or elegant garden attire is perfect. Comfortable shoes are
+              recommended.</p>
+          </details>
+          <details>
+            <summary data-editable="faq-q-3">Can I bring a plus-one?</summary>
+            <p data-editable="faq-a-3">Please follow the guest details shown on your invitation.</p>
+          </details>
+          <details>
+            <summary data-editable="faq-q-4">Is parking available?</summary>
+            <p data-editable="faq-a-4">Yes. Parking is available near the venue. Use the map above for the easiest
+              route.</p>
+          </details>
+          <details>
+            <summary data-editable="faq-q-5">Can we take photos?</summary>
+            <p data-editable="faq-a-5">Please keep phones discreet during the ceremony and take as many photos as you
+              like afterward.</p>
+          </details>
+          <details>
+            <summary data-editable="faq-q-6">Who should I contact if I need help?</summary>
+            <p data-editable="faq-a-6">Please contact the couple or the designated wedding coordinator listed on your
+              invitation.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <img class="footer-bg" data-image-editable="ivory-footer-background"
+        src="https://tuart.net/wp-content/uploads/2026/03/629587078_1442922680536643_3921982324427564513_n-1.jpg" alt="">
+      <div class="footer-content">
+        <div class="eyebrow" style="color:#e6d7c1" data-editable="footer-kicker">Thank you for being part of our story
+        </div>
+        <h2 data-editable="footer-heading">See you soon.</h2>
+        <p data-editable="footer-copy">We cannot wait to celebrate this day with the people who have filled our lives
+          with love, laughter and unforgettable memories.</p>
+        <div class="footer-sign"><span id="closingFirstName">Clara</span> & <span id="closingSecondName">Henry</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox"><button class="lightbox-close" id="lightboxClose">×</button><img id="lightboxImg"
+      src="" alt=""></div>
+
+  <script>
+    const clean = v => String(v || "").replace(/\s+/g, " ").trim(), pad = n => n < 10 ? "0" + n : String(n);
+    const menuBtn = document.getElementById("menuBtn"), navMenu = document.getElementById("navMenu");
+    if (menuBtn && navMenu) { menuBtn.onclick = () => navMenu.classList.toggle("open"); navMenu.querySelectorAll("a").forEach(a => a.onclick = () => navMenu.classList.remove("open")); }
+
+    function syncNames() {
+      const f = clean(document.getElementById("heroFirstName")?.textContent) || "Clara";
+      const s = clean(document.getElementById("heroSecondName")?.textContent) || "Henry";
+      const vals = { brandFirstInitial: f[0]?.toUpperCase() || "C", brandSecondInitial: s[0]?.toUpperCase() || "H", signatureFirstName: f, signatureSecondName: s, closingFirstName: f, closingSecondName: s };
+      Object.entries(vals).forEach(([id, v]) => { const n = document.getElementById(id); if (n) n.textContent = v; });
+      document.title = f + " & " + s + " — Wedding Invitation";
+    }
+    ["heroFirstName", "heroSecondName"].forEach(id => { const e = document.getElementById(id); if (e) { e.addEventListener("input", syncNames); e.addEventListener("blur", syncNames); } }); syncNames();
+
+    function nums(v) { const m = String(v || "").match(/\d+/g); return m ? m.map(Number) : [] }
+    function readDate() {
+      const root = document.querySelector('[data-editdate-trigger="data-date"]'); if (!root) return null;
+      const one = n => { if (!n) return null; const a = nums(n.textContent); if (a.length) return a[0]; const b = nums(n.getAttribute("data-editdate-value")); return b[0] || null };
+      const d = one(root.querySelector('[data-editable="calendar-day"]')), m = one(root.querySelector('[data-editable="calendar-month"]')), y = one(root.querySelector('[data-editable="calendar-year"]'));
+      return d && m && y ? { d: +d, m: +m, y: +y } : null;
+    }
+    function readTime() { const raw = clean(document.getElementById("weddingTime")?.textContent).toUpperCase(), m = raw.match(/^(\d{1,2})(?::(\d{1,2}))?\s*(AM|PM)?$/); if (!m) return { h: 0, min: 0 }; let h = +m[1], min = m[2] ? +m[2] : 0; if (m[3] === "PM" && h < 12) h += 12; if (m[3] === "AM" && h === 12) h = 0; return { h, min }; }
+    function updateDate() {
+      const p = readDate(); if (!p) return; const t = readTime(), target = new Date(p.y, p.m - 1, p.d, t.h, t.min), now = Date.now(), diff = Math.max(0, target - now), sec = Math.floor(diff / 1000);
+      document.getElementById("miniDate").textContent = pad(p.d) + " · " + pad(p.m) + " · " + p.y;
+      try { document.getElementById("weddingDateLong").textContent = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(new Date(p.y, p.m - 1, p.d, 12)); } catch (e) { }
+      document.getElementById("days").textContent = pad(Math.floor(sec / 86400)); document.getElementById("hours").textContent = pad(Math.floor((sec % 86400) / 3600)); document.getElementById("minutes").textContent = pad(Math.floor((sec % 3600) / 60)); document.getElementById("seconds").textContent = pad(sec % 60);
+    }
+    updateDate(); clearInterval(window.__ivoryCountdown); window.__ivoryCountdown = setInterval(updateDate, 1000);
+    const dateRoot = document.querySelector('[data-editdate-trigger="data-date"]'); if (dateRoot && window.MutationObserver) new MutationObserver(updateDate).observe(dateRoot, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["data-editdate-value"] });
+
+    function embed(a) { return "https://www.google.com/maps?q=" + encodeURIComponent(a) + "&output=embed" } function search(a) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a) }
+    function updateMap(a) { a = clean(a); if (!a) return; const f = document.querySelector('iframe[data-edit-map="map"]'); if (f) { f.removeAttribute("srcdoc"); if (f.src !== embed(a)) f.src = embed(a) } document.querySelectorAll('[data-edit-map-href="map"]').forEach(x => x.href = search(a)); const ad = document.getElementById("venueDisplayAddress"), hv = document.getElementById("heroVenueText"); if (ad) ad.textContent = a; if (hv) hv.textContent = a; }
+    try { const l = document.querySelector('[data-edit-map-href="map"]'); const u = new URL(l.href); updateMap(u.searchParams.get("query") || u.searchParams.get("q") || ""); } catch (e) { }
+    window.addEventListener("message", e => { const d = e.data; if (!d || d.type !== "map:update") return; const p = d.payload || {}; if (p.address) updateMap(p.address); else if (p.embedUrl) { const f = document.querySelector('iframe[data-edit-map="map"]'); if (f) f.src = p.embedUrl; } });
+
+    (function () {
+      let last = "";
+      function fold(v) { return clean(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d") }
+      function readEditor() { try { if (!window.parent || window.parent === window || !window.parent.document) return ""; for (const i of window.parent.document.querySelectorAll("input,textarea")) { const v = clean(i.value); if (!v) continue; const w = i.closest("label,div,section,aside,form"); const t = fold((w && w.textContent) || ""), p = fold(i.placeholder || ""); if (p.includes("dia chi") || t.includes("dia chi")) return v; } } catch (e) { } return "" }
+      clearInterval(window.__ivoryMapSync); window.__ivoryMapSync = setInterval(() => { const a = readEditor(); if (a && a !== last) { last = a; updateMap(a) } }, 400);
+    })();
+
+    (function () {
+      const gallery = document.getElementById("gallery"), slider = document.getElementById("gallerySlider"), track = document.getElementById("galleryTrack"), counter = document.getElementById("galleryCurrent"), thumbWrap = document.getElementById("galleryThumbs");
+      if (!gallery || !slider || !track || !thumbWrap) return;
+      let index = 0, timer = null, startX = 0, deltaX = 0, editorChangeLock = false;
+      const slides = () => Array.from(track.querySelectorAll(".gallery-slide"));
+      const thumbs = () => Array.from(thumbWrap.querySelectorAll(".gallery-thumb[data-slide]"));
+      const editor = window.parent !== window;
+      function syncOne(i) {
+        const slide = slides()[i], thumb = thumbs()[i];
+        if (!slide || !thumb) return;
+        const mainImg = slide.querySelector("img.gallery-main-img"), thumbImg = thumb.querySelector("img[data-image-editable]");
+        if (!mainImg || !thumbImg) return;
+        const src = thumbImg.getAttribute("src") || thumbImg.currentSrc || "";
+        if (src && mainImg.getAttribute("src") !== src) mainImg.setAttribute("src", src);
+      }
+      function syncAll() { slides().forEach((_, i) => syncOne(i)); }
+      function render() {
+        const ss = slides(), tt = thumbs();
+        if (!ss.length) return;
+        index = (index + ss.length) % ss.length;
+        track.style.transform = "translate3d(-" + index * 100 + "%,0,0)";
+        ss.forEach((s, i) => { const active = i === index; s.classList.toggle("is-active", active); s.setAttribute("aria-hidden", active ? "false" : "true"); });
+        tt.forEach((t, i) => { const active = i === index; t.classList.toggle("is-active", active); t.setAttribute("aria-current", active ? "true" : "false"); });
+        if (counter) counter.textContent = pad(index + 1);
+      }
+      function stop() { if (timer) { clearInterval(timer); timer = null } }
+      function start() {
+        stop();
+        if (editor) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        timer = setInterval(() => { if (!editorChangeLock) go(index + 1, false); }, 4500);
+      }
+      function go(n, restart) { index = Number(n); syncOne(index); render(); if (restart) start(); }
+      gallery.addEventListener("click", e => {
+        const p = e.target.closest("#galleryPrev"), n = e.target.closest("#galleryNext"), t = e.target.closest(".gallery-thumb[data-slide]");
+        if (p) { e.preventDefault(); e.stopPropagation(); go(index - 1, true); return; }
+        if (n) { e.preventDefault(); e.stopPropagation(); go(index + 1, true); return; }
+        if (t && gallery.contains(t)) { e.preventDefault(); e.stopPropagation(); const target = parseInt(t.getAttribute("data-slide"), 10); if (!Number.isNaN(target)) go(target, true); }
+      }, true);
+      if (window.MutationObserver) {
+        const imageObserver = new MutationObserver(mutations => {
+          mutations.forEach(mutation => {
+            if (mutation.type !== "attributes" || mutation.attributeName !== "src") return;
+            const changedImg = mutation.target;
+            if (!changedImg || !changedImg.matches(".gallery-thumb img[data-image-editable]")) return;
+            const changedThumb = changedImg.closest(".gallery-thumb[data-slide]");
+            const changedIndex = parseInt(changedThumb && changedThumb.getAttribute("data-slide"), 10);
+            if (Number.isNaN(changedIndex)) return;
+            editorChangeLock = true;
+            stop();
+            index = changedIndex;
+            syncOne(changedIndex);
+            render();
+            window.setTimeout(() => { editorChangeLock = false; if (!editor) start(); }, 1200);
+          });
+        });
+        imageObserver.observe(thumbWrap, { subtree: true, attributes: true, attributeFilter: ["src"] });
+        const nodeObserver = new MutationObserver(mutations => {
+          if (!mutations.some(mutation => mutation.type === "childList")) return;
+          window.requestAnimationFrame(() => { syncAll(); render(); });
+        });
+        nodeObserver.observe(thumbWrap, { childList: true, subtree: true });
+      }
+      gallery.addEventListener("load", e => {
+        const img = e.target;
+        if (!img.matches?.(".gallery-thumb img[data-image-editable]")) return;
+        const thumb = img.closest(".gallery-thumb[data-slide]");
+        const changedIndex = parseInt(thumb && thumb.getAttribute("data-slide"), 10);
+        if (Number.isNaN(changedIndex)) return;
+        index = changedIndex;
+        syncOne(changedIndex);
+        render();
+      }, true);
+      const vp = slider.querySelector(".gallery-viewport");
+      if (vp) {
+        vp.addEventListener("touchstart", e => { startX = e.touches[0].clientX; deltaX = 0; stop(); }, { passive: true });
+        vp.addEventListener("touchmove", e => deltaX = e.touches[0].clientX - startX, { passive: true });
+        vp.addEventListener("touchend", () => { if (Math.abs(deltaX) > 45) go(index + (deltaX < 0 ? 1 : -1), false); start(); });
+      }
+      window.__ivoryGallery = { next: () => go(index + 1, true), prev: () => go(index - 1, true), goTo: n => go(n, true), stop, start, isEditor: editor, syncAll };
+      syncAll();
+      render();
+      start();
+    })();
+
+    const lightbox = document.getElementById("lightbox"), lightboxImg = document.getElementById("lightboxImg"), lightboxClose = document.getElementById("lightboxClose");
+    if (!(window.__ivoryGallery && window.__ivoryGallery.isEditor)) { document.querySelectorAll(".gallery-main-img").forEach(img => img.onclick = () => { lightboxImg.src = img.getAttribute("src") || ""; lightbox.classList.add("active") }); }
+    function closeLightbox() { lightbox?.classList.remove("active") } lightboxClose?.addEventListener("click", closeLightbox); lightbox?.addEventListener("click", e => { if (e.target === lightbox) closeLightbox() }); document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox() });
+  </script>
+  <script>
+    // =========================================================
+// GALLERY – logic giống hệt LadiPage (HTML 2)
+// Click thumb → chuyển ảnh + đồng bộ data-image-editable
+// =========================================================
+(function() {
+  'use strict';
+
+  const container = document.getElementById('gallerySlider');
+  if (!container || container.dataset.galleryInitialized) return;
+  container.dataset.galleryInitialized = 'true';
+
+  const track = document.getElementById('galleryTrack');
+  const thumbWrap = document.getElementById('galleryThumbs');
+  const counter = document.getElementById('galleryCurrent');
+  const prevBtn = document.getElementById('galleryPrev');
+  const nextBtn = document.getElementById('galleryNext');
+  if (!track || !thumbWrap) return;
+
+  const slides = Array.from(track.querySelectorAll('.gallery-slide'));
+  const thumbs = Array.from(thumbWrap.querySelectorAll('.gallery-thumb[data-slide]'));
+  const total = slides.length;
+  if (total === 0) return;
+
+  let current = 0;
+  let timer = null;
+  const AUTOPLAY_DELAY = 4500;
+  const isEditor = window.__editorMode === true;
+
+  // ----- Helper: lấy src ảnh thực tế từ thumb -----
+  function getThumbSrc(thumb) {
+    const img = thumb.querySelector('img');
+    if (!img) return '';
+    return img.currentSrc || img.src || '';
+  }
+
+  // ----- Đồng bộ ảnh và data-image-editable từ thumb → slide -----
+  function syncThumbToSlide(thumb, slide) {
+    const thumbImg = thumb.querySelector('img');
+    const slideImg = slide.querySelector('img.gallery-main-img');
+    if (!thumbImg || !slideImg) return;
+
+    // Đồng bộ data-image-editable
+    const editable = thumbImg.getAttribute('data-image-editable');
+    if (editable && slideImg.getAttribute('data-image-editable') !== editable) {
+      slideImg.setAttribute('data-image-editable', editable);
+    }
+
+    // Đồng bộ src
+    const src = thumbImg.currentSrc || thumbImg.src;
+    if (src && slideImg.src !== src) {
+      slideImg.src = src;
+    }
+  }
+
+  // ----- Đồng bộ tất cả thumb → slide (khởi tạo) -----
+  function syncAll() {
+    slides.forEach((slide, i) => {
+      const thumb = thumbs[i];
+      if (thumb) syncThumbToSlide(thumb, slide);
+    });
+  }
+
+  // ----- Render slide tại index -----
+  function render(index) {
+    const safe = ((index % total) + total) % total;
+    current = safe;
+
+    // Di chuyển track
+    track.style.transform = 'translate3d(-' + (safe * 100) + '%, 0, 0)';
+
+    // Active class cho slides
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === safe);
+      slide.setAttribute('aria-hidden', i === safe ? 'false' : 'true');
+    });
+
+    // Active class cho thumbs
+    thumbs.forEach((thumb, i) => {
+      thumb.classList.toggle('is-active', i === safe);
+      thumb.setAttribute('aria-current', i === safe ? 'true' : 'false');
+    });
+
+    // Counter
+    if (counter) {
+      counter.textContent = String(safe + 1).padStart(2, '0');
+    }
+  }
+
+  // ----- Chuyển đến index, có reset autoplay -----
+  function goTo(index, resetAutoplay = true) {
+    const safe = ((index % total) + total) % total;
+    // Đồng bộ ảnh từ thumb → slide trước khi render
+    const thumb = thumbs[safe];
+    const slide = slides[safe];
+    if (thumb && slide) {
+      syncThumbToSlide(thumb, slide);
+    }
+    render(safe);
+    if (resetAutoplay) {
+      stopAutoplay();
+      startAutoplay();
+    }
+  }
+
+  // ----- Autoplay -----
+  function startAutoplay() {
+    if (isEditor || total <= 1) return;
+    stopAutoplay();
+    timer = setInterval(() => {
+      goTo(current + 1, false);
+    }, AUTOPLAY_DELAY);
+  }
+  function stopAutoplay() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  // ----- Sự kiện click (delegation) -----
+  container.addEventListener('click', function(e) {
+    const target = e.target.closest('button');
+    if (!target) return;
+
+    // Nút Prev / Next
+    if (target.id === 'galleryPrev' || target.closest('#galleryPrev')) {
+      e.preventDefault();
+      goTo(current - 1, true);
+      return;
+    }
+    if (target.id === 'galleryNext' || target.closest('#galleryNext')) {
+      e.preventDefault();
+      goTo(current + 1, true);
+      return;
+    }
+
+    // Thumbnail
+    const thumb = target.closest('.gallery-thumb[data-slide]');
+    if (thumb) {
+      e.preventDefault();
+      const idx = parseInt(thumb.getAttribute('data-slide'), 10);
+      if (!isNaN(idx) && idx !== current) {
+        goTo(idx, true);
+      }
+    }
+  });
+
+  // ----- Touch hỗ trợ mobile -----
+  const viewport = container.querySelector('.gallery-viewport');
+  let touchStart = 0, touchDelta = 0;
+  if (viewport) {
+    viewport.addEventListener('touchstart', function(e) {
+      touchStart = e.touches[0].clientX;
+      touchDelta = 0;
+      stopAutoplay();
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', function(e) {
+      touchDelta = e.touches[0].clientX - touchStart;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', function() {
+      if (Math.abs(touchDelta) > 45) {
+        goTo(current + (touchDelta < 0 ? 1 : -1), true);
+      } else {
+        startAutoplay();
+      }
+    }, { passive: true });
+  }
+
+  // ----- MutationObserver: bắt thay đổi src của thumb để đồng bộ slide -----
+  if (window.MutationObserver) {
+    const observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        if (mutation.type === 'attributes' && mutation.attributeName === 'src') {
+          const img = mutation.target;
+          if (!img || !img.closest) return;
+          const thumb = img.closest('.gallery-thumb[data-slide]');
+          if (!thumb) return;
+          const idx = parseInt(thumb.getAttribute('data-slide'), 10);
+          if (isNaN(idx)) return;
+          const slide = slides[idx];
+          if (slide) {
+            syncThumbToSlide(thumb, slide);
+            // Nếu đang hiển thị slide này, render lại để cập nhật ảnh
+            if (idx === current) render(current);
+          }
+        }
+      });
+    });
+    observer.observe(thumbWrap, { subtree: true, attributes: true, attributeFilter: ['src'] });
+  }
+
+  // ----- Lightbox (giữ nguyên từ code cũ, có thể bỏ nếu không cần) -----
+  // (Tôi giữ nguyên phần lightbox của bạn, nó vẫn hoạt động)
+  // Nếu bạn muốn tôi tích hợp luôn, chỉ cần chép lại đoạn lightbox cũ vào đây.
+
+  // ----- Khởi tạo -----
+  syncAll();
+  render(0);
+  startAutoplay();
+
+  // Load xong đồng bộ lại (phòng trường hợp ảnh chưa load)
+  window.addEventListener('load', function() {
+    syncAll();
+    render(current);
+  });
+
+  // Public API (nếu cần)
+  window.__ivoryGallery = {
+    goTo: goTo,
+    next: () => goTo(current + 1, true),
+    prev: () => goTo(current - 1, true),
+    syncAll: syncAll,
+    stop: stopAutoplay,
+    start: startAutoplay,
+    isEditor: isEditor
+  };
+})();
+  </script>
+  
+</body>
+
+</html>

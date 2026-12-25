@@ -1,0 +1,2415 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Written in the Stars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Outfit:wght@300;400;500;600&family=Sacramento&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --night: #17162d;
+      --deep: #242044;
+      --lavender: #b9acd8;
+      --lilac: #ded4ef;
+      --blush: #f0c8c4;
+      --peach: #f4d8bf;
+      --cream: #fffaf0;
+      --ink: #353249;
+      --gold: #d5b775;
+      --serif: "Gilda Display", Georgia, serif;
+      --script: "Sacramento", cursive;
+      --sans: "Outfit", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--sans);
+      font-weight: 300;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    section {
+      position: relative;
+    }
+
+    .wrap {
+      width: min(1160px, calc(100% - 44px));
+      margin: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .36em;
+      text-transform: uppercase;
+    }
+
+    .title {
+      margin: 0;
+      font: 400 clamp(46px, 7vw, 82px)/1 var(--serif);
+      letter-spacing: -.03em;
+    }
+
+    .script {
+      font-family: var(--script);
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 72px;
+      text-align: center;
+    }
+
+    .star-divider {
+      display: flex;
+      width: 150px;
+      margin: 22px auto 0;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--gold);
+    }
+
+    .star-divider::before,
+    .star-divider::after {
+      content: "";
+      width: 55px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    [data-aos] {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .9s ease, transform .9s cubic-bezier(.2, .75, .2, 1);
+    }
+
+    [data-aos="fade-left"] {
+      transform: translateX(42px);
+    }
+
+    [data-aos="fade-right"] {
+      transform: translateX(-42px);
+    }
+
+    [data-aos="zoom-in"] {
+      transform: scale(.92);
+    }
+
+    [data-aos].in-view {
+      opacity: 1;
+      transform: none;
+    }
+
+    .stars,
+    .stars::before,
+    .stars::after {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-repeat: repeat;
+    }
+
+    .stars {
+      opacity: .55;
+      background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+      background-size: 90px 90px;
+    }
+
+    .stars::before {
+      content: "";
+      transform: translate(31px, 45px);
+      opacity: .6;
+      background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+      background-size: 130px 130px;
+    }
+
+    .stars::after {
+      content: "";
+      transform: translate(80px, 10px);
+      opacity: .4;
+      background-image: radial-gradient(circle, var(--gold) 1.5px, transparent 1.5px);
+      background-size: 180px 180px;
+    }
+
+    #SECTION_BANNER {
+      min-height: 100svh;
+      padding: 60px 20px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--cream);
+      background: var(--night);
+      isolation: isolate;
+    }
+
+    .hero-orbit {
+      position: relative;
+      width: min(650px, 78vw);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(213, 183, 117, .38);
+      border-radius: 50%;
+    }
+
+
+    @media (max-width: 680px) {
+      .constellation { gap: 24px; }
+      .constellation::before,
+      .constellation::after { display: none; }
+
+      .chapter,
+      .chapter:nth-child(even) {
+        width: 100%;
+        margin: 0;
+        grid-template-columns: 1fr;
+      }
+
+      .chapter:nth-child(even) .chapter-media,
+      .chapter:nth-child(even) .chapter-copy { order: initial; }
+
+      .chapter::after {
+        left: 20px;
+        top: 20px;
+        transform: none;
+      }
+
+      .chapter-media { min-height: 260px; }
+      .chapter-copy { min-height: auto; padding: 34px 22px 32px; }
+
+      .chapter-no,
+      .chapter:nth-child(even) .chapter-no {
+        left: auto;
+        right: 18px;
+        top: 14px;
+        font-size: 62px;
+      }
+
+      #SECTION_FAQ { padding: 78px 0; }
+      .faq-item summary { padding: 22px 42px 22px 0; font-size: 21px; }
+      .faq-answer { padding: 0 0 24px; }
+    }
+
+    .hero-orbit::before,
+    .hero-orbit::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(185, 172, 216, .2);
+      border-radius: 50%;
+    }
+
+    .hero-orbit::before {
+      inset: -45px;
+    }
+
+    .hero-orbit::after {
+      inset: -90px;
+    }
+
+    .moon-photo {
+      position: absolute;
+      inset: 30px;
+      overflow: hidden;
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .moon-photo img {
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.72) brightness(.55);
+    }
+
+    .moon-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, transparent 25%, rgba(23, 22, 45, .63) 75%);
+    }
+
+    .hero-copy {
+      width: min(540px, 80%);
+      text-align: center;
+    }
+
+    .hero-date {
+      margin: 0 0 28px;
+      color: var(--peach);
+      font-size: 10px;
+      letter-spacing: .27em;
+      text-transform: uppercase;
+    }
+
+    .hero-names {
+      margin: 0;
+      font: 400 clamp(52px, 9vw, 104px)/.82 var(--serif);
+    }
+
+    .hero-names .amp {
+      display: block;
+      margin: 6px 0 1px;
+      color: var(--gold);
+      font: 400 .65em var(--script);
+    }
+
+    .hero-sub {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 11px 22px;
+      border: 1px solid rgba(255, 250, 240, .45);
+      border-radius: 50px;
+      font-size: 9px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .planet {
+      position: absolute;
+      border-radius: 50%;
+      box-shadow: 0 0 30px rgba(213, 183, 117, .28);
+    }
+
+    .planet.one {
+      width: 18px;
+      height: 18px;
+      left: -9px;
+      top: 50%;
+      background: var(--gold);
+    }
+
+    .planet.two {
+      width: 11px;
+      height: 11px;
+      right: 8%;
+      top: 2%;
+      background: var(--blush);
+    }
+
+    .hero-mark {
+      position: absolute;
+      left: 30px;
+      top: 28px;
+      font: 34px var(--script);
+      color: var(--gold);
+    }
+
+    .hero-place {
+      position: absolute;
+      right: 28px;
+      bottom: 30px;
+      writing-mode: vertical-rl;
+      font-size: 8px;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+    }
+
+    #SECTION_TIMER {
+      padding: 125px 0;
+      color: var(--cream);
+      background: var(--deep);
+      overflow: hidden;
+    }
+
+    #SECTION_TIMER .eyebrow {
+      color: var(--blush);
+    }
+
+    #SECTION_TIMER .title {
+      color: var(--cream);
+    }
+
+    .countdown-orbit {
+      position: relative;
+      width: min(860px, 90vw);
+      aspect-ratio: 2.3/1;
+      margin: auto;
+      border: 1px solid rgba(213, 183, 117, .3);
+      border-radius: 50%;
+    }
+
+    .countdown-orbit::before {
+      content: "";
+      position: absolute;
+      inset: 17%;
+      border: 1px dashed rgba(185, 172, 216, .25);
+      border-radius: 50%;
+    }
+
+    .time-unit {
+      position: absolute;
+      width: 155px;
+      height: 155px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid rgba(255, 250, 240, .38);
+      border-radius: 50%;
+      background: var(--night);
+      box-shadow: 0 16px 45px rgba(0, 0, 0, .22);
+      text-align: center;
+    }
+
+    .time-unit:nth-child(1) {
+      left: 1%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .time-unit:nth-child(2) {
+      left: 27%;
+      top: -8%;
+    }
+
+    .time-unit:nth-child(3) {
+      right: 27%;
+      bottom: -8%;
+    }
+
+    .time-unit:nth-child(4) {
+      right: 1%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .time-number {
+      color: var(--gold);
+      font: 400 58px/1 var(--serif);
+    }
+
+    .time-label {
+      margin-top: 8px;
+      color: var(--lilac);
+      font-size: 8px;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+    }
+
+    #SECTION_STORY {
+      padding: 125px 0;
+      background: var(--lilac);
+      overflow: hidden;
+    }
+
+    #SECTION_STORY .eyebrow {
+      color: var(--deep);
+    }
+
+    .couple {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-bottom: 125px;
+    }
+
+    .person {
+      position: relative;
+    }
+
+    .person:nth-child(2) {
+      margin-top: 120px;
+    }
+
+    .portrait {
+      width: 82%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      border-radius: 48% 48% 12px 12px;
+      box-shadow: 18px 20px 0 rgba(255, 250, 240, .65);
+    }
+
+    .person:nth-child(2) .portrait {
+      margin-left: auto;
+      border-radius: 12px 12px 48% 48%;
+      box-shadow: -18px 20px 0 rgba(240, 200, 196, .6);
+    }
+
+    .portrait img {
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.7);
+    }
+
+    .person-card {
+      width: 72%;
+      margin: -75px 0 0 auto;
+      padding: 32px;
+      position: relative;
+      color: var(--cream);
+      background: var(--night);
+      box-shadow: 0 18px 45px rgba(38, 32, 68, .18);
+    }
+
+    .person:nth-child(2) .person-card {
+      margin: -75px auto 0 0;
+      color: var(--night);
+      background: var(--blush);
+    }
+
+    .role {
+      color: var(--gold);
+      font: 32px var(--script);
+    }
+
+    .person-name {
+      margin: 3px 0 14px;
+      font: 400 34px var(--serif);
+    }
+
+    .person-bio {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* Relationship constellation — full-width celestial story */
+    .constellation {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+      position: relative;
+      display: grid;
+      gap: 34px;
+    }
+
+    .constellation::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -32px;
+      bottom: -32px;
+      width: 1px;
+      background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(36, 32, 68, .18) 10%,
+        rgba(36, 32, 68, .18) 90%,
+        transparent
+      );
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .constellation::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: -42px;
+      transform: translateX(-50%);
+      color: var(--gold);
+      font-size: 14px;
+      opacity: .85;
+    }
+
+    .chapter {
+      width: 100%;
+      min-height: 430px;
+      margin: 0;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      overflow: hidden;
+      background: rgba(255, 250, 240, .90);
+      border: 1px solid rgba(36, 32, 68, .10);
+      box-shadow: 0 22px 54px rgba(38, 32, 68, .10);
+    }
+
+    .chapter:nth-child(even) {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    }
+
+    .chapter:nth-child(even) .chapter-media {
+      order: 2;
+    }
+
+    .chapter:nth-child(even) .chapter-copy {
+      order: 1;
+    }
+
+    .chapter::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 28px;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      color: var(--cream);
+      background: var(--deep);
+      box-shadow: 0 0 0 7px rgba(222, 212, 239, .70);
+      font-size: 11px;
+      z-index: 4;
+    }
+
+    .chapter-media {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      background: var(--deep);
+    }
+
+    .chapter-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(.78) contrast(.98);
+      transition: transform .45s ease;
+    }
+
+    .chapter:hover .chapter-media img {
+      transform: scale(1.018);
+    }
+
+    .chapter-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, transparent 60%, rgba(23, 22, 45, .18)),
+        linear-gradient(90deg, transparent 80%, rgba(255, 250, 240, .10));
+      pointer-events: none;
+    }
+
+    .chapter:nth-child(even) .chapter-media::after {
+      background:
+        linear-gradient(180deg, transparent 60%, rgba(23, 22, 45, .18)),
+        linear-gradient(270deg, transparent 80%, rgba(255, 250, 240, .10));
+    }
+
+    .chapter-copy {
+      position: relative;
+      min-height: 430px;
+      padding: 52px 58px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 92% 12%, rgba(185, 172, 216, .14), transparent 28%),
+        rgba(255, 250, 240, .94);
+    }
+
+    .chapter:nth-child(even) .chapter-copy {
+      background:
+        radial-gradient(circle at 8% 12%, rgba(240, 200, 196, .16), transparent 28%),
+        rgba(255, 250, 240, .94);
+    }
+
+    .chapter-no {
+      position: absolute;
+      right: 28px;
+      top: 18px;
+      color: rgba(185, 172, 216, .22);
+      font: 400 92px/1 var(--serif);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .chapter:nth-child(even) .chapter-no {
+      right: auto;
+      left: 28px;
+    }
+
+    .chapter-kicker {
+      display: block;
+      margin-bottom: 11px;
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .chapter h3 {
+      max-width: 520px;
+      margin: 0 0 16px;
+      color: var(--deep);
+      font: 400 clamp(34px, 4vw, 48px)/1.06 var(--serif);
+    }
+
+    .chapter p {
+      max-width: 560px;
+      margin: 0;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .chapter-note {
+      max-width: 540px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(36, 32, 68, .12);
+      color: var(--deep);
+      font: 400 24px/1.25 var(--script);
+    }
+
+    .chapter::before {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border: 1px solid rgba(213, 183, 117, .18);
+      border-radius: 50%;
+      right: -40px;
+      bottom: -40px;
+      pointer-events: none;
+    }
+
+    .chapter:nth-child(even)::before {
+      right: auto;
+      left: -40px;
+    }
+
+    #SECTION_GALLERY {
+      padding: 125px 0 155px;
+      color: var(--cream);
+      background: var(--night);
+      overflow: hidden;
+    }
+
+    #SECTION_GALLERY .eyebrow {
+      color: var(--blush);
+    }
+
+    #SECTION_GALLERY .title {
+      color: var(--cream);
+    }
+
+    .polaroid-wall {
+      height: 920px;
+      position: relative;
+    }
+
+    .gallery-img {
+      position: absolute;
+      padding: 11px 11px 48px;
+      background: var(--cream);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, .28);
+      cursor: zoom-in;
+      transition: transform .4s ease;
+    }
+
+    .gallery-img img {
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.76);
+    }
+
+    .gallery-img::after {
+      content: "our memory";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 15px;
+      color: var(--ink);
+      text-align: center;
+      font: 22px var(--script);
+    }
+
+    .gallery-img:hover {
+      z-index: 10;
+      transform: rotate(0) scale(1.04) !important;
+    }
+
+    .gallery-img:nth-child(1) {
+      left: 2%;
+      top: 2%;
+      width: 33%;
+      height: 390px;
+      transform: rotate(-7deg);
+    }
+
+    .gallery-img:nth-child(2) {
+      left: 38%;
+      top: 0;
+      width: 25%;
+      height: 330px;
+      transform: rotate(5deg);
+    }
+
+    .gallery-img:nth-child(3) {
+      right: 2%;
+      top: 7%;
+      width: 31%;
+      height: 400px;
+      transform: rotate(-3deg);
+    }
+
+    .gallery-img:nth-child(4) {
+      left: 5%;
+      bottom: 0;
+      width: 28%;
+      height: 370px;
+      transform: rotate(4deg);
+    }
+
+    .gallery-img:nth-child(5) {
+      left: 36%;
+      bottom: 3%;
+      width: 34%;
+      height: 430px;
+      transform: rotate(-5deg);
+    }
+
+    .gallery-img:nth-child(6) {
+      right: 2%;
+      bottom: 0;
+      width: 25%;
+      height: 350px;
+      transform: rotate(7deg);
+    }
+
+    .gallery-center {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      z-index: 4;
+      transform: translate(-50%, -50%);
+      color: var(--gold);
+      font: 400 clamp(70px, 11vw, 135px)/.7 var(--script);
+      text-align: center;
+      pointer-events: none;
+      text-shadow: 0 3px 20px var(--night);
+    }
+
+    #SECTION_DETAILS {
+      padding: 125px 0;
+      background: var(--peach);
+    }
+
+    .details-shell {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      min-height: 660px;
+      overflow: hidden;
+      border-radius: 330px 330px 24px 24px;
+      background: var(--cream);
+      box-shadow: 0 28px 70px rgba(77, 58, 77, .18);
+    }
+
+    .details-copy {
+      padding: clamp(55px, 7vw, 90px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .venue-time {
+      margin: 0 0 15px;
+      color: var(--lavender);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .27em;
+      text-transform: uppercase;
+    }
+
+    .venue-name {
+      margin: 0 0 23px;
+      font: 400 clamp(42px, 6vw, 70px)/.95 var(--serif);
+    }
+
+    .venue-address {
+      margin: 0 0 24px;
+      font-size: 10px;
+      line-height: 1.8;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .venue-note {
+      margin: 0;
+      font: 400 18px/1.65 var(--serif);
+    }
+
+    .map-link {
+      align-self: center;
+      margin-top: 32px;
+      padding: 14px 25px;
+      border: 1px solid var(--deep);
+      border-radius: 30px;
+      color: var(--cream);
+      background: var(--deep);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .27em;
+      text-transform: uppercase;
+      transition: .3s;
+    }
+
+    .map-link:hover {
+      color: var(--deep);
+      background: transparent;
+    }
+
+    .venue-photo {
+      min-height: 660px;
+      overflow: hidden;
+    }
+
+    .venue-photo img {
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.72);
+    }
+
+
+    /* FAQ */
+    #SECTION_FAQ {
+      padding: 125px 0;
+      color: var(--cream);
+      background: var(--night);
+      overflow: hidden;
+    }
+
+    #SECTION_FAQ .eyebrow { color: var(--blush); }
+    #SECTION_FAQ .title { color: var(--cream); }
+
+    .faq-shell {
+      width: min(900px, 100%);
+      margin: auto;
+      border-top: 1px solid rgba(255, 250, 240, .22);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(255, 250, 240, .18);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      position: relative;
+      padding: 25px 58px 25px 0;
+      color: var(--cream);
+      font: 400 24px/1.25 var(--serif);
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "✦";
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 14px;
+      transition: transform .28s ease;
+    }
+
+    .faq-item[open] summary::after {
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .faq-answer {
+      max-width: 760px;
+      margin: -4px 0 0;
+      padding: 0 58px 26px 0;
+      color: var(--lilac);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .faq-answer strong {
+      color: var(--peach);
+      font-weight: 500;
+    }
+
+    #SECTION_THANKYOU {
+      min-height: 780px;
+      padding: 90px 20px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--cream);
+      background: var(--deep);
+      isolation: isolate;
+    }
+
+    .thank-background {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .thank-background img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(.72) contrast(1.02);
+    }
+
+    .thank-background::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(23, 22, 45, .54), rgba(36, 32, 68, .72)),
+        radial-gradient(circle at 50% 45%, rgba(185, 172, 216, .08), rgba(23, 22, 45, .32) 70%);
+      pointer-events: none;
+    }
+
+    .thank-moon {
+      width: min(640px, 80vw);
+      aspect-ratio: 1;
+      padding: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      border-radius: 50%;
+      text-align: center;
+      isolation: isolate;
+      backdrop-filter: blur(2px);
+    }
+
+    .thank-moon::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      border-radius: 50%;
+  
+    }
+
+    .thank-moon::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      z-index: -1;
+     
+      border-radius: 50%;
+    }
+
+    .thank-title {
+      margin: 0;
+      color:  #f7f7f7;
+      font: 400 clamp(75px, 12vw, 135px)/.72 var(--script);
+    }
+
+    .thank-names {
+      margin: 28px 0 18px;
+      color: var(--lavender);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .thank-text {
+      max-width: 480px;
+      margin: 0;
+      color:  #f7f7f7;
+      font: 400 18px/1.65 var(--serif);
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 75px;
+      background: rgba(23, 22, 45, .97);
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 1100px;
+      max-height: calc(100vh - 150px);
+      object-fit: contain;
+    }
+
+    .lightbox button {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      background: var(--deep);
+      cursor: pointer;
+      font-size: 24px;
+    }
+
+    .lightbox-close {
+      right: 24px;
+      top: 24px;
+    }
+
+    .lightbox-prev {
+      left: 24px;
+      top: 50%;
+    }
+
+    .lightbox-next {
+      right: 24px;
+      top: 50%;
+    }
+
+    .lightbox-counter {
+      position: absolute;
+      bottom: 24px;
+      color: var(--lilac);
+      font-size: 9px;
+      letter-spacing: .27em;
+    }
+
+    @media (max-width: 900px) {
+      .hero-orbit {
+        width: min(620px, 76vw);
+      }
+
+      .countdown-orbit {
+        width: 700px;
+        max-width: 95vw;
+      }
+
+      .time-unit {
+        width: 130px;
+        height: 130px;
+      }
+
+      .time-number {
+        font-size: 48px;
+      }
+
+      .couple {
+        gap: 40px;
+      }
+
+      .polaroid-wall {
+        height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+
+      .gallery-img:nth-child(n) {
+        position: relative;
+        inset: auto;
+        width: auto;
+        height: 390px;
+        transform: rotate(0);
+      }
+
+      .gallery-center {
+        display: none;
+      }
+
+      .details-shell {
+        grid-template-columns: 1fr;
+        border-radius: 250px 250px 24px 24px;
+      }
+
+      .venue-photo {
+        min-height: 520px;
+        grid-row: 1;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .wrap {
+        width: min(100% - 28px, 1160px);
+      }
+
+      #SECTION_TIMER,
+      #SECTION_STORY,
+      #SECTION_GALLERY,
+      #SECTION_DETAILS {
+        padding: 85px 0;
+      }
+
+      .hero-orbit {
+        width: 86vw;
+      }
+
+      .hero-orbit::after {
+        display: none;
+      }
+
+      .moon-photo {
+        inset: 16px;
+      }
+
+      .hero-copy {
+        width: 88%;
+      }
+
+      .hero-names {
+        font-size: 52px;
+      }
+
+      .hero-place {
+        display: none;
+      }
+
+      .countdown-orbit {
+        width: auto;
+        aspect-ratio: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        border: 0;
+      }
+
+      .countdown-orbit::before {
+        display: none;
+      }
+
+      .time-unit:nth-child(n) {
+        position: static;
+        width: 100%;
+        height: 150px;
+        transform: none;
+      }
+
+      .couple {
+        grid-template-columns: 1fr;
+        margin-bottom: 85px;
+      }
+
+      .person:nth-child(2) {
+        margin-top: 30px;
+      }
+
+      .portrait {
+        width: 90%;
+      }
+
+      .person-card,
+      .person:nth-child(2) .person-card {
+        width: 85%;
+      }
+
+      .constellation::before { display: none; }
+      .constellation::after { display: none; }
+
+      .chapter,
+      .chapter:nth-child(even) {
+        width: 100%;
+        grid-template-columns: 1fr;
+      }
+
+      .chapter:nth-child(even) .chapter-media,
+      .chapter:nth-child(even) .chapter-copy {
+        order: initial;
+      }
+
+      .chapter::after {
+        left: 24px;
+        top: 24px;
+        transform: none;
+      }
+
+      .chapter-media {
+        min-height: 300px;
+      }
+
+      .chapter-copy {
+        min-height: auto;
+        padding: 38px 28px 36px;
+      }
+
+      .chapter-no,
+      .chapter:nth-child(even) .chapter-no {
+        left: auto;
+        right: 20px;
+        top: 16px;
+        font-size: 68px;
+      }
+.polaroid-wall {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-img:nth-child(n) {
+        height: 430px;
+      }
+
+      .details-shell {
+        border-radius: 180px 180px 20px 20px;
+      } 
+
+      .venue-photo {
+        min-height: 410px;
+      }
+
+      .details-copy {
+        padding: 50px 26px;
+      }
+
+      .thank-moon {
+        width: 90vw;
+        padding: 50px 30px;
+      }
+
+      .lightbox {
+        padding: 70px 14px;
+      }
+
+      .lightbox-prev,
+      .lightbox-next {
+        top: auto;
+        bottom: 18px;
+      }
+    }
+    .gallery-img::after,
+    .gallery-img:hover::after {
+      content: none !important;
+      display: none !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+    }
+
+    .gallery-img,
+    .gallery-img img {
+      cursor: pointer;
+    }
+
+    /* Keep the hero date and names separated */
+    .hero-copy {
+      width: min(500px, 76%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-date {
+      margin: 0 0 24px;
+      padding: 9px 16px;
+
+      border-radius: 999px;
+      color: var(--peach);
+
+      font-size: clamp(10px, 1vw, 13px);
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: .18em;
+      white-space: nowrap;
+    }
+
+    .hero-names {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      font-size: clamp(50px, 7vw, 88px);
+      line-height: .92;
+      letter-spacing: -.035em;
+    }
+
+    .hero-names .hero-person {
+      display: block;
+      width: 100%;
+      line-height: .92;
+    }
+
+    .hero-names .amp {
+      display: block;
+      margin: 2px 0;
+      color: var(--gold);
+      font-size: .48em;
+      line-height: .65;
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+    }
+
+    @media (max-width: 650px) {
+      .hero-copy {
+        width: 80%;
+      }
+
+      .hero-date {
+        margin-bottom: 18px;
+        padding: 7px 11px;
+        font-size: 9px;
+        letter-spacing: .11em;
+      }
+
+      .hero-names {
+        gap: 7px;
+        font-size: clamp(43px, 13vw, 60px);
+      }
+
+      .hero-names .amp {
+        margin: 1px 0;
+        font-size: .44em;
+      }
+
+      .hero-sub {
+        margin-top: 20px;
+        padding: 9px 15px;
+        font-size: 8px;
+        letter-spacing: .18em;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body { width: 100%; overflow-x: hidden; }
+      .wrap { width: calc(100% - 28px); }
+      #SECTION_TIMER, #SECTION_STORY, #SECTION_GALLERY, #SECTION_DETAILS { padding: 78px 0; }
+      .section-head { margin-bottom: 45px; }
+      .title { font-size: clamp(39px, 12vw, 52px); line-height: 1.04; }
+      .eyebrow { font-size: 9px; line-height: 1.7; letter-spacing: .24em; }
+
+      #SECTION_BANNER { min-height: 100svh; padding: 28px 10px; }
+      .hero-orbit { width: min(88vw, 410px); }
+      .hero-orbit::before { inset: -18px; }
+      .hero-orbit::after { display: none; }
+      .moon-photo { inset: 14px; }
+      .hero-copy { width: 82%; }
+      .hero-date { margin-bottom: 17px; padding: 7px 10px; font-size: 9px; letter-spacing: .1em; }
+      .hero-names { gap: 7px; font-size: clamp(43px, 13vw, 58px); }
+      .hero-sub { max-width: 90%; margin-top: 19px; white-space: normal; }
+      .hero-mark { left: 17px; top: 17px; font-size: 27px; }
+      .hero-place { display: none; }
+
+      .countdown-orbit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 390px; margin: auto; aspect-ratio: auto; border: 0; }
+      .countdown-orbit::before { display: none; }
+      .time-unit:nth-child(n) { position: static; width: 100%; height: auto; min-height: 150px; transform: none; }
+      .time-number { font-size: 50px; }
+
+      .couple { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-bottom: 80px; }
+      .person, .person:nth-child(2) { width: 100%; margin: 0; }
+      .portrait, .person:nth-child(2) .portrait { width: 88%; margin-left: auto; margin-right: auto; }
+      .person-card, .person:nth-child(2) .person-card { width: 84%; margin: -55px auto 0; padding: 28px 22px; text-align: center; }
+      .constellation { gap: 24px; }
+      .constellation::before, .constellation::after { display: none; }
+      .chapter, .chapter:nth-child(even) {
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        grid-template-columns: 1fr;
+      }
+      .chapter:nth-child(even) .chapter-media,
+      .chapter:nth-child(even) .chapter-copy { order: initial; }
+      .chapter::after {
+        left: 20px;
+        top: 20px;
+        transform: none;
+      }
+      .chapter-media { min-height: 260px; }
+      .chapter-copy { min-height: auto; padding: 34px 22px 32px; }
+      .chapter-no,
+      .chapter:nth-child(even) .chapter-no {
+        left: auto;
+        right: 18px;
+        top: 14px;
+        font-size: 62px;
+      }
+
+      .polaroid-wall { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; height: auto; }
+      .gallery-img:nth-child(n) { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 4 / 5; transform: none; }
+      .gallery-center { display: none; }
+
+      .details-shell { grid-template-columns: minmax(0, 1fr); min-height: 0; border-radius: 180px 180px 20px 20px; }
+      .venue-photo { width: 100%; min-height: 400px; grid-row: 1; }
+      .details-copy { padding: 48px 24px; }
+      .venue-name { font-size: 42px; }
+
+      #SECTION_THANKYOU { min-height: 620px; padding: 65px 10px; }
+      .thank-moon { width: min(92vw, 430px); padding: 48px 28px; }
+      .thank-title { font-size: clamp(65px, 21vw, 92px); }
+      .thank-text { font-size: 16px; }
+    }
+
+    .hero-orbit::before,
+    .hero-orbit::after,
+    .moon-photo::after,
+    .stars,
+    .planet {
+      pointer-events: none !important;
+    }
+
+    .moon-photo {
+      z-index: 0;
+      pointer-events: auto;
+    }
+
+    .moon-photo img {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 20;
+      pointer-events: auto;
+    }
+
+    .hero-date {
+      position: relative;
+      z-index: 30;
+      pointer-events: auto !important;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .hero-date *,
+    .hero-date [data-editdate],
+    .hero-date [data-editdate-trigger] {
+      pointer-events: auto !important;
+      cursor: pointer;
+    }
+
+    /* Larger mobile hero/header */
+    @media (max-width: 680px) {
+      #SECTION_BANNER {
+        min-height: 100svh;
+        padding: 18px 4px;
+      }
+
+      .hero-orbit {
+        width: min(98vw, 520px);
+        max-width: none;
+      }
+
+      .hero-orbit::before {
+        inset: -10px;
+        border-color: rgba(213, 183, 117, .30);
+      }
+
+      .moon-photo {
+        inset: 8px;
+      }
+
+      .hero-copy {
+        width: 90%;
+      }
+
+      .hero-date {
+        margin-bottom: 18px;
+        padding: 8px 13px;
+        font-size: 10px;
+        letter-spacing: .10em;
+      }
+
+      .hero-names {
+        gap: 6px;
+        font-size: clamp(54px, 16vw, 72px);
+        line-height: .90;
+      }
+
+      .hero-names .amp {
+        font-size: .48em;
+      }
+
+      .hero-sub {
+        max-width: 92%;
+        margin-top: 22px;
+        padding: 10px 18px;
+        font-size: 9px;
+        line-height: 1.45;
+        letter-spacing: .16em;
+      }
+
+      .hero-mark {
+        left: 12px;
+        top: 12px;
+        font-size: 30px;
+      }
+
+      .planet.one {
+        width: 16px;
+        height: 16px;
+        left: -4px;
+      }
+
+      .planet.two {
+        width: 10px;
+        height: 10px;
+      }
+
+      #SECTION_THANKYOU {
+        min-height: 700px;
+        padding: 58px 12px;
+      }
+
+      .thank-background img {
+        object-position: center 45%;
+      }
+
+      .thank-moon {
+        width: min(94vw, 470px);
+        padding: 50px 28px;
+      }
+
+      .thank-title {
+        font-size: clamp(78px, 23vw, 108px);
+      }
+
+      .thank-text {
+        font-size: 16px;
+        line-height: 1.55;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .hero-orbit {
+        width: 99vw;
+      }
+
+      .hero-names {
+        font-size: clamp(56px, 17vw, 70px);
+      }
+
+      .thank-moon {
+        width: 95vw;
+        padding: 44px 24px;
+      }
+    }
+
+
+    /* =========================================================
+       ALL COSMIC BACKGROUNDS — FINAL OVERRIDE
+       ========================================================= */
+    :root {
+      --cosmic-0: #090b1d;
+      --cosmic-1: #11142c;
+      --cosmic-2: #17162d;
+      --cosmic-3: #242044;
+      --cosmic-panel: rgba(25, 23, 52, .90);
+      --cosmic-line: rgba(213, 183, 117, .26);
+      --cosmic-text: #fffaf0;
+      --cosmic-muted: #ded4ef;
+    }
+
+    html,
+    body,
+    main {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(185,172,216,.10), transparent 24%),
+        radial-gradient(circle at 82% 18%, rgba(240,200,196,.08), transparent 22%),
+        linear-gradient(180deg, var(--cosmic-0), var(--cosmic-2) 46%, var(--cosmic-1)) !important;
+      color: var(--cosmic-text);
+    }
+
+    #SECTION_BANNER,
+    #SECTION_TIMER,
+    #SECTION_STORY,
+    #SECTION_GALLERY,
+    #SECTION_DETAILS,
+    #SECTION_FAQ,
+    #SECTION_THANKYOU {
+      color: var(--cosmic-text) !important;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(185,172,216,.13), transparent 24%),
+        radial-gradient(circle at 88% 12%, rgba(240,200,196,.08), transparent 20%),
+        radial-gradient(circle, rgba(255,255,255,.50) .7px, transparent .8px) 0 0 / 92px 92px,
+        radial-gradient(circle, rgba(213,183,117,.38) .8px, transparent .9px) 37px 61px / 150px 150px,
+        linear-gradient(180deg, var(--cosmic-2) 0%, var(--cosmic-3) 54%, var(--cosmic-1) 100%) !important;
+      overflow: hidden;
+    }
+
+    #SECTION_TIMER,
+    #SECTION_GALLERY,
+    #SECTION_FAQ {
+      background:
+        radial-gradient(circle at 20% 12%, rgba(185,172,216,.11), transparent 24%),
+        radial-gradient(circle at 78% 25%, rgba(213,183,117,.07), transparent 22%),
+        radial-gradient(circle, rgba(255,255,255,.46) .7px, transparent .8px) 0 0 / 96px 96px,
+        radial-gradient(circle, rgba(213,183,117,.34) .8px, transparent .9px) 41px 73px / 168px 168px,
+        linear-gradient(180deg, var(--cosmic-0), var(--cosmic-2) 58%, #10132a) !important;
+    }
+
+    #SECTION_STORY,
+    #SECTION_DETAILS {
+      background:
+        radial-gradient(circle at 9% 20%, rgba(240,200,196,.08), transparent 22%),
+        radial-gradient(circle at 90% 10%, rgba(185,172,216,.12), transparent 25%),
+        radial-gradient(circle, rgba(255,255,255,.43) .7px, transparent .8px) 0 0 / 104px 104px,
+        radial-gradient(circle, rgba(213,183,117,.30) .8px, transparent .9px) 52px 38px / 176px 176px,
+        linear-gradient(155deg, #14132b 0%, #242044 52%, #17162d 100%) !important;
+    }
+
+    #SECTION_STORY .title,
+    #SECTION_DETAILS .title,
+    #SECTION_STORY .chapter h3,
+    #SECTION_DETAILS .venue-name,
+    #SECTION_STORY .person-name {
+      color: var(--cream) !important;
+    }
+
+    #SECTION_STORY .eyebrow,
+    #SECTION_DETAILS .eyebrow,
+    #SECTION_FAQ .eyebrow {
+      color: var(--blush) !important;
+    }
+
+    #SECTION_STORY .person-bio,
+    #SECTION_STORY .chapter p,
+    #SECTION_DETAILS .venue-address,
+    #SECTION_DETAILS .venue-note,
+    #SECTION_FAQ .faq-answer {
+      color: var(--cosmic-muted) !important;
+    }
+
+    #SECTION_STORY .person-card,
+    #SECTION_STORY .person:nth-child(2) .person-card {
+      color: var(--cream) !important;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(185,172,216,.14), transparent 30%),
+        linear-gradient(145deg, rgba(17,20,44,.96), rgba(36,32,68,.94)) !important;
+      border: 1px solid var(--cosmic-line);
+      box-shadow: 0 18px 45px rgba(0,0,0,.28);
+    }
+
+    #SECTION_STORY .role,
+    #SECTION_STORY .person:nth-child(2) .role {
+      color: var(--gold) !important;
+    }
+
+    #SECTION_STORY .portrait {
+      box-shadow: 18px 20px 0 rgba(36,32,68,.72) !important;
+    }
+
+    #SECTION_STORY .person:nth-child(2) .portrait {
+      box-shadow: -18px 20px 0 rgba(48,41,85,.72) !important;
+    }
+
+    #SECTION_STORY .chapter {
+      color: var(--cream) !important;
+      background:
+        radial-gradient(circle at 86% 12%, rgba(185,172,216,.13), transparent 28%),
+        linear-gradient(145deg, rgba(17,20,44,.96), rgba(36,32,68,.94)) !important;
+      border: 1px solid var(--cosmic-line) !important;
+      box-shadow: 0 22px 54px rgba(0,0,0,.24) !important;
+    }
+
+    #SECTION_STORY .chapter-copy,
+    #SECTION_STORY .chapter:nth-child(even) .chapter-copy {
+      color: var(--cream) !important;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(185,172,216,.10), transparent 28%),
+        linear-gradient(150deg, rgba(23,22,45,.97), rgba(36,32,68,.94)) !important;
+    }
+
+    #SECTION_STORY .chapter-no {
+      color: rgba(213,183,117,.18) !important;
+    }
+
+    #SECTION_STORY .chapter-note {
+      color: var(--peach) !important;
+      border-top-color: rgba(222,212,239,.18) !important;
+    }
+
+    #SECTION_STORY .chapter::after {
+      color: var(--night) !important;
+      background: var(--gold) !important;
+      box-shadow: 0 0 0 7px rgba(36,32,68,.78) !important;
+    }
+
+    #SECTION_GALLERY .gallery-img {
+      background:
+        linear-gradient(160deg, rgba(36,32,68,.98), rgba(17,20,44,.98)) !important;
+      border: 1px solid rgba(213,183,117,.18);
+      box-shadow: 0 22px 48px rgba(0,0,0,.38) !important;
+    }
+
+    #SECTION_GALLERY .gallery-img::after {
+      color: var(--lilac) !important;
+    }
+
+    #SECTION_DETAILS .details-shell {
+      color: var(--cream) !important;
+      background:
+        radial-gradient(circle at 25% 15%, rgba(185,172,216,.12), transparent 26%),
+        linear-gradient(145deg, rgba(17,20,44,.96), rgba(36,32,68,.94)) !important;
+      border: 1px solid var(--cosmic-line);
+      box-shadow: 0 28px 70px rgba(0,0,0,.34) !important;
+    }
+
+    #SECTION_DETAILS .details-copy {
+      background: transparent !important;
+    }
+
+    #SECTION_DETAILS .venue-time {
+      color: var(--gold) !important;
+    }
+
+    #SECTION_DETAILS .map-link {
+      color: var(--night) !important;
+      background: var(--gold) !important;
+      border-color: var(--gold) !important;
+    }
+
+    #SECTION_DETAILS .map-link:hover {
+      color: var(--gold) !important;
+      background: rgba(17,20,44,.85) !important;
+    }
+
+    #SECTION_TIMER .time-unit {
+      color: var(--cream) !important;
+      background:
+        radial-gradient(circle at 35% 28%, rgba(185,172,216,.12), transparent 34%),
+        linear-gradient(145deg, rgba(17,20,44,.98), rgba(36,32,68,.98)) !important;
+      border-color: rgba(213,183,117,.28) !important;
+      box-shadow: 0 16px 45px rgba(0,0,0,.28) !important;
+    }
+
+    #SECTION_FAQ .faq-shell {
+      border-top-color: rgba(213,183,117,.24) !important;
+    }
+
+    #SECTION_FAQ .faq-item {
+      border-bottom-color: rgba(222,212,239,.16) !important;
+    }
+
+    #SECTION_FAQ .faq-item summary {
+      color: var(--cream) !important;
+    }
+
+    #SECTION_THANKYOU {
+      background:
+        radial-gradient(circle at 50% 40%, rgba(185,172,216,.12), transparent 30%),
+        linear-gradient(180deg, var(--cosmic-2), var(--cosmic-0)) !important;
+    }
+
+    #SECTION_THANKYOU .thank-background::after {
+      background:
+        linear-gradient(180deg, rgba(9,11,29,.58), rgba(23,22,45,.78)),
+        radial-gradient(circle at 50% 45%, rgba(185,172,216,.10), rgba(9,11,29,.42) 72%) !important;
+    }
+
+    #SECTION_THANKYOU .thank-moon {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(185,172,216,.10), transparent 40%),
+        rgba(17,20,44,.34) !important;
+    }
+
+    .chapter-copy,
+    .person-card,
+    .details-shell,
+    .time-unit {
+      backdrop-filter: blur(2px);
+    }
+
+    @media (max-width: 680px) {
+      #SECTION_STORY .person-card,
+      #SECTION_STORY .person:nth-child(2) .person-card,
+      #SECTION_STORY .chapter,
+      #SECTION_STORY .chapter-copy,
+      #SECTION_DETAILS .details-shell {
+        background:
+          linear-gradient(155deg, rgba(17,20,44,.97), rgba(36,32,68,.96)) !important;
+      }
+    }
+/* =========================================
+   STORY: ẢNH CAO BẰNG KHUNG CHỮ BÊN CẠNH
+   ========================================= */
+
+#SECTION_STORY .chapter {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  align-items: stretch !important;
+
+  /* Chiều cao chung của cả ảnh + phần chữ */
+  height: 560px !important;
+  min-height: 560px !important;
+  max-height: 560px !important;
+
+  overflow: hidden !important;
+}
+
+/* Khung ảnh */
+#SECTION_STORY .chapter-media {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+
+  overflow: hidden !important;
+}
+
+/* Ảnh bên trong */
+#SECTION_STORY .chapter-media img {
+  display: block !important;
+
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+
+  object-fit: cover !important;
+  object-position: center center !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Khung chữ bên cạnh */
+#SECTION_STORY .chapter-copy {
+  height: 100% !important;
+  min-height: 0 !important;
+
+  padding: 48px 58px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+
+  overflow: hidden !important;
+}
+
+/* Mốc chẵn vẫn đảo ảnh sang phải */
+#SECTION_STORY .chapter:nth-child(even) .chapter-media {
+  order: 2;
+}
+
+#SECTION_STORY .chapter:nth-child(even) .chapter-copy {
+  order: 1;
+}
+
+
+/* ================================
+   TABLET
+   ================================ */
+
+@media (max-width: 900px) {
+  #SECTION_STORY .chapter {
+    height: 500px !important;
+    min-height: 500px !important;
+    max-height: 500px !important;
+  }
+
+  #SECTION_STORY .chapter-copy {
+    padding: 38px 36px !important;
+  }
+}
+
+
+/* ================================
+   MOBILE
+   ================================ */
+
+@media (max-width: 680px) {
+  #SECTION_STORY .chapter,
+  #SECTION_STORY .chapter:nth-child(even) {
+    grid-template-columns: 1fr !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  #SECTION_STORY .chapter:nth-child(even) .chapter-media,
+  #SECTION_STORY .chapter:nth-child(even) .chapter-copy {
+    order: initial !important;
+  }
+
+  #SECTION_STORY .chapter-media {
+    width: 100% !important;
+
+    height: 320px !important;
+    min-height: 320px !important;
+    max-height: 320px !important;
+  }
+
+  #SECTION_STORY .chapter-media img {
+    width: 100% !important;
+    height: 320px !important;
+
+    object-fit: cover !important;
+  }
+
+  #SECTION_STORY .chapter-copy {
+    height: auto !important;
+    padding: 34px 24px !important;
+  }
+}
+/* HOA NGAY DƯỚI DÒNG CHỮ */
+#SECTION_STORY .chapter-copy .story-corner-butterfly {
+  position: static !important;
+
+  display: block !important;
+
+  width: 220px !important;
+  height: 70px !important;
+
+  min-width: 220px !important;
+  max-width: 290px !important;
+  min-height: 70px !important;
+  max-height: 70px !important;
+
+  margin: 12px 0 0 0 !important;
+  padding: 0 !important;
+
+  object-fit: cover !important;
+
+
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+
+  background: transparent !important;
+
+  /* Không cho CSS cũ kéo ảnh ra khỏi khung */
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+
+  transform: none !important;
+  z-index: auto !important;
+
+  /* Giúp nền của ảnh hòa với nền vũ trụ hơn */
+  mix-blend-mode: screen;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+  <div id="intro"></div>
+  <div id="fall-element"></div>
+  <main>
+    <section id="SECTION_BANNER">
+      <div class="stars"></div>
+      <div class="hero-mark">E & N</div>
+      <div class="hero-place">Santorini · Greece</div>
+      <div class="hero-orbit" data-aos="zoom-in">
+        <div class="moon-photo"><img data-image-editable="template93_hero"
+            src="https://tuart.net/wp-content/uploads/2026/04/f58b3750f89577cb2e846.jpg"
+            alt="Celestial wedding portrait"></div>
+        <span class="planet one"></span><span class="planet two"></span>
+        <div class="hero-copy">
+          <p class="hero-date">
+            <span id="js-hour" data-editable="field_1">5:00</span> <span id="js-meridiem"
+              data-editable="field_2">PM</span> ·
+            <span data-editdate-trigger="data-date">
+              <span id="js-day" data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD"
+                data-editdate-value="08 · 08 · 2027">08</span> ·
+              <span id="js-month" data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM"
+                data-editdate-value="08 · 08 · 2027">08</span> ·
+              <span id="js-year" data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY"
+                data-editdate-value="08 · 08 · 2027">2027</span>
+            </span>
+          </p>
+          <h1 class="hero-names" data-editable="field_6"><span class="hero-person">Elena</span><span class="amp">&</span><span class="hero-person">Noah</span></h1>
+          <span class="hero-sub" data-editable="field_7">Our stars have aligned</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="SECTION_TIMER">
+      <div class="stars"></div>
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow" data-editable="field_8" data-aos="fade-up">August Eighth · Two Thousand Twenty-Seven</p>
+          <h2 class="title" data-editable="field_9" data-aos="fade-up">Until Our Forever Begins</h2>
+          <div class="star-divider">✦</div>
+        </header>
+        <div class="countdown-orbit" data-aos="zoom-in">
+          <div id="TIMER_DAY" class="time-unit"><span id="days" class="time-number">00</span><span
+              class="time-label">Days</span></div>
+          <div id="TIMER_HOUR" class="time-unit"><span id="hours" class="time-number">00</span><span
+              class="time-label">Hours</span></div>
+          <div id="TIMER_MIN" class="time-unit"><span id="minutes" class="time-number">00</span><span
+              class="time-label">Minutes</span></div>
+          <div id="TIMER_SEC" class="time-unit"><span id="seconds" class="time-number">00</span><span
+              class="time-label">Seconds</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="SECTION_STORY">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Two Dreamers · One Destiny</p>
+          <h2 class="title" data-editable="field_10" data-aos="fade-up">A Love Written in the Stars</h2>
+          <div class="star-divider">✦</div>
+        </header>
+        <div class="couple">
+          <article class="person" data-aos="fade-right">
+            <div class="portrait"><img
+                src="https://tuart.net/wp-content/uploads/2026/04/d52ca3f46c31e36fba2011.jpg"
+                alt="The groom"></div>
+            <div class="person-card"><span class="role" data-editable="field_11">The Groom</span>
+              <h3 class="person-name" data-editable="field_12">Noah Williams</h3>
+              <p class="person-bio" data-editable="field_13">A gentle soul, a fearless dreamer, and the person who makes
+                every place feel like home.</p>
+            </div>
+          </article>
+          <article class="person" data-aos="fade-left">
+            <div class="portrait"><img
+                src="https://tuart.net/wp-content/uploads/2026/04/34e0503b9ffe10a049ef25.jpg"
+                alt="The bride"></div>
+            <div class="person-card"><span class="role" data-editable="field_21">The Bride</span>
+              <h3 class="person-name" data-editable="field_22">Elena Parker</h3>
+              <p class="person-bio" data-editable="field_23">A warm heart, a curious spirit, and the brightest light in
+                every chapter of our story.</p>
+            </div>
+          </article>
+        </div>
+        <div class="constellation">
+          <article class="chapter" data-aos="fade-up">
+            <div class="chapter-media">
+              <img data-image-editable="template93_story_chapter_1"
+                src="https://tuart.net/wp-content/uploads/2026/04/e47852a39d6612384b772.jpg"
+                alt="A quiet first meeting beneath the summer sky">
+            </div>
+            <div class="chapter-copy">
+              <span class="chapter-no">01</span>
+              <span class="chapter-kicker">The Beginning</span>
+              <h3 data-editable="field_14">When Our Paths Crossed</h3>
+              <p data-editable="field_15">It began on an ordinary summer evening, beneath a sky scattered with stars and the soft hum of a city settling into night. A simple hello turned into an effortless conversation, then into coffee, long walks, shared playlists, and the discovery that time seemed to move differently whenever we were together. What felt small in the moment quietly became the first page of everything that followed.</p>
+              <div class="chapter-note" data-editable="field_201">The night our universe became a little smaller.</div>
+              <img   class="story-corner-butterfly" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/a2a79f48-e7bf-11f0-87d7-fa163e603871/Guine/20260817151218_e88eda7e93a6.jpg" alt="">
+            </div>
+          </article>
+
+          <article class="chapter" data-aos="fade-up">
+            <div class="chapter-media">
+              <img data-image-editable="template93_story_chapter_2"
+                src="https://tuart.net/wp-content/uploads/2026/04/484035005_1187727432722837_2332061709631734642_n.jpg"
+                alt="A romantic proposal beneath moonlight">
+            </div>
+            <div class="chapter-copy">
+              <span class="chapter-no">02</span>
+              <span class="chapter-kicker">The Promise</span>
+              <h3 data-editable="field_16">A Promise Beneath the Moon</h3>
+              <p data-editable="field_17">Years later, on a quiet stretch of beach where the moon painted a silver path across the Aegean, Noah took Elena's hands and asked a question that made the whole world feel still. There was no grand audience, only the sea, the night air, and two people who already knew they had found home in one another. Her yes was soft, immediate, and followed by the kind of laughter neither of them will ever forget.</p>
+              <div class="chapter-note" data-editable="field_202">One question. One yes. A lifetime ahead.</div>
+              <img   class="story-corner-butterfly" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/a2a79f48-e7bf-11f0-87d7-fa163e603871/Guine/20260817151218_e88eda7e93a6.jpg" alt="">
+            </div>
+          </article>                                                        
+
+          <article class="chapter" data-aos="fade-up">
+            <div class="chapter-media">
+              <img data-image-editable="template93_story_chapter_3"
+                src="https://tuart.net/wp-content/uploads/2026/03/482203179_2401692886896767_536259484653757441_n.jpg"
+                alt="Bride and groom celebrating their wedding day">
+            </div>
+            <div class="chapter-copy">
+              <span class="chapter-no">03</span>
+              <span class="chapter-kicker">The Celebration</span>
+              <h3 data-editable="field_18">Our Forever Constellation</h3>
+              <p data-editable="field_19">Now, beneath the Santorini sky, the people who shaped our lives will gather in one place as we begin the next chapter together. We imagine golden light on the cliffs, glasses raised at sunset, music drifting into the evening, and every familiar face becoming part of the memory. More than a wedding, this is our chance to celebrate the family, friendships, and quiet moments that carried us here.</p>
+              <div class="chapter-note" data-editable="field_203">Every person we love, gathered beneath the same stars.</div>
+              <img   class="story-corner-butterfly" src="https://s3.vn-hcm-1.vietnix.cloud/guine/uploads/a2a79f48-e7bf-11f0-87d7-fa163e603871/Guine/20260817151218_e88eda7e93a6.jpg" alt="">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="SECTION_GALLERY">
+      <div class="stars"></div>
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Little Pieces of Forever</p>
+          <h2 class="title" data-editable="field_24" data-aos="fade-up">Memories We Hold Close</h2>
+          <div class="star-divider">✦</div>
+        </header>
+        <div class="polaroid-wall">
+          <div class="gallery-img" onclick="openGallery(0)" data-aos="zoom-in"><img
+              src="https://tuart.net/wp-content/uploads/2026/04/7c5ab4817b44f41aad5520.jpg"
+              alt="Wedding memory one"></div>
+          <div class="gallery-img" onclick="openGallery(1)" data-aos="zoom-in"><img
+              src="https://tuart.net/wp-content/uploads/2026/04/f58b3750f89577cb2e846.jpg"
+              alt="Wedding memory two"></div>
+          <div class="gallery-img" onclick="openGallery(2)" data-aos="zoom-in"><img
+              src="https://tuart.net/wp-content/uploads/2026/03/650248591_1467146248114286_4999701401120817126_n.jpg"
+              alt="Wedding memory three"></div>
+          <div class="gallery-img" onclick="openGallery(3)" data-aos="zoom-in"><img
+              src="https://tuart.net/wp-content/uploads/2026/03/482203179_2401692886896767_536259484653757441_n.jpg"
+              alt="Wedding memory four"></div>
+          <div class="gallery-img" onclick="openGallery(4)" data-aos="zoom-in"><img
+              src="https://tuart.net/wp-content/uploads/2026/04/c1e7c93c06f989a7d0e813.jpg"
+              alt="Wedding memory five"></div>
+          <div class="gallery-img" onclick="openGallery(5)" data-aos="zoom-in"><img
+              src="https://tuart.net/wp-content/uploads/2026/04/ee207cfbb33e3c60652f40.jpg"
+              alt="Wedding memory six"></div>
+          <p class="gallery-center">our<br>universe</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="SECTION_DETAILS">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Meet Us Under the Stars</p>
+          <h2 class="title" data-editable="field_25" data-aos="fade-up">The Celestial Celebration</h2>
+          <div class="star-divider">✦</div>
+        </header>
+        <div class="details-shell" data-aos="zoom-in">
+          <div class="details-copy">
+            <p class="venue-time" data-editable="field_26">Five O'Clock in the Afternoon</p>
+            <h3 class="venue-name" data-editable="field_27">Cavo Ventus Santorini</h3>
+            <p class="venue-address" data-editable="field_200">Akrotiri · Santorini · Cyclades · Greece</p>
+            <p class="venue-note" data-editable="field_28">Join us for sunset vows, dinner beneath the stars, and
+              dancing by the Aegean Sea.</p>
+            <a class="map-link" data-edit-map-href="map" data-editable="invite-cta"
+              href="https://www.google.com/maps/search/?api=1&query=Cavo+Ventus+Santorini" target="_blank"
+              rel="noopener">Follow the Stars</a>
+          </div>
+          <div class="venue-photo"><img
+              src="https://tuart.net/wp-content/uploads/2026/03/481476832_2401692806896775_8134756564609435653_n.jpg"
+              alt="Santorini wedding venue"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="SECTION_FAQ">
+      <div class="stars"></div>
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Before We Meet Beneath the Stars</p>
+          <h2 class="title" data-editable="field_300" data-aos="fade-up">Questions, Answered</h2>
+          <div class="star-divider">✦</div>
+        </header>
+
+        <div class="faq-shell" data-aos="fade-up">
+          <details class="faq-item">
+            <summary data-editable="field_301">What should I wear?</summary>
+            <p class="faq-answer" data-editable="field_302">We would love for our guests to dress in <strong>elegant summer formal</strong>. Think flowing dresses, light suits, soft neutrals, lavender, blush, midnight blue, and warm gold accents. Because part of the celebration will take place outdoors, comfortable shoes are encouraged.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-editable="field_303">When should I arrive?</summary>
+            <p class="faq-answer" data-editable="field_304">Please plan to arrive <strong>30 minutes before the ceremony</strong> so there is time to find your seat, enjoy a welcome drink, and take in the Santorini sunset. The ceremony begins promptly at 5:00 PM.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-editable="field_305">Can I bring a plus-one?</summary>
+            <p class="faq-answer" data-editable="field_306">Your invitation will indicate whether a plus-one has been reserved for you. Because our celebration is intentionally intimate, we kindly ask that only the guests named on the invitation attend.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-editable="field_307">Are children invited?</summary>
+            <p class="faq-answer" data-editable="field_308">Unless your invitation specifically includes your children, we are planning an adults-only evening. We hope this gives parents the chance to relax, celebrate, and dance beneath the stars with us.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-editable="field_309">Will transportation be available?</summary>
+            <p class="faq-answer" data-editable="field_310">Yes. We plan to arrange shared transportation from selected hotels in central Santorini to the venue and back after the celebration. Final pickup locations and times will be shared with guests closer to the date.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-editable="field_311">What happens if the weather changes?</summary>
+            <p class="faq-answer" data-editable="field_312">The celebration is designed around the open Santorini sky, but a beautiful covered alternative will be prepared in case the weather has other plans. Either way, the evening will continue with dinner, music, and plenty of dancing.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="SECTION_THANKYOU">
+      <div class="thank-background">
+        <img data-image-editable="template93_thankyou_background"
+          src="https://tuart.net/wp-content/uploads/2026/04/7c5ab4817b44f41aad5520.jpg"
+          alt="Wedding celebration background">
+      </div>
+      <div class="stars"></div>
+      <div class="thank-moon" data-aos="zoom-in">
+        <p class="eyebrow">From Our Hearts to Yours</p>
+        <h2 class="thank-title" data-editable="field_thankyou_1">Thank You</h2>
+        <p class="thank-names">ELENA & NOAH · 08.08.2027</p>
+        <p class="thank-text" data-editable="field_thankyou_2">Thank you for filling our universe with love. We cannot
+          wait to celebrate beneath the stars with you.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Wedding memory gallery">
+    <button class="lightbox-close" onclick="closeGallery()" aria-label="Close">&times;</button>
+    <button class="lightbox-prev" onclick="prevImage()" aria-label="Previous image">‹</button>
+    <img id="lightboxImg" src="" alt="Enlarged wedding memory">
+    <button class="lightbox-next" onclick="nextImage()" aria-label="Next image">›</button>
+    <div class="lightbox-counter"><span id="currentImage">1</span> / <span id="totalImages">6</span></div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var delay = Number(entry.target.getAttribute("data-aos-delay") || 0);
+          setTimeout(function () { entry.target.classList.add("in-view"); }, delay);
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: .1 });
+      document.querySelectorAll("[data-aos]").forEach(function (element) { observer.observe(element); });
+      var topButton = document.getElementById("scrollTopBtn");
+      window.addEventListener("scroll", function () { topButton.classList.toggle("visible", window.scrollY > 500); });
+      topButton.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    });
+
+    var galleryImages = Array.from(document.querySelectorAll(".gallery-img img")).map(function (image) { return image.src; });
+    var currentImageIndex = 0;
+    function renderImage() {
+      document.getElementById("lightboxImg").src = galleryImages[currentImageIndex];
+      document.getElementById("currentImage").textContent = currentImageIndex + 1;
+      document.getElementById("totalImages").textContent = galleryImages.length;
+    }
+    function openGallery(index) {
+      currentImageIndex = index; renderImage();
+      document.getElementById("galleryLightbox").classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+    function closeGallery() {
+      document.getElementById("galleryLightbox").classList.remove("active");
+      document.body.style.overflow = "";
+    }
+    function prevImage() { currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length; renderImage(); }
+    function nextImage() { currentImageIndex = (currentImageIndex + 1) % galleryImages.length; renderImage(); }
+    document.addEventListener("keydown", function (event) {
+      if (!document.getElementById("galleryLightbox").classList.contains("active")) return;
+      if (event.key === "Escape") closeGallery();
+      if (event.key === "ArrowLeft") prevImage();
+      if (event.key === "ArrowRight") nextImage();
+    });
+    document.getElementById("galleryLightbox").addEventListener("click", function (event) {
+      if (event.target === event.currentTarget) closeGallery();
+    });
+
+    (function () {
+      var monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+      var dayNames = ["FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH", "SIXTH", "SEVENTH", "EIGHTH", "NINTH", "TENTH", "ELEVENTH", "TWELFTH", "THIRTEENTH", "FOURTEENTH", "FIFTEENTH", "SIXTEENTH", "SEVENTEENTH", "EIGHTEENTH", "NINETEENTH", "TWENTIETH", "TWENTY-FIRST", "TWENTY-SECOND", "TWENTY-THIRD", "TWENTY-FOURTH", "TWENTY-FIFTH", "TWENTY-SIXTH", "TWENTY-SEVENTH", "TWENTY-EIGHTH", "TWENTY-NINTH", "THIRTIETH", "THIRTY-FIRST"];
+      var ones = ["ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE"];
+      var teens = ["TEN", "ELEVEN", "TWELVE", "THIRTEEN", "FOURTEEN", "FIFTEEN", "SIXTEEN", "SEVENTEEN", "EIGHTEEN", "NINETEEN"];
+      var tens = ["", "", "TWENTY", "THIRTY"];
+
+      function cleanText(element) {
+        return element ? element.textContent.replace(/\s+/g, " ").trim() : "";
+      }
+
+      function numberToWords(num) {
+        num = Number(num) || 0;
+        if (num < 10) return ones[num];
+        if (num < 20) return teens[num - 10];
+        if (num < 100) {
+          var ten = Math.floor(num / 10);
+          var one = num % 10;
+          return tens[ten] + (one ? "-" + ones[one] : "");
+        }
+        if (num < 1000) {
+          var hundred = Math.floor(num / 100);
+          var rest = num % 100;
+          return ones[hundred] + " HUNDRED" + (rest ? " " + numberToWords(rest) : "");
+        }
+        return String(num);
+      }
+
+      function yearToWords(year) {
+        year = Number(year) || 2027;
+        if (year >= 2000 && year < 2100) {
+          var rest = year - 2000;
+          return "TWO THOUSAND" + (rest ? " " + numberToWords(rest) : "");
+        }
+        return String(year);
+      }
+
+      function syncTimerEyebrow() {
+        var eyebrow = document.querySelector('[data-editable="field_8"]');
+        if (!eyebrow) return;
+
+        var day = Number(cleanText(document.getElementById("js-day"))) || 8;
+        var month = Number(cleanText(document.getElementById("js-month"))) || 8;
+        var year = Number(cleanText(document.getElementById("js-year"))) || 2027;
+        var monthText = monthNames[month - 1] || monthNames[7];
+        var dayText = dayNames[day - 1] || String(day);
+        var yearText = yearToWords(year);
+
+        eyebrow.textContent = monthText + " " + dayText + " · " + yearText;
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        syncTimerEyebrow();
+        var sources = document.querySelectorAll("#js-day, #js-month, #js-year");
+        var observer = new MutationObserver(syncTimerEyebrow);
+        sources.forEach(function (source) {
+          observer.observe(source, { childList: true, characterData: true, subtree: true });
+        });
+      });
+
+      document.addEventListener("input", function (event) {
+        if (event.target.closest && event.target.closest("#js-day, #js-month, #js-year")) syncTimerEyebrow();
+      });
+      document.addEventListener("change", syncTimerEyebrow);
+      window.addEventListener("message", function () { setTimeout(syncTimerEyebrow, 80); });
+      window.syncTemplate93TimerEyebrow = syncTimerEyebrow;
+    })();
+
+    (function () {
+      function datePart(format) {
+        var field = document.querySelector('[data-editdate="data-date"][data-editdate-format="' + format + '"]');
+        return Number(field ? field.textContent.trim() : 0);
+      }
+      function weddingDate() {
+        var day = datePart("DD"), month = datePart("MM"), year = datePart("YYYY");
+        return new Date(year || 2027, (month || 8) - 1, day || 8, 0, 0, 0).getTime();
+      }
+      function updateCountdown() {
+        var remaining = Math.max(0, weddingDate() - Date.now());
+        document.getElementById("days").textContent = Math.floor(remaining / 86400000);
+        document.getElementById("hours").textContent = Math.floor((remaining % 86400000) / 3600000);
+        document.getElementById("minutes").textContent = Math.floor((remaining % 3600000) / 60000);
+        document.getElementById("seconds").textContent = Math.floor((remaining % 60000) / 1000);
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      window.addEventListener("message", function (event) {
+        var data = event && event.data;
+        if (data && ["GUINE_DATE_UPDATED", "UPDATE_DATE_FIELD", "template-field-update"].includes(data.type)) setTimeout(updateCountdown, 60);
+      });
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,2427 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Igor &amp; Kristina | 08.25.2023</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Cormorant+SC:wght@500&family=Marck+Script&family=Jost:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --sage-dark: #4f5c3a;
+      --sage: #6f7f52;
+      --sage-mid: #8a996d;
+      --sage-light: #a7b98a;
+      --cream: #f4f0e3;
+      --cream-dark: #e9e2cd;
+      --paper: #fffdf8;
+      --ink: #33321f;
+      --ink-soft: rgba(51, 50, 31, .68);
+      --tan: #cdb98d;
+      --tan-dark: #a68a53;
+      --gold: #b9975b;
+      --white: #fff;
+      --line: rgba(79, 92, 58, .22);
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-copy: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Jost", Arial, sans-serif;
+      --shadow-paper: 0 24px 70px -40px rgba(51, 50, 31, .42);
+      --content-width: 1120px;
+      --space-24: 96px;
+      --nav-height: 72px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    body.is-locked {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(var(--content-width), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--sage);
+      font-family: 'Cormorant SC', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 0;
+      color: var(--sage-dark);
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 6vw, 5.2rem);
+      font-weight: 600;
+      letter-spacing: -.01em;
+      line-height: .98;
+    }
+
+    .section-intro {
+      max-width: 460px;
+      margin: 20px 0 0;
+      color: var(--ink-soft);
+      font-family: var(--font-copy);
+      font-style: italic;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      line-height: 1.5;
+    }
+
+    .paper-texture {
+      background-color: var(--paper);
+      background-image: radial-gradient(circle at 18% 20%, rgba(111, 127, 82, .06) 0 1px, transparent 1.6px), radial-gradient(circle at 72% 65%, rgba(185, 151, 91, .05) 0 1px, transparent 1.5px);
+      background-size: 18px 18px, 27px 27px;
+    }
+
+    .accent-rule {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--gold);
+      width: 120px;
+      margin: 18px auto 0;
+    }
+
+    .accent-rule::before,
+    .accent-rule::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+    }
+
+    .accent-rule span {
+      font-size: 14px;
+    }
+
+    .button-outline,
+    .button-fill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 14px 26px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      transition: transform .3s ease, background-color .3s ease, color .3s ease;
+    }
+
+    .button-outline {
+      border: 1px solid currentColor;
+      color: var(--sage-dark);
+    }
+
+    .button-outline:hover {
+      transform: translateY(-3px);
+      background: var(--sage-dark);
+      color: var(--white);
+    }
+
+    .button-fill {
+      background: var(--sage);
+      color: var(--white);
+    }
+
+    .button-fill:hover {
+      transform: translateY(-3px);
+      background: var(--sage-dark);
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+
+    /* ============ NAV ============ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      background: rgba(244, 240, 227, .92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav__inner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: clamp(20px, 4vw, 48px);
+      padding-right: clamp(20px, 4vw, 48px);
+    }
+
+    .nav__brand {
+      font-family: 'Marck Script', cursive;
+      font-size: 26px;
+      color: var(--sage-dark);
+      letter-spacing: .02em;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .nav__links a {
+      position: relative;
+      padding: 4px 0;
+      white-space: nowrap;
+    }
+
+    .nav__links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -4px;
+      height: 1px;
+      background: var(--gold);
+      transition: .25s;
+    }
+
+    .nav__links a:hover::after {
+      right: 0;
+    }
+
+    .nav__toggle {
+      display: none;
+      border: 0;
+      background: none;
+      font-size: 22px;
+      color: var(--sage-dark);
+      cursor: pointer;
+    }
+
+    body {
+      padding-top: var(--nav-height);
+    }
+
+    @media(max-width:1080px) {
+      .nav__links {
+        gap: 14px;
+        font-size: 10px;
+      }
+    }
+
+    @media(max-width:960px) {
+      .nav__toggle {
+        display: block;
+      }
+
+      .nav__links {
+        display: none;
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        background: var(--paper);
+        padding: 8px 24px 18px;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 18px 30px -20px rgba(51, 50, 31, .3);
+      }
+
+      .nav__links.is-open {
+        display: flex;
+      }
+
+      .nav__links a {
+        width: 100%;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      min-height: calc(100svh - var(--nav-height));
+      background: var(--sage-dark);
+    }
+
+    .hero__photo {
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+    }
+
+    .hero__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.82) brightness(.96);
+      transition: transform 1.4s ease;
+    }
+
+    .hero__photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(200deg, rgba(47, 55, 32, .05) 30%, rgba(30, 36, 20, .72) 100%), linear-gradient(90deg, rgba(30, 36, 20, .15), rgba(30, 36, 20, 0) 30%);
+      pointer-events: none;
+    }
+
+    .hero__photo-text {
+      position: absolute;
+      left: clamp(24px, 4vw, 56px);
+      bottom: clamp(28px, 5vw, 60px);
+      z-index: 1;
+      color: var(--white);
+      max-width: 420px;
+    }
+
+    .hero__photo-text .eyebrow {
+      color: rgba(255, 255, 255, .72);
+    }
+
+    .hero__photo-names {
+      margin: 16px 0 0;
+      font-family: 'Marck Script', cursive;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1;
+    }
+
+    .hero__photo-date {
+      margin: 18px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: rgba(255, 255, 255, .85);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .hero__photo-date::before {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: var(--tan);
+    }
+
+    .hero__stage-panel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 70px 28px;
+      background: radial-gradient(circle at 50% 32%, #fffdf8 0%, #f2f0ea 46%, #e4e1d6 78%, #d9d5c6 100%);
+    }
+
+    .invite-card {
+      position: relative;
+      width: 400px;
+      max-width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--tan);
+      box-shadow: 0 45px 80px -34px rgba(30, 30, 15, .4);
+      padding: 64px 40px 52px;
+      text-align: center;
+    }
+
+    .invite-card::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(51, 50, 31, .32);
+      pointer-events: none;
+    }
+
+    .invite-card__sprig {
+      position: absolute;
+      top: -30px;
+      width: 120px;
+      color: var(--tan-dark);
+      opacity: .85;
+    }
+
+    .invite-card__sprig.left {
+      left: -24px;
+      transform: rotate(-14deg) scaleX(-1);
+    }
+
+    .invite-card__sprig.right {
+      right: -24px;
+      transform: rotate(14deg);
+    }
+
+    .invite-card__seal {
+      position: relative;
+      z-index: 1;
+      width: 66px;
+      height: 66px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, var(--sage-light) 0%, var(--sage) 45%, var(--sage-dark) 100%);
+      box-shadow: 0 12px 18px -6px rgba(30, 25, 10, .42), inset 0 2px 3px rgba(255, 255, 255, .35), inset 0 -6px 10px rgba(0, 0, 0, .25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .invite-card__seal svg {
+      width: 38px;
+      height: 38px;
+      opacity: .85;
+    }
+
+    .invite-card__eyebrow {
+      position: relative;
+      z-index: 1;
+      margin-top: 22px;
+      color: var(--sage);
+      font-family: 'Cormorant SC', serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .36em;
+      text-transform: uppercase;
+    }
+
+    .invite-card__date {
+      position: relative;
+      z-index: 1;
+      margin-top: 20px;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.7rem, 6vw, 3.6rem);
+      line-height: .9;
+    }
+
+    .invite-card__names {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      color: var(--sage-dark);
+      font-family: 'Marck Script', cursive;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+    }
+
+    .invite-card__subtext {
+      position: relative;
+      z-index: 1;
+      margin: 20px auto 0;
+      max-width: 230px;
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .15em;
+      line-height: 1.8;
+      text-transform: uppercase;
+    }
+
+    .invite-card__rule {
+      position: relative;
+      z-index: 1;
+      width: 110px;
+      height: 1px;
+      margin: 24px auto 0;
+      background: rgba(51, 50, 31, .3);
+    }
+
+    .invite-card__time {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .15em;
+      line-height: 1.8;
+      text-transform: uppercase;
+    }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--sage-dark);
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      opacity: .7;
+    }
+
+    .hero__scroll::after {
+      content: "";
+      width: 1px;
+      height: 34px;
+      background: var(--sage-dark);
+      opacity: .5;
+    }
+
+    @media (max-width:960px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero__photo {
+        min-height: 50svh;
+      }
+
+      .hero__stage-panel {
+        padding: 60px 24px 90px;
+      }
+    }
+
+    @media (max-width:520px) {
+      .invite-card {
+        padding: 48px 24px 40px;
+      }
+
+      .invite-card__sprig {
+        width: 88px;
+        top: -20px;
+      }
+    }
+
+    /* ============ INTRO ============ */
+    .intro {
+      padding: 82px 0;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .intro__quote {
+      margin: 0 auto;
+      max-width: 640px;
+      color: var(--sage-dark);
+      font-family: var(--font-copy);
+      font-size: clamp(1.5rem, 4vw, 2.8rem);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .intro__signature {
+      margin: 20px 0 0;
+      color: var(--gold);
+      font-family: 'Marck Script', cursive;
+      font-size: 1.9rem;
+    }
+
+    /* ============ COUPLE ============ */
+    .couple {
+      padding: var(--space-24) 0;
+    }
+
+    .couple__heading {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .couple__heading .section-intro {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .couple__cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 76px;
+    }
+
+    .couple-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: 28px;
+    }
+
+    .couple-card--bride {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    }
+
+    .couple-card__photo {
+      position: relative;
+      padding: 9px;
+      border: 1px solid var(--tan);
+      background: var(--paper);
+    }
+
+    .couple-card__photo::before {
+      content: "";
+      position: absolute;
+      inset: -10px 12px 12px -10px;
+      border: 1px solid var(--line);
+      pointer-events: none;
+    }
+
+    .couple-card__photo img {
+      position: relative;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      filter: saturate(.85);
+    }
+
+    .couple-card--bride .couple-card__copy {
+      text-align: right;
+    }
+
+    .couple-card__name {
+      margin: 8px 0 16px;
+      color: var(--sage-dark);
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 600;
+      line-height: .9;
+    }
+
+    .couple-card__copy p:not(.eyebrow) {
+      margin: 0;
+      color: var(--ink-soft);
+      font-family: var(--font-copy);
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    .couple-card__mark {
+      margin-top: 22px;
+      color: var(--gold);
+    }
+
+    .couple-card--bride .couple-card__mark {
+      text-align: right;
+    }
+
+    /* ============ STATEMENT ============ */
+    .statement {
+      padding: 70px 0;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .statement__inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .statement__text {
+      margin-top: 16px;
+      color: var(--sage-dark);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.6rem, 4vw, 3rem);
+      line-height: 1.3;
+    }
+
+    .statement__text em {
+      font-family: 'Marck Script', cursive;
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    /* ============ STORY ============ */
+    .story {
+      padding: var(--space-24) 0;
+      background: var(--sage-dark);
+      color: var(--white);
+    }
+
+    .story__heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 70px;
+      flex-wrap: wrap;
+    }
+
+    .story .section-title {
+      color: var(--white);
+    }
+
+    .story .eyebrow {
+      color: var(--sage-light);
+    }
+
+    .story .section-intro {
+      max-width: 360px;
+      margin: 0;
+      color: rgba(255, 255, 255, .72);
+    }
+
+    .story-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      column-gap: 40px;
+    }
+
+    .story-grid::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, .35) 10%, rgba(255, 255, 255, .35) 90%, rgba(255, 255, 255, 0));
+    }
+
+    .story-step {
+      display: contents;
+    }
+
+    .story-step__marker {
+      position: relative;
+      z-index: 1;
+      grid-column: 2;
+      grid-row: var(--r);
+      top: 20px;
+      justify-self: center;
+      align-self: start;
+      margin-top: 4px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--sage-dark);
+      border: 1px solid rgba(255, 255, 255, .4);
+      box-shadow: 0 0 0 6px var(--sage-dark);
+    }
+
+    .story-step__marker svg {
+      display: flex;
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      stroke: currentColor;
+      stroke-width: 1.5;
+    }
+
+    .story-step__marker span {
+      color: var(--tan);
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .story-step__card {
+      grid-row: var(--r);
+      position: relative;
+      padding: 24px 28px 26px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(255, 255, 255, .05);
+      margin-bottom: 34px;
+      text-align: left;
+    }
+
+    .story-step:nth-child(odd) .story-step__card {
+      grid-column: 1;
+    }
+
+    .story-step:nth-child(even) .story-step__card {
+      grid-column: 3;
+    }
+
+    .story-step:nth-child(1) {
+      --r: 1;
+    }
+
+    .story-step:nth-child(2) {
+      --r: 2;
+    }
+
+    .story-step:nth-child(3) {
+      --r: 3;
+    }
+
+    .story-step:nth-child(4) {
+      --r: 4;
+    }
+
+    .story-step:nth-child(5) {
+      --r: 5;
+    }
+
+    .story-step__copy .eyebrow {
+      color: rgba(255, 255, 255, .55);
+    }
+
+    .story-step__title {
+      margin: 6px 0 0;
+      font-family: var(--font-copy);
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .story-step__copy p:not(.eyebrow) {
+      margin: 10px 0 0;
+      color: rgba(255, 255, 255, .66);
+      font-family: var(--font-copy);
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .story-step__photo {
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .story-step__photo img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      filter: saturate(.8);
+      display: block;
+    }
+
+    .story-step:nth-child(5) .story-step__card {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 22px;
+      border-color: var(--gold);
+      background: rgba(185, 151, 91, .1);
+    }
+
+    .story-step:nth-child(5) .story-step__marker {
+      background: var(--gold);
+      box-shadow: 0 0 0 6px var(--sage-dark);
+    }
+
+    .story-step:nth-child(5) .story-step__marker span {
+      color: var(--sage-dark);
+    }
+
+    .story-step:nth-child(5) .story-step__photo {
+      flex: 0 0 220px;
+      margin-bottom: 0;
+    }
+
+    .story-step:nth-child(5) .story-step__photo img {
+      height: 150px;
+    }
+
+    .story-step:nth-child(5) .story-step__copy {
+      flex: 1;
+    }
+
+    /* ============ INFO BAND ============ */
+    .info-band {
+      padding: 64px 0;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .info-band__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid rgba(255, 255, 255, .22);
+      border-bottom: 1px solid rgba(255, 255, 255, .22);
+    }
+
+    .info-band__item {
+      padding: 34px 30px;
+      border-right: 1px solid rgba(255, 255, 255, .16);
+    }
+
+    .info-band__item:last-child {
+      border-right: 0;
+    }
+
+    .info-band__no {
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--tan);
+    }
+
+    .info-band__item h3 {
+      margin: 22px 0 10px;
+      font-family: var(--font-copy);
+      font-style: italic;
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+
+    .info-band__item p {
+      color: rgba(255, 255, 255, .72);
+      font-size: .96rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width:760px) {
+      .info-band__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-band__item {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .16);
+      }
+    }
+
+    /* ============ GALLERY ============ */
+    .gallery {
+      padding: var(--space-24) 0;
+    }
+
+    .gallery__heading {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .gallery__heading .section-intro {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .gallery-grid {
+      columns: 3 260px;
+      column-gap: 26px;
+    }
+
+    .gallery-item {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      margin: 0 0 26px;
+      padding: 10px 10px 46px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: var(--shadow-paper);
+    }
+
+    .gallery-item:nth-child(2),
+    .gallery-item:nth-child(6) {
+      transform: rotate(1.6deg);
+    }
+
+    .gallery-item:nth-child(4),
+    .gallery-item:nth-child(8) {
+      transform: rotate(-1.3deg);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      filter: saturate(.85);
+      cursor: zoom-in;
+      transition: filter .3s ease;
+      border-radius: 2px;
+    }
+
+    .gallery-item img:hover {
+      filter: saturate(1);
+    }
+
+    .gallery-item--tall img {
+      aspect-ratio: 3/4.3;
+    }
+
+    .gallery-item--wide img {
+      aspect-ratio: 4/3;
+    }
+
+    .gallery-item--square img {
+      aspect-ratio: 1/1;
+    }
+
+    .gallery-item__caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      color: var(--sage-dark);
+      font-family: var(--font-copy);
+      font-size: 1.02rem;
+      font-style: italic;
+    }
+
+    @media (max-width:1024px) and (min-width:761px) {
+      .gallery-grid {
+        columns: 2 260px;
+      }
+
+      .gallery-item {
+        transform: none;
+      }
+    }
+
+    .map-open-btn {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    .map-open-btn span {
+      display: inline-block;
+      background: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+    }
+
+    /* ============ LIGHTBOX ============ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: rgba(20, 22, 12, .92);
+    }
+
+    .lightbox.is-open {
+      display: grid;
+    }
+
+    .lightbox img {
+      max-width: min(1100px, 92vw);
+      max-height: 88vh;
+      width: auto;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .5);
+    }
+
+    .lightbox__close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      border: 0;
+      background: none;
+      color: #fff;
+      font-size: 36px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ============ DETAILS / COUNTDOWN ============ */
+    .details {
+      padding: var(--space-24) 0;
+      background: var(--paper);
+    }
+
+    .details__heading {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .details__heading .section-intro {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .details__layout {
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      gap: 70px;
+    }
+
+    .agenda {
+      border-top: 1px solid var(--line);
+    }
+
+    .agenda__item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 26px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .agenda__time {
+      color: var(--sage);
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      line-height: .9;
+    }
+
+    .agenda__time small {
+      display: block;
+      margin-top: 8px;
+      color: var(--tan-dark);
+      font-family: var(--font-sans);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .agenda__title {
+      margin: 0;
+      color: var(--sage-dark);
+      font-family: var(--font-copy);
+      font-size: 1.6rem;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .agenda__copy {
+      margin: 8px 0 0;
+      color: var(--ink-soft);
+      font-family: var(--font-copy);
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .countdown-card {
+      position: relative;
+      padding: 36px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      box-shadow: var(--shadow-paper);
+      text-align: center;
+    }
+
+    .countdown-card__title {
+      margin: 9px 0 0;
+      color: var(--sage-dark);
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      font-weight: 600;
+      line-height: .9;
+    }
+
+    .countdown-numbers {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 36px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .countdown-number {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      line-height: .85;
+    }
+
+    .countdown-label {
+      margin: 8px 0 0;
+      color: var(--sage);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .countdown-message {
+      margin: 20px 0 0;
+      color: var(--sage-dark);
+      font-family: var(--font-copy);
+      font-size: 1.15rem;
+      font-style: italic;
+    }
+
+    /* ============ VENUE ============ */
+    .venue {
+      padding: var(--space-24) 0;
+      background: var(--sage-dark);
+      color: var(--white);
+    }
+
+    .venue__heading {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .venue .eyebrow {
+      color: var(--sage-light);
+    }
+
+    .venue .section-title {
+      color: var(--white);
+    }
+
+    .venue-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .5);
+    }
+
+    .venue-card__photo {
+      min-height: 460px;
+      overflow: hidden;
+      background: var(--tan);
+    }
+
+    .venue-card__photo img {
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      object-fit: cover;
+      filter: saturate(.8);
+    }
+
+    .venue-card__info {
+      padding: clamp(28px, 4vw, 52px);
+      background: var(--sage);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .venue-card__info .eyebrow {
+      color: rgba(255, 255, 255, .68);
+    }
+
+    .venue-card__title {
+      margin: 16px 0 0;
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 600;
+      line-height: .9;
+    }
+
+    .venue-card__address {
+      margin: 20px 0 0;
+      color: rgba(255, 255, 255, .78);
+      font-family: var(--font-copy);
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    .venue-card__meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, .3);
+      width: 100%;
+    }
+
+    .venue-card__meta strong {
+      display: block;
+      color: rgba(255, 255, 255, .6);
+      font-size: 15px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .venue-card__meta span {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-copy);
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    .venue-card__info .button-outline {
+      margin-top: 32px;
+      border-color: rgba(255, 255, 255, .65);
+      color: var(--white);
+    }
+
+    .venue-card__info .button-outline:hover {
+      background: var(--white);
+      color: var(--sage-dark);
+    }
+
+    .venue-map {
+      margin-top: 24px;
+      border: 1px solid rgba(255, 255, 255, .25);
+    }
+
+    .venue-map__frame {
+      width: 100%;
+      height: 380px;
+      border: 0;
+      display: block;
+      filter: grayscale(.2) saturate(.85);
+    }
+
+    @media (max-width:960px) {
+      .venue-card {
+        grid-template-columns: 1fr;
+      }
+
+      .venue-card__photo {
+        min-height: 320px;
+      }
+
+      .venue-card__photo img {
+        min-height: 320px;
+      }
+    }
+
+    .hero__photo-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .hero__photo-date,
+    .hero__photo-location {
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Thanh bên trái */
+    .hero__photo-date::before {
+      content: "";
+      flex: 0 0 40px;
+      width: 40px;
+      height: 2px;
+      margin-right: 14px;
+      background: #d4a85f;
+    }
+
+    /* Thanh bên phải */
+    .hero__photo-location::after {
+      content: "";
+      flex: 0 0 40px;
+      width: 40px;
+      height: 2px;
+      margin-left: 14px;
+      background: #d4a85f;
+    }
+
+    /* ============ FAQ ============ */
+    .faq {
+      padding: var(--space-24) 0;
+    }
+
+    .faq__heading {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .faq__heading .section-intro {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .faq__list {
+      max-width: 820px;
+      margin: 0 auto;
+      border-top: 1px solid var(--line);
+    }
+
+    .faq__list details {
+      border-bottom: 1px solid var(--line);
+      padding: 20px 4px;
+    }
+
+    .faq__list summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--font-copy);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--sage-dark);
+    }
+
+    .faq__list summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq__icon {
+      flex: 0 0 auto;
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 20px;
+    }
+
+    .faq__icon::after {
+      content: "+";
+    }
+
+    .faq__list details[open] .faq__icon::after {
+      content: "\2212";
+    }
+
+    .faq__list details p {
+      margin-top: 12px;
+      color: var(--ink-soft);
+      font-family: var(--font-copy);
+      font-size: 1.02rem;
+      line-height: 1.45;
+      max-width: 680px;
+    }
+
+    /* ============ THANK YOU ============ */
+    .thank-you {
+      position: relative;
+      overflow: hidden;
+      padding: var(--space-24) 0;
+      background: var(--sage-dark);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .thank-you .eyebrow {
+      color: var(--sage-light);
+    }
+
+    .thank-you .section-title {
+      color: var(--white);
+    }
+
+    .thank-you__copy {
+      max-width: 480px;
+      margin: 22px auto 0;
+      color: rgba(255, 255, 255, .74);
+      font-family: var(--font-copy);
+      font-size: 1.2rem;
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    .thank-you__names {
+      margin: 26px 0 0;
+      color: var(--tan);
+      font-family: 'Marck Script', cursive;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+    }
+
+    /* ============ BACK TO TOP ============ */
+    .to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: var(--sage-dark);
+      color: #fff;
+      z-index: 90;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: .3s;
+      font-size: 16px;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ============ SHARED SECTION SPACING (tablet) ============ */
+    @media (max-width:960px) {
+      :root {
+        --space-24: 76px;
+      }
+
+      .couple__cards {
+        gap: 40px;
+      }
+
+      .couple-card,
+      .couple-card--bride {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .couple-card--bride .couple-card__copy,
+      .couple-card__copy {
+        text-align: left;
+      }
+
+      .couple-card--bride .couple-card__mark {
+        text-align: left;
+      }
+
+      .story-grid {
+        grid-template-columns: 52px 1fr;
+        column-gap: 24px;
+      }
+
+      .story-grid::before {
+        left: 26px;
+        transform: none;
+      }
+
+      .story-step__card {
+        grid-column: 2 !important;
+        text-align: left;
+      }
+
+      .story-step__marker {
+        grid-column: 1;
+        width: 44px;
+        height: 44px;
+      }
+
+      .story-step__marker span {
+        font-size: 1.05rem;
+      }
+
+      .story-step:nth-child(5) .story-step__card {
+        grid-column: 2 / -1 !important;
+      }
+
+      .details__layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    /* ============ MOBILE ============ */
+    @media (max-width:700px) {
+      :root {
+        --space-24: 56px;
+      }
+
+      .container {
+        width: min(100% - 32px, var(--content-width));
+      }
+
+      .intro,
+      .faq {
+        padding: 56px 0;
+      }
+
+      .statement {
+        padding: 52px 0;
+      }
+
+      .info-band {
+        padding: 48px 0;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: .24em;
+      }
+
+      /* Hero */
+      .hero__photo {
+        min-height: 46svh;
+      }
+
+      .hero__photo-text {
+        left: 20px;
+        bottom: 22px;
+        max-width: calc(100% - 40px);
+      }
+
+      .hero__photo-names {
+        font-size: 2.3rem;
+      }
+
+      .hero__photo-date {
+        font-size: 10px;
+        letter-spacing: .2em;
+        gap: 10px;
+      }
+
+      .hero__stage-panel {
+        padding: 48px 20px 72px;
+      }
+
+      .invite-card {
+        width: 100%;
+        max-width: 360px;
+        padding: 44px 22px 38px;
+      }
+
+      .invite-card__sprig {
+        width: 76px;
+        top: -18px;
+      }
+
+      .invite-card__sprig.left {
+        left: -14px;
+      }
+
+      .invite-card__sprig.right {
+        right: -14px;
+      }
+
+      .invite-card__seal {
+        width: 54px;
+        height: 54px;
+      }
+
+      .invite-card__seal svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .invite-card__date {
+        font-size: 2.5rem;
+      }
+
+      .invite-card__names {
+        font-size: 1.8rem;
+      }
+
+      .hero__scroll {
+        bottom: 14px;
+        font-size: 8px;
+      }
+
+      /* Story: compact single-side timeline, narrower line + smaller markers */
+      .story-grid {
+        grid-template-columns: 40px 1fr;
+        column-gap: 16px;
+      }
+
+      .story-grid::before {
+        left: 20px;
+      }
+
+      .story-step__marker {
+        width: 36px;
+        height: 36px;
+        box-shadow: 0 0 0 4px var(--sage-dark);
+      }
+
+      .story-step__marker span {
+        font-size: .9rem;
+      }
+
+      .story-step__card {
+        padding: 18px 18px 20px;
+        margin-bottom: 22px;
+      }
+
+      .story-step__photo img {
+        height: 140px;
+      }
+
+      .story-step:nth-child(5) .story-step__card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding: 18px;
+      }
+
+      .story-step:nth-child(5) .story-step__marker {
+        box-shadow: 0 0 0 4px var(--sage-dark);
+      }
+
+      .story-step:nth-child(5) .story-step__photo {
+        flex: none;
+      }
+
+      .story-step:nth-child(5) .story-step__photo img {
+        height: 150px;
+      }
+
+      /* Info band */
+      .info-band__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-band__item {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .16);
+        padding: 26px 4px;
+      }
+
+      /* Gallery: two-column masonry with consistent aspect ratios */
+      .gallery-grid {
+        columns: 2 160px;
+        column-gap: 14px;
+      }
+
+      .gallery-item {
+        padding: 8px 8px 36px;
+        margin-bottom: 14px;
+        transform: none;
+      }
+
+      .gallery-item img,
+      .gallery-item--tall img,
+      .gallery-item--wide img,
+      .gallery-item--square img {
+        aspect-ratio: 4/5;
+      }
+
+      .gallery-item__caption {
+        font-size: .9rem;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+      }
+
+      /* Details / countdown */
+      .agenda__item {
+        grid-template-columns: 56px 1fr;
+        gap: 14px;
+        padding: 20px 0;
+      }
+
+      .agenda__time {
+        font-size: 1.5rem;
+      }
+
+      .agenda__time small {
+        font-size: 7.5px;
+      }
+
+      .agenda__title {
+        font-size: 1.3rem;
+      }
+
+      .countdown-card {
+        padding: 24px 18px;
+      }
+
+      .countdown-numbers {
+        gap: 6px;
+      }
+
+      /* Venue */
+      .venue-card__meta {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .venue-map__frame {
+        height: 260px;
+      }
+
+    }
+
+    @media (max-width:420px) {
+      .invite-card {
+        padding: 36px 16px 32px;
+      }
+
+      .invite-card__date {
+        font-size: 2.2rem;
+      }
+
+      .invite-card__names {
+        font-size: 1.55rem;
+      }
+
+      .gallery-grid {
+        columns: 1;
+      }
+
+      .gallery-item img,
+      .gallery-item--tall img,
+      .gallery-item--wide img,
+      .gallery-item--square img {
+        aspect-ratio: 16/11;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <div class="container nav__inner">
+      <a href="#invitation" class="nav__brand">I &amp; K</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu">☰</button>
+      <div class="nav__links" id="navLinks">
+        <a href="#invitation">Home</a>
+        <a href="#couple">Couple</a>
+        <a href="#story">Our Story</a>
+        <a href="#schedule">Wedding Day</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#venue">Venue</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="invitation">
+      <div class="hero__photo">
+        <img src="https://images.pexels.com/photos/70737/pexels-photo-70737.jpeg?auto=compress&cs=tinysrgb&w=1600&q=80"
+          alt="Igor and Kristina embracing at sunset by the lake" width="1600" height="2000" fetchpriority="high">
+        <div class="hero__photo-text">
+          <p class="eyebrow">Wedding Invitation</p>
+          <p class="hero__photo-names">Igor &amp; Kristina</p>
+          <div class="hero__photo-meta">
+            <span class="hero__photo-date" data-editdate="data-date" data-editdate-value="08 · 25 · 2023">
+              08 · 25 · 2023
+            </span>
+
+            <span class="hero__photo-location">— KYIV</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__stage-panel">
+        <div class="invite-card">
+          <svg class="invite-card__sprig left" viewBox="0 0 150 200" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M75 200 C 70 140, 60 100, 40 40" stroke="currentColor" stroke-width="2" fill="none" />
+            <path d="M75 200 C 78 150, 90 110, 105 55" stroke="currentColor" stroke-width="2" fill="none" />
+            <path d="M75 200 C 74 160, 74 130, 74 90" stroke="currentColor" stroke-width="2" fill="none" />
+            <ellipse cx="40" cy="34" rx="13" ry="22" fill="currentColor" opacity=".55" transform="rotate(-20 40 34)" />
+            <ellipse cx="105" cy="48" rx="13" ry="24" fill="currentColor" opacity=".5" transform="rotate(18 105 48)" />
+            <ellipse cx="74" cy="82" rx="14" ry="26" fill="currentColor" opacity=".45" transform="rotate(2 74 82)" />
+          </svg>
+          <svg class="invite-card__sprig right" viewBox="0 0 150 200" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M75 200 C 70 140, 60 100, 40 40" stroke="currentColor" stroke-width="2" fill="none" />
+            <path d="M75 200 C 78 150, 90 110, 105 55" stroke="currentColor" stroke-width="2" fill="none" />
+            <path d="M75 200 C 74 160, 74 130, 74 90" stroke="currentColor" stroke-width="2" fill="none" />
+            <ellipse cx="40" cy="34" rx="13" ry="22" fill="currentColor" opacity=".55" transform="rotate(-20 40 34)" />
+            <ellipse cx="105" cy="48" rx="13" ry="24" fill="currentColor" opacity=".5" transform="rotate(18 105 48)" />
+            <ellipse cx="74" cy="82" rx="14" ry="26" fill="currentColor" opacity=".45" transform="rotate(2 74 82)" />
+          </svg>
+          <!-- <div class="invite-card__seal">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="#f4f0e3" stroke-width="1"/>
+            <path d="M50 20 C 60 30, 70 30, 72 42 C 74 54, 62 56, 60 66 C 58 76, 46 78, 40 70 C 34 62, 24 62, 26 50 C 28 38, 40 38, 44 28 C 46 24, 48 21, 50 20 Z" fill="none" stroke="#f4f0e3" stroke-width="1.4"/>
+            <circle cx="50" cy="50" r="4" fill="#f4f0e3"/>
+          </svg>
+        </div> -->
+          <p class="invite-card__eyebrow">Wedding Invitation</p>
+          <!-- <p class="invite-card__date">08/25<br>2023</p> -->
+          <p class="invite-card__date" data-editdate-trigger="data-date">
+            <span id="js-day" data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD"
+              data-editdate-value="14 / 06 / 2027">14</span>
+            ·
+            <span id="js-month" data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM"
+              data-editdate-value="14 / 06 / 2027">06</span>
+            ·
+            <span id="js-year" data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY"
+              data-editdate-value="14 / 06 / 2027">2027</span>
+          </p>
+          <p class="invite-card__names">Igor&nbsp;+&nbsp;Kristina</p>
+          <p class="invite-card__subtext">We would love to have you<br>at our wedding</p>
+          <div class="invite-card__rule"></div>
+          <p class="invite-card__time">Celebration begins<br>at&nbsp;5:30&nbsp;PM</p>
+        </div>
+        <!-- <div class="hero__scroll">Scroll for more</div> -->
+      </div>
+    </section>
+
+    <!-- ============ INTRO ============ -->
+    <section class="intro paper-texture reveal" aria-label="Welcome note">
+      <div class="container">
+        <p class="intro__quote">"Love is a place, and somehow, we found ourselves living there together."</p>
+        <div class="accent-rule" aria-hidden="true"><span>❧</span></div>
+        <p class="intro__signature">Igor &amp; Kristina</p>
+      </div>
+    </section>
+
+    <!-- ============ COUPLE ============ -->
+    <section class="couple reveal" id="couple" aria-labelledby="couple-title">
+      <div class="container">
+        <div class="couple__heading">
+          <p class="eyebrow">Two hearts, one rhythm</p>
+          <h2 class="section-title" id="couple-title">About Us</h2>
+          <p class="section-intro">Not a perfect story — just so many ordinary days where we keep choosing each other,
+            again and again.</p>
+        </div>
+        <div class="couple__cards">
+          <article class="couple-card">
+            <div class="couple-card__photo">
+              <img
+                src="https://images.pexels.com/photos/5674804/pexels-photo-5674804.jpeg?auto=compress&cs=tinysrgb&w=900&q=80"
+                alt="Portrait of the groom Igor" width="900" height="1125" loading="lazy">
+            </div>
+            <div class="couple-card__copy">
+              <p class="eyebrow">The Groom</p>
+              <h3 class="couple-card__name">Igor</h3>
+              <p>"I love slow mornings, old songs, and the way Kristina makes every little thing feel special."</p>
+              <div class="couple-card__mark" aria-hidden="true">✦</div>
+            </div>
+          </article>
+          <article class="couple-card couple-card--bride">
+            <div class="couple-card__copy">
+              <p class="eyebrow">The Bride</p>
+              <h3 class="couple-card__name">Kristina</h3>
+              <p>"I love discovering new cities with Igor, listening to the rain, or just having a quiet dinner at home
+                with him."</p>
+              <div class="couple-card__mark" aria-hidden="true">✧</div>
+            </div>
+            <div class="couple-card__photo">
+              <img
+                src="https://images.pexels.com/photos/752842/pexels-photo-752842.jpeg?auto=compress&cs=tinysrgb&w=900&q=80"
+                alt="Portrait of the bride Kristina" width="900" height="1125" loading="lazy">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATEMENT ============ -->
+    <section class="statement paper-texture reveal" aria-label="You're invited">
+      <div class="container statement__inner">
+        <p class="eyebrow">You're Invited</p>
+        <p class="statement__text">We would be so happy to share with you the moment we say <em>"forever"</em> to each
+          other.</p>
+      </div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section class="story reveal" id="story" aria-labelledby="story-title">
+      <div class="container">
+        <div class="story__heading">
+          <div>
+            <p class="eyebrow">Moments we hold close</p>
+            <h2 class="section-title" id="story-title">Our Story</h2>
+          </div>
+          <p class="section-intro">Every small step led us to one beautiful day — and now you're part of it.</p>
+        </div>
+        <div class="story-grid">
+          <article class="story-step">
+            <div class="story-step__marker"><span>01</span></div>
+            <div class="story-step__card">
+              <div class="story-step__photo">
+                <img
+                  src="https://images.pexels.com/photos/1415131/pexels-photo-1415131.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+                  alt="Couple walking through a field" width="700" height="400" loading="lazy">
+              </div>
+              <div class="story-step__copy">
+                <p class="eyebrow">Summer 2018</p>
+                <h3 class="story-step__title">First Meeting</h3>
+                <p>One conversation that lasted longer than expected, and one promise to meet again.</p>
+              </div>
+            </div>
+          </article>
+          <article class="story-step">
+            <div class="story-step__marker"><span>02</span></div>
+            <div class="story-step__card">
+              <div class="story-step__photo">
+                <img
+                  src="https://images.pexels.com/photos/1393473/pexels-photo-1393473.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+                  alt="Couple by the water" width="700" height="400" loading="lazy">
+              </div>
+              <div class="story-step__copy">
+                <p class="eyebrow">Fall 2019</p>
+                <h3 class="story-step__title">The Early Days</h3>
+                <p>Love arrived quietly — through trust and a simple wish to see each other again.</p>
+              </div>
+            </div>
+          </article>
+          <article class="story-step">
+            <div class="story-step__marker"><span>03</span></div>
+            <div class="story-step__card">
+              <div class="story-step__photo">
+                <img
+                  src="https://images.pexels.com/photos/72634/pexels-photo-72634.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+                  alt="A bouquet of flowers in hand" width="700" height="400" loading="lazy">
+              </div>
+              <div class="story-step__copy">
+                <p class="eyebrow">2021</p>
+                <h3 class="story-step__title">Building a Life Together</h3>
+                <p>Trips, family dinners, and everyday choices slowly turned two people into one team.</p>
+              </div>
+            </div>
+          </article>
+          <article class="story-step">
+            <div class="story-step__marker"><span>04</span></div>
+            <div class="story-step__card">
+              <div class="story-step__photo">
+                <img
+                  src="https://images.pexels.com/photos/12575737/pexels-photo-12575737.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+                  alt="Couple at sunset by the river" width="700" height="400" loading="lazy">
+              </div>
+              <div class="story-step__copy">
+                <p class="eyebrow">December 2022</p>
+                <h3 class="story-step__title">The Proposal</h3>
+                <p>One simple question, one certain answer — and a future opened up before us.</p>
+              </div>
+            </div>
+          </article>
+          <article class="story-step">
+            <div class="story-step__marker"><span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z">
+                  </path>
+                </svg>
+              </span></div>
+            <div class="story-step__card">
+              <div class="story-step__photo">
+                <img
+                  src="https://images.pexels.com/photos/70737/pexels-photo-70737.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+                  alt="Couple embracing at sunset" width="700" height="500" loading="lazy">
+              </div>
+              <div class="story-step__copy">
+                <p class="eyebrow">August 25, 2023</p>
+                <h3 class="story-step__title">Wedding Day</h3>
+                <p>The most beautiful new chapter — family and friends will witness our promise.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INFO BAND ============ -->
+    <section class="info-band reveal" aria-label="Celebration at a glance">
+      <div class="container">
+        <div class="info-band__grid">
+          <article class="info-band__item">
+            <span class="info-band__no">01</span>
+            <h3>Ceremony</h3>
+            <p>Please arrive by 5:00 PM. The ceremony begins at 5:30 PM in the restaurant garden.</p>
+          </article>
+          <article class="info-band__item">
+            <span class="info-band__no">02</span>
+            <h3>Dinner</h3>
+            <p>Following the ceremony — cocktail hour, a festive dinner, and a champagne toast.</p>
+          </article>
+          <article class="info-band__item">
+            <span class="info-band__no">03</span>
+            <h3>Dress Code</h3>
+            <p>Olive, cream, and warm natural tones. Elegant celebration attire.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="gallery paper-texture reveal" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="gallery__heading">
+          <p class="eyebrow">Little moments we love</p>
+          <h2 class="section-title" id="gallery-title">Together</h2>
+          <p class="section-intro">A gallery like a table set for celebration: a little imperfect, a little spontaneous,
+            and full of stories.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item gallery-item--tall">
+            <img
+              src="https://images.pexels.com/photos/70737/pexels-photo-70737.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+              alt="Sunset by the lake" width="700" height="950" loading="lazy">
+            <p class="gallery-item__caption">Sunset by the lake</p>
+          </div>
+          <div class="gallery-item gallery-item--wide">
+            <img
+              src="https://images.pexels.com/photos/1415131/pexels-photo-1415131.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+              alt="A walk through the field" width="700" height="525" loading="lazy">
+            <p class="gallery-item__caption">A walk through the field</p>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://images.pexels.com/photos/1587042/pexels-photo-1587042.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+              alt="Wrapped in flowers and laughter" width="700" height="875" loading="lazy">
+            <p class="gallery-item__caption">Wrapped in flowers</p>
+          </div>
+          <div class="gallery-item gallery-item--wide">
+            <img
+              src="https://images.pexels.com/photos/15305396/pexels-photo-15305396.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+              alt="Hands with wedding rings" width="700" height="525" loading="lazy">
+            <p class="gallery-item__caption">Two rings, one promise</p>
+          </div>
+          <div class="gallery-item gallery-item--tall">
+            <img
+              src="https://images.pexels.com/photos/1393473/pexels-photo-1393473.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+              alt="Together by the water" width="700" height="950" loading="lazy">
+            <p class="gallery-item__caption">Together by the water</p>
+          </div>
+          <div class="gallery-item gallery-item--square">
+            <img
+              src="https://images.pexels.com/photos/72634/pexels-photo-72634.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+              alt="The bride's bouquet" width="700" height="700" loading="lazy">
+            <p class="gallery-item__caption">The bride's bouquet</p>
+          </div>
+          <div class="gallery-item gallery-item--tall">
+            <img
+              src="https://images.pexels.com/photos/19679440/pexels-photo-19679440.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+              alt="Golden hour portrait of the couple" width="700" height="950" loading="lazy">
+            <p class="gallery-item__caption">Golden hour portrait</p>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://images.pexels.com/photos/12575737/pexels-photo-12575737.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+              alt="Golden hour by the river" width="700" height="875" loading="lazy">
+            <p class="gallery-item__caption">Golden hour by the river</p>
+          </div>
+          <div class="gallery-item gallery-item--wide">
+            <img
+              src="https://images.pexels.com/photos/31688036/pexels-photo-31688036.jpeg?auto=compress&cs=tinysrgb&w=700&q=80"
+              alt="Celebrating with loved ones" width="700" height="525" loading="lazy">
+            <p class="gallery-item__caption">Celebrating together</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DETAILS / COUNTDOWN ============ -->
+    <section class="details reveal" id="schedule" aria-labelledby="details-title"
+      data-countdown-date="2026-08-25T17:30:00" style="padding-top: 0px;">
+      <div class="container">
+        <div class="details__heading">
+          <p class="eyebrow">Save this evening</p>
+          <h2 class="section-title" id="details-title">Celebration</h2>
+          <p class="section-intro">From the first hello to the last dance — here's the rhythm of our wedding day.</p>
+        </div>
+        <div class="details__layout">
+          <div class="agenda" aria-label="Wedding day schedule">
+            <article class="agenda__item">
+              <div class="agenda__time">5:00<small>guests arrive</small></div>
+              <div>
+                <h3 class="agenda__title">Guest Arrival</h3>
+                <p class="agenda__copy">Warm hugs, greetings, and a refreshing drink in the garden.</p>
+              </div>
+            </article>
+            <article class="agenda__item">
+              <div class="agenda__time">5:30<small>ceremony</small></div>
+              <div>
+                <h3 class="agenda__title">The Vows</h3>
+                <p class="agenda__copy">The moment we say "I do" in front of family and friends.</p>
+              </div>
+            </article>
+            <article class="agenda__item">
+              <div class="agenda__time">7:00<small>dinner</small></div>
+              <div>
+                <h3 class="agenda__title">Reception Dinner</h3>
+                <p class="agenda__copy">A long table, heartfelt stories, and laughter filling the evening.</p>
+              </div>
+            </article>
+            <article class="agenda__item">
+              <div class="agenda__time">10:00<small>dancing</small></div>
+              <div>
+                <h3 class="agenda__title">First Dance</h3>
+                <p class="agenda__copy">Closing a wonderful day with music and gratitude in our hearts.</p>
+              </div>
+            </article>
+          </div>
+          <div class="countdown-card">
+            <p class="eyebrow">The countdown has begun</p>
+            <h3 class="countdown-card__title">Until We Meet</h3>
+            <div class="countdown-numbers" id="countdown" aria-live="polite">
+              <div><span class="countdown-number" id="days">--</span>
+                <p class="countdown-label">Days</p>
+              </div>
+              <div><span class="countdown-number" id="hours">--</span>
+                <p class="countdown-label">Hours</p>
+              </div>
+              <div><span class="countdown-number" id="minutes">--</span>
+                <p class="countdown-label">Minutes</p>
+              </div>
+              <div><span class="countdown-number" id="seconds">--</span>
+                <p class="countdown-label">Seconds</p>
+              </div>
+            </div>
+            <p class="countdown-message" id="countdown-message">Please save this evening for us.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VENUE ============ -->
+    <section class="venue reveal" id="venue" aria-labelledby="venue-title">
+      <div class="container">
+        <div class="venue__heading">
+          <p class="eyebrow">We'll meet you here</p>
+          <h2 class="section-title" id="venue-title">The Venue</h2>
+        </div>
+        <div class="venue-card">
+          <div class="venue-card__photo">
+            <img
+              src="https://images.pexels.com/photos/1393473/pexels-photo-1393473.jpeg?auto=compress&cs=tinysrgb&w=1200&q=80"
+              alt="A cozy wedding venue" width="1200" height="900" loading="lazy">
+          </div>
+          <div class="venue-card__info">
+            <p class="eyebrow">Olive Nest Restaurant</p>
+            <h3 class="venue-card__title">Meet Us<br>Here</h3>
+            <p class="venue-card__address">12 Sadova St.<br>Kyiv</p>
+            <div class="venue-card__meta">
+              <div><strong>Dress Code</strong><span>Olive &amp; Cream</span></div>
+              <div><strong>Guest Arrival</strong><span>5:00 PM</span></div>
+            </div>
+            <a class="button-outline" data-edit-map-href="true"
+              href="https://www.google.com/maps/search/?api=1&query=thi%E1%BB%87p+c%C6%B0%E1%BB%9Bi+online"
+              target="_blank" rel="noopener noreferrer">Get Directions <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="venue-map">
+          <iframe class="venue-map__frame" title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            data-edit-map="true" width="100%" height="320"
+            src="https://maps.google.com/maps?q=zenlove%20thi%E1%BB%87p%20c%C6%B0%E1%BB%9Bi%20online&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq paper-texture reveal" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq__heading">
+          <p class="eyebrow">Good to know</p>
+          <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+          <p class="section-intro">A few small details to make the day even easier for you.</p>
+        </div>
+        <div class="faq__list">
+          <details>
+            <summary>Can I bring a plus-one?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <p>Please follow the guest count noted on your invitation. If you're unsure, reach out and we'll be happy to
+              help.</p>
+          </details>
+          <details>
+            <summary>Is the celebration outdoors?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <p>The ceremony and cocktail hour take place outdoors in the garden, while dinner and dancing are held in a
+              cozy hall nearby.</p>
+          </details>
+          <details>
+            <summary>What should I wear?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <p>The dress code is olive and cream tones. Elegant dresses, suits, and comfortable shoes for the lawn are
+              welcome.</p>
+          </details>
+          <details>
+            <summary>Is parking available?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <p>Yes, guest parking is available at the restaurant — the map above will help with directions.</p>
+          </details>
+          <details>
+            <summary>What time should I arrive?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <p>Please arrive around 5:00 PM so you have time to say hello, find your seat, and relax before the ceremony
+              begins.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THANK YOU ============ -->
+    <section class="thank-you reveal" aria-labelledby="thanks-title">
+      <div class="container">
+        <p class="eyebrow">With love to you</p>
+        <h2 class="section-title" id="thanks-title">Thank You</h2>
+        <p class="thank-you__copy">Thank you for being part of our story. We can't wait to hug you on this special day.
+        </p>
+        <p class="thank-you__names">Igor &amp; Kristina</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close lightbox__close" id="lightboxClose" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="Gallery photo">
+  </div>
+
+  <!-- <button class="to-top" id="toTop" aria-label="Back to top">↑</button> -->
+
+  <script>
+    (function () {
+      // Nav toggle
+      var navToggle = document.getElementById('navToggle'), navLinks = document.getElementById('navLinks');
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function () { navLinks.classList.toggle('is-open'); });
+        navLinks.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () { navLinks.classList.remove('is-open'); });
+        });
+      }
+
+      // Countdown — logic from mau2.html: read live calendar date on every tick
+      function getEventDate() {
+        var dayEl = document.querySelector('[data-editable="calendar-day"]');
+        var monthEl = document.querySelector('[data-editable="calendar-month"]');
+        var yearEl = document.querySelector('[data-editable="calendar-year"]');
+        if (dayEl && monthEl && yearEl) {
+          var day = Number(dayEl.textContent.trim());
+          var month = Number(monthEl.textContent.trim());
+          var year = Number(yearEl.textContent.trim());
+          if (day && month && year) {
+            var eventDate = new Date(year, month - 1, day, 0, 0, 0, 0);
+            if (!Number.isNaN(eventDate.getTime())) return eventDate;
+          }
+        }
+        var section = document.querySelector('[data-countdown-date]');
+        var fallback = section ? new Date(section.getAttribute('data-countdown-date')) : null;
+        return fallback && !Number.isNaN(fallback.getTime()) ? fallback : null;
+      }
+      function updateCountdown() {
+        var target = getEventDate();
+        if (!target) return;
+        var remainingSeconds = Math.max(0, Math.floor((target.getTime() - Date.now()) / 1000));
+        var days = Math.floor(remainingSeconds / 86400);
+        var hours = Math.floor((remainingSeconds % 86400) / 3600);
+        var minutes = Math.floor((remainingSeconds % 3600) / 60);
+        var seconds = remainingSeconds % 60;
+        document.getElementById('days').textContent = String(days).padStart(2, '0');
+        document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // RSVP form
+      var form = document.getElementById('rsvp-form'), status = document.getElementById('form-status');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          status.classList.remove('is-error');
+          if (!form.checkValidity()) {
+            status.textContent = "Please enter your name.";
+            status.classList.add('is-error');
+            form.querySelector(':invalid').focus();
+            return;
+          }
+          status.textContent = 'Thank you! Your response has been received.';
+          form.querySelector('button[type="submit"]').disabled = true;
+          form.querySelector('button[type="submit"]').style.opacity = '.55';
+        });
+      }
+
+      // Gallery lightbox
+      var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg'), lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('.gallery-item img').forEach(function (img) {
+        img.addEventListener('click', function () {
+          lbImg.src = img.currentSrc || img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('is-open');
+          if (window.__guineSetGalleryOpen) window.__guineSetGalleryOpen(true);
+        });
+      });
+      if (lbClose) lbClose.addEventListener('click', function () { lb.classList.remove('is-open'); if (window.__guineSetGalleryOpen) window.__guineSetGalleryOpen(false); });
+      if (lb) lb.addEventListener('click', function (e) { if (e.target === lb) { lb.classList.remove('is-open'); if (window.__guineSetGalleryOpen) window.__guineSetGalleryOpen(false); } });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb) { lb.classList.remove('is-open'); if (window.__guineSetGalleryOpen) window.__guineSetGalleryOpen(false); } });
+
+      // Back to top
+      var toTop = document.getElementById('toTop');
+      if (toTop) {
+        window.addEventListener('scroll', function () {
+          toTop.classList.toggle('show', window.scrollY > 600);
+        });
+        toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      }
+
+      // Reveal on scroll
+      var items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); }
+          });
+        }, { threshold: .12 });
+        items.forEach(function (item) { observer.observe(item); });
+      } else {
+        items.forEach(function (item) { item.classList.add('is-visible'); });
+      }
+    })();
+  </script>
+</body>
+
+</html>

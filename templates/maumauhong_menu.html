@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#f3d5de">
+    <meta name="description" content="">
+    <title>Menu</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="">
+    <meta property="og:site_name" content="">
+    <meta property="og:image" content="">
+    <meta property="og:image:secure_url" content="">
+    <meta property="og:image:alt" content="">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script id="menu-data" type="application/json">{{menu}}</script>
+    <script>
+    function getFileType(file) {
+      const name = String(file?.name || file?.url || "").toLowerCase();
+      if (/\.(png|jpg|jpeg|webp|gif)$/i.test(name)) return "image";
+      if (name.endsWith(".pdf")) return "pdf";
+      const t = String(file?.type || "").toLowerCase();
+      if (t.startsWith("image")) return "image";
+      if (t === "pdf") return "pdf";
+      return "image";
+    }
+    async function loadInjectedData() {
+      const el = document.getElementById("menu-data");
+      if (!el) return null;
+      const raw = (el.textContent || "").trim();
+      if (!raw || raw === "{{menu}}") return null;
+      try { return JSON.parse(raw); } catch { return null; }
+    }
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        :root {
+            --red: #9f2645;
+            --red-dark: #68172c;
+            --pink: #e9a8b8;
+            --blush: #f6dce2;
+            --paper: #fffaf7;
+            --ink: #3b2028;
+            --ratio: .707
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--ink);
+            background: #d991a5
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 15% 10%, rgba(255, 255, 255, .32), transparent 28%), linear-gradient(120deg, rgba(102, 18, 44, .12), transparent 50%), repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 4px)
+        }
+
+        .app {
+            position: relative;
+            width: 100%;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            padding: clamp(18px, 3vw, 42px)
+        }
+
+        .topbar {
+            height: 38px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            color: #fff;
+            margin-bottom: 12px
+        }
+
+        .topbar .edition {
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase
+        }
+
+        .topbar .edition::before {
+            content: "";
+            display: inline-block;
+            width: 36px;
+            height: 1px;
+            margin: 0 10px 3px 0;
+            background: rgba(255, 255, 255, .65)
+        }
+
+        .topbar .year {
+            font-family: Georgia, serif;
+            font-size: 11px;
+            letter-spacing: 2px
+        }
+
+        .workspace {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: minmax(260px, .72fr) minmax(330px, 1fr);
+            gap: clamp(20px, 4vw, 58px);
+            align-items: center;
+            justify-content: center;
+            max-width: 1150px;
+            width: 100%;
+            margin: auto
+        }
+
+        .board {
+            position: relative;
+            background: linear-gradient(100deg, #b56778, #934459);
+            padding: 14px;
+            border-radius: 3px;
+            box-shadow: 0 25px 55px rgba(75, 18, 38, .3), 0 4px 8px rgba(75, 18, 38, .22)
+        }
+
+        .board::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(255, 255, 255, .18);
+            pointer-events: none
+        }
+
+        .clip {
+            position: absolute;
+            z-index: 20;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 58px;
+            height: 28px;
+            border-radius: 9px 9px 4px 4px;
+            background: linear-gradient(90deg, #4c4547, #bfb7b5 25%, #4b4446 48%, #cfc7c4 72%, #4b4446);
+            box-shadow: 0 5px 5px rgba(42, 19, 25, .32)
+        }
+
+        .clip::before {
+            content: "";
+            position: absolute;
+            left: 20px;
+            top: -12px;
+            width: 18px;
+            height: 18px;
+            border: 4px solid #575052;
+            border-radius: 50%;
+            background: #aaa19f;
+            box-shadow: inset 0 0 0 3px #484244
+        }
+
+        .paper {
+            position: relative;
+            background: var(--paper);
+            box-shadow: inset 0 0 0 1px rgba(110, 55, 66, .12), 0 2px 5px rgba(55, 20, 29, .22)
+        }
+
+        .cover-board {
+            width: min(34vw, 385px);
+            justify-self: end
+        }
+
+        .cover-paper {
+            aspect-ratio: .72;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 42px;
+            text-align: center;
+            overflow: hidden
+        }
+
+        .cover-paper::before,
+        .cover-paper::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(159, 38, 69, .13);
+            border-radius: 50%
+        }
+
+        .cover-paper::before {
+            width: 250px;
+            height: 250px;
+            left: -150px;
+            top: -110px;
+            box-shadow: 0 0 0 32px rgba(159, 38, 69, .025)
+        }
+
+        .cover-paper::after {
+            width: 170px;
+            height: 170px;
+            right: -105px;
+            bottom: -80px
+        }
+
+        #logo {
+            display: none;
+            position: relative;
+            z-index: 2;
+            max-width: 105px;
+            max-height: 72px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 28px
+        }
+
+        .cover-kicker {
+            position: relative;
+            z-index: 2;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: var(--red);
+            text-transform: uppercase;
+            margin-bottom: 20px
+        }
+
+        h1 {
+            position: relative;
+            z-index: 2;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(35px, 4vw, 62px);
+            font-weight: 400;
+            line-height: .95;
+            color: var(--red-dark);
+            overflow-wrap: anywhere
+        }
+
+        #subtitle {
+            position: relative;
+            z-index: 2;
+            max-width: 250px;
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(159, 38, 69, .3);
+            font-size: 8px;
+            line-height: 1.8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #8d6570
+        }
+
+        .cover-footer {
+            position: absolute;
+            bottom: 28px;
+            left: 25px;
+            right: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: Georgia, serif;
+            font-size: 10px;
+            font-style: italic;
+            color: #9b727d
+        }
+
+        .cover-footer::before,
+        .cover-footer::after {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: rgba(159, 38, 69, .25)
+        }
+
+        .menu-board {
+            height: min(78dvh, 720px);
+            width: calc(min(78dvh, 720px) * var(--ratio) + 28px);
+            max-width: min(52vw, 610px);
+            justify-self: start
+        }
+
+        #stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--paper)
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            background: var(--paper);
+            opacity: 0;
+            transform: translateX(25px);
+            transition: opacity .42s, transform .55s cubic-bezier(.22, .61, .36, 1);
+            pointer-events: none
+        }
+
+        .slide.active {
+            z-index: 3;
+            opacity: 1;
+            transform: none;
+            pointer-events: auto
+        }
+
+        .slide.before {
+            transform: translateX(-25px)
+        }
+
+        .slide canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: var(--paper)
+        }
+
+        .page-tab {
+            position: absolute;
+            z-index: 25;
+            right: -31px;
+            top: 22%;
+            padding: 13px 8px;
+            background: var(--red-dark);
+            color: #fff;
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            writing-mode: vertical-rl;
+            box-shadow: 4px 5px 10px rgba(65, 15, 30, .2)
+        }
+
+        .controls {
+            position: absolute;
+            z-index: 30;
+            left: 50%;
+            bottom: -28px;
+            transform: translateX(-50%);
+            height: 54px;
+            display: flex;
+            align-items: center;
+            padding: 5px;
+            background: var(--paper);
+            border: 1px solid rgba(159, 38, 69, .2);
+            box-shadow: 0 9px 22px rgba(79, 21, 39, .2)
+        }
+
+        .nav-btn {
+            width: 44px;
+            height: 42px;
+            border: 0;
+            background: transparent;
+            color: var(--red);
+            font-size: 22px;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--red);
+            color: #fff
+        }
+
+        .nav-btn:disabled {
+            opacity: .25
+        }
+
+        #counter {
+            min-width: 82px;
+            text-align: center;
+            font-family: Georgia, serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--red-dark)
+        }
+
+        .progress {
+            position: absolute;
+            left: 5px;
+            right: 5px;
+            bottom: 0;
+            height: 2px;
+            background: var(--blush)
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0;
+            background: var(--red);
+            transition: width .35s
+        }
+
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            display: grid;
+            place-items: center;
+            background: #e3a1b2;
+            transition: .4s
+        }
+
+        #loading.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none
+        }
+
+        .loader {
+            text-align: center;
+            color: #fff
+        }
+
+        .loader-icon {
+            width: 46px;
+            height: 58px;
+            margin: 0 auto 17px;
+            border: 2px solid #fff;
+            transform: rotate(3deg);
+            animation: float 1.2s ease-in-out infinite
+        }
+
+        .loader p {
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-6px) rotate(-3deg)
+            }
+        }
+
+        #error {
+            display: none;
+            position: absolute;
+            inset: 0;
+            place-items: center;
+            background: var(--paper);
+            text-align: center;
+            color: var(--red);
+            line-height: 1.7
+        }
+
+        @media(max-width:700px) {
+            .app {
+                padding: max(13px, env(safe-area-inset-top)) 12px max(13px, env(safe-area-inset-bottom))
+            }
+
+            .topbar {
+                height: 27px;
+                margin: 0 4px 7px
+            }
+
+            .topbar .edition {
+                font-size: 7px
+            }
+
+            .topbar .year {
+                font-size: 9px
+            }
+
+            .workspace {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+                justify-content: flex-start
+            }
+
+            .cover-board {
+                width: 100%;
+                height: auto;
+                padding: 0;
+                background: transparent;
+                box-shadow: none;
+                order: 0
+            }
+
+            .cover-board::before,
+            .cover-board>.clip {
+                display: none
+            }
+
+            .cover-paper {
+                width: 100%;
+                height: 73px;
+                aspect-ratio: auto;
+                display: grid;
+                grid-template-columns: auto 1fr;
+                grid-template-rows: 1fr auto;
+                column-gap: 12px;
+                padding: 8px 12px;
+                background: rgba(255, 250, 247, .95);
+                text-align: left;
+                border-radius: 2px
+            }
+
+            .cover-paper::before,
+            .cover-paper::after,
+            .cover-footer,
+            .cover-kicker {
+                display: none
+            }
+
+            #logo {
+                grid-row: 1 / span 2;
+                display: none !important;
+                max-width: 54px;
+                max-height: 48px;
+                margin: 0
+            }
+
+            #logo[src] {
+                display: block !important
+            }
+
+            h1 {
+                grid-column: 2;
+                align-self: end;
+                font-size: clamp(24px, 7.5vw, 34px);
+                line-height: 1;
+                text-align: center
+            }
+
+            #subtitle {
+                grid-column: 2;
+                max-width: none;
+                margin: 4px 0 0;
+                padding: 0;
+                border: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                text-align: center;
+                font-size: 6px;
+                line-height: 1.3
+            }
+
+            .menu-board {
+                order: 1;
+                height: auto;
+                width: min(91vw, calc(68dvh * var(--ratio) + 18px));
+                max-width: 91vw;
+                margin-top: 22px;
+                padding: 9px;
+                justify-self: auto;
+                box-shadow: 0 18px 35px rgba(75, 18, 38, .3), 0 3px 7px rgba(75, 18, 38, .2)
+            }
+
+            .menu-board>.clip {
+                width: 50px;
+                height: 24px;
+                top: -13px
+            }
+
+            .menu-board>.clip::before {
+                left: 17px;
+                width: 16px;
+                height: 16px
+            }
+
+            #stage {
+                width: 100%;
+                height: auto;
+                aspect-ratio: var(--ratio)
+            }
+
+            .page-tab {
+                right: -20px;
+                top: 18%;
+                padding: 9px 5px;
+                font-size: 5px
+            }
+
+            .controls {
+                bottom: -26px;
+                height: 48px
+            }
+
+            .nav-btn {
+                width: 42px;
+                height: 37px
+            }
+
+            #counter {
+                min-width: 76px;
+                font-size: 10px
+            }
+        }
+
+        @media(max-height:650px) and (max-width:700px) {
+            .cover-paper {
+                height: 60px
+            }
+
+            .menu-board {
+                width: min(82vw, calc(61dvh * var(--ratio) + 18px));
+                margin-top: 18px
+            }
+
+            .topbar {
+                display: none
+            }
+        }
+
+        .mobile-services { display: none }
+
+        @media(max-width:700px) {
+            html, body {
+                height: auto;
+                min-height: 100%;
+                overflow-x: hidden;
+                overflow-y: auto
+            }
+
+            .app {
+                height: auto;
+                min-height: 100dvh
+            }
+
+            .workspace {
+                flex: none;
+                width: 100%;
+                min-height: 0;
+                justify-content: flex-start;
+                padding-bottom: 12px
+            }
+
+            .cover-board,
+            .menu-board { flex: 0 0 auto; padding: 20px;}
+
+            .mobile-services {
+                width: min(92vw, 460px);
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                margin: 8px auto 28px;
+                padding-top: 20px;
+                border-top: 1px solid rgba(135, 69, 89, .16)
+            }
+
+            .services-heading {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                margin-bottom: 5px;
+                color: #9a5268;
+                font-size: 8px;
+                font-weight: 700;
+                letter-spacing: 4px;
+                text-transform: uppercase
+            }
+
+            .services-heading::before,
+            .services-heading::after {
+                content: "";
+                width: 30px;
+                height: 1px;
+                background: rgba(135, 69, 89, .28)
+            }
+
+            .service-card {
+                min-height: 82px;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                padding: 14px 17px;
+                border: 1px solid rgba(184, 93, 118, .2);
+                border-radius: 18px;
+                background: rgba(255, 253, 251, .72);
+                box-shadow: 0 9px 22px rgba(135, 69, 89, .08);
+                backdrop-filter: blur(8px)
+            }
+
+            .service-icon {
+                flex: 0 0 48px;
+                width: 48px;
+                height: 48px;
+                display: grid;
+                place-items: center;
+                border: 1px solid rgba(184, 93, 118, .38);
+                border-radius: 50%;
+                background: #fff8fa;
+                font-size: 21px
+            }
+
+            .service-card h3 {
+                margin-bottom: 4px;
+                color: #874559;
+                font-family: Georgia, "Times New Roman", serif;
+                font-size: 17px;
+                font-weight: 500
+            }
+
+            .service-card p {
+                color: #9a7b84;
+                font-size: 11px;
+                line-height: 1.45
+            }
+
+            .service-address {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                margin-top: 7px;
+                color: #a56b7c;
+                font-family: Georgia, serif;
+                font-size: 9px;
+                line-height: 1.6;
+                letter-spacing: 2px;
+                text-align: center;
+                text-transform: uppercase
+            }
+
+            .service-address::before,
+            .service-address::after {
+                content: "";
+                flex: 0 0 24px;
+                height: 1px;
+                background: rgba(135, 69, 89, .24)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .slide,
+            .loader-icon {
+                transition: none;
+                animation: none
+            }
+        }
+
+        /* Pastel pink palette and mobile fit */
+        :root {
+            --red: #b85d76;
+            --red-dark: #874559;
+            --pink: #edbecb;
+            --blush: #f8e8ed;
+            --paper: #fffdfb;
+            --ink: #553944
+        }
+
+        body {
+            background: #f1cbd6
+        }
+
+        body::before {
+            background:
+                radial-gradient(circle at 15% 10%, rgba(255, 255, 255, .62), transparent 30%),
+                linear-gradient(120deg, rgba(184, 93, 118, .07), transparent 55%),
+                repeating-linear-gradient(0deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 4px)
+        }
+
+        .topbar { color: #874559 }
+        .topbar .edition::before { background: rgba(135, 69, 89, .42) }
+
+        .board {
+            background: linear-gradient(100deg, #e5afbd, #ce92a4);
+            box-shadow: 0 25px 55px rgba(112, 57, 75, .18), 0 4px 8px rgba(112, 57, 75, .14)
+        }
+
+        #loading { background: #f1cbd6 }
+
+        @media(max-width:700px) {
+            body {
+                background: linear-gradient(160deg, #f9e8ed, #efc6d2);
+                overscroll-behavior: none
+            }
+
+            .app {
+                padding: max(10px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom))
+            }
+
+            .workspace {
+                align-items: center;
+                overflow: visible
+            }
+
+            .cover-paper {
+                height: 70px;
+                background: rgba(255, 253, 251, .94);
+                border-radius: 5px;
+                box-shadow: 0 5px 16px rgba(135, 69, 89, .08)
+            }
+
+            .menu-board {
+                width: min(90vw, calc(59dvh * var(--ratio) + 18px));
+                max-width: 90vw;
+                margin: 20px auto 30px;
+                background: linear-gradient(115deg, #e8b7c3, #d9a0b0);
+                box-shadow: 0 16px 32px rgba(112, 57, 75, .2), 0 3px 7px rgba(112, 57, 75, .12)
+            }
+
+            .page-tab {
+                right: -17px;
+                background: #a95b72;
+                box-shadow: 3px 4px 9px rgba(112, 57, 75, .13)
+            }
+
+            .controls {
+                bottom: -25px;
+                height: 46px;
+                border-radius: 3px;
+                box-shadow: 0 7px 18px rgba(112, 57, 75, .14)
+            }
+
+            .nav-btn { width: 40px; height: 35px }
+            #counter { min-width: 72px }
+        }
+
+        @media(max-height:650px) and (max-width:700px) {
+            .cover-paper { height: 58px }
+            .menu-board {
+                width: min(82vw, calc(54dvh * var(--ratio) + 18px));
+                margin-top: 17px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loading">
+        <div class="loader">
+            <div class="loader-icon"></div>
+            <p>Preparing your menu</p>
+        </div>
+    </div>
+    <div class="app">
+        <div class="topbar"><span class="edition">Restaurant collection</span><span class="year">MMXXVI</span></div>
+        <main class="workspace">
+            <section class="board cover-board">
+                <div class="clip"></div>
+                <div class="paper cover-paper">
+                    <img id="logo" alt="Logo">
+                    <div class="cover-kicker">The house menu</div>
+                    <h1 id="title">Menu</h1>
+                    <p id="subtitle"></p>
+                    <div class="cover-footer" id="footer">Bon appétit</div>
+                </div>
+            </section>
+            <section class="board menu-board">
+                <div class="clip"></div>
+                <div class="page-tab">Chef's selection</div>
+                <div class="paper" id="stage"></div>
+                <div id="error">Không thể tải menu.<br>Vui lòng thử lại sau.</div>
+                <nav class="controls" aria-label="Điều hướng trang">
+                    <button class="nav-btn" id="prev" aria-label="Trang trước">←</button><span id="counter">01 /
+                        01</span><button class="nav-btn" id="next" aria-label="Trang sau">→</button>
+                    <div class="progress">
+                        <div id="progress-bar"></div>
+                    </div>
+                </nav>
+            </section>
+        </main>
+        <section class="mobile-services">
+            <div class="services-heading">Signature service</div>
+            <article class="service-card">
+                <div class="service-icon">🥂</div>
+                <div><h3>Premium Dining</h3><p>Trải nghiệm ẩm thực cao cấp và tinh tế</p></div>
+            </article>
+            <article class="service-card">
+                <div class="service-icon">★</div>
+                <div><h3>Chef Choice</h3><p>Những món ăn được đầu bếp tuyển chọn</p></div>
+            </article>
+            
+            <div class="service-address">Welcome to our restaurant</div>
+        </section>
+    </div>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        const $ = id => document.getElementById(id), stage = $("stage"), loading = $("loading"), counter = $("counter"), bar = $("progress-bar"), prevBtn = $("prev"), nextBtn = $("next"), error = $("error");
+        const SCALE = 1.5, slides = [], canvases = [];
+        let index = 0, total = 0;
+
+        async function initApp() {
+            try {
+                const config = await loadInjectedData();
+                if (!config || !Array.isArray(config.files) || config.files.length === 0) throw new Error("No menu data");
+                config.files = config.files.map(f => typeof f === "string" ? { url: f } : f);
+
+                total = config.files.length;
+                let pdfDoc = null;
+
+                if (total === 1 && getFileType(config.files[0]) === "pdf") {
+                    pdfDoc = await pdfjsLib.getDocument(config.files[0].url + "?v=" + (config.version || "")).promise;
+                    total = pdfDoc.numPages;
+                }
+
+                const srcs = [];
+                if (!pdfDoc) {
+                    for (const file of config.files) {
+                        const url = file.url + "?v=" + (config.version || "");
+                        if (getFileType(file) === "pdf") {
+                            const d = await pdfjsLib.getDocument(url).promise;
+                            const pg = await d.getPage(1);
+                            const vp = pg.getViewport({ scale: 1.5 });
+                            const c = document.createElement("canvas");
+                            c.width = vp.width; c.height = vp.height;
+                            await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+                            const img = new Image();
+                            img.src = c.toDataURL();
+                            await img.decode();
+                            srcs.push(img);
+                        } else {
+                            const img = new Image();
+                            img.src = url;
+                            await img.decode();
+                            srcs.push(img);
+                        }
+                    }
+                }
+
+                // Set aspect ratio
+                if (pdfDoc) {
+                    const p = await pdfDoc.getPage(1), v = p.getViewport({ scale: 1 });
+                    document.documentElement.style.setProperty("--ratio", v.width / v.height);
+                } else if (srcs[0]) {
+                    document.documentElement.style.setProperty("--ratio", srcs[0].naturalWidth / srcs[0].naturalHeight);
+                }
+
+                // Build slides with canvases
+                for (let i = 0; i < total; i++) {
+                    const s = document.createElement("div"), c = document.createElement("canvas");
+                    s.className = "slide";
+                    s.append(c);
+                    stage.append(s);
+                    slides.push(s);
+                    canvases.push(c);
+                }
+
+                // Draw preloaded images onto canvases
+                for (let i = 0; i < total; i++) {
+                    const img = srcs[i];
+                    if (img) {
+                        const canvas = canvases[i];
+                        canvas.width = img.naturalWidth;
+                        canvas.height = img.naturalHeight;
+                        canvas.getContext("2d").drawImage(img, 0, 0);
+                    }
+                }
+
+                // For single PDF: render all pages now
+                if (pdfDoc) {
+                    for (let i = 0; i < total; i++) {
+                        const p = await pdfDoc.getPage(i + 1), v = p.getViewport({ scale: SCALE });
+                        const canvas = canvases[i];
+                        canvas.width = v.width;
+                        canvas.height = v.height;
+                        await p.render({ canvasContext: canvas.getContext("2d"), viewport: v }).promise;
+                    }
+                }
+
+                applyConfig(config);
+                show(0, total);
+                loading.classList.add("hidden");
+
+            } catch (e) {
+                loading.classList.add("hidden");
+                error.style.display = "grid";
+                console.error(e);
+            }
+        }
+
+        function show(n, total) {
+            index = Math.max(0, Math.min(total - 1, n));
+            slides.forEach((s, i) => s.className = "slide" + (i === index ? " active" : i < index ? " before" : ""));
+            counter.textContent = String(index + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+            bar.style.width = ((index + 1) / total * 100) + "%";
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === total - 1;
+        }
+
+        function applyConfig(config) {
+            const title = config.title || "Menu", desc = config.description || "";
+            document.title = title;
+            $("title").textContent = title;
+            $("subtitle").textContent = desc;
+            $("footer").textContent = config.footer || "Bon appétit";
+            if (config.logo) { $("logo").src = config.logo; $("logo").style.display = "block" }
+            const set = (q, v) => { const el = document.querySelector(q); if (el) el.content = v || "" };
+            set('meta[name="description"]', desc);
+            set('meta[property="og:title"]', title);
+            set('meta[property="og:description"]', desc);
+            set('meta[property="og:url"]', location.href);
+            set('meta[property="og:site_name"]', title);
+            set('meta[property="og:image"]', config.image);
+            set('meta[property="og:image:secure_url"]', config.image);
+            set('meta[property="og:image:alt"]', title);
+        }
+
+        const next = () => show(index + 1, total), prev = () => show(index - 1, total);
+        nextBtn.onclick = next;
+        prevBtn.onclick = prev;
+        document.onkeydown = e => { if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev() };
+        let sx = 0;
+        stage.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
+        stage.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) (dx < 0 ? next : prev)() }, { passive: true });
+
+        document.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Love Love - Wedding Invitation</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e0d5a7;
+            --gold-dark: #8b6914;
+            --rose: #c97b84;
+            --rose-light: #f2d5d8;
+            --cream: #fdfaf6;
+            --warm-white: #fffdf9;
+            --charcoal: #3d3a36;
+            --soft-gray: #6b6560;
+            --taupe: #b8a99a;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: var(--warm-white);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.15s; }
+        .reveal-delay-2 { transition-delay: 0.3s; }
+        .reveal-delay-3 { transition-delay: 0.45s; }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .gold-shimmer {
+            background: linear-gradient(90deg, transparent 0%, rgba(201,168,76,0.15) 25%, rgba(201,168,76,0.3) 50%, rgba(201,168,76,0.15) 75%, transparent 100%);
+            background-size: 200% 100%;
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0px); }
+            50% { transform: translateY(-18px); }
+        }
+        @keyframes float-slow {
+            0%,100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-12px) rotate(1deg); }
+            66% { transform: translateY(-6px) rotate(-1deg); }
+        }
+        .animate-float { animation: float 5s ease-in-out infinite; }
+        .animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
+
+        @keyframes softPulse {
+            0%,100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.25); }
+            50% { box-shadow: 0 0 0 20px rgba(201,168,76,0); }
+        }
+        .pulse-ring { animation: softPulse 2.5s ease-in-out infinite; }
+
+        .ornament-divider {
+            display: flex; align-items: center; gap: 16px; justify-content: center;
+        }
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: ''; flex: 1; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+            max-width: 120px;
+        }
+        .ornament-icon { font-size: 1.4rem; color: var(--gold); flex-shrink: 0; }
+
+        .watercolor-mask {
+            mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path fill="%23000" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,81.3,-46.3C90.8,-33.5,96.8,-18,97.2,-2.4C97.6,13.2,92.5,28.8,83.4,41.9C74.3,55,61.2,65.6,47.1,72.9C33,80.2,17.9,84.2,2.4,80.2C-13.1,76.2,-28.1,64.2,-41.8,55.1C-55.5,46,-67.9,39.8,-75.7,29.9C-83.5,20,-86.7,6.4,-83.6,-5.9C-80.5,-18.2,-71.1,-29.2,-61.7,-39.2C-52.3,-49.2,-42.9,-58.2,-31.8,-66.2C-20.7,-74.2,-7.9,-81.2,5.2,-89.2C18.3,-97.2,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" /></svg>');
+            mask-size: cover; mask-repeat: no-repeat; mask-position: center;
+            -webkit-mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path fill="%23000" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,81.3,-46.3C90.8,-33.5,96.8,-18,97.2,-2.4C97.6,13.2,92.5,28.8,83.4,41.9C74.3,55,61.2,65.6,47.1,72.9C33,80.2,17.9,84.2,2.4,80.2C-13.1,76.2,-28.1,64.2,-41.8,55.1C-55.5,46,-67.9,39.8,-75.7,29.9C-83.5,20,-86.7,6.4,-83.6,-5.9C-80.5,-18.2,-71.1,-29.2,-61.7,-39.2C-52.3,-49.2,-42.9,-58.2,-31.8,-66.2C-20.7,-74.2,-7.9,-81.2,5.2,-89.2C18.3,-97.2,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" /></svg>');
+            -webkit-mask-size: cover; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center;
+        }
+
+        .timeline-line {
+            position: absolute; top: 0; bottom: 0; left: 50%; width: 1.5px;
+            background: linear-gradient(180deg, transparent 0%, var(--gold-light) 15%, var(--gold) 50%, var(--gold-light) 85%, transparent 100%);
+            transform: translateX(-50%); z-index: 0;
+        }
+
+        .leaf-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 C35 20 50 25 55 30 C50 35 35 40 30 55 C25 40 10 35 5 30 C10 25 25 20 30 5Z' fill='none' stroke='%23c9a84c15' stroke-width='0.5'/%3E%3C/svg%3E");
+            background-repeat: repeat; opacity: 0.6;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #fdfaf6; }
+        ::-webkit-scrollbar-thumb { background: #d4c5a0; border-radius: 3px; }
+    </style>
+</head>
+<body class="antialiased">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#fffdf9]/80 backdrop-blur-lg border-b border-[#e0d5a7]/20 transition-all duration-500" id="navbar">
+        <div class="flex justify-between items-center max-w-6xl mx-auto px-6 py-4">
+            <nav class="hidden lg:flex items-center gap-10">
+                <a href="#home" class="text-xs uppercase tracking-[0.25em] text-[#6b6560] hover:text-[#c9a84c] transition-colors duration-300 font-medium">Home</a>
+                <a href="#story" class="text-xs uppercase tracking-[0.25em] text-[#6b6560] hover:text-[#c9a84c] transition-colors duration-300 font-medium">Our Story</a>
+                <a href="#gallery" class="text-xs uppercase tracking-[0.25em] text-[#6b6560] hover:text-[#c9a84c] transition-colors duration-300 font-medium">Gallery</a>
+                <a href="#event" class="text-xs uppercase tracking-[0.25em] text-[#6b6560] hover:text-[#c9a84c] transition-colors duration-300 font-medium">Event</a>
+            </nav>
+            <a class="font-['Great_Vibes'] text-3xl text-[#c9a84c] tracking-wide" href="#">Love Love</a>
+            <div class="hidden lg:flex items-center gap-6">
+                <!-- Không còn nút RSVP -->
+            </div>
+            <button class="lg:hidden text-[#c9a84c] p-2" id="mobile-menu-toggle" aria-label="Menu">
+                <span class="material-symbols-outlined text-2xl" id="menu-icon">menu</span>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#fffdf9]/98 backdrop-blur-lg border-t border-[#e0d5a7]/20">
+            <nav class="flex flex-col items-center gap-5 py-8">
+                <a href="#home" class="text-xs uppercase tracking-[0.25em] text-[#6b6560] hover:text-[#c9a84c] transition-colors duration-300 font-medium" onclick="closeMobileMenu()">Home</a>
+                <a href="#story" class="text-xs uppercase tracking-[0.25em] text-[#6b6560] hover:text-[#c9a84c] transition-colors duration-300 font-medium" onclick="closeMobileMenu()">Our Story</a>
+                <a href="#gallery" class="text-xs uppercase tracking-[0.25em] text-[#6b6560] hover:text-[#c9a84c] transition-colors duration-300 font-medium" onclick="closeMobileMenu()">Gallery</a>
+                <a href="#event" class="text-xs uppercase tracking-[0.25em] text-[#6b6560] hover:text-[#c9a84c] transition-colors duration-300 font-medium" onclick="closeMobileMenu()">Event</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-20 leaf-bg" id="home">
+            <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                <div class="absolute top-1/4 -left-20 w-80 h-80 bg-[#f2d5d8]/20 rounded-full blur-[120px]"></div>
+                <div class="absolute bottom-1/4 -right-20 w-80 h-80 bg-[#e0d5a7]/20 rounded-full blur-[120px]"></div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#c9a84c]/5 rounded-full blur-[150px]"></div>
+            </div>
+
+            <div class="relative w-full max-w-4xl mx-auto mb-12 reveal">
+                <div class="aspect-[21/9] lg:aspect-[21/9] aspect-[4/3] w-full watercolor-mask overflow-hidden relative shadow-2xl shadow-[#c9a84c]/10 rounded-sm">
+                   <img class="w-full h-full object-cover" data-alt="A romantic, high-end editorial photo of a bride and groom embracing against a serene, light-filled landscape. The bride is in a delicate lace gown, the groom in a sharp suit. The overall tone is soft, ethereal, and elegant, matching a light-mode minimalist wedding aesthetic with soft lighting and natural colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYr49NZGBzjVjUNuHbrv9jNAqw33t28_lKtfmH0cus1E6HIybLseX9FQ36SWCSLS5WMQOQ9Iu66mH5QTkcuJUR4MZZ5BEEc8EZac92Pf5NZB-jlLaehpnF2kyXxWCZejjTQwSzfb6WrkYFqJTKMjcfaeHpIuFMtPjshdj2SzzatbM6UCjn2J3-HH0Z4BCMU4Efjb8nz2WJRiQe2Sqz131p0xQJoQldC6Ke-QSmfjZD3zj2jehDfpFvrQ"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#3d3a36]/20 to-transparent"></div>
+                </div>
+                <div class="absolute -bottom-8 left-0 right-0 z-10 flex flex-col items-center">
+                    <div class="ornament-divider w-48">
+                        <span class="ornament-icon">✦</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-2xl z-10 reveal reveal-delay-1">
+                <p class="text-sm uppercase tracking-[0.3em] text-[#c9a84c] mb-6 font-medium">Together with their families</p>
+                <h1 class="font-['Great_Vibes'] text-5xl sm:text-6xl lg:text-7xl text-[#3d3a36] mb-3 leading-tight">
+                    Esabella & William
+                </h1>
+                <p class="text-lg text-[#6b6560] mb-10 font-light italic">We are getting married</p>
+                <p class="text-2xl font-['Playfair_Display'] text-[#3d3a36] mb-12 tracking-wider">November 15, 2026</p>
+
+                <div class="flex items-center justify-center gap-6 sm:gap-12">
+                    <div class="flex flex-col items-center">
+                        <span class="font-['Playfair_Display'] text-4xl sm:text-5xl text-[#c9a84c] mb-1" id="countdown-days">365</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-[#b8a99a]">Days</span>
+                    </div>
+                    <span class="text-[#e0d5a7] text-2xl font-light">·</span>
+                    <div class="flex flex-col items-center">
+                        <span class="font-['Playfair_Display'] text-4xl sm:text-5xl text-[#c9a84c] mb-1" id="countdown-hours">00</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-[#b8a99a]">Hours</span>
+                    </div>
+                    <span class="text-[#e0d5a7] text-2xl font-light">·</span>
+                    <div class="flex flex-col items-center">
+                        <span class="font-['Playfair_Display'] text-4xl sm:text-5xl text-[#c9a84c] mb-1" id="countdown-mins">00</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-[#b8a99a]">Mins</span>
+                    </div>
+                    <span class="text-[#e0d5a7] text-2xl font-light">·</span>
+                    <div class="flex flex-col items-center">
+                        <span class="font-['Playfair_Display'] text-4xl sm:text-5xl text-[#c9a84c] mb-1" id="countdown-secs">00</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-[#b8a99a]">Secs</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute bottom-10 animate-float-slow">
+                <span class="material-symbols-outlined text-[#c9a84c]/50 text-3xl">keyboard_arrow_down</span>
+            </div>
+        </section>
+
+        <!-- The Couple Section -->
+        <section class="py-20 lg:py-32 px-6 bg-[#fdfaf6] relative overflow-hidden" id="couple">
+            <div class="absolute inset-0 leaf-bg pointer-events-none"></div>
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-20 reveal">
+                    <p class="text-sm uppercase tracking-[0.3em] text-[#c9a84c] mb-4 font-medium">The Happy Couple</p>
+                    <div class="ornament-divider w-56 mx-auto mb-6">
+                        <span class="ornament-icon">❦</span>
+                    </div>
+                </div>
+                <div class="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
+                    <div class="flex flex-col items-center text-center max-w-xs reveal reveal-delay-1">
+                        <div class="w-56 h-56 lg:w-64 lg:h-64 rounded-full p-1.5 border-2 border-[#e0d5a7]/40 mb-8 relative pulse-ring">
+                            <div class="w-full h-full rounded-full overflow-hidden ring-4 ring-[#fdfaf6] shadow-lg">
+                                <img class="w-full h-full object-cover" alt="Bride portrait" src="https://images.pexels.com/photos/16910979/pexels-photo-16910979.jpeg?auto=compress&cs=tinysrgb&w=600" />
+                            </div>
+                        </div>
+                        <h2 class="font-['Great_Vibes'] text-3xl text-[#3d3a36] mb-3">Esabella Juliet</h2>
+                        <p class="text-sm text-[#6b6560] leading-relaxed italic">The radiant bride whose grace and kindness light up every room she enters.</p>
+                    </div>
+                    <div class="hidden lg:flex flex-col items-center reveal reveal-delay-2">
+                        <div class="w-20 h-20 rounded-full border border-[#e0d5a7]/30 flex items-center justify-center animate-float">
+                            <span class="font-['Great_Vibes'] text-2xl text-[#c9a84c]">&</span>
+                        </div>
+                        <div class="h-24 w-px bg-gradient-to-b from-[#e0d5a7] to-transparent mt-4"></div>
+                    </div>
+                    <div class="flex flex-col items-center text-center max-w-xs reveal reveal-delay-3">
+                        <div class="w-56 h-56 lg:w-64 lg:h-64 rounded-full p-1.5 border-2 border-[#e0d5a7]/40 mb-8 relative pulse-ring">
+                            <div class="w-full h-full rounded-full overflow-hidden ring-4 ring-[#fdfaf6] shadow-lg">
+                                <img class="w-full h-full object-cover" alt="Groom portrait" src="https://images.pexels.com/photos/11055558/pexels-photo-11055558.jpeg?auto=compress&cs=tinysrgb&w=600" />
+                            </div>
+                        </div>
+                        <h2 class="font-['Great_Vibes'] text-3xl text-[#3d3a36] mb-3">William Jack</h2>
+                        <p class="text-sm text-[#6b6560] leading-relaxed italic">The dashing groom with a heart of gold and a smile that brightens the darkest day.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quote Divider -->
+        <section class="py-16 px-6 bg-[#fffdf9] relative gold-shimmer">
+            <div class="max-w-2xl mx-auto text-center reveal">
+                <p class="font-['Playfair_Display'] italic text-2xl lg:text-3xl text-[#3d3a36] leading-relaxed">
+                    "In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine."
+                </p>
+                <p class="text-sm text-[#b8a99a] mt-6 tracking-wider">— MAYA ANGELOU</p>
+            </div>
+        </section>
+
+        <!-- Our Story Timeline -->
+        <section class="py-20 lg:py-32 px-6 relative bg-[#fdfaf6]" id="story">
+            <div class="text-center mb-20 reveal">
+                <p class="text-sm uppercase tracking-[0.3em] text-[#c9a84c] mb-4 font-medium">Our Journey</p>
+                <h2 class="font-['Playfair_Display'] text-3xl lg:text-4xl text-[#3d3a36] tracking-wide">How We Fell in Love</h2>
+                <div class="ornament-divider w-56 mx-auto mt-6">
+                    <span class="ornament-icon">❦</span>
+                </div>
+            </div>
+            <div class="max-w-4xl mx-auto relative">
+                <div class="timeline-line hidden lg:block"></div>
+                <div class="flex flex-col lg:flex-row items-center justify-between mb-24 lg:mb-32 relative reveal">
+                    <div class="w-full lg:w-[45%] flex justify-center lg:justify-end lg:pr-14 mb-8 lg:mb-0 z-10">
+                        <div class="w-60 h-60 lg:w-72 lg:h-72 rounded-full border-[6px] border-[#fdfaf6] shadow-xl overflow-hidden">
+                            <img class="w-full h-full object-cover" alt="First meeting" src="https://images.pexels.com/photos/26777363/pexels-photo-26777363.jpeg?auto=compress&cs=tinysrgb&w=600" />
+                        </div>
+                    </div>
+                    <div class="hidden lg:block absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20">
+                        <div class="w-10 h-10 rounded-full bg-[#c9a84c] border-4 border-[#fdfaf6] shadow-md flex items-center justify-center">
+                            <span class="text-white text-xs">♥</span>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[45%] flex justify-center lg:justify-start lg:pl-14 z-10">
+                        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg border border-[#e0d5a7]/10 max-w-xs text-center lg:text-left">
+                            <h3 class="font-['Playfair_Display'] text-xl italic text-[#3d3a36] mb-2">First Time We Met</h3>
+                            <p class="text-xs uppercase tracking-[0.2em] text-[#c9a84c] mb-4 font-medium">February 12, 2016</p>
+                            <p class="text-sm text-[#6b6560] leading-relaxed">Our eyes met across a crowded room, and from that moment, we knew something special had begun.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col lg:flex-row-reverse items-center justify-between mb-24 lg:mb-32 relative reveal">
+                    <div class="w-full lg:w-[45%] flex justify-center lg:justify-start lg:pl-14 mb-8 lg:mb-0 z-10">
+                        <div class="w-60 h-60 lg:w-72 lg:h-72 rounded-full border-[6px] border-[#fdfaf6] shadow-xl overflow-hidden">
+                            <img class="w-full h-full object-cover" alt="First date" src="https://images.pexels.com/photos/9750735/pexels-photo-9750735.jpeg?auto=compress&cs=tinysrgb&w=600" />
+                        </div>
+                    </div>
+                    <div class="hidden lg:block absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20">
+                        <div class="w-10 h-10 rounded-full bg-[#c9a84c] border-4 border-[#fdfaf6] shadow-md flex items-center justify-center">
+                            <span class="text-white text-xs">♥</span>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[45%] flex justify-center lg:justify-end lg:pr-14 z-10">
+                        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg border border-[#e0d5a7]/10 max-w-xs text-center lg:text-right">
+                            <h3 class="font-['Playfair_Display'] text-xl italic text-[#3d3a36] mb-2">Our First Date</h3>
+                            <p class="text-xs uppercase tracking-[0.2em] text-[#c9a84c] mb-4 font-medium">April 23, 2016</p>
+                            <p class="text-sm text-[#6b6560] leading-relaxed">A candlelit dinner under the stars, where laughter flowed and time stood still.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col lg:flex-row items-center justify-between relative reveal">
+                    <div class="w-full lg:w-[45%] flex justify-center lg:justify-end lg:pr-14 mb-8 lg:mb-0 z-10">
+                        <div class="w-60 h-60 lg:w-72 lg:h-72 rounded-full border-[6px] border-[#fdfaf6] shadow-xl overflow-hidden">
+                            <img class="w-full h-full object-cover" alt="Proposal" src="https://images.pexels.com/photos/8554867/pexels-photo-8554867.jpeg?auto=compress&cs=tinysrgb&w=600" />
+                        </div>
+                    </div>
+                    <div class="hidden lg:block absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20">
+                        <div class="w-10 h-10 rounded-full bg-[#c9a84c] border-4 border-[#fdfaf6] shadow-md flex items-center justify-center">
+                            <span class="text-white text-xs">♥</span>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[45%] flex justify-center lg:justify-start lg:pl-14 z-10">
+                        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg border border-[#e0d5a7]/10 max-w-xs text-center lg:text-left">
+                            <h3 class="font-['Playfair_Display'] text-xl italic text-[#3d3a36] mb-2">She Said Yes!</h3>
+                            <p class="text-xs uppercase tracking-[0.2em] text-[#c9a84c] mb-4 font-medium">March 10, 2022</p>
+                            <p class="text-sm text-[#6b6560] leading-relaxed">On bended knee with a ring in hand, I asked the question and she said the sweetest yes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="py-20 lg:py-32 px-6 bg-[#fffdf9]" id="gallery">
+            <div class="text-center mb-16 reveal">
+                <p class="text-sm uppercase tracking-[0.3em] text-[#c9a84c] mb-4 font-medium">Sweet Memories</p>
+                <h2 class="font-['Playfair_Display'] text-3xl lg:text-4xl text-[#3d3a36] tracking-wide">Our Captured Moments</h2>
+                <div class="ornament-divider w-56 mx-auto mt-6">
+                    <span class="ornament-icon">❦</span>
+                </div>
+            </div>
+            <div class="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 auto-rows-[140px] sm:auto-rows-[180px] lg:auto-rows-[200px] gap-3 sm:gap-4">
+                <div class="col-span-1 row-span-1 rounded-2xl overflow-hidden bg-[#f2d5d8]/30 flex items-center justify-center p-5 border border-[#e0d5a7]/15 reveal">
+                    <p class="font-['Playfair_Display'] italic text-sm sm:text-base text-[#3d3a36] text-center leading-snug">"We loved with a love that was more than love."</p>
+                </div>
+                <div class="col-span-1 row-span-2 rounded-2xl overflow-hidden shadow-md reveal reveal-delay-1">
+                    <img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Groom portrait" src="https://images.pexels.com/photos/18398510/pexels-photo-18398510.jpeg?auto=compress&cs=tinysrgb&w=500" />
+                </div>
+                <div class="col-span-2 row-span-1 rounded-2xl overflow-hidden shadow-md reveal reveal-delay-1">
+                    <img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Couple moment" src="https://images.pexels.com/photos/34410635/pexels-photo-34410635.jpeg?auto=compress&cs=tinysrgb&w=900" />
+                </div>
+                <div class="col-span-1 row-span-1 rounded-2xl overflow-hidden shadow-md reveal reveal-delay-2">
+                    <img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Rings" src="https://images.pexels.com/photos/28845664/pexels-photo-28845664.jpeg?auto=compress&cs=tinysrgb&w=500" />
+                </div>
+                <div class="col-span-1 row-span-1 rounded-2xl overflow-hidden shadow-md reveal reveal-delay-2">
+                    <img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Wedding car" src="https://images.pexels.com/photos/34241950/pexels-photo-34241950.jpeg?auto=compress&cs=tinysrgb&w=500" />
+                </div>
+                <div class="col-span-1 row-span-1 rounded-2xl overflow-hidden shadow-md reveal reveal-delay-3">
+                    <img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Bride" src="https://images.pexels.com/photos/19816898/pexels-photo-19816898.jpeg?auto=compress&cs=tinysrgb&w=500" />
+                </div>
+                <div class="col-span-1 row-span-1 rounded-2xl overflow-hidden bg-[#c9a84c]/10 flex items-center justify-center p-5 border border-[#e0d5a7]/15 reveal reveal-delay-3">
+                    <p class="font-['Playfair_Display'] italic text-sm sm:text-base text-[#3d3a36] text-center leading-snug">"A successful marriage requires falling in love many times."</p>
+                </div>
+                <div class="col-span-1 row-span-1 rounded-2xl overflow-hidden shadow-md reveal reveal-delay-3">
+                    <img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Groom candid" src="https://images.pexels.com/photos/1247756/pexels-photo-1247756.jpeg?auto=compress&cs=tinysrgb&w=500" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Details -->
+        <section class="py-20 lg:py-32 px-6 bg-[#fdfaf6] relative leaf-bg" id="event">
+            <div class="text-center mb-16 reveal">
+                <p class="text-sm uppercase tracking-[0.3em] text-[#c9a84c] mb-4 font-medium">Save the Date</p>
+                <h2 class="font-['Playfair_Display'] text-3xl lg:text-4xl text-[#3d3a36] tracking-wide">When & Where</h2>
+                <div class="ornament-divider w-56 mx-auto mt-6">
+                    <span class="ornament-icon">❦</span>
+                </div>
+            </div>
+            <div class="max-w-lg mx-auto reveal reveal-delay-1">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl border border-[#e0d5a7]/15">
+                    <div class="h-52 overflow-hidden">
+                        <img class="w-full h-full object-cover" alt="Wedding venue" src="https://images.pexels.com/photos/15242526/pexels-photo-15242526.jpeg?auto=compress&cs=tinysrgb&w=800" />
+                    </div>
+                    <div class="p-8 sm:p-10 text-center">
+                        <h3 class="font-['Great_Vibes'] text-3xl text-[#c9a84c] mb-4">The Ceremony</h3>
+                        <div class="space-y-2 mb-6">
+                            <p class="text-lg font-['Playfair_Display'] text-[#3d3a36]">Monday, April 12, 2027</p>
+                            <p class="text-[#6b6560]">1:00 PM – 3:30 PM</p>
+                            <p class="text-[#6b6560]">4317 Wadlington Ave</p>
+                            <p class="text-[#6b6560]">Manchester, Kentucky 40962</p>
+                        </div>
+                        <div class="ornament-divider w-40 mx-auto mb-6">
+                            <span class="ornament-icon text-sm">✦</span>
+                        </div>
+                        <p class="text-sm text-[#b8a99a] mb-6">Reception to follow immediately after the ceremony</p>
+                        <a href="https://www.google.com/maps/search/?api=1&query=4317+Wadlington+Ave+Manchester+KY" target="_blank" rel="noopener" class="inline-block text-xs uppercase tracking-[0.2em] text-white bg-[#c9a84c] hover:bg-[#b89439] rounded-full px-8 py-3.5 transition-all duration-300 font-medium shadow-lg shadow-[#c9a84c]/20 hover:shadow-xl">
+                            See Location
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP section đã bị xóa hoàn toàn -->
+    </main>
+
+    <footer class="bg-[#3d3a36] text-white py-16 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <a class="font-['Great_Vibes'] text-4xl text-[#c9a84c] tracking-wide" href="#">Love Love</a>
+            <p class="text-[#b8a99a] text-sm mt-4 max-w-sm mx-auto leading-relaxed">Thank you for being part of our love story. We can't wait to celebrate with you.</p>
+            <div class="flex justify-center gap-5 mt-8">
+                <a href="#" class="w-10 h-10 rounded-full border border-[#6b6560] flex items-center justify-center text-[#b8a99a] hover:border-[#c9a84c] hover:text-[#c9a84c] transition-all duration-300"><span class="material-symbols-outlined text-lg">share</span></a>
+                <a href="#" class="w-10 h-10 rounded-full border border-[#6b6560] flex items-center justify-center text-[#b8a99a] hover:border-[#c9a84c] hover:text-[#c9a84c] transition-all duration-300"><span class="material-symbols-outlined text-lg">favorite</span></a>
+                <a href="#" class="w-10 h-10 rounded-full border border-[#6b6560] flex items-center justify-center text-[#b8a99a] hover:border-[#c9a84c] hover:text-[#c9a84c] transition-all duration-300"><span class="material-symbols-outlined text-lg">mail</span></a>
+            </div>
+            <div class="h-px bg-gradient-to-r from-transparent via-[#6b6560] to-transparent my-8"></div>
+            <p class="text-xs text-[#6b6560] tracking-wider">© 2026 Love Love. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu) menu.classList.add('hidden');
+            if (icon) icon.textContent = 'menu';
+        }
+        document.getElementById('mobile-menu-toggle')?.addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (!menu || !icon) return;
+            const isOpen = !menu.classList.contains('hidden');
+            if (isOpen) { menu.classList.add('hidden'); icon.textContent = 'menu'; }
+            else { menu.classList.remove('hidden'); icon.textContent = 'close'; }
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 80) {
+                navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.06)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        function updateCountdown() {
+            const targetDate = new Date('2026-11-15T00:00:00');
+            const now = new Date();
+            let diff = targetDate - now;
+            if (diff < 0) diff = 365 * 86400000;
+            document.getElementById('countdown-days').textContent = Math.floor(diff / 86400000);
+            document.getElementById('countdown-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2,'0');
+            document.getElementById('countdown-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
+            document.getElementById('countdown-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                closeMobileMenu();
+            });
+        });
+    </script>
+</body>
+</html>

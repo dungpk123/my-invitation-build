@@ -1,0 +1,4637 @@
+<html>
+
+<head>
+    <script type="text/javascript" src="https://cdn.tailwindcss.com/"></script>
+    <style id="custom-cursor" type="text/css">
+        body button,
+        body [type='button'],
+        body input[type='reset'],
+        body input[type='submit'],
+        body [role="button"],
+        ::-webkit-search-cancel-button,
+        ::-webkit-search-decoration,
+        ::-webkit-scrollbar-button,
+        ::-webkit-file-upload-button,
+        [role^=button],
+        .cc_pointer,
+        [type="search"]::-webkit-search-cancel-button,
+        a,
+        select,
+        [type="search"]::-webkit-search-decoration,
+        .paper-button,
+        .ytp-progress-bar-container,
+        input[type=submit],
+        :link,
+        :visited,
+        a>*,
+        img,
+        ::-webkit-scrollbar-button,
+        .ogdlpmhglpejoiomcodnpjnfgcpmgale_pointer,
+        ::-webkit-file-upload-button,
+        .ytp-volume-panel,
+        #myogdlpmhglpejoiomcodnpjnfgcpmgale .icon,
+        body .custom-cursor-on-hover {
+            cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADmklEQVR4AbRX30tTYRh+3ZzbTAXXoIXixSQojIIFQmgXIiNRCSyCoOimi/oHIiIKCumiq+7spouIiorox6WFQeuiGERd2I0oDmppc7kfOnVzs+eZO3J22jk7y+N4n+/9frzv9z3fe77vPWc20f/5nU5nqK2tLetwON7BbC9guegSqKurGwsEAr19fX2OoaGhfpvNdtfy1TGhDago9fX1R2ZnZyUcDktLS4u0trYGKhpus1OXACJg59ypVEpisZggAvVsWw1dAuqFFhcX1U1L66YIrKysWLqoejJTBFZXV9U+ltZNEVhbW7N0UfVkpghks1nZ2Nhw4yA+8fl88cbGxm+YpBeguFG4gP8SUwSwuIDEnmAweGZgYMAzMjJyCNfyFVa8197enkaySqF+G6hZFAIH4XkJOAZUFOxepqamZHx8XCKRiHR0dOz2+/0Xe3p67CDm6OrqugrH0aampu9er/cX6neA4lWG1hUSOIfRr8AYUu8H6FHgH+FB5G1gNKanp2V+fl6SyaSEQiGJRqOCKIjH47k2ODh4YHh42Nfd3X0Zk1wADIUEbsHCDuacQEDiCtpeoEy4sLpjaWlJkKx4NmRyclJIMJfLFQkxUp2dnTQ/ysIIJLCLBnb7ZrTcbjcz3gn2mUWhUJCZmZkiIfqwzgzKejWQwASN1tfXqRgB6tMs1OBu1W1tPZPJlHXxEZV16DRI4BHHGD5qHjY8hn7Ueb2gNgWnfrNiskyn06YsSeAtLJO4ZsJQoi4ul8sB7QR0pbm5WfCdoDu+vLysO6YeIAGmuTfs5CmnBgGqmoDXtzQ0NGz5KBHd6tCpkACHnrFQCJQeA7tMg4fYKCJ6EykE+BgSZK0cRtwGPR9L+xUCfAwvODPvMzV3RL3TUAhwnecsdvLNx/m1UBNgPvijvg1a451oqwnksMBLoJhWqbeDUuqu+imlJsD1nrLQZjX21QpGEj6fAUPREuBjiPE2lCYwdDYaxCa4+9dGNhzTEsij8wFQfNWWwshmTSB54D6cEoChaAnQmK/nCPOB2XxOJwVM54lEIor2DaCqVCLAt8hJeCaZz5XsiHZV4eL4D5HJ5/OnYGzqz0QlAvCVLyiCwBx2Y+pW8NzE4/EYQn8cfp8AU6JHgM5hFIeBh9hVgV9A2jPBNhYUji8sLDzGYzsE+4+AaTEiwEl+ozgP7MN5uI6PjAn8T/yBnSagf6L9HvWbSN/7YXMWmAPKpFrjLwAAAP//eHtuVwAAAAZJREFUAwBSWlz0GpMjfAAAAABJRU5ErkJggg==") 8 2, pointer !important;
+        }
+
+        html,
+        body,
+        body select,
+        body .custom-cursor-default-hover {
+            cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADyklEQVR4AbxXXUhTYRh+N9ISBdNFoIgmZN75QyZBTi8aeiMxECToMqKLopukugkKuom6kbyKLoMISskrCadWWloNNMbwYo114XD+DPejTp1bzzN3xpzbcX8qz+N3znfe732f73vf7ztnWhH5rNVqXWjvgCfAYwViay9VVFScBQcKCgosiH4NPDZoQ6HQxPb2diRgbW1tfXV19SeNRjOBjovgkYMpGNva2ooE8vl8AkHS0NDQUVlZ+Qudb8Ea8MgQERAIBGIBdnd3ZWlpSYqLizUtLS03ysvL5/HwOVgK5h0UYEUKXAwc793v98vCwoLU1NScgpAHEGTD87tgAZg3UEAY3sY3NzfRHMTi4qKQTU1NZxobG19FC9V40DK7HgrgyNFUAviQq2O322V9fV3a29sv4G8IhfoVz1rBnKAImAgGg7Kzs6PqjAKsVqsUFRVJZ2envqqqahoD3oHnwKygCPiL0Q61VcDzGFikFotFsG01BoPhuk6nY6G+gEHGhaoIwFgZ524Ih1kSvFUnt6vNZhOmprW19WRbW1sfCpUTuYeRhWBaiBdgYq4PS0OiV67a7OyseDwe6erq0jU3N/dHC7UHthpQFfECxmlJh2wz5crKiszMzEhJSYkYjca6+vr6DyjUb/BzGUyJeAFOWM1TQLppgP0+KGkxm81SV1dHIVdQqN9h9B6sBQ8gXgAfmhhcOZrZkQ05CYpwOBzcthqkpjdaqC/h7zQYQ6KAnNIQ8xq94AE2OTkpeOVKd3d3oV6vv49C5Yl6PmoiyQSEuAJcTsUol5ZFPTc3J/RZVlYmpaWlOvirBiNIFOBG7x+mgVsS1zmDvniAjYyMBIeHhwedTudVOB0DI0gUwM5R/mMe2WZLnqxer1dcLpcTW/TJ2toaX+vcmrHg9J1MAD9GBG9I4blAo0zIJXe73eHl5WUTZt6DFWDgp/DBXYZmP5IJ+AKTICiZpIE1g5kKzoMp5JsvKQN8DIIRX2iTIpkAPyx/gpJuGrhaCOzd2Ni4hXF68DeYFpIJ4MBInriczCU7UpEfLqurq9NIVwNs3oBhMG2oCqCXVGlAbgWFJfiOfA27DvAfmDFSCfgBTwEwaRqU4EjRY9jcBvc+q3GRKVIJYPApOmMKSF4r5MyxMo9w/wzMCakE0GnkWOYFgrERZea4H0AHv5TR5AY1ASbFNQsNe5pbjCkxo78PzAvUBHAr+RiFM+ephlR4cN8L7v2SwUWuUBPAA4SHkhKD2+smbuxg3qAmgEFidYCbfvAjmFccJmAI0fiG5KfVQ1xnjMMG/AcAAP//du+DxwAAAAZJREFUAwB8SbUmo38dBQAAAABJRU5ErkJggg==") 1 1, auto !important;
+        }
+    </style>
+    <script type="text/javascript" src="https://api.vesey.vn/js/font-loader.js"></script>
+    <style>
+        *,
+        ::before,
+        ::after {
+            --tw-border-spacing-x: 0;
+            --tw-border-spacing-y: 0;
+            --tw-translate-x: 0;
+            --tw-translate-y: 0;
+            --tw-rotate: 0;
+            --tw-skew-x: 0;
+            --tw-skew-y: 0;
+            --tw-scale-x: 1;
+            --tw-scale-y: 1;
+            --tw-pan-x: ;
+            --tw-pan-y: ;
+            --tw-pinch-zoom: ;
+            --tw-scroll-snap-strictness: proximity;
+            --tw-gradient-from-position: ;
+            --tw-gradient-via-position: ;
+            --tw-gradient-to-position: ;
+            --tw-ordinal: ;
+            --tw-slashed-zero: ;
+            --tw-numeric-figure: ;
+            --tw-numeric-spacing: ;
+            --tw-numeric-fraction: ;
+            --tw-ring-inset: ;
+            --tw-ring-offset-width: 0px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: rgb(59 130 246 / 0.5);
+            --tw-ring-offset-shadow: 0 0 #0000;
+            --tw-ring-shadow: 0 0 #0000;
+            --tw-shadow: 0 0 #0000;
+            --tw-shadow-colored: 0 0 #0000;
+            --tw-blur: ;
+            --tw-brightness: ;
+            --tw-contrast: ;
+            --tw-grayscale: ;
+            --tw-hue-rotate: ;
+            --tw-invert: ;
+            --tw-saturate: ;
+            --tw-sepia: ;
+            --tw-drop-shadow: ;
+            --tw-backdrop-blur: ;
+            --tw-backdrop-brightness: ;
+            --tw-backdrop-contrast: ;
+            --tw-backdrop-grayscale: ;
+            --tw-backdrop-hue-rotate: ;
+            --tw-backdrop-invert: ;
+            --tw-backdrop-opacity: ;
+            --tw-backdrop-saturate: ;
+            --tw-backdrop-sepia: ;
+            --tw-contain-size: ;
+            --tw-contain-layout: ;
+            --tw-contain-paint: ;
+            --tw-contain-style:
+        }
+
+        ::backdrop {
+            --tw-border-spacing-x: 0;
+            --tw-border-spacing-y: 0;
+            --tw-translate-x: 0;
+            --tw-translate-y: 0;
+            --tw-rotate: 0;
+            --tw-skew-x: 0;
+            --tw-skew-y: 0;
+            --tw-scale-x: 1;
+            --tw-scale-y: 1;
+            --tw-pan-x: ;
+            --tw-pan-y: ;
+            --tw-pinch-zoom: ;
+            --tw-scroll-snap-strictness: proximity;
+            --tw-gradient-from-position: ;
+            --tw-gradient-via-position: ;
+            --tw-gradient-to-position: ;
+            --tw-ordinal: ;
+            --tw-slashed-zero: ;
+            --tw-numeric-figure: ;
+            --tw-numeric-spacing: ;
+            --tw-numeric-fraction: ;
+            --tw-ring-inset: ;
+            --tw-ring-offset-width: 0px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: rgb(59 130 246 / 0.5);
+            --tw-ring-offset-shadow: 0 0 #0000;
+            --tw-ring-shadow: 0 0 #0000;
+            --tw-shadow: 0 0 #0000;
+            --tw-shadow-colored: 0 0 #0000;
+            --tw-blur: ;
+            --tw-brightness: ;
+            --tw-contrast: ;
+            --tw-grayscale: ;
+            --tw-hue-rotate: ;
+            --tw-invert: ;
+            --tw-saturate: ;
+            --tw-sepia: ;
+            --tw-drop-shadow: ;
+            --tw-backdrop-blur: ;
+            --tw-backdrop-brightness: ;
+            --tw-backdrop-contrast: ;
+            --tw-backdrop-grayscale: ;
+            --tw-backdrop-hue-rotate: ;
+            --tw-backdrop-invert: ;
+            --tw-backdrop-opacity: ;
+            --tw-backdrop-saturate: ;
+            --tw-backdrop-sepia: ;
+            --tw-contain-size: ;
+            --tw-contain-layout: ;
+            --tw-contain-paint: ;
+            --tw-contain-style:
+        }
+
+        /* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */
+        *,
+        ::after,
+        ::before {
+            box-sizing: border-box;
+            border-width: 0;
+            border-style: solid;
+            border-color: #e5e7eb
+        }
+
+        ::after,
+        ::before {
+            --tw-content: ''
+        }
+
+        :host,
+        html {
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+            -moz-tab-size: 4;
+            tab-size: 4;
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            font-feature-settings: normal;
+            font-variation-settings: normal;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        body {
+            margin: 0;
+            line-height: inherit
+        }
+
+        hr {
+            height: 0;
+            color: inherit;
+            border-top-width: 1px
+        }
+
+        abbr:where([title]) {
+            -webkit-text-decoration: underline dotted;
+            text-decoration: underline dotted
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-size: inherit;
+            font-weight: inherit
+        }
+
+        a {
+            color: inherit;
+            text-decoration: inherit
+        }
+
+        b,
+        strong {
+            font-weight: bolder
+        }
+
+        code,
+        kbd,
+        pre,
+        samp {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-feature-settings: normal;
+            font-variation-settings: normal;
+            font-size: 1em
+        }
+
+        small {
+            font-size: 80%
+        }
+
+        sub,
+        sup {
+            font-size: 75%;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline
+        }
+
+        sub {
+            bottom: -.25em
+        }
+
+        sup {
+            top: -.5em
+        }
+
+        table {
+            text-indent: 0;
+            border-color: inherit;
+            border-collapse: collapse
+        }
+
+        button,
+        input,
+        optgroup,
+        select,
+        textarea {
+            font-family: inherit;
+            font-feature-settings: inherit;
+            font-variation-settings: inherit;
+            font-size: 100%;
+            font-weight: inherit;
+            line-height: inherit;
+            letter-spacing: inherit;
+            color: inherit;
+            margin: 0;
+            padding: 0
+        }
+
+        button,
+        select {
+            text-transform: none
+        }
+
+        button,
+        input:where([type=button]),
+        input:where([type=reset]),
+        input:where([type=submit]) {
+            -webkit-appearance: button;
+            background-color: transparent;
+            background-image: none
+        }
+
+        :-moz-focusring {
+            outline: auto
+        }
+
+        :-moz-ui-invalid {
+            box-shadow: none
+        }
+
+        progress {
+            vertical-align: baseline
+        }
+
+         /* Calendar styles */
+        .calendar-wrap {
+            max-width: 320px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.7);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(115,92,0,0.1);
+        }
+        .calendar-month {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.12em;
+            color: #735c00;
+            margin-bottom: 16px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            text-align: center;
+        }
+        .calendar-grid span {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 0.85rem;
+            padding: 8px 0;
+            pointer-events: none;
+            color: #4d4635;
+            border-radius: 50%;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .calendar-grid span:empty { background: transparent; }
+        .calendar-grid span:first-child,
+        .calendar-grid span:nth-child(8) {
+            color: #735c00;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+        .calendar-grid .heart {
+            background: url('https://i.postimg.cc/8km3vyWr/calen-heart-1.png') no-repeat center;
+            background-size: contain;
+            color: #fff;
+            font-weight: 600;
+            position: relative;
+        }
+        .calendar-grid .heart::after {
+            content: '\2665';
+            position: absolute;
+            top: -4px;
+            right: -2px;
+            font-size: 0.5rem;
+            color: rgba(255, 0, 0, 0.8);
+            animation: beat 1.5s ease-in-out infinite;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        ::-webkit-inner-spin-button,
+        ::-webkit-outer-spin-button {
+            height: auto
+        }
+
+        [type=search] {
+            -webkit-appearance: textfield;
+            outline-offset: -2px
+        }
+
+        ::-webkit-search-decoration {
+            -webkit-appearance: none
+        }
+
+        ::-webkit-file-upload-button {
+            -webkit-appearance: button;
+            font: inherit
+        }
+
+        summary {
+            display: list-item
+        }
+
+        blockquote,
+        dd,
+        dl,
+        figure,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        hr,
+        p,
+        pre {
+            margin: 0
+        }
+
+        fieldset {
+            margin: 0;
+            padding: 0
+        }
+
+        legend {
+            padding: 0
+        }
+
+        menu,
+        ol,
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0
+        }
+
+        dialog {
+            padding: 0
+        }
+
+        textarea {
+            resize: vertical
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            opacity: 1;
+            color: #9ca3af
+        }
+
+        [role=button],
+        button {
+            cursor: pointer
+        }
+
+        :disabled {
+            cursor: default
+        }
+
+        audio,
+        canvas,
+        embed,
+        iframe,
+        img,
+        object,
+        svg,
+        video {
+            display: block;
+            vertical-align: middle
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            height: auto
+        }
+
+        [hidden]:where(:not([hidden=until-found])) {
+            display: none
+        }
+
+        .absolute {
+            position: absolute
+        }
+
+        .relative {
+            position: relative
+        }
+
+        .bottom-\[-80px\] {
+            bottom: -80px
+        }
+
+        .bottom-\[10px\] {
+            bottom: 10px
+        }
+
+        .bottom-\[82px\] {
+            bottom: 82px
+        }
+
+        .left-0 {
+            left: 0px
+        }
+
+        .left-\[120px\] {
+            left: 120px
+        }
+
+        .left-\[50\%\] {
+            left: 50%
+        }
+
+        .right-0 {
+            right: 0px
+        }
+
+        .right-\[120px\] {
+            right: 120px
+        }
+
+        .right-\[30px\] {
+            right: 30px
+        }
+
+        .top-0 {
+            top: 0px
+        }
+
+        .top-\[50\%\] {
+            top: 50%
+        }
+
+        .top-\[82px\] {
+            top: 82px
+        }
+
+        .top-\[95px\] {
+            top: 95px
+        }
+
+        .z-10 {
+            z-index: 10
+        }
+
+        .z-\[-1\] {
+            z-index: -1
+        }
+
+        .z-\[-2\] {
+            z-index: -2
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto
+        }
+
+        .my-\[10px\] {
+            margin-top: 10px;
+            margin-bottom: 10px
+        }
+
+        .my-\[30px\] {
+            margin-top: 30px;
+            margin-bottom: 30px
+        }
+
+        .my-\[50px\] {
+            margin-top: 50px;
+            margin-bottom: 50px
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem
+        }
+
+        .mb-\[100px\] {
+            margin-bottom: 100px
+        }
+
+        .mb-\[30px\] {
+            margin-bottom: 30px
+        }
+
+        .mb-\[40px\] {
+            margin-bottom: 40px
+        }
+
+        .mb-\[55px\] {
+            margin-bottom: 55px
+        }
+
+        .mt-4 {
+            margin-top: 1rem
+        }
+
+        .mt-5 {
+            margin-top: 1.25rem
+        }
+
+        .mt-\[100px\] {
+            margin-top: 100px
+        }
+
+        .mt-\[10px\] {
+            margin-top: 10px
+        }
+
+        .mt-\[15px\] {
+            margin-top: 15px
+        }
+
+        .mt-\[20px\] {
+            margin-top: 20px
+        }
+
+        .mt-\[25px\] {
+            margin-top: 25px
+        }
+
+        .mt-\[30px\] {
+            margin-top: 30px
+        }
+
+        .mt-\[40px\] {
+            margin-top: 40px
+        }
+
+        .mt-\[50px\] {
+            margin-top: 50px
+        }
+
+        .block {
+            display: block
+        }
+
+        .inline-block {
+            display: inline-block
+        }
+
+        .inline {
+            display: inline
+        }
+
+        .flex {
+            display: flex
+        }
+
+        .aspect-\[13\/16\] {
+            aspect-ratio: 13/16
+        }
+
+        .aspect-\[2\/3\] {
+            aspect-ratio: 2/3
+        }
+
+        .aspect-\[345\/478\] {
+            aspect-ratio: 345/478
+        }
+
+        .aspect-\[449\/363\] {
+            aspect-ratio: 449/363
+        }
+
+        .aspect-\[462\/617\] {
+            aspect-ratio: 462/617
+        }
+
+        .aspect-\[853\/708\] {
+            aspect-ratio: 853/708
+        }
+
+        .aspect-square {
+            aspect-ratio: 1 / 1
+        }
+
+        .h-\[100px\] {
+            height: 100px
+        }
+
+        .h-\[1px\] {
+            height: 1px
+        }
+
+        .h-\[200px\] {
+            height: 200px
+        }
+
+        .h-\[80\%\] {
+            height: 80%
+        }
+
+        .h-\[92\%\] {
+            height: 92%
+        }
+
+        .h-auto {
+            height: auto
+        }
+
+        .h-full {
+            height: 100%
+        }
+
+        .max-h-\[363px\] {
+            max-height: 363px
+        }
+
+        .max-h-\[478px\] {
+            max-height: 478px
+        }
+
+        .max-h-\[869px\] {
+            max-height: 869px
+        }
+
+        .w-\[100px\] {
+            width: 100px
+        }
+
+        .w-\[135px\] {
+            width: 135px
+        }
+
+        .w-\[210px\] {
+            width: 210px
+        }
+
+        .w-\[260px\] {
+            width: 260px
+        }
+
+        .w-\[30px\] {
+            width: 30px
+        }
+
+        .w-\[32px\] {
+            width: 32px
+        }
+
+        .w-\[40px\] {
+            width: 40px
+        }
+
+        .w-\[50px\] {
+            width: 50px
+        }
+
+        .w-\[80px\] {
+            width: 80px
+        }
+
+        .w-\[92\%\] {
+            width: 92%
+        }
+
+        .w-auto {
+            width: auto
+        }
+
+        .w-full {
+            width: 100%
+        }
+
+        .max-w-\[1030px\] {
+            max-width: 1030px
+        }
+
+        .max-w-\[165px\] {
+            max-width: 165px
+        }
+
+        .max-w-\[345px\] {
+            max-width: 345px
+        }
+
+        .flex-1 {
+            flex: 1 1 0%
+        }
+
+        .translate-x-\[-50\%\] {
+            --tw-translate-x: -50%;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        .translate-y-\[-50\%\] {
+            --tw-translate-y: -50%;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        .-rotate-12 {
+            --tw-rotate: -12deg;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        .cursor-pointer {
+            cursor: pointer
+        }
+
+        .select-none {
+            -webkit-user-select: none;
+            user-select: none
+        }
+
+        .flex-row {
+            flex-direction: row
+        }
+
+        .flex-col {
+            flex-direction: column
+        }
+
+        .flex-wrap {
+            flex-wrap: wrap
+        }
+
+        .items-center {
+            align-items: center
+        }
+
+        .justify-center {
+            justify-content: center
+        }
+
+        .justify-between {
+            justify-content: space-between
+        }
+
+        .gap-2 {
+            gap: 0.5rem
+        }
+
+        .gap-\[10px\] {
+            gap: 10px
+        }
+
+        .gap-\[15px\] {
+            gap: 15px
+        }
+
+        .gap-\[30px\] {
+            gap: 30px
+        }
+
+        .gap-x-2 {
+            column-gap: 0.5rem
+        }
+
+        .gap-x-4 {
+            column-gap: 1rem
+        }
+
+        .gap-y-16 {
+            row-gap: 4rem
+        }
+
+        .gap-y-4 {
+            row-gap: 1rem
+        }
+
+        .gap-y-\[60px\] {
+            row-gap: 60px
+        }
+
+        .self-center {
+            align-self: center
+        }
+
+        .self-stretch {
+            align-self: stretch
+        }
+
+        .overflow-hidden {
+            overflow: hidden
+        }
+
+        .rounded-\[20px\] {
+            border-radius: 20px
+        }
+
+        .rounded-full {
+            border-radius: 9999px
+        }
+
+        .rounded-xl {
+            border-radius: 0.75rem
+        }
+
+        .border {
+            border-width: 1px
+        }
+
+        .bg-\[\#fff\] {
+            --tw-bg-opacity: 1;
+            background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-\[rgba\(0\2c 67\2c 105\2c 0\.7\)\] {
+            background-color: rgba(0, 67, 105, 0.7)
+        }
+
+        .bg-\[rgba\(219\2c 31\2c 72\2c 0\.8\)\] {
+            background-color: rgba(219, 31, 72, 0.8)
+        }
+
+        .bg-\[rgba\(219\2c 31\2c 72\2c 0\.85\)\] {
+            background-color: rgba(219, 31, 72, 0.85)
+        }
+
+        .object-contain {
+            object-fit: contain
+        }
+
+        .object-cover {
+            object-fit: cover
+        }
+
+        .object-center {
+            object-position: center
+        }
+
+        .p-\[10px\] {
+            padding: 10px
+        }
+
+        .px-6 {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem
+        }
+
+        .px-\[100px\] {
+            padding-left: 100px;
+            padding-right: 100px
+        }
+
+        .px-\[15px\] {
+            padding-left: 15px;
+            padding-right: 15px
+        }
+
+        .px-\[20px\] {
+            padding-left: 20px;
+            padding-right: 20px
+        }
+
+        .px-\[25px\] {
+            padding-left: 25px;
+            padding-right: 25px
+        }
+
+        .px-\[30px\] {
+            padding-left: 30px;
+            padding-right: 30px
+        }
+
+        .px-\[40px\] {
+            padding-left: 40px;
+            padding-right: 40px
+        }
+
+        .px-\[50px\] {
+            padding-left: 50px;
+            padding-right: 50px
+        }
+
+        .py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem
+        }
+
+        .py-\[15px\] {
+            padding-top: 15px;
+            padding-bottom: 15px
+        }
+
+        .py-\[17px\] {
+            padding-top: 17px;
+            padding-bottom: 17px
+        }
+
+        .py-\[18px\] {
+            padding-top: 18px;
+            padding-bottom: 18px
+        }
+
+        .py-\[20px\] {
+            padding-top: 20px;
+            padding-bottom: 20px
+        }
+
+        .py-\[24px\] {
+            padding-top: 24px;
+            padding-bottom: 24px
+        }
+
+        .py-\[25px\] {
+            padding-top: 25px;
+            padding-bottom: 25px
+        }
+
+        .py-\[40px\] {
+            padding-top: 40px;
+            padding-bottom: 40px
+        }
+
+        .pb-\[50px\] {
+            padding-bottom: 50px
+        }
+
+        .pt-\[10px\] {
+            padding-top: 10px
+        }
+
+        .pt-\[25px\] {
+            padding-top: 25px
+        }
+
+        .pt-\[30px\] {
+            padding-top: 30px
+        }
+
+        .pt-\[5px\] {
+            padding-top: 5px
+        }
+
+        .text-left {
+            text-align: left
+        }
+
+        .text-center {
+            text-align: center
+        }
+
+        .text-2xl {
+            font-size: 1.5rem;
+            line-height: 2rem
+        }
+
+        .text-\[10px\] {
+            font-size: 10px
+        }
+
+        .text-\[12px\] {
+            font-size: 12px
+        }
+
+        .text-\[14px\] {
+            font-size: 14px
+        }
+
+        .text-\[16px\] {
+            font-size: 16px
+        }
+
+        .text-\[17px\] {
+            font-size: 17px
+        }
+
+        .text-\[18px\] {
+            font-size: 18px
+        }
+
+        .text-\[19px\] {
+            font-size: 19px
+        }
+
+        .text-\[20px\] {
+            font-size: 20px
+        }
+
+        .text-\[25px\] {
+            font-size: 25px
+        }
+
+        .text-\[28px\] {
+            font-size: 28px
+        }
+
+        .text-\[30px\] {
+            font-size: 30px
+        }
+
+        .text-\[35px\] {
+            font-size: 35px
+        }
+
+        .text-\[36px\] {
+            font-size: 36px
+        }
+
+        .text-\[48px\] {
+            font-size: 48px
+        }
+
+        .text-\[50px\] {
+            font-size: 50px
+        }
+
+        .text-lg {
+            font-size: 1.125rem;
+            line-height: 1.75rem
+        }
+
+        .font-black {
+            font-weight: 900
+        }
+
+        .font-bold {
+            font-weight: 700
+        }
+
+        .font-normal {
+            font-weight: 400
+        }
+
+        .font-semibold {
+            font-weight: 600
+        }
+
+        .uppercase {
+            text-transform: uppercase
+        }
+
+        .leading-\[1\.5\] {
+            line-height: 1.5
+        }
+
+        .leading-\[1\] {
+            line-height: 1
+        }
+
+        .tracking-\[0\.15em\] {
+            letter-spacing: 0.15em
+        }
+
+        .text-\[\#E5DDC8\] {
+            --tw-text-opacity: 1;
+            color: rgb(229 221 200 / var(--tw-text-opacity, 1))
+        }
+
+        .text-\[\#EAC894\] {
+            --tw-text-opacity: 1;
+            color: rgb(234 200 148 / var(--tw-text-opacity, 1))
+        }
+
+        .text-\[\#F9F8F4\] {
+            --tw-text-opacity: 1;
+            color: rgb(249 248 244 / var(--tw-text-opacity, 1))
+        }
+
+        .text-\[\#fff\] {
+            --tw-text-opacity: 1;
+            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+        }
+
+        .text-white {
+            --tw-text-opacity: 1;
+            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+        }
+
+        .placeholder-black::placeholder {
+            --tw-placeholder-opacity: 1;
+            color: rgb(0 0 0 / var(--tw-placeholder-opacity, 1))
+        }
+
+        .opacity-0 {
+            opacity: 0
+        }
+
+        .outline-0 {
+            outline-width: 0px
+        }
+
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms
+        }
+
+        .duration-100 {
+            transition-duration: 100ms
+        }
+
+        .duration-300 {
+            transition-duration: 300ms
+        }
+
+        .\[border-bottom-left-radius\:999px\] {
+            border-bottom-left-radius: 999px
+        }
+
+        .\[border-bottom-right-radius\:999px\] {
+            border-bottom-right-radius: 999px
+        }
+
+        .\[border-top-left-radius\:999px\] {
+            border-top-left-radius: 999px
+        }
+
+        .\[border-top-right-radius\:999px\] {
+            border-top-right-radius: 999px
+        }
+
+        .\[clip-path\:polygon\(-41\%_0\2c 50\%_91\%\2c 141\%_0\)\] {
+            -webkit-clip-path: polygon(-41% 0, 50% 91%, 141% 0);
+            clip-path: polygon(-41% 0, 50% 91%, 141% 0)
+        }
+
+        .\[mask\:radial-gradient\(at_70\%_31\%\2c \#000_29\%\2c \#0000_30\%\)\2c radial-gradient\(at_30\%_31\%\2c \#000_29\%\2c \#0000_30\%\)\2c linear-gradient\(\#000_0_0\)_bottom\/100\%_50\%_no-repeat\] {
+            -webkit-mask: radial-gradient(at 70% 31%, #000 29%, #0000 30%), radial-gradient(at 30% 31%, #000 29%, #0000 30%), linear-gradient(#000 0 0) bottom/100% 50% no-repeat;
+            mask: radial-gradient(at 70% 31%, #000 29%, #0000 30%), radial-gradient(at 30% 31%, #000 29%, #0000 30%), linear-gradient(#000 0 0) bottom/100% 50% no-repeat
+        }
+
+        .hover\:opacity-90:hover {
+            opacity: 0.9
+        }
+
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1
+        }
+
+        @media not all and (min-width: 768px) {
+            .max-md\:max-w-full {
+                max-width: 100%
+            }
+        }
+
+        @media (min-width: 768px) {
+            .md\:mt-0 {
+                margin-top: 0px
+            }
+
+            .md\:mt-\[74px\] {
+                margin-top: 74px
+            }
+
+            .md\:flex {
+                display: flex
+            }
+
+            .md\:w-\[100px\] {
+                width: 100px
+            }
+
+            .md\:w-\[50px\] {
+                width: 50px
+            }
+
+            .md\:w-auto {
+                width: auto
+            }
+
+            .md\:max-w-\[350px\] {
+                max-width: 350px
+            }
+
+            .md\:gap-\[50px\] {
+                gap: 50px
+            }
+
+            .md\:gap-\[55px\] {
+                gap: 55px
+            }
+
+            .md\:p-\[20px\] {
+                padding: 20px
+            }
+
+            .md\:px-0 {
+                padding-left: 0px;
+                padding-right: 0px
+            }
+
+            .md\:px-\[100px\] {
+                padding-left: 100px;
+                padding-right: 100px
+            }
+
+            .md\:px-\[120px\] {
+                padding-left: 120px;
+                padding-right: 120px
+            }
+
+            .md\:px-\[162px\] {
+                padding-left: 162px;
+                padding-right: 162px
+            }
+
+            .md\:px-\[45px\] {
+                padding-left: 45px;
+                padding-right: 45px
+            }
+
+            .md\:px-\[55px\] {
+                padding-left: 55px;
+                padding-right: 55px
+            }
+
+            .md\:px-\[84px\] {
+                padding-left: 84px;
+                padding-right: 84px
+            }
+
+            .md\:pb-\[30px\] {
+                padding-bottom: 30px
+            }
+
+            .md\:pt-\[26px\] {
+                padding-top: 26px
+            }
+
+            .md\:text-\[15px\] {
+                font-size: 15px
+            }
+
+            .md\:text-\[20px\] {
+                font-size: 20px
+            }
+
+            .md\:text-\[30px\] {
+                font-size: 30px
+            }
+
+            .md\:text-\[35px\] {
+                font-size: 35px
+            }
+
+            .md\:text-\[50px\] {
+                font-size: 50px
+            }
+
+            .md\:text-\[60px\] {
+                font-size: 60px
+            }
+
+            .md\:leading-\[28px\] {
+                line-height: 28px
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\:bottom-\[20px\] {
+                bottom: 20px
+            }
+
+            .lg\:right-\[50px\] {
+                right: 50px
+            }
+
+            .lg\:mb-\[100px\] {
+                margin-bottom: 100px
+            }
+
+            .lg\:mt-\[100px\] {
+                margin-top: 100px
+            }
+
+            .lg\:mt-\[110px\] {
+                margin-top: 110px
+            }
+
+            .lg\:h-\[50\%\] {
+                height: 50%
+            }
+
+            .lg\:w-auto {
+                width: auto
+            }
+
+            .lg\:max-w-\[90\%\] {
+                max-width: 90%
+            }
+
+            .lg\:translate-x-\[25px\] {
+                --tw-translate-x: 25px;
+                transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+            }
+
+            .lg\:flex-row {
+                flex-direction: row
+            }
+
+            .lg\:rounded-\[50px\] {
+                border-radius: 50px
+            }
+
+            .lg\:px-\[95px\] {
+                padding-left: 95px;
+                padding-right: 95px
+            }
+
+            .lg\:pt-\[30px\] {
+                padding-top: 30px
+            }
+
+            .lg\:text-left {
+                text-align: left
+            }
+
+            .lg\:text-\[24px\] {
+                font-size: 24px
+            }
+
+            .lg\:text-\[56px\] {
+                font-size: 56px
+            }
+
+            .lg\:\[border-bottom-left-radius\:999px\] {
+                border-bottom-left-radius: 999px
+            }
+
+            .lg\:\[border-bottom-right-radius\:999px\] {
+                border-bottom-right-radius: 999px
+            }
+
+            .lg\:\[border-top-left-radius\:999px\] {
+                border-top-left-radius: 999px
+            }
+
+            .lg\:\[border-top-right-radius\:999px\] {
+                border-top-right-radius: 999px
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .xl\:right-\[20\%\] {
+                right: 20%
+            }
+
+            .xl\:my-0 {
+                margin-top: 0px;
+                margin-bottom: 0px
+            }
+
+            .xl\:my-\[40px\] {
+                margin-top: 40px;
+                margin-bottom: 40px
+            }
+
+            .xl\:mb-0 {
+                margin-bottom: 0px
+            }
+
+            .xl\:mt-0 {
+                margin-top: 0px
+            }
+
+            .xl\:mt-\[100px\] {
+                margin-top: 100px
+            }
+
+            .xl\:mt-\[10px\] {
+                margin-top: 10px
+            }
+
+            .xl\:mt-\[110px\] {
+                margin-top: 110px
+            }
+
+            .xl\:mt-\[150px\] {
+                margin-top: 150px
+            }
+
+            .xl\:mt-\[200px\] {
+                margin-top: 200px
+            }
+
+            .xl\:mt-\[80px\] {
+                margin-top: 80px
+            }
+
+            .xl\:flex {
+                display: flex
+            }
+
+            .xl\:h-\[200px\] {
+                height: 200px
+            }
+
+            .xl\:h-auto {
+                height: auto
+            }
+
+            .xl\:min-h-\[245px\] {
+                min-height: 245px
+            }
+
+            .xl\:w-\[226px\] {
+                width: 226px
+            }
+
+            .xl\:w-auto {
+                width: auto
+            }
+
+            .xl\:w-full {
+                width: 100%
+            }
+
+            .xl\:max-w-\[600px\] {
+                max-width: 600px
+            }
+
+            .xl\:translate-x-\[-25px\] {
+                --tw-translate-x: -25px;
+                transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+            }
+
+            .xl\:gap-\[40px\] {
+                gap: 40px
+            }
+
+            .xl\:gap-\[75px\] {
+                gap: 75px
+            }
+
+            .xl\:gap-y-14 {
+                row-gap: 3.5rem
+            }
+
+            .xl\:gap-y-32 {
+                row-gap: 8rem
+            }
+
+            .xl\:rounded-\[200px\] {
+                border-radius: 200px
+            }
+
+            .xl\:px-0 {
+                padding-left: 0px;
+                padding-right: 0px
+            }
+
+            .xl\:px-\[120px\] {
+                padding-left: 120px;
+                padding-right: 120px
+            }
+
+            .xl\:px-\[327px\] {
+                padding-left: 327px;
+                padding-right: 327px
+            }
+
+            .xl\:px-\[35px\] {
+                padding-left: 35px;
+                padding-right: 35px
+            }
+
+            .xl\:px-\[75px\] {
+                padding-left: 75px;
+                padding-right: 75px
+            }
+
+            .xl\:px-\[80px\] {
+                padding-left: 80px;
+                padding-right: 80px
+            }
+
+            .xl\:py-\[16px\] {
+                padding-top: 16px;
+                padding-bottom: 16px
+            }
+
+            .xl\:py-\[20px\] {
+                padding-top: 20px;
+                padding-bottom: 20px
+            }
+
+            .xl\:py-\[50px\] {
+                padding-top: 50px;
+                padding-bottom: 50px
+            }
+
+            .xl\:py-\[80px\] {
+                padding-top: 80px;
+                padding-bottom: 80px
+            }
+
+            .xl\:pb-\[142px\] {
+                padding-bottom: 142px
+            }
+
+            .xl\:pb-\[80px\] {
+                padding-bottom: 80px
+            }
+
+            .xl\:pl-\[165px\] {
+                padding-left: 165px
+            }
+
+            .xl\:pt-\[100px\] {
+                padding-top: 100px
+            }
+
+            .xl\:pt-\[130px\] {
+                padding-top: 130px
+            }
+
+            .xl\:pt-\[192px\] {
+                padding-top: 192px
+            }
+
+            .xl\:text-left {
+                text-align: left
+            }
+
+            .xl\:text-center {
+                text-align: center
+            }
+
+            .xl\:text-2xl {
+                font-size: 1.5rem;
+                line-height: 2rem
+            }
+
+            .xl\:text-\[100px\] {
+                font-size: 100px
+            }
+
+            .xl\:text-\[120px\] {
+                font-size: 120px
+            }
+
+            .xl\:text-\[20px\] {
+                font-size: 20px
+            }
+
+            .xl\:text-\[22px\] {
+                font-size: 22px
+            }
+
+            .xl\:text-\[24px\] {
+                font-size: 24px
+            }
+
+            .xl\:text-\[26px\] {
+                font-size: 26px
+            }
+
+            .xl\:text-\[28px\] {
+                font-size: 28px
+            }
+
+            .xl\:text-\[30px\] {
+                font-size: 30px
+            }
+
+            .xl\:text-\[34px\] {
+                font-size: 34px
+            }
+
+            .xl\:text-\[36px\] {
+                font-size: 36px
+            }
+
+            .xl\:text-\[38px\] {
+                font-size: 38px
+            }
+
+            .xl\:text-\[46px\] {
+                font-size: 46px
+            }
+
+            .xl\:text-\[48px\] {
+                font-size: 48px
+            }
+
+            .xl\:text-\[50px\] {
+                font-size: 50px
+            }
+
+            .xl\:text-\[56px\] {
+                font-size: 56px
+            }
+
+            .xl\:text-\[62px\] {
+                font-size: 62px
+            }
+
+            .xl\:text-\[90px\] {
+                font-size: 90px
+            }
+
+            .xl\:leading-\[38px\] {
+                line-height: 38px
+            }
+
+            .even\:xl\:mt-\[102px\]:nth-child(even) {
+                margin-top: 102px
+            }
+        }
+    </style>
+    <style data-font-loader="vesey" data-font-family="sans-serif">
+        @font-face {
+            font-family: 'sans-serif';
+            src: url('https://api.vesey.vn/fonts/UTM_Alter_Gothic.ttf') format('truetype');
+            font-display: swap;
+            font-weight: 400;
+            font-style: normal;
+        }
+    </style>
+    <link rel="stylesheet" href="https://api.vesey.vn/templates/vs-template-white/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="https://api.vesey.vn/templates/vs-template-white/magnific-popup.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&amp;family=Dosis:wght@200..800&amp;display=swap&amp;family=Elsie+Swash+Caps:wght@400;900&amp;display=swap">
+    <link rel="stylesheet" href="https://api.vesey.vn/css/vesey.css?v=20260313b">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;display=swap&amp;subset=vietnamese"
+        data-font-loader="google" data-font-family="serif">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&amp;display=swap&amp;subset=vietnamese"
+        data-font-loader="google" data-font-family="cursive">
+    <style data-font-loader="vesey" data-font-family="sans-serif">
+        @font-face {
+            font-family: 'sans-serif';
+            src: url('https://api.vesey.vn/fonts/UTM_Alter_Gothic.ttf') format('truetype');
+            font-display: swap;
+            font-weight: 400;
+            font-style: normal;
+        }
+    </style>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;display=swap&amp;subset=vietnamese"
+        data-font-loader="google" data-font-family="serif">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&amp;display=swap&amp;subset=vietnamese"
+        data-font-loader="google" data-font-family="cursive">
+    <style>
+        *,
+        ::before,
+        ::after {
+            --tw-border-spacing-x: 0;
+            --tw-border-spacing-y: 0;
+            --tw-translate-x: 0;
+            --tw-translate-y: 0;
+            --tw-rotate: 0;
+            --tw-skew-x: 0;
+            --tw-skew-y: 0;
+            --tw-scale-x: 1;
+            --tw-scale-y: 1;
+            --tw-pan-x: ;
+            --tw-pan-y: ;
+            --tw-pinch-zoom: ;
+            --tw-scroll-snap-strictness: proximity;
+            --tw-gradient-from-position: ;
+            --tw-gradient-via-position: ;
+            --tw-gradient-to-position: ;
+            --tw-ordinal: ;
+            --tw-slashed-zero: ;
+            --tw-numeric-figure: ;
+            --tw-numeric-spacing: ;
+            --tw-numeric-fraction: ;
+            --tw-ring-inset: ;
+            --tw-ring-offset-width: 0px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: rgb(59 130 246 / 0.5);
+            --tw-ring-offset-shadow: 0 0 #0000;
+            --tw-ring-shadow: 0 0 #0000;
+            --tw-shadow: 0 0 #0000;
+            --tw-shadow-colored: 0 0 #0000;
+            --tw-blur: ;
+            --tw-brightness: ;
+            --tw-contrast: ;
+            --tw-grayscale: ;
+            --tw-hue-rotate: ;
+            --tw-invert: ;
+            --tw-saturate: ;
+            --tw-sepia: ;
+            --tw-drop-shadow: ;
+            --tw-backdrop-blur: ;
+            --tw-backdrop-brightness: ;
+            --tw-backdrop-contrast: ;
+            --tw-backdrop-grayscale: ;
+            --tw-backdrop-hue-rotate: ;
+            --tw-backdrop-invert: ;
+            --tw-backdrop-opacity: ;
+            --tw-backdrop-saturate: ;
+            --tw-backdrop-sepia: ;
+            --tw-contain-size: ;
+            --tw-contain-layout: ;
+            --tw-contain-paint: ;
+            --tw-contain-style:
+        }
+
+        ::backdrop {
+            --tw-border-spacing-x: 0;
+            --tw-border-spacing-y: 0;
+            --tw-translate-x: 0;
+            --tw-translate-y: 0;
+            --tw-rotate: 0;
+            --tw-skew-x: 0;
+            --tw-skew-y: 0;
+            --tw-scale-x: 1;
+            --tw-scale-y: 1;
+            --tw-pan-x: ;
+            --tw-pan-y: ;
+            --tw-pinch-zoom: ;
+            --tw-scroll-snap-strictness: proximity;
+            --tw-gradient-from-position: ;
+            --tw-gradient-via-position: ;
+            --tw-gradient-to-position: ;
+            --tw-ordinal: ;
+            --tw-slashed-zero: ;
+            --tw-numeric-figure: ;
+            --tw-numeric-spacing: ;
+            --tw-numeric-fraction: ;
+            --tw-ring-inset: ;
+            --tw-ring-offset-width: 0px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: rgb(59 130 246 / 0.5);
+            --tw-ring-offset-shadow: 0 0 #0000;
+            --tw-ring-shadow: 0 0 #0000;
+            --tw-shadow: 0 0 #0000;
+            --tw-shadow-colored: 0 0 #0000;
+            --tw-blur: ;
+            --tw-brightness: ;
+            --tw-contrast: ;
+            --tw-grayscale: ;
+            --tw-hue-rotate: ;
+            --tw-invert: ;
+            --tw-saturate: ;
+            --tw-sepia: ;
+            --tw-drop-shadow: ;
+            --tw-backdrop-blur: ;
+            --tw-backdrop-brightness: ;
+            --tw-backdrop-contrast: ;
+            --tw-backdrop-grayscale: ;
+            --tw-backdrop-hue-rotate: ;
+            --tw-backdrop-invert: ;
+            --tw-backdrop-opacity: ;
+            --tw-backdrop-saturate: ;
+            --tw-backdrop-sepia: ;
+            --tw-contain-size: ;
+            --tw-contain-layout: ;
+            --tw-contain-paint: ;
+            --tw-contain-style:
+        }
+
+        /* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */
+        *,
+        ::after,
+        ::before {
+            box-sizing: border-box;
+            border-width: 0;
+            border-style: solid;
+            border-color: #e5e7eb
+        }
+
+        ::after,
+        ::before {
+            --tw-content: ''
+        }
+
+        :host,
+        html {
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+            -moz-tab-size: 4;
+            tab-size: 4;
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            font-feature-settings: normal;
+            font-variation-settings: normal;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        body {
+            margin: 0;
+            line-height: inherit
+        }
+
+        hr {
+            height: 0;
+            color: inherit;
+            border-top-width: 1px
+        }
+
+        abbr:where([title]) {
+            -webkit-text-decoration: underline dotted;
+            text-decoration: underline dotted
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-size: inherit;
+            font-weight: inherit
+        }
+
+        a {
+            color: inherit;
+            text-decoration: inherit
+        }
+
+        b,
+        strong {
+            font-weight: bolder
+        }
+
+        code,
+        kbd,
+        pre,
+        samp {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-feature-settings: normal;
+            font-variation-settings: normal;
+            font-size: 1em
+        }
+
+        small {
+            font-size: 80%
+        }
+
+        sub,
+        sup {
+            font-size: 75%;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline
+        }
+
+        sub {
+            bottom: -.25em
+        }
+
+        sup {
+            top: -.5em
+        }
+
+        table {
+            text-indent: 0;
+            border-color: inherit;
+            border-collapse: collapse
+        }
+
+        button,
+        input,
+        optgroup,
+        select,
+        textarea {
+            font-family: inherit;
+            font-feature-settings: inherit;
+            font-variation-settings: inherit;
+            font-size: 100%;
+            font-weight: inherit;
+            line-height: inherit;
+            letter-spacing: inherit;
+            color: inherit;
+            margin: 0;
+            padding: 0
+        }
+
+        button,
+        select {
+            text-transform: none
+        }
+
+        button,
+        input:where([type=button]),
+        input:where([type=reset]),
+        input:where([type=submit]) {
+            -webkit-appearance: button;
+            background-color: transparent;
+            background-image: none
+        }
+
+        :-moz-focusring {
+            outline: auto
+        }
+
+        :-moz-ui-invalid {
+            box-shadow: none
+        }
+
+        progress {
+            vertical-align: baseline
+        }
+
+        ::-webkit-inner-spin-button,
+        ::-webkit-outer-spin-button {
+            height: auto
+        }
+
+        [type=search] {
+            -webkit-appearance: textfield;
+            outline-offset: -2px
+        }
+
+        ::-webkit-search-decoration {
+            -webkit-appearance: none
+        }
+
+        ::-webkit-file-upload-button {
+            -webkit-appearance: button;
+            font: inherit
+        }
+
+        summary {
+            display: list-item
+        }
+
+        blockquote,
+        dd,
+        dl,
+        figure,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        hr,
+        p,
+        pre {
+            margin: 0
+        }
+
+        fieldset {
+            margin: 0;
+            padding: 0
+        }
+
+        legend {
+            padding: 0
+        }
+
+        menu,
+        ol,
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0
+        }
+
+        dialog {
+            padding: 0
+        }
+
+        textarea {
+            resize: vertical
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            opacity: 1;
+            color: #9ca3af
+        }
+
+        [role=button],
+        button {
+            cursor: pointer
+        }
+
+        :disabled {
+            cursor: default
+        }
+
+        audio,
+        canvas,
+        embed,
+        iframe,
+        img,
+        object,
+        svg,
+        video {
+            display: block;
+            vertical-align: middle
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            height: auto
+        }
+
+        [hidden]:where(:not([hidden=until-found])) {
+            display: none
+        }
+
+        .absolute {
+            position: absolute
+        }
+
+        .relative {
+            position: relative
+        }
+
+        .bottom-\[-80px\] {
+            bottom: -80px
+        }
+
+        .bottom-\[10px\] {
+            bottom: 10px
+        }
+
+        .bottom-\[82px\] {
+            bottom: 82px
+        }
+
+        .left-0 {
+            left: 0px
+        }
+
+        .left-\[120px\] {
+            left: 120px
+        }
+
+        .left-\[50\%\] {
+            left: 50%
+        }
+
+        .right-0 {
+            right: 0px
+        }
+
+        .right-\[120px\] {
+            right: 120px
+        }
+
+        .right-\[30px\] {
+            right: 30px
+        }
+
+        .top-0 {
+            top: 0px
+        }
+
+        .top-\[50\%\] {
+            top: 50%
+        }
+
+        .top-\[82px\] {
+            top: 82px
+        }
+
+        .top-\[95px\] {
+            top: 95px
+        }
+
+        .z-10 {
+            z-index: 10
+        }
+
+        .z-\[-1\] {
+            z-index: -1
+        }
+
+        .z-\[-2\] {
+            z-index: -2
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto
+        }
+
+        .my-\[10px\] {
+            margin-top: 10px;
+            margin-bottom: 10px
+        }
+
+        .my-\[30px\] {
+            margin-top: 30px;
+            margin-bottom: 30px
+        }
+
+        .my-\[50px\] {
+            margin-top: 50px;
+            margin-bottom: 50px
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem
+        }
+
+        .mb-\[100px\] {
+            margin-bottom: 100px
+        }
+
+        .mb-\[30px\] {
+            margin-bottom: 30px
+        }
+
+        .mb-\[40px\] {
+            margin-bottom: 40px
+        }
+
+        .mb-\[55px\] {
+            margin-bottom: 55px
+        }
+
+        .mt-4 {
+            margin-top: 1rem
+        }
+
+        .mt-5 {
+            margin-top: 1.25rem
+        }
+
+        .mt-\[100px\] {
+            margin-top: 100px
+        }
+
+        .mt-\[10px\] {
+            margin-top: 10px
+        }
+
+        .mt-\[15px\] {
+            margin-top: 15px
+        }
+
+        .mt-\[20px\] {
+            margin-top: 20px
+        }
+
+        .mt-\[25px\] {
+            margin-top: 25px
+        }
+
+        .mt-\[30px\] {
+            margin-top: 30px
+        }
+
+        .mt-\[40px\] {
+            margin-top: 40px
+        }
+
+        .mt-\[50px\] {
+            margin-top: 50px
+        }
+
+        .block {
+            display: block
+        }
+
+        .inline-block {
+            display: inline-block
+        }
+
+        .inline {
+            display: inline
+        }
+
+        .flex {
+            display: flex
+        }
+
+        .aspect-\[13\/16\] {
+            aspect-ratio: 13/16
+        }
+
+        .aspect-\[2\/3\] {
+            aspect-ratio: 2/3
+        }
+
+        .aspect-\[345\/478\] {
+            aspect-ratio: 345/478
+        }
+
+        .aspect-\[449\/363\] {
+            aspect-ratio: 449/363
+        }
+
+        .aspect-\[462\/617\] {
+            aspect-ratio: 462/617
+        }
+
+        .aspect-\[853\/708\] {
+            aspect-ratio: 853/708
+        }
+
+        .aspect-square {
+            aspect-ratio: 1 / 1
+        }
+
+        .h-\[100px\] {
+            height: 100px
+        }
+
+        .h-\[1px\] {
+            height: 1px
+        }
+
+        .h-\[200px\] {
+            height: 200px
+        }
+
+        .h-\[80\%\] {
+            height: 80%
+        }
+
+        .h-\[92\%\] {
+            height: 92%
+        }
+
+        .h-auto {
+            height: auto
+        }
+
+        .h-full {
+            height: 100%
+        }
+
+        .max-h-\[363px\] {
+            max-height: 363px
+        }
+
+        .max-h-\[478px\] {
+            max-height: 478px
+        }
+
+        .max-h-\[869px\] {
+            max-height: 869px
+        }
+
+        .w-\[100px\] {
+            width: 100px
+        }
+
+        .w-\[135px\] {
+            width: 135px
+        }
+
+        .w-\[210px\] {
+            width: 210px
+        }
+
+        .w-\[260px\] {
+            width: 260px
+        }
+
+        .w-\[30px\] {
+            width: 30px
+        }
+
+        .w-\[32px\] {
+            width: 32px
+        }
+
+        .w-\[40px\] {
+            width: 40px
+        }
+
+        .w-\[50px\] {
+            width: 50px
+        }
+
+        .w-\[80px\] {
+            width: 80px
+        }
+
+        .w-\[92\%\] {
+            width: 92%
+        }
+
+        .w-auto {
+            width: auto
+        }
+
+        .w-full {
+            width: 100%
+        }
+
+        .max-w-\[1030px\] {
+            max-width: 1030px
+        }
+
+        .max-w-\[165px\] {
+            max-width: 165px
+        }
+
+        .max-w-\[345px\] {
+            max-width: 345px
+        }
+
+        .flex-1 {
+            flex: 1 1 0%
+        }
+
+        .translate-x-\[-50\%\] {
+            --tw-translate-x: -50%;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        .translate-y-\[-50\%\] {
+            --tw-translate-y: -50%;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        .-rotate-12 {
+            --tw-rotate: -12deg;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        .cursor-pointer {
+            cursor: pointer
+        }
+
+        .select-none {
+            -webkit-user-select: none;
+            user-select: none
+        }
+
+        .flex-row {
+            flex-direction: row
+        }
+
+        .flex-col {
+            flex-direction: column
+        }
+
+        .flex-wrap {
+            flex-wrap: wrap
+        }
+
+        .items-center {
+            align-items: center
+        }
+
+        .justify-center {
+            justify-content: center
+        }
+
+        .justify-between {
+            justify-content: space-between
+        }
+
+        .gap-2 {
+            gap: 0.5rem
+        }
+
+        .gap-\[10px\] {
+            gap: 10px
+        }
+
+        .gap-\[15px\] {
+            gap: 15px
+        }
+
+        .gap-\[30px\] {
+            gap: 30px
+        }
+
+        .gap-x-2 {
+            column-gap: 0.5rem
+        }
+
+        .gap-x-4 {
+            column-gap: 1rem
+        }
+
+        .gap-y-16 {
+            row-gap: 4rem
+        }
+
+        .gap-y-4 {
+            row-gap: 1rem
+        }
+
+        .gap-y-\[60px\] {
+            row-gap: 60px
+        }
+
+        .self-center {
+            align-self: center
+        }
+
+        .self-stretch {
+            align-self: stretch
+        }
+
+        .overflow-hidden {
+            overflow: hidden
+        }
+
+        .rounded-\[20px\] {
+            border-radius: 20px
+        }
+
+        .rounded-full {
+            border-radius: 9999px
+        }
+
+        .rounded-xl {
+            border-radius: 0.75rem
+        }
+
+        .border {
+            border-width: 1px
+        }
+
+        .bg-\[\#fff\] {
+            --tw-bg-opacity: 1;
+            background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-\[rgba\(0\2c 67\2c 105\2c 0\.7\)\] {
+            background-color: rgba(0, 67, 105, 0.7)
+        }
+
+        .bg-\[rgba\(219\2c 31\2c 72\2c 0\.8\)\] {
+            background-color: rgba(219, 31, 72, 0.8)
+        }
+
+        .bg-\[rgba\(219\2c 31\2c 72\2c 0\.85\)\] {
+            background-color: rgba(219, 31, 72, 0.85)
+        }
+
+        .object-contain {
+            object-fit: contain
+        }
+
+        .object-cover {
+            object-fit: cover
+        }
+
+        .object-center {
+            object-position: center
+        }
+
+        .p-\[10px\] {
+            padding: 10px
+        }
+
+        .px-6 {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem
+        }
+
+        .px-\[100px\] {
+            padding-left: 100px;
+            padding-right: 100px
+        }
+
+        .px-\[15px\] {
+            padding-left: 15px;
+            padding-right: 15px
+        }
+
+        .px-\[20px\] {
+            padding-left: 20px;
+            padding-right: 20px
+        }
+
+        .px-\[25px\] {
+            padding-left: 25px;
+            padding-right: 25px
+        }
+
+        .px-\[30px\] {
+            padding-left: 30px;
+            padding-right: 30px
+        }
+
+        .px-\[40px\] {
+            padding-left: 40px;
+            padding-right: 40px
+        }
+
+        .px-\[50px\] {
+            padding-left: 50px;
+            padding-right: 50px
+        }
+
+        .py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem
+        }
+
+        .py-\[15px\] {
+            padding-top: 15px;
+            padding-bottom: 15px
+        }
+
+        .py-\[17px\] {
+            padding-top: 17px;
+            padding-bottom: 17px
+        }
+
+        .py-\[18px\] {
+            padding-top: 18px;
+            padding-bottom: 18px
+        }
+
+        .py-\[20px\] {
+            padding-top: 20px;
+            padding-bottom: 20px
+        }
+
+        .py-\[24px\] {
+            padding-top: 24px;
+            padding-bottom: 24px
+        }
+
+        .py-\[25px\] {
+            padding-top: 25px;
+            padding-bottom: 25px
+        }
+
+        .py-\[40px\] {
+            padding-top: 40px;
+            padding-bottom: 40px
+        }
+
+        .pb-\[50px\] {
+            padding-bottom: 50px
+        }
+
+        .pt-\[10px\] {
+            padding-top: 10px
+        }
+
+        .pt-\[25px\] {
+            padding-top: 25px
+        }
+
+        .pt-\[30px\] {
+            padding-top: 30px
+        }
+
+        .pt-\[5px\] {
+            padding-top: 5px
+        }
+
+        .text-left {
+            text-align: left
+        }
+
+        .text-center {
+            text-align: center
+        }
+
+        .text-2xl {
+            font-size: 1.5rem;
+            line-height: 2rem
+        }
+
+        .text-\[10px\] {
+            font-size: 10px
+        }
+
+        .text-\[12px\] {
+            font-size: 12px
+        }
+
+        .text-\[14px\] {
+            font-size: 14px
+        }
+
+        .text-\[16px\] {
+            font-size: 16px
+        }
+
+        .text-\[17px\] {
+            font-size: 17px
+        }
+
+        .text-\[18px\] {
+            font-size: 18px
+        }
+
+        .text-\[19px\] {
+            font-size: 19px
+        }
+
+        .text-\[20px\] {
+            font-size: 20px
+        }
+
+        .text-\[25px\] {
+            font-size: 25px
+        }
+
+        .text-\[28px\] {
+            font-size: 28px
+        }
+
+        .text-\[30px\] {
+            font-size: 30px
+        }
+
+        .text-\[35px\] {
+            font-size: 35px
+        }
+
+        .text-\[36px\] {
+            font-size: 36px
+        }
+
+        .text-\[48px\] {
+            font-size: 48px
+        }
+
+        .text-\[50px\] {
+            font-size: 50px
+        }
+
+        .text-lg {
+            font-size: 1.125rem;
+            line-height: 1.75rem
+        }
+
+        .font-black {
+            font-weight: 900
+        }
+
+        .font-bold {
+            font-weight: 700
+        }
+
+        .font-normal {
+            font-weight: 400
+        }
+
+        .font-semibold {
+            font-weight: 600
+        }
+
+        .uppercase {
+            text-transform: uppercase
+        }
+
+        .leading-\[1\.5\] {
+            line-height: 1.5
+        }
+
+        .leading-\[1\] {
+            line-height: 1
+        }
+
+        .tracking-\[0\.15em\] {
+            letter-spacing: 0.15em
+        }
+
+        .text-\[\#E5DDC8\] {
+            --tw-text-opacity: 1;
+            color: rgb(229 221 200 / var(--tw-text-opacity, 1))
+        }
+
+        .text-\[\#EAC894\] {
+            --tw-text-opacity: 1;
+            color: rgb(234 200 148 / var(--tw-text-opacity, 1))
+        }
+
+        .text-\[\#F9F8F4\] {
+            --tw-text-opacity: 1;
+            color: rgb(249 248 244 / var(--tw-text-opacity, 1))
+        }
+
+        .text-\[\#fff\] {
+            --tw-text-opacity: 1;
+            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+        }
+
+        .text-white {
+            --tw-text-opacity: 1;
+            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+        }
+
+        .placeholder-black::placeholder {
+            --tw-placeholder-opacity: 1;
+            color: rgb(0 0 0 / var(--tw-placeholder-opacity, 1))
+        }
+
+        .opacity-0 {
+            opacity: 0
+        }
+
+        .outline-0 {
+            outline-width: 0px
+        }
+
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms
+        }
+
+        .duration-100 {
+            transition-duration: 100ms
+        }
+
+        .duration-300 {
+            transition-duration: 300ms
+        }
+
+        .\[border-bottom-left-radius\:999px\] {
+            border-bottom-left-radius: 999px
+        }
+
+        .\[border-bottom-right-radius\:999px\] {
+            border-bottom-right-radius: 999px
+        }
+
+        .\[border-top-left-radius\:999px\] {
+            border-top-left-radius: 999px
+        }
+
+        .\[border-top-right-radius\:999px\] {
+            border-top-right-radius: 999px
+        }
+
+        .\[clip-path\:polygon\(-41\%_0\2c 50\%_91\%\2c 141\%_0\)\] {
+            -webkit-clip-path: polygon(-41% 0, 50% 91%, 141% 0);
+            clip-path: polygon(-41% 0, 50% 91%, 141% 0)
+        }
+
+        .\[mask\:radial-gradient\(at_70\%_31\%\2c \#000_29\%\2c \#0000_30\%\)\2c radial-gradient\(at_30\%_31\%\2c \#000_29\%\2c \#0000_30\%\)\2c linear-gradient\(\#000_0_0\)_bottom\/100\%_50\%_no-repeat\] {
+            -webkit-mask: radial-gradient(at 70% 31%, #000 29%, #0000 30%), radial-gradient(at 30% 31%, #000 29%, #0000 30%), linear-gradient(#000 0 0) bottom/100% 50% no-repeat;
+            mask: radial-gradient(at 70% 31%, #000 29%, #0000 30%), radial-gradient(at 30% 31%, #000 29%, #0000 30%), linear-gradient(#000 0 0) bottom/100% 50% no-repeat
+        }
+
+        .hover\:opacity-90:hover {
+            opacity: 0.9
+        }
+
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1
+        }
+
+        @media not all and (min-width: 768px) {
+            .max-md\:max-w-full {
+                max-width: 100%
+            }
+        }
+
+        @media (min-width: 768px) {
+            .md\:mt-0 {
+                margin-top: 0px
+            }
+
+            .md\:mt-\[74px\] {
+                margin-top: 74px
+            }
+
+            .md\:flex {
+                display: flex
+            }
+
+            .md\:w-\[100px\] {
+                width: 100px
+            }
+
+            .md\:w-\[50px\] {
+                width: 50px
+            }
+
+            .md\:w-auto {
+                width: auto
+            }
+
+            .md\:max-w-\[350px\] {
+                max-width: 350px
+            }
+
+            .md\:gap-\[50px\] {
+                gap: 50px
+            }
+
+            .md\:gap-\[55px\] {
+                gap: 55px
+            }
+
+            .md\:p-\[20px\] {
+                padding: 20px
+            }
+
+            .md\:px-0 {
+                padding-left: 0px;
+                padding-right: 0px
+            }
+
+            .md\:px-\[100px\] {
+                padding-left: 100px;
+                padding-right: 100px
+            }
+
+            .md\:px-\[120px\] {
+                padding-left: 120px;
+                padding-right: 120px
+            }
+
+            .md\:px-\[162px\] {
+                padding-left: 162px;
+                padding-right: 162px
+            }
+
+            .md\:px-\[45px\] {
+                padding-left: 45px;
+                padding-right: 45px
+            }
+
+            .md\:px-\[55px\] {
+                padding-left: 55px;
+                padding-right: 55px
+            }
+
+            .md\:px-\[84px\] {
+                padding-left: 84px;
+                padding-right: 84px
+            }
+
+            .md\:pb-\[30px\] {
+                padding-bottom: 30px
+            }
+
+            .md\:pt-\[26px\] {
+                padding-top: 26px
+            }
+
+            .md\:text-\[15px\] {
+                font-size: 15px
+            }
+
+            .md\:text-\[20px\] {
+                font-size: 20px
+            }
+
+            .md\:text-\[30px\] {
+                font-size: 30px
+            }
+
+            .md\:text-\[35px\] {
+                font-size: 35px
+            }
+
+            .md\:text-\[50px\] {
+                font-size: 50px
+            }
+
+            .md\:text-\[60px\] {
+                font-size: 60px
+            }
+
+            .md\:leading-\[28px\] {
+                line-height: 28px
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\:bottom-\[20px\] {
+                bottom: 20px
+            }
+
+            .lg\:right-\[50px\] {
+                right: 50px
+            }
+
+            .lg\:mb-\[100px\] {
+                margin-bottom: 100px
+            }
+
+            .lg\:mt-\[100px\] {
+                margin-top: 100px
+            }
+
+            .lg\:mt-\[110px\] {
+                margin-top: 110px
+            }
+
+            .lg\:h-\[50\%\] {
+                height: 50%
+            }
+
+            .lg\:w-auto {
+                width: auto
+            }
+
+            .lg\:max-w-\[90\%\] {
+                max-width: 90%
+            }
+
+            .lg\:translate-x-\[25px\] {
+                --tw-translate-x: 25px;
+                transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+            }
+
+            .lg\:flex-row {
+                flex-direction: row
+            }
+
+            .lg\:rounded-\[50px\] {
+                border-radius: 50px
+            }
+
+            .lg\:px-\[95px\] {
+                padding-left: 95px;
+                padding-right: 95px
+            }
+
+            .lg\:pt-\[30px\] {
+                padding-top: 30px
+            }
+
+            .lg\:text-left {
+                text-align: left
+            }
+
+            .lg\:text-\[24px\] {
+                font-size: 24px
+            }
+
+            .lg\:text-\[56px\] {
+                font-size: 56px
+            }
+
+            .lg\:\[border-bottom-left-radius\:999px\] {
+                border-bottom-left-radius: 999px
+            }
+
+            .lg\:\[border-bottom-right-radius\:999px\] {
+                border-bottom-right-radius: 999px
+            }
+
+            .lg\:\[border-top-left-radius\:999px\] {
+                border-top-left-radius: 999px
+            }
+
+            .lg\:\[border-top-right-radius\:999px\] {
+                border-top-right-radius: 999px
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .xl\:right-\[20\%\] {
+                right: 20%
+            }
+
+            .xl\:my-0 {
+                margin-top: 0px;
+                margin-bottom: 0px
+            }
+
+            .xl\:my-\[40px\] {
+                margin-top: 40px;
+                margin-bottom: 40px
+            }
+
+            .xl\:mb-0 {
+                margin-bottom: 0px
+            }
+
+            .xl\:mt-0 {
+                margin-top: 0px
+            }
+
+            .xl\:mt-\[100px\] {
+                margin-top: 100px
+            }
+
+            .xl\:mt-\[10px\] {
+                margin-top: 10px
+            }
+
+            .xl\:mt-\[110px\] {
+                margin-top: 110px
+            }
+
+            .xl\:mt-\[150px\] {
+                margin-top: 150px
+            }
+
+            .xl\:mt-\[200px\] {
+                margin-top: 200px
+            }
+
+            .xl\:mt-\[80px\] {
+                margin-top: 80px
+            }
+
+            .xl\:flex {
+                display: flex
+            }
+
+            .xl\:h-\[200px\] {
+                height: 200px
+            }
+
+            .xl\:h-auto {
+                height: auto
+            }
+
+            .xl\:min-h-\[245px\] {
+                min-height: 245px
+            }
+
+            .xl\:w-\[226px\] {
+                width: 226px
+            }
+
+            .xl\:w-auto {
+                width: auto
+            }
+
+            .xl\:w-full {
+                width: 100%
+            }
+
+            .xl\:max-w-\[600px\] {
+                max-width: 600px
+            }
+
+            .xl\:translate-x-\[-25px\] {
+                --tw-translate-x: -25px;
+                transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+            }
+
+            .xl\:gap-\[40px\] {
+                gap: 40px
+            }
+
+            .xl\:gap-\[75px\] {
+                gap: 75px
+            }
+
+            .xl\:gap-y-14 {
+                row-gap: 3.5rem
+            }
+
+            .xl\:gap-y-32 {
+                row-gap: 8rem
+            }
+
+            .xl\:rounded-\[200px\] {
+                border-radius: 200px
+            }
+
+            .xl\:px-0 {
+                padding-left: 0px;
+                padding-right: 0px
+            }
+
+            .xl\:px-\[120px\] {
+                padding-left: 120px;
+                padding-right: 120px
+            }
+
+            .xl\:px-\[327px\] {
+                padding-left: 327px;
+                padding-right: 327px
+            }
+
+            .xl\:px-\[35px\] {
+                padding-left: 35px;
+                padding-right: 35px
+            }
+
+            .xl\:px-\[75px\] {
+                padding-left: 75px;
+                padding-right: 75px
+            }
+
+            .xl\:px-\[80px\] {
+                padding-left: 80px;
+                padding-right: 80px
+            }
+
+            .xl\:py-\[16px\] {
+                padding-top: 16px;
+                padding-bottom: 16px
+            }
+
+            .xl\:py-\[20px\] {
+                padding-top: 20px;
+                padding-bottom: 20px
+            }
+
+            .xl\:py-\[50px\] {
+                padding-top: 50px;
+                padding-bottom: 50px
+            }
+
+            .xl\:py-\[80px\] {
+                padding-top: 80px;
+                padding-bottom: 80px
+            }
+
+            .xl\:pb-\[142px\] {
+                padding-bottom: 142px
+            }
+
+            .xl\:pb-\[80px\] {
+                padding-bottom: 80px
+            }
+
+            .xl\:pl-\[165px\] {
+                padding-left: 165px
+            }
+
+            .xl\:pt-\[100px\] {
+                padding-top: 100px
+            }
+
+            .xl\:pt-\[130px\] {
+                padding-top: 130px
+            }
+
+            .xl\:pt-\[192px\] {
+                padding-top: 192px
+            }
+
+            .xl\:text-left {
+                text-align: left
+            }
+
+            .xl\:text-center {
+                text-align: center
+            }
+
+            .xl\:text-2xl {
+                font-size: 1.5rem;
+                line-height: 2rem
+            }
+
+            .xl\:text-\[100px\] {
+                font-size: 100px
+            }
+
+            .xl\:text-\[120px\] {
+                font-size: 120px
+            }
+
+            .xl\:text-\[20px\] {
+                font-size: 20px
+            }
+
+            .xl\:text-\[22px\] {
+                font-size: 22px
+            }
+
+            .xl\:text-\[24px\] {
+                font-size: 24px
+            }
+
+            .xl\:text-\[26px\] {
+                font-size: 26px
+            }
+
+            .xl\:text-\[28px\] {
+                font-size: 28px
+            }
+
+            .xl\:text-\[30px\] {
+                font-size: 30px
+            }
+
+            .xl\:text-\[34px\] {
+                font-size: 34px
+            }
+
+            .xl\:text-\[36px\] {
+                font-size: 36px
+            }
+
+            .xl\:text-\[38px\] {
+                font-size: 38px
+            }
+
+            .xl\:text-\[46px\] {
+                font-size: 46px
+            }
+
+            .xl\:text-\[48px\] {
+                font-size: 48px
+            }
+
+            .xl\:text-\[50px\] {
+                font-size: 50px
+            }
+
+            .xl\:text-\[56px\] {
+                font-size: 56px
+            }
+
+            .xl\:text-\[62px\] {
+                font-size: 62px
+            }
+
+            .xl\:text-\[90px\] {
+                font-size: 90px
+            }
+
+            .xl\:leading-\[38px\] {
+                line-height: 38px
+            }
+
+            .even\:xl\:mt-\[102px\]:nth-child(even) {
+                margin-top: 102px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <style>
+        body {
+            background-color: #fff
+        }
+
+        * ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1)
+        }
+
+        * ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2)
+        }
+
+        * ::-webkit-scrollbar {
+            width: 10px
+        }
+
+
+        [data-gjs-type="wrapper"] {
+            min-height: 100vh;
+            padding-top: 0.001em;
+        }
+
+        .gjs-dashed *[data-gjs-highlightable] {
+            outline: 1px dashed rgba(170, 170, 170, 0.7);
+            outline-offset: -2px;
+        }
+
+        .gjs-selected {
+            outline: 2px solid #3b97e3 !important;
+            outline-offset: -2px;
+        }
+
+        .gjs-selected-parent {
+            outline: 2px solid #ffca6f !important
+        }
+
+        .gjs-no-select {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+        }
+
+        .gjs-freezed {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .gjs-no-pointer {
+            pointer-events: none;
+        }
+
+        .gjs-plh-image {
+            background: #f5f5f5;
+            border: none;
+            height: 100px;
+            width: 100px;
+            display: block;
+            outline: 3px solid #ffca6f;
+            cursor: pointer;
+            outline-offset: -2px
+        }
+
+        .gjs-grabbing {
+            cursor: grabbing;
+            cursor: -webkit-grabbing;
+        }
+
+        .gjs-is__grabbing {
+            overflow-x: hidden;
+        }
+
+        .gjs-is__grabbing,
+        .gjs-is__grabbing * {
+            cursor: grabbing !important;
+        }
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+    </style>
+    <div id="if6i" data-gjs-type="wrapper" draggable="true">
+        <base id="ifeb" data-gjs-type="default" href="https://api.vesey.vn/templates/">
+        <meta id="ijfk" data-gjs-type="default" charset="UTF-8">
+        <meta id="iorj" data-gjs-type="default" name="viewport" content="width=device-width, initial-scale=1.0">
+        <link id="i2vt" data-gjs-type="default" rel="preconnect" href="https://fonts.googleapis.com">
+        <link id="ioy4" data-gjs-type="default" rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <div id="ikx2" data-gjs-type="default" data-uuid="69b3835fcd764" draggable="true">
+            <header class="relative overflow-hidden">
+        <img src="vs-template-3/save-date-bg.png" alt="bg" class="w-full object-cover" />
+        <div class="absolute w-full h-full top-0 left-0 z-10">
+            <div class="flex gap-x-2 h-full items-center">
+                <div class="flex-1 text-center">
+                    <div class="w-full xl:pl-[165px]">
+                        <div class="font-elsie text-[20px] xl:text-[50px] xxl:text-[100px] text-tl3red" data-editable="true">SAVE THE DATE</div>
+                        <div class="font-corinthia text-[30px] md:text-[50px] xl:text-[120px] text-tl3green leading-[1]">
+                            <div data-editable="true">Jean</div>
+                            <img src="vs-template-3/double-hear.png" alt="heart" class="inline-block xl:w-auto w-[30px] md:w-[50px]" />
+                            <div data-editable="true">John</div>
+                        </div>
+                        <!-- WEDDING DATE LINE - with data-editdate added -->
+                        <div class="text-[14px] md:text-[20px] lg:text-[24px] xxl:text-[48px] text-tl3blue font-dosis" data-editable="true" data-editdate-trigger="data-date">
+                            We're Getting Married,
+                            <span data-editdate="data-date" data-editdate-format="DD/MM/YYYY" data-editdate-value="25 · 12 · 2025">12/25/2025</span>
+                        </div>
+
+                        <!-- HIDDEN FIELDS FOR DATE (IMPORTANT) -->
+                        <span data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD" data-editdate-value="25 · 12 · 2025" style="display:none">25</span>
+                        <span data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MM" data-editdate-value="25 · 12 · 2025" style="display:none">12</span>
+                        <span data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY" data-editdate-value="25 · 12 · 2025" style="display:none">2025</span>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <div class="w-full xl:pt-[130px] relative inline-block">
+                        <img src="vs-template-3/hero.jpg" alt="hero" class="lg:max-w-[90%] max-h-[869px] aspect-[853/708] -rotate-12 object-cover [clip-path:polygon(-41%_0,50%_91%,141%_0)] [mask:radial-gradient(at_70%_31%,#000_29%,#0000_30%),radial-gradient(at_30%_31%,#000_29%,#0000_30%),linear-gradient(#000_0_0)_bottom/100%_50%_no-repeat]" />
+                        <div class="absolute bottom-[10px] lg:bottom-[20px] right-[30px] lg:right-[50px] xl:right-[20%]">
+                            <img src="vs-template-3/heart.png" alt="heart" class="w-[40px] md:w-[100px] xl:w-auto" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute top-[95px] left-0"><img src="vs-template-3/leaf-1.png" class="xl:w-auto w-[100px]" /></div>
+        <div class="absolute bottom-[-80px] right-0"><img src="vs-template-3/leaf-2.png" class="xl:w-auto w-[100px]" /></div>
+    </header>
+            <div id="i4xp7" data-gjs-type="default" data-hidable="true" data-movable="true" data-uuid="69b3835fcd801"
+                class="relative flex items-center justify-center py-[40px] gap-[15px] xl:gap-[75px] px-[30px]">
+                <div id="iqc7g" data-gjs-type="default" data-uuid="69b3835fcd808" class="text-center">
+                    <div id="itsjb" data-gjs-type="default" data-uuid="69b3835fcd80f"
+                        class="relative group inline-block">
+                        <div id="i8tc5" data-gjs-type="default" data-uuid="69b3835fcd816"
+                            class="overflow-hidden [border-top-left-radius:999px] [border-top-right-radius:999px] [border-bottom-left-radius:999px] [border-bottom-right-radius:999px] text-center xl:text-left">
+                            <img id="imunl" data-gjs-type="image" src="vs-template-3/b-1.png" data-editable="true"
+                                alt="" data-uuid="69b3835fcd81d"
+                                class="aspect-[2/3] max-w-[165px] md:max-w-[350px] xl:max-w-[600px] xl:h-auto object-cover xl:w-auto inline-block">
+                        </div>
+                        <div id="i4v59" data-gjs-type="default" data-uuid="69b3835fcd824"
+                            class="group-hover:opacity-100 absolute w-[92%] h-[92%] bg-[rgba(0,67,105,0.7)] top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] [border-top-left-radius:999px] [border-top-right-radius:999px] [border-bottom-left-radius:999px] [border-bottom-right-radius:999px] text-center xl:pt-[100px] xl:px-[80px] p-[10px] md:p-[20px] w-[260px] opacity-0 duration-100">
+                            <p id="iz9qt" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcd82b"
+                                class="text-[12px] xl:text-[48px] text-[#fff]">
+                                The Groom
+                            </p>
+                            <div id="iz6vx" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcd832"
+                                class="font-corinthia text-[28px] md:text-[50px] xl:text-[90px] text-[#E5DDC8] leading-[1]">
+                                John
+                            </div>
+                            <div id="i8at9" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcd839"
+                                class="text-[12px] md:text-[15px] xl:text-[26px] xl:leading-[38px] text-[#F9F8F4] xl:mt-[10px]">
+                                A kind and quiet soul who always cherishes love and family.
+                                For him: "Family is the strongest foundation and the most peaceful
+                                harbor there is for anyone in this world."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="isbg2" data-gjs-type="default" data-uuid="69b3835fcd840"
+                    class="text-center xl:text-left my-[50px] xl:my-0"><img id="i9neb" data-gjs-type="image"
+                        src="vs-template-3/heart-1.png" alt="" data-uuid="69b3835fcd848"
+                        class="w-[32px] lg:w-auto inline-block"></div>
+                <div id="i8ah6" data-gjs-type="default" data-uuid="69b3835fcd84f" class="text-center">
+                    <div id="ieaaj" data-gjs-type="default" data-uuid="69b3835fcd856"
+                        class="relative group inline-block">
+                        <div id="ihnxz" data-gjs-type="default" data-uuid="69b3835fcd85d"
+                            class="overflow-hidden [border-top-left-radius:999px] [border-top-right-radius:999px] [border-bottom-left-radius:999px] [border-bottom-right-radius:999px] text-center xl:text-left">
+                            <img id="i94m8" data-gjs-type="image" src="vs-template-3/b-2.png" data-editable="true"
+                                alt="" data-uuid="69b3835fcd865"
+                                class="aspect-[2/3] max-w-[165px] md:max-w-[350px] xl:max-w-[600px] xl:h-auto object-cover xl:w-auto inline-block">
+                        </div>
+                        <div id="i66pv" data-gjs-type="default" data-uuid="69b3835fcd892"
+                            class="group-hover:opacity-100 absolute w-[92%] h-[92%] bg-[rgba(0,67,105,0.7)] top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] [border-top-left-radius:999px] [border-top-right-radius:999px] [border-bottom-left-radius:999px] [border-bottom-right-radius:999px] text-center xl:pt-[100px] xl:px-[80px] p-[10px] md:p-[20px] w-[260px] opacity-0 duration-100">
+                            <p id="iw0k1" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcd899"
+                                class="text-[12px] xl:text-[48px] text-[#fff]">
+                                The Bride
+                            </p>
+                            <div id="in2zb" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcd8a0"
+                                class="font-corinthia text-[28px] md:text-[50px] xl:text-[90px] text-[#E5DDC8] leading-[1]">
+                                Jean
+                            </div>
+                            <div id="iwi2k" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcd8a8"
+                                class="text-[12px] md:text-[15px] xl:text-[26px] xl:leading-[38px] text-[#F9F8F4] xl:mt-[10px]">
+                                A talkative yet introspective soul who loves animated films,
+                                gardening, and nature. She dreams of having a small flower garden
+                                of her own to nurture and care for.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="i4l58" data-gjs-type="default" data-hidable="true" data-movable="true" data-uuid="69b3835fcd8b0"
+                class="relative" draggable="true">
+                <div id="i1xaf" data-gjs-type="default" data-uuid="69b3835fcd8b8"><img id="ie61i" data-gjs-type="image"
+                        src="vs-template-3/cd-bg.png" alt="" data-uuid="69b3835fcd8bf"
+                        class="h-[100px] xl:h-[200px] w-full object-cover"></div>
+                <div id="i9duf" data-gjs-type="default" data-uuid="69b3835fcd8c8"
+                    class="flex items-center absolute justify-center w-full h-full top-0 left-0 bg-[rgba(219,31,72,0.8)]"
+                    draggable="true">
+                    <div id="i8vql" data-gjs-type="default" data-uuid="69b3835fcd8d0"
+                        class="flex gap-[10px] md:gap-[55px] items-center justify-center text-center leading-[1]"
+                        draggable="true">
+                        <div id="icx2v" data-gjs-type="default" data-uuid="69b3835fcd8d8" draggable="true" class="">
+                            <div id="i51pq" data-gjs-type="text" data-uuid="69b3835fcd8e0"
+                                class="vs-time-days font-elsie font-black text-[35px] xl:text-[50px] text-[#EAC894]"
+                                contenteditable="false" draggable="true">888838485
+                            </div>
+                            <div id="i4xlu" data-gjs-type="text" data-uuid="69b3835fcd8e9"
+                                class="text-white font-dosis font-normal text-[18px] xl:text-[24px] mt-[15px]"
+                                contenteditable="false" draggable="true">
+                                Days
+                            </div>
+                        </div>
+                        <div id="i33ra" data-gjs-type="text" data-uuid="69b3835fcd8f2"
+                            class="font-elsie text-[30px] xl:text-[62px] text-[#EAC894]">
+                            :
+                        </div>
+                        <div id="il3tk" data-gjs-type="default" data-uuid="69b3835fcd90c" class="" draggable="true">
+                            <div id="iglhr" data-gjs-type="text" data-uuid="69b3835fcd915"
+                                class="vs-time-hours font-elsie font-black text-[35px] xl:text-[50px] text-[#EAC894]"
+                                contenteditable="false" draggable="true">88888</div>
+                            <div id="ir0lu" data-gjs-type="text" data-uuid="69b3835fcd91e"
+                                class="text-white font-dosis font-normal text-[18px] xl:text-[24px] mt-[15px]">
+                                Hours
+                            </div>
+                        </div>
+                        <div id="it1bj" data-gjs-type="text" data-uuid="69b3835fcd927"
+                            class="font-elsie text-[30px] xl:text-[62px] text-[#EAC894]">
+                            :
+                        </div>
+                        <div id="i160b" data-gjs-type="default" data-uuid="69b3835fcd930" draggable="true">
+                            <div id="i7xvk" data-gjs-type="text" data-uuid="69b3835fcd939"
+                                class="vs-time-minutes font-elsie font-black text-[35px] xl:text-[50px] text-[#EAC894]"
+                                contenteditable="false" draggable="true">88888</div>
+                            <div id="icgyb" data-gjs-type="text" data-uuid="69b3835fcd941"
+                                class="text-white font-dosis font-normal text-[18px] xl:text-[24px] mt-[15px]">
+                                Minutes
+                            </div>
+                        </div>
+                        <div id="ib9co" data-gjs-type="text" data-uuid="69b3835fcd94a"
+                            class="font-elsie text-[30px] xl:text-[62px] text-[#EAC894]">
+                            :
+                        </div>
+                        <div id="i4l3f" data-gjs-type="default" data-uuid="69b3835fcd953" draggable="true" class="">
+                            <div id="ioy8p" data-gjs-type="text" data-uuid="69b3835fcd95c"
+                                class="vs-time-seconds font-elsie font-black text-[35px] xl:text-[50px] text-[#EAC894]"
+                                contenteditable="false" draggable="true">8810
+                            </div>
+                            <div id="iieuo" data-gjs-type="text" data-uuid="69b3835fcd966"
+                                class="text-white font-dosis font-normal text-[18px] xl:text-[24px] mt-[15px]">
+                                Seconds
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="iqe0m" data-gjs-type="default" data-hidable="true" data-movable="true" data-uuid="69b3835fcd96f"
+                class="xxl:flex justify-center relative xl:pb-[142px] pt-[25px] xl:pt-[192px] px-[25px] md:px-0">
+                <div id="iu666" data-gjs-type="default" data-uuid="69b3835fcd979"
+                    class="xxl:absolute top-[82px] left-[120px] xxl:mb-0 mb-[40px] text-center xxl:text-left">
+                    <div id="ivm6z" data-gjs-type="default" data-uuid="69b3835fcd982"
+                        class="xxl:[border-bottom-left-radius:999px] xxl:[border-bottom-right-radius:999px] inline-block overflow-hidden">
+                        <img id="ieqi5" data-gjs-type="image" src="vs-template-3/c-1.png" data-editable="true" alt=""
+                            data-uuid="69b3835fcd98b"
+                            class="inline-block lg:w-auto aspect-[345/478] w-auto h-auto max-w-[345px] max-h-[478px] object-cover">
+                    </div>
+                </div>
+                <div id="i0593" data-gjs-type="default" data-uuid="69b3835fcd995" class="text-center mt-[30px] xl:mt-0">
+                    <div id="iwj6i" data-gjs-type="default" data-uuid="69b3835fcd99f"
+                        class="flex text-[17px] xl:text-[26px]">
+                        <div id="i5fpj" data-gjs-type="default" data-uuid="69b3835fcd9a9" class="flex-1">
+                            <div id="i8dkt" data-gjs-type="default" data-uuid="69b3835fcd9b2">
+                                <div id="i4nsh" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcd9bc"
+                                    class="font-bold">
+                                    GROOM'S FAMILY
+                                </div>
+                                <div id="ihmlj" data-gjs-type="default" data-uuid="69b3835fcd9c7"><span id="i87hop"
+                                        data-gjs-type="text" data-editable="true" data-uuid="69b3835fcd9d1">Mr. Robert
+                                        Smith</span><br id="ipea6t" data-gjs-type="default"
+                                        data-uuid="69b3835fcd9db"><span id="i9umrw" data-gjs-type="text"
+                                        data-editable="true" data-uuid="69b3835fcd9e5">Mrs. Emily Smith</span></div>
+                            </div>
+                        </div>
+                        <div id="ih8y8k" data-gjs-type="default" data-uuid="69b3835fcd9ef" class="flex-1">
+                            <div id="i2kw1z" data-gjs-type="default" data-uuid="69b3835fcd9f9">
+                                <div id="iqopf8" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcda04"
+                                    class="font-bold">
+                                    BRIDE'S FAMILY
+                                </div>
+                                <div id="iq28ch" data-gjs-type="default" data-uuid="69b3835fcda0e"><span id="iy8l4o"
+                                        data-gjs-type="text" data-editable="true" data-uuid="69b3835fcda19">Mr. James
+                                        Doe</span><br id="iih15l" data-gjs-type="default"
+                                        data-uuid="69b3835fcda24"><span id="iume5e" data-gjs-type="text"
+                                        data-editable="true" data-uuid="69b3835fcda2e">Mrs. Sarah Doe</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="iaij8f" data-gjs-type="default" data-uuid="69b3835fcdaac"
+                        class="text-[17px] xl:text-[26px] my-[50px]">
+                        <div id="iu0ngy" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdab7"
+                            class="text-tl3red font-bold">
+                            CORDIALLY INVITE YOU
+                        </div>
+                        <div id="ik3ocp" data-gjs-type="default" data-uuid="69b3835fcdac2"
+                            class="font-bold justify-center flex-wrap text-center flex gap-x-2">
+                            <div id="iuc788" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdacd"
+                                class="vs-attendance-name-text">
+                                You and Your Family
+                            </div>
+                        </div>
+                        <div id="iyyii9" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdad9"
+                            class="text-[20px] font-corinthia xl:text-[38px]">
+                            (To celebrate the wedding of our beloved children)
+                        </div>
+                    </div>
+                    <div id="ih1crg" data-gjs-type="default" data-uuid="69b3835fcdae4"
+                        class="flex gap-[10px] md:gap-[50px] justify-center text-[35px] xl:text-[56px] font-corinthia text-tl3green leading-[1] items-center">
+                        <div id="imbo5j" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdaef">
+                            John<br id="i1kidu" data-gjs-type="default" data-uuid="69b3835fcdafa">Smith
+                        </div>
+                        <div id="ivdxie" data-gjs-type="default" data-uuid="69b3835fcdb05"><img id="i6e8ly"
+                                data-gjs-type="image" src="vs-template-3/d-heart.png" data-editable="true" alt=""
+                                data-uuid="69b3835fcdb10" class="inline-block object-cover w-[50px]"></div>
+                        <div id="i3zh4q" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdb1c">
+                            Jean<br id="ih5pnj" data-gjs-type="default" data-uuid="69b3835fcdb27">Doe
+                        </div>
+                    </div>
+                    <div id="ign4lt" data-gjs-type="default" data-uuid="69b3835fcdb32"
+                        class="text-[16px] xl:text-[22px] mt-[50px]"><span id="ics9zf" data-gjs-type="text"
+                            data-editable="true" data-uuid="69b3835fcdb3e" class="font-bold">The ceremony begins at 9:00
+                            AM</span><br id="if0w31" data-gjs-type="default" data-uuid="69b3835fcdb4b"><span id="iqnmv4"
+                            data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdb56" class="font-bold">Wednesday,
+                            June 9, 2023</span><br id="i063el" data-gjs-type="default"
+                            data-uuid="69b3835fcdb63"><span id="idp0eq" data-gjs-type="text" data-editable="true"
+                            data-uuid="69b3835fcdb6f" class="font-corinthia text-[20px] xl:text-[30px] mt-4 block">(Corresponding
+                            to May 12, 2023 on the Lunar Calendar)</span><br id="i651lv" data-gjs-type="default"
+                            data-uuid="69b3835fcdb7c"><span id="i7ahur" data-gjs-type="text" data-editable="true"
+                            data-uuid="69b3835fcdb88" class="font-bold">At the Groom's Family Residence:</span><br id="ifmn2d"
+                            data-gjs-type="default"
+                            data-uuid="69b3835fcdb94"><span id="iw10q2" data-gjs-type="text"
+                            data-editable="true" data-uuid="69b3835fcdba0" class="font-bold">Lê Quang Đạo, An Đông,
+                            Huế City, Thừa Thiên Huế, Vietnam </span><br id="invhpg" data-gjs-type="default"
+                            data-uuid="69b3835fcdbac"><span id="ia961m" data-gjs-type="text" data-editable="true"
+                            data-uuid="69b3835fcdbb8" class="font-corinthia text-[20px] xl:text-[30px]">
+                            Your presence would be the greatest honor for our family!
+                        </span></div>
+                </div>
+                <div id="i2y4ee" data-gjs-type="default" data-uuid="69b3835fcdbc5"
+                    class="xxl:absolute bottom-[82px] xxl:mt-0 right-[120px] text-center xxl:text-left mt-[50px]">
+                    <div id="i6pjtn" data-gjs-type="default" data-uuid="69b3835fcdbd2"
+                        class="xxl:[border-top-left-radius:999px] xxl:[border-top-right-radius:999px] inline-block overflow-hidden">
+                        <img id="i1d6f5" data-gjs-type="image" src="vs-template-3/c-2.png" data-editable="true" alt=""
+                            data-uuid="69b3835fcdbde"
+                            class="inline-block lg:w-auto aspect-[345/478] w-auto h-auto max-w-[345px] max-h-[478px] object-cover">
+                    </div>
+                </div>
+            </div>
+            <div id="ialrte" data-gjs-type="default" data-hidable="true" data-movable="true" data-uuid="69b3835fcdbec">
+                <div id="i1mi3l" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdbf8"
+                    class="font-elsie text-tl3red text-[30px] xl:text-[56px] text-center py-[17px] my-[30px] lg:mt-[100px] lg:mb-[100px] xl:mb-0">
+                    OUR LOVE STORY
+                </div>
+                <div id="i4q3yh" data-gjs-type="default" data-uuid="69b3835fcdc05"
+                    class="flex flex-col gap-y-16 xl:gap-y-32 px-[25px] md:px-[100px] xl:px-[327px] xl:py-[80px]">
+                    <div id="ih200u" data-gjs-type="default" data-copyable="true" data-movable="true"
+                        data-removable="true" data-uuid="69b3835fcdc12" class="flex flex-col lg:flex-row">
+                        <div id="i4ywq9" data-gjs-type="default" data-uuid="69b3835fcdc1f"
+                            class="flex-1 lg:translate-x-[25px] relative z-10">
+                            <div id="igqpaa" data-gjs-type="default" data-uuid="69b3835fcdc2c"
+                                class="overflow-hidden [border-top-left-radius:999px] [border-top-right-radius:999px] lg:[border-bottom-left-radius:999px] lg:[border-bottom-right-radius:999px] text-center text-left">
+                                <img id="iedlni" data-gjs-type="image" src="vs-template-3/os-1.png" data-editable="true"
+                                    alt="" data-uuid="69b3835fcdc3a"
+                                    class="xl:h-auto inline-block object-cover aspect-[462/617]"></div>
+                        </div>
+                        <div id="iw5i6t" data-gjs-type="default" data-uuid="69b3835fcdc48"
+                            class="xl:translate-x-[-25px] flex-1 xl:text-center">
+                            <div id="isp0ns" data-gjs-type="default" data-uuid="69b3835fcdc55"
+                                class="border border-tl3green lg:[border-top-left-radius:999px] lg:[border-top-right-radius:999px] [border-bottom-left-radius:999px] [border-bottom-right-radius:999px] h-full px-[40px] md:px-[55px] lg:px-[95px] xl:px-[75px] pt-[10px] lg:pt-[30px]">
+                                <div id="imh1rx" data-gjs-type="default" data-uuid="69b3835fcdc62"
+                                    class="text-tl3green font-elsie font-black leading-[1]">
+                                    <div id="ig7vwo" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdc6f"
+                                        class="text-[20px] md:text-[30px] xl:text-[50px] text-center">
+                                        10
+                                    </div>
+                                    <div id="ib1daf" data-gjs-type="default" data-uuid="69b3835fcdc7d"
+                                        class="w-[80px] xl:w-[226px] bg-tl3green h-[1px] mx-auto my-[10px]"></div>
+                                    <div id="i4ln9q" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdc89"
+                                        class="text-[14px] md:text-[20px] xl:text-[34px] text-center">
+                                        October, 2022
+                                    </div>
+                                </div>
+                                <div id="isev41" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdc96"
+                                    class="font-corinthia text-[20px] md:text-[35px] lg:text-[56px] text-tl3red leading-[1] mt-[20px]">
+                                    First Meeting
+                                </div>
+                                <div id="iwimqy" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdca4"
+                                    class="text-[12px] md:text-[15px] pb-[50px] xl:text-[20px] text-center lg:text-left">
+                                    A cheerful, outgoing person who prefers face-to-face conversations
+                                    and never imagined falling for someone online. But after meeting
+                                    him on Facebook, everything changed. One day, sharing random
+                                    thoughts in a story, she started chatting with a stranger—never
+                                    knowing they would one day build a life together.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="ipki0m" data-gjs-type="default" data-copyable="true" data-movable="true"
+                        data-removable="true" data-uuid="69b3835fcdcb2" class="flex lg:flex-row flex-col">
+                        <div id="izmf44" data-gjs-type="default" data-uuid="69b3835fcdcc1"
+                            class="flex-1 lg:translate-x-[25px] xl:text-center">
+                            <div id="ikl806" data-gjs-type="default" data-uuid="69b3835fcdccf"
+                                class="border border-tl3green [border-top-left-radius:999px] [border-top-right-radius:999px] lg:[border-bottom-left-radius:999px] lg:[border-bottom-right-radius:999px] h-full px-[40px] md:px-[55px] lg:px-[95px] xl:px-[75px] pt-[30px]">
+                                <div id="ii61ln" data-gjs-type="default" data-uuid="69b3835fcdcdc"
+                                    class="text-tl3green font-elsie font-black leading-[1]">
+                                    <div id="ioftmg" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdcfc"
+                                        class="text-[20px] md:text-[30px] xl:text-[50px] text-center">
+                                        11
+                                    </div>
+                                    <div id="i6hguj" data-gjs-type="default" data-uuid="69b3835fcdd0b"
+                                        class="w-[80px] xl:w-[226px] bg-tl3green h-[1px] mx-auto my-[10px]"></div>
+                                    <div id="ipjb3n" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdd19"
+                                        class="text-[14px] md:text-[20px] xl:text-[34px] text-center">
+                                        October, 2022
+                                    </div>
+                                </div>
+                                <div id="imld6g" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdd29"
+                                    class="font-corinthia text-[20px] md:text-[35px] lg:text-[56px] text-tl3red leading-[1] mt-[20px]">
+                                    He Proposed
+                                </div>
+                                <div id="ihnxx9" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcdd38"
+                                    class="text-[12px] md:text-[15px] pb-[50px] xl:text-[20px] text-center lg:text-left">
+                                    After spending time together—talking, dating, sharing countless
+                                    moments and realizing how perfect they were for each other, one
+                                    evening, he confessed his love. He said he wanted to share
+                                    everything, experience everything, and enjoy their youth together.
+                                </div>
+                            </div>
+                        </div>
+                        <div id="iy3gkh" data-gjs-type="default" data-uuid="69b3835fcdd46" class="flex-1 relative z-10">
+                            <div id="i0v8va" data-gjs-type="default" data-uuid="69b3835fcdd54"
+                                class="overflow-hidden lg:[border-top-left-radius:999px] lg:[border-top-right-radius:999px] [border-bottom-left-radius:999px] [border-bottom-right-radius:999px] text-center text-left">
+                                <img id="i4lmbf" data-gjs-type="image" src="vs-template-3/dating.jpeg"
+                                    data-editable="true" alt="" data-uuid="69b3835fcdd63"
+                                    class="xl:h-auto inline-block object-cover aspect-[462/617]"></div>
+                        </div>
+                    </div>
+                    <div id="in751g" data-gjs-type="default" data-copyable="true" data-movable="true"
+                        data-removable="true" data-uuid="69b3835fcdd73" class="flex flex-col lg:flex-row">
+                        <div id="iwi86t" data-gjs-type="default" data-uuid="69b3835fcdd82"
+                            class="flex-1 lg:translate-x-[25px] relative z-10">
+                            <div id="ifpxnx" data-gjs-type="default" data-uuid="69b3835fcdd92"
+                                class="overflow-hidden [border-top-left-radius:999px] [border-top-right-radius:999px] lg:[border-bottom-left-radius:999px] lg:[border-bottom-right-radius:999px] text-center text-left">
+                                <img id="idfjx6" data-gjs-type="image" src="vs-template-3/proposal.jpeg"
+                                    data-editable="true" alt="" data-uuid="69b3835fcdda1"
+                                    class="xl:h-auto inline-block object-cover aspect-[462/617]"></div>
+                        </div>
+                        <div id="ixkv5l" data-gjs-type="default" data-uuid="69b3835fcddb0"
+                            class="xl:translate-x-[-25px] flex-1 xl:text-center">
+                            <div id="igkfn4" data-gjs-type="default" data-uuid="69b3835fcddbf"
+                                class="border border-tl3green lg:[border-top-left-radius:999px] lg:[border-top-right-radius:999px] [border-bottom-left-radius:999px] [border-bottom-right-radius:999px] h-full px-[40px] md:px-[55px] lg:px-[95px] xl:px-[75px] pt-[5px] lg:pt-[30px]">
+                                <div id="ivuspo" data-gjs-type="default" data-uuid="69b3835fcddce"
+                                    class="text-tl3green font-elsie font-black leading-[1]">
+                                    <div id="i4seb6" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcddde"
+                                        class="text-[20px] md:text-[30px] xl:text-[50px] text-center">
+                                        10
+                                    </div>
+                                    <div id="ippwkj" data-gjs-type="default" data-uuid="69b3835fcddef"
+                                        class="w-[80px] xl:w-[226px] bg-tl3green h-[1px] mx-auto my-[10px]"></div>
+                                    <div id="i8s926" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcddfe"
+                                        class="text-[14px] md:text-[20px] xl:text-[34px] text-center">
+                                        October, 2022
+                                    </div>
+                                </div>
+                                <div id="iabk3z" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcde0d"
+                                    class="font-corinthia text-[20px] md:text-[35px] lg:text-[56px] text-tl3red leading-[1] mt-[20px]">
+                                    Moving In Together
+                                </div>
+                                <div id="ieqwcc" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcde1d"
+                                    class="text-[12px] md:text-[15px] pb-[50px] xl:text-[20px] text-center lg:text-left">
+                                    They went out to eat at an empty restaurant—she thought it was just
+                                    a normal dinner. Then suddenly, he got down on one knee and asked,
+                                    "Would you have dinner with me for the rest of our lives?" She laughed,
+                                    thinking it was a joke—until he pulled out a ring. She laughed, she
+                                    cried, and she said yes.
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- CALENDAR SECTION -->
+    <section class="py-section-gap-mobile md:py-section-gap-desktop px-gutter" id="SECTION_CALENDAR" style="padding: 80px 24px;">
+        <div class="max-w-content-max-width mx-auto">
+            <div class="calendar-wrap" data-editdate-trigger="data-date">
+                <span class="calendar-month" data-editable="calendar-month" data-editdate="data-date" data-editdate-format="MONTH_EN YYYY" data-editdate-value="25 · 12 · 2025">December 2025</span>
+                <span data-editable="calendar-day" data-editdate="data-date" data-editdate-format="DD" data-editdate-value="25 · 12 · 2025" style="display:none">25</span>
+                <span data-editable="calendar-year" data-editdate="data-date" data-editdate-format="YYYY" data-editdate-value="25 · 12 · 2025" style="display:none">2025</span>
+                <div class="calendar-grid" data-editdate-trigger="data-date">
+                    <!-- Will be generated by script -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- EVENT SECTION (with data-editdate) -->
+    <section class="py-section-gap-mobile md:py-section-gap-desktop px-gutter bg-surface-container-low" id="event">
+        <div class="text-center mb-16 relative z-10">
+            <p class="text-headline-sm font-headline-sm italic text-primary-container mb-2" data-editable="event-sub">Our Wedding</p>
+            <h2 class="text-display-lg-mobile md:text-headline-md font-headline-md tracking-widest uppercase" data-editable="event-title">When &amp; Where</h2>
+        </div>
+        <div class="max-w-content-max-width mx-auto">
+            <div class="bg-surface rounded-xl overflow-hidden border border-outline-variant/20 shadow-sm max-w-md mx-auto">
+                <div class="h-48 overflow-hidden">
+                    <img class="w-full h-full object-cover" src="https://images.pexels.com/photos/15242526/pexels-photo-15242526.jpeg?auto=compress&cs=tinysrgb&w=600" alt="venue" />
+                </div>
+                <div class="p-8 text-center">
+                    <h3 class="text-headline-sm font-headline-sm italic mb-3" data-editable="event-name">The Ceremony</h3>
+                    <p class="text-body-md font-body-md text-on-surface-variant mb-1" data-editable="event-date" data-editdate-trigger="data-date">
+                        <span data-editdate="data-date" data-editdate-format="DD/MM/YYYY" data-editdate-value="25 · 12 · 2025">25/12/2025</span>
+                    </p>
+                    <p class="text-body-md font-body-md text-on-surface-variant mb-4" data-editable="event-time">1:00 PM – 3:30 PM</p>
+                    <p class="text-body-md font-body-md text-on-surface-variant mb-1" data-editable="location-addr">4317 Wadlington Ave</p>
+                    <p class="text-body-md font-body-md text-on-surface-variant mb-4" data-editable="location-city">Manchester, Kentucky 40962</p>
+                    <p class="text-body-md font-body-md text-on-surface-variant mb-6" data-editable="event-phone">+1 234-567-8910</p>
+                     <div id="irplxh" data-gjs-type="default" data-uuid="69b3835fce30e"
+                    class="text-center mt-[20px] xl:mt-[110px]">
+                    <a class="text-label-caps font-label-caps text-primary border-b border-primary/40 pb-1 hover:border-primary transition-colors direction-btn pulse"
+                       data-edit-map-href="map"
+                       href="https://www.google.com/maps/search/?api=1&query=4317+Wadlington+Ave+Manchester+KY"
+                       target="_blank"
+                       data-scroll
+                       rel="noopener"
+                       data-replace-href="https://maps.app.goo.gl/example"
+                       data-editable="invite-cta">See Location</a>
+                       </div>
+                </div>
+                <div class="px-8 pb-8">
+                    <iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" data-edit-map="map"
+                       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.1!2d-83.8!3d37.16!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDEwJzI1LjIiTiA4M8KwNDgnNDguMCJX!5e0!3m2!1svi!2s!4v1"
+                       style="width:100%;height:250px;border:0;display:block;border-radius:12px;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+            <div id="iqr2j3" data-gjs-type="default" data-hidable="true" data-movable="true" data-uuid="69b3835fcde2d"
+                class="relative py-[25px] xl:py-[80px] mt-[50px] xl:mt-[150px]">
+                <div id="ietl3y" data-gjs-type="default" data-uuid="69b3835fcde3d"
+                    class="absolute w-full h-full top-0 left-0 z-[-2]"><img id="i4n277" data-gjs-type="image"
+                        src="vs-template-3/g-bg.png" alt="" data-uuid="69b3835fcde4d"
+                        class="w-full h-full object-cover"></div>
+                <div id="iu4sug" data-gjs-type="default" data-uuid="69b3835fcde5d"
+                    class="absolute top-0 left-0 w-full h-full bg-[rgba(219,31,72,0.85)] z-[-1]"></div>
+                <div id="i2k4g9" data-gjs-type="text" data-editable="true" data-uuid="69b3835fcde6d"
+                    class="text-[25px] xl:text-[56px] font-elsie text-white leading-[1] text-center">
+                    WEDDING GALLERY
+                </div>
+                <div id="ij559f" data-gjs-type="default" data-uuid="69b3835fcde7e"
+                    class="px-[25px] flex flex-col xl:gap-y-14 gap-y-4 xl:px-[120px] mt-[25px] xl:mt-[80px]">
+                    <div id="idmi0p" data-gjs-type="default" data-copyable="true" data-movable="true"
+                        data-removable="true" data-uuid="69b3835fcde8e" class="flex gap-[10px] xl:gap-[40px]">
+                        <div id="ifwerv" data-gjs-type="default" data-copyable="true" data-removable="true"
+                            data-uuid="69b3835fcde9e" class="flex-1">
+                            <div id="infelv" data-gjs-type="default" data-uuid="69b3835fcdeae"
+                                class="overflow-hidden [border-top-left-radius:999px] [border-top-right-radius:999px]">
+                                <a id="ica3ej" data-gjs-type="default" href="vs-template-3/wg-1.png"
+                                    data-fancybox="gallery" data-uuid="69b3835fcdebe" class="fancybox"><img id="icvn8k"
+                                        data-gjs-type="image" src="vs-template-3/wg-1.png" data-editable="true" alt=""
+                                        data-uuid="69b3835fcdecf" class="aspect-[13/16] object-cover"></a></div>
+                        </div>
+                        <div id="i0r0kz" data-gjs-type="default" data-copyable="true" data-removable="true"
+                            data-uuid="69b3835fcdee1" class="flex-1">
+                            <div id="ij34zr" data-gjs-type="default" data-uuid="69b3835fcdef2"
+                                class="overflow-hidden [border-top-left-radius:999px] [border-top-right-radius:999px]">
+                                <a id="ifiy5t" data-gjs-type="default" href="vs-template-3/wg-2.png"
+                                    data-fancybox="gallery" data-uuid="69b3835fcdf03" class="fancybox"><img id="i1g036"
+                                        data-gjs-type="image" src="vs-template-3/wg-2.png" data-editable="true" alt=""
+                                        data-uuid="69b3835fcdf13" class="aspect-[13/16] object-cover"></a></div>
+                        </div>
+                        <div id="i3r4pf" data-gjs-type="default" data-copyable="true" data-removable="true"
+                            data-uuid="69b3835fcdf24" class="flex-1">
+                            <div id="i5iqu4" data-gjs-type="default" data-uuid="69b3835fcdf36"
+                                class="overflow-hidden [border-top-left-radius:999px] [border-top-right-radius:999px]">
+                                <a id="idn4hs" data-gjs-type="default" href="vs-template-3/wg-1.png"
+                                    data-fancybox="gallery" data-uuid="69b3835fcdf47" class="fancybox"><img id="isuj55"
+                                        data-gjs-type="image" src="vs-template-3/wg-1.png" data-editable="true" alt=""
+                                        data-uuid="69b3835fcdf58" class="aspect-[13/16] object-cover"></a></div>
+                        </div>
+                        <div id="iwjhvj" data-gjs-type="default" data-copyable="true" data-removable="true"
+                            data-uuid="69b3835fcdf6a" class="flex-1">
+                            <div id="i8mrrf" data-gjs-type="default" data-uuid="69b3835fcdf7b"
+                                class="overflow-hidden [border-top-left-radius:999px] [border-top-right-radius:999px]">
+                                <a id="ibwjql" data-gjs-type="default" href="vs-template-3/wg-2.png"
+                                    data-fancybox="gallery" data-uuid="69b3835fcdf8c" class="fancybox"><img id="i4m0ke"
+                                        data-gjs-type="image" src="vs-template-3/wg-2.png" data-editable="true" alt=""
+                                        data-uuid="69b3835fcdf9e" class="aspect-[13/16] object-cover"></a></div>
+                        </div>
+                    </div>
+                    <div id="iww42c" data-gjs-type="default" data-copyable="true" data-movable="true"
+                        data-removable="true" data-uuid="69b3835fcdfaf" class="flex gap-[10px] xl:gap-[40px]">
+                        <div id="igkcci" data-gjs-type="default" data-copyable="true" data-removable="true"
+                            data-uuid="69b3835fcdfc1" class="flex-1">
+                            <div id="i54zz7" data-gjs-type="default" data-uuid="69b3835fcdfd3"
+                                class="overflow-hidden [border-bottom-left-radius:999px] [border-bottom-right-radius:999px]">
+                                <a id="itzfva" data-gjs-type="default" href="vs-template-3/wg-3.png"
+                                    data-fancybox="gallery" data-uuid="69b3835fcdfe5" class="fancybox"><img id="izsqph"
+                                        data-gjs-type="image" src="vs-template-3/wg-3.png" data-editable="true" alt=""
+                                        data-uuid="69b3835fcdff7" class="aspect-[13/16] object-cover"></a></div>
+                        </div>
+                        <div id="ir6yjg" data-gjs-type="default" data-copyable="true" data-removable="true"
+                            data-uuid="69b3835fce009" class="flex-1">
+                            <div id="igr3ac" data-gjs-type="default" data-uuid="69b3835fce01b"
+                                class="overflow-hidden [border-bottom-left-radius:999px] [border-bottom-right-radius:999px]">
+                                <a id="i285x6" data-gjs-type="default" href="vs-template-3/wg-4.png"
+                                    data-fancybox="gallery" data-uuid="69b3835fce02d" class="fancybox"><img id="iosx1p"
+                                        data-gjs-type="image" src="vs-template-3/wg-4.png" data-editable="true" alt=""
+                                        data-uuid="69b3835fce03f" class="aspect-[13/16] object-cover"></a></div>
+                        </div>
+                        <div id="ib9gcj" data-gjs-type="default" data-copyable="true" data-removable="true"
+                            data-uuid="69b3835fce051" class="flex-1">
+                            <div id="ixcn7k" data-gjs-type="default" data-uuid="69b3835fce064"
+                                class="overflow-hidden [border-bottom-left-radius:999px] [border-bottom-right-radius:999px]">
+                                <a id="i1x3ai" data-gjs-type="default" href="vs-template-3/wg-3.png"
+                                    data-fancybox="gallery" data-uuid="69b3835fce074" class="fancybox"><img id="i6ngdb"
+                                        data-gjs-type="image" src="vs-template-3/wg-3.png" alt="" data-editable="true"
+                                        data-uuid="69b3835fce086" class="aspect-[13/16] object-cover"></a></div>
+                        </div>
+                        <div id="i59wf2" data-gjs-type="default" data-copyable="true" data-removable="true"
+                            data-uuid="69b3835fce099" class="flex-1">
+                            <div id="imr78g" data-gjs-type="default" data-uuid="69b3835fce0ab"
+                                class="overflow-hidden [border-bottom-left-radius:999px] [border-bottom-right-radius:999px]">
+                                <a id="i58xyz" data-gjs-type="default" href="vs-template-3/wg-4.png"
+                                    data-fancybox="gallery" data-uuid="69b3835fce0be" class="fancybox"><img id="i80jrn"
+                                        data-gjs-type="image" src="vs-template-3/wg-4.png" data-editable="true" alt=""
+                                        data-uuid="69b3835fce0de" class="aspect-[13/16] object-cover"></a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="ilk80g" data-gjs-type="default" data-hidable="true" data-movable="true" data-uuid="69b3835fce0f2"
+                class="mt-[30px] lg:mt-[110px] text-center">
+                <div id="ii5cgu" data-gjs-type="text" data-editable="true" data-uuid="69b3835fce105"
+                    class="font-elsie text-[30px] xl:text-[56px] leading-[1] text-tl3red">
+                    JOIN US
+                </div>
+                <div id="ip2lif" data-gjs-type="default" data-uuid="69b3835fce119"
+                    class="flex flex-wrap gap-x-4 flex-row gap-y-[60px] px-[25px] md:px-[120px] mt-[30px] xl:mt-[100px]">
+                    <div id="itfaaf" data-gjs-type="default" data-copyable="true" data-movable="true"
+                        data-removable="true" data-uuid="69b3835fce12b" class="flex-1">
+                        <div id="i1wl2c" data-gjs-type="default" data-uuid="69b3835fce13f"
+                            class="overflow-hidden [border-top-left-radius:999px] [border-top-right-radius:999px] [border-bottom-left-radius:999px] [border-bottom-right-radius:999px] border border-tl3green inline-block w-[135px] md:w-auto">
+                            <div id="it0zap" data-gjs-type="default" data-uuid="69b3835fce151"
+                                class="text-center xl:text-left"><img id="iz1eno" data-gjs-type="image"
+                                    src="vs-template-3/guest-invitation.jpeg" alt="" data-editable="true"
+                                    data-uuid="69b3835fce164"
+                                    class="inline-block xl:w-full aspect-[449/363] object-cover max-h-[363px]"></div>
+                            <div id="i9qllg" data-gjs-type="default" data-uuid="69b3835fce177"
+                                class="p-[10px] md:pt-[26px] md:pb-[30px] xl:pb-[80px] md:px-[45px]">
+                                <div id="it9u0x" data-gjs-type="text" data-editable="true" data-uuid="69b3835fce18a"
+                                    class="font-corinthia text-tl3green text-[20px] md:text-[60px] leading-[1]">
+                                    Receiving Guests
+                                </div>
+                                <div id="ivlyx8" data-gjs-type="text" data-editable="true" data-uuid="69b3835fce19d"
+                                    class="text-[10px] md:text-[20px] md:leading-[28px] mt-[10px]">
+                                    Monday, April 12, 2024, 5:00<br id="ipnq5d" data-gjs-type="default"
+                                        data-uuid="69b3835fce1b0">
+                                    PM – 5:30 PM<br id="iihof3" data-gjs-type="default" data-uuid="69b3835fce1c4">
+                                    Sông Mây Wedding Restaurant<br id="ileruw" data-gjs-type="default"
+                                        data-uuid="69b3835fce1d5">
+                                    Tel: 09233441**
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="il294f" data-gjs-type="default" data-copyable="true" data-movable="true"
+                        data-removable="true" data-uuid="69b3835fce1e7" class="flex-1">
+                        <div id="iertzg" data-gjs-type="default" data-uuid="69b3835fce1fa"
+                            class="overflow-hidden [border-top-left-radius:999px] [border-top-right-radius:999px] [border-bottom-left-radius:999px] [border-bottom-right-radius:999px] border border-tl3green inline-block w-[135px] md:w-auto">
+                            <div id="ivw1qi" data-gjs-type="default" data-uuid="69b3835fce20d"
+                                class="text-center xl:text-left"><img id="imom9n" data-gjs-type="image"
+                                    src="vs-template-3/lam-le.jpg" data-editable="true" alt="" data-uuid="69b3835fce220"
+                                    class="inline-block xl:w-full aspect-[449/363] object-cover max-h-[363px]"></div>
+                            <div id="ikqqik" data-gjs-type="default" data-uuid="69b3835fce232"
+                                class="p-[10px] md:pt-[26px] md:pb-[30px] xl:pb-[80px] md:px-[45px]">
+                                <div id="ijzfwj" data-gjs-type="text" data-editable="true" data-uuid="69b3835fce244"
+                                    class="font-corinthia text-tl3green text-[20px] md:text-[60px] leading-[1]">
+                                    The Ceremony
+                                </div>
+                                <div id="iocino" data-gjs-type="text" data-editable="true" data-uuid="69b3835fce251"
+                                    class="text-[10px] md:text-[20px] md:leading-[28px] mt-[10px]">
+                                    Monday, April 12, 2024, 5:00<br id="i0go7a" data-gjs-type="default"
+                                        data-uuid="69b3835fce25e">
+                                    PM – 5:30 PM<br id="is4lm8" data-gjs-type="default" data-uuid="69b3835fce26b">
+                                    Sông Mây Wedding Restaurant<br id="imxxyj" data-gjs-type="default"
+                                        data-uuid="69b3835fce278">
+                                    Tel: 09233441**
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="iudikv" data-gjs-type="default" data-copyable="true" data-movable="true"
+                        data-removable="true" data-uuid="69b3835fce285" class="flex-1">
+                        <div id="iwzejl" data-gjs-type="default" data-uuid="69b3835fce292"
+                            class="overflow-hidden [border-top-left-radius:999px] [border-top-right-radius:999px] [border-bottom-left-radius:999px] [border-bottom-right-radius:999px] border border-tl3green inline-block w-[135px] md:w-auto">
+                            <div id="iaqhej" data-gjs-type="default" data-uuid="69b3835fce29f"
+                                class="text-center xl:text-left"><img id="ic4keg" data-gjs-type="image"
+                                    src="vs-template-3/khai-tiec.jpg" data-editable="true" alt=""
+                                    data-uuid="69b3835fce2ab"
+                                    class="inline-block xl:w-full aspect-[449/363] object-cover max-h-[363px]"></div>
+                            <div id="iyrnyd" data-gjs-type="default" data-uuid="69b3835fce2ba"
+                                class="p-[10px] md:pt-[26px] md:pb-[30px] xl:pb-[80px] md:px-[45px]">
+                                <div id="ipob2q" data-gjs-type="text" data-editable="true" data-uuid="69b3835fce2c7"
+                                    class="font-corinthia text-tl3green text-[20px] md:text-[60px] leading-[1]">
+                                    The Reception
+                                </div>
+                                <div id="il5nr1" data-gjs-type="text" data-editable="true" data-uuid="69b3835fce2d4"
+                                    class="text-[10px] md:text-[20px] md:leading-[28px] mt-[10px]">
+                                    Monday, April 12, 2024, 5:00<br id="iw572j" data-gjs-type="default"
+                                        data-uuid="69b3835fce2e1">
+                                    PM – 5:30 PM<br id="is88yj" data-gjs-type="default" data-uuid="69b3835fce2ee">
+                                    Sông Mây Wedding Restaurant<br id="if2ref" data-gjs-type="default"
+                                        data-uuid="69b3835fce2fc">
+                                    Tel: 09233441**
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="irplxh" data-gjs-type="default" data-uuid="69b3835fce30e"
+                    class="text-center mt-[20px] xl:mt-[110px]"><a id="iik3hx" data-gjs-type="gmaps-link"
+                        href="https://www.google.com/maps/search/?api=1&query=-37.82748510398018,144.95275648773628"
+                        data-edit-map-href="map"
+                        data-uuid="69b3835fce321"
+                        target="_blank" rel="noopener"
+                        class="popup-gmaps vs-popup-gmaps cursor-pointer rounded-full text-[18px] xl:text-[28px] leading-[1] text-white bg-tl3blue xl:py-[16px] px-[100px] inline-block py-[20px]">
+                        View Location
+                    </a></div>
+            </div>
+        </div>
+        <script
+            class="">function addStyle(e) { let t = document.createElement("style"); t.textContent = e, document.head.append(t) }</script>
+        <script
+            class="">document.querySelectorAll(".vs-qr-btn").forEach(function (b) { b.style.display = "none" }); document.querySelectorAll(".vs-qr-content").forEach(function (c) { c.style.display = "block" }); document.querySelectorAll(".vs-qr-close").forEach(function (x) { x.style.display = "none" });</script>
+        <script class="">
+            var script0 = document.createElement('script');
+            script0.onload = function () {
+
+                typeof script1Start == 'function' && script1Start();
+            };
+            script0.src = 'https://api.vesey.vn/js/font-loader.js';
+            function script0Start() { document.body.appendChild(script0); };
+            script0Start();
+        </script>
+        <script class="">
+            var script1 = document.createElement('script');
+            script1.onload = function () {
+
+                typeof script2Start == 'function' && script2Start();
+            };
+            script1.src = 'https://cdn.tailwindcss.com/';
+            function script1Start() { document.body.appendChild(script1); };
+
+        </script>
+    </div>
+    <script src="https://api.vesey.vn/js/font-loader.js"></script>
+    <div class="gjs-css-rules">
+        <div id="gjs-css-rules">
+            <style>
+                .txt-red {
+                    color: red;
+                }
+            </style>
+            <style>
+                [data-gjs-type="wrapper"] {
+                    padding-bottom: 200px !important;
+                }
+            </style>
+            <style>
+                :root {
+                    --tl2pink: #EF7C8E;
+                    --tl2green: #2E765E;
+                    --tl3red: #DB1F48;
+                    --tl3green: #01949A;
+                    --tl3blue: #004369;
+                    --tl4green: #062B0E;
+                    --tl4pink: #F7ABC6;
+                    --tl4black: #062B0E;
+                    --tl4gold: #C6A47F;
+                }
+            </style>
+            <style>
+                body {
+                    font-family: dosis, sans-serif;
+                }
+            </style>
+            <style>
+                .bg-tl2pink {
+                    background-color: var(--tl2pink);
+                }
+            </style>
+            <style>
+                .bg-tl2green {
+                    background-color: var(--tl2green);
+                }
+            </style>
+            <style>
+                .bg-tl3red {
+                    background-color: var(--tl3red);
+                }
+            </style>
+            <style>
+                .bg-tl3green {
+                    background-color: var(--tl3green);
+                }
+            </style>
+            <style>
+                .bg-tl3blue {
+                    background-color: var(--tl3blue);
+                }
+            </style>
+            <style>
+                .bg-tl4green {
+                    background-color: var(--tl4green);
+                }
+            </style>
+            <style>
+                .bg-tl4pink {
+                    background-color: var(--tl4pink);
+                }
+            </style>
+            <style>
+                .bg-tl4black {
+                    background-color: var(--tl4black);
+                }
+            </style>
+            <style>
+                .bg-tl4gold {
+                    background-color: var(--tl4gold);
+                }
+            </style>
+            <style>
+                .text-tl2pink {
+                    color: var(--tl2pink);
+                }
+            </style>
+            <style>
+                .text-tl2green {
+                    color: var(--tl2green);
+                }
+            </style>
+            <style>
+                .text-tl3red {
+                    color: var(--tl3red);
+                }
+            </style>
+            <style>
+                .text-tl3green {
+                    color: var(--tl3green);
+                }
+            </style>
+            <style>
+                .text-tl3blue {
+                    color: var(--tl3blue);
+                }
+            </style>
+            <style>
+                .text-tl4green {
+                    color: var(--tl4green);
+                }
+            </style>
+            <style>
+                .text-tl4pink {
+                    color: var(--tl4pink);
+                }
+            </style>
+            <style>
+                .text-tl4black {
+                    color: var(--tl4black);
+                }
+            </style>
+            <style>
+                .text-tl4gold {
+                    color: var(--tl4gold);
+                }
+            </style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style>
+                .font-cursive {
+                    font-family: "Imperial Script", cursive;
+                }
+            </style>
+            <style>
+                .font-poppins {
+                    font-family: Poppins, sans-serif;
+                }
+            </style>
+            <style>
+                .font-dancingScript {
+                    font-family: "Dancing Script", cursive;
+                }
+            </style>
+            <style>
+                .font-deltaGothic {
+                    font-family: "Dela Gothic One", sans-serif;
+                }
+            </style>
+            <style>
+                .font-farsan {
+                    font-family: Farsan, sans-serif;
+                }
+            </style>
+            <style>
+                .font-reemKufi {
+                    font-family: "Reem Kufi", sans-serif;
+                }
+            </style>
+            <style>
+                .font-rozhaOne {
+                    font-family: "Rozha One", serif;
+                }
+            </style>
+            <style>
+                .font-dongle {
+                    font-family: Dongle, sans-serif;
+                }
+            </style>
+            <style>
+                .font-roadRage {
+                    font-family: "Road Rage", sans-serif;
+                }
+            </style>
+            <style>
+                .font-corinthia {
+                    font-family: Corinthia, cursive;
+                }
+            </style>
+            <style>
+                .font-dosis {
+                    font-family: dosis, sans-serif;
+                }
+            </style>
+            <style>
+                .font-elsie {
+                    font-family: "Elsie Swash Caps", serif;
+                }
+            </style>
+            <style>
+                .font-economica {
+                    font-family: Economica, sans-serif;
+                }
+            </style>
+            <style>
+                .font-charm {
+                    font-family: Charm, cursive;
+                }
+            </style>
+            <style>
+                .font-advent {
+                    font-family: "Advent Pro", sans-serif;
+                }
+            </style>
+            <style>
+                .font-courier {
+                    font-family: "Courier Prime", monospace;
+                }
+            </style>
+            <style>
+                .font-cherish {
+                    font-family: Cherish, cursive;
+                }
+            </style>
+            <style>
+                .font-anton {
+                    font-family: Anton, sans-serif;
+                }
+            </style>
+            <style>
+                input[type="radio"] {
+                    appearance: none;
+                    background-color: transparent;
+                    margin-top: 0px;
+                    margin-right: 0px;
+                    margin-bottom: 0px;
+                    margin-left: 0px;
+                    font-style: inherit;
+                    font-variant-ligatures: inherit;
+                    font-variant-caps: inherit;
+                    font-variant-numeric: inherit;
+                    font-variant-east-asian: inherit;
+                    font-variant-alternates: inherit;
+                    font-variant-position: inherit;
+                    font-variant-emoji: inherit;
+                    font-weight: inherit;
+                    font-stretch: inherit;
+                    font-size: inherit;
+                    line-height: inherit;
+                    font-family: inherit;
+                    font-optical-sizing: inherit;
+                    font-size-adjust: inherit;
+                    font-kerning: inherit;
+                    font-feature-settings: inherit;
+                    font-variation-settings: inherit;
+                    font-language-override: inherit;
+                    color: currentcolor;
+                    width: 20px;
+                    height: 20px;
+                    border-top-width: 1px;
+                    border-right-width: 1px;
+                    border-bottom-width: 1px;
+                    border-left-width: 1px;
+                    border-top-style: solid;
+                    border-right-style: solid;
+                    border-bottom-style: solid;
+                    border-left-style: solid;
+                    border-top-color: rgb(219, 31, 72);
+                    border-right-color: rgb(219, 31, 72);
+                    border-bottom-color: rgb(219, 31, 72);
+                    border-left-color: rgb(219, 31, 72);
+                    border-image-source: initial;
+                    border-image-slice: initial;
+                    border-image-width: initial;
+                    border-image-outset: initial;
+                    border-image-repeat: initial;
+                    border-top-left-radius: 50%;
+                    border-top-right-radius: 50%;
+                    border-bottom-right-radius: 50%;
+                    border-bottom-left-radius: 50%;
+                    transform: translateY(-0.075em);
+                    display: grid;
+                    align-content: center;
+                    justify-content: center;
+                    cursor: pointer;
+                }
+            </style>
+            <style>
+                input[type="radio"]::before {
+                    content: "";
+                    width: 0.65em;
+                    height: 0.65em;
+                    border-top-left-radius: 50%;
+                    border-top-right-radius: 50%;
+                    border-bottom-right-radius: 50%;
+                    border-bottom-left-radius: 50%;
+                    transform: scale(0);
+                    transition-behavior: normal;
+                    transition-duration: 120ms;
+                    transition-timing-function: ease-in-out;
+                    transition-delay: 0s;
+                    transition-property: transform;
+                    box-shadow: inset 1em 1em var(--form-control-color);
+                    background-color: rgb(219, 31, 72);
+                }
+            </style>
+            <style>
+                input[type="radio"]:checked::before {
+                    transform: scale(1);
+                }
+            </style>
+            <style>
+                .vs-qr-content.vs-hidden {
+                    display: none;
+                }
+            </style>
+            <style>
+                .vs-qr-content.vs-reveal {
+                    animation-duration: 0.4s;
+                    animation-timing-function: ease-out;
+                    animation-delay: 0s;
+                    animation-iteration-count: 1;
+                    animation-direction: normal;
+                    animation-fill-mode: none;
+                    animation-play-state: running;
+                    animation-name: qr-reveal;
+                    animation-timeline: auto;
+                    animation-range-start: normal;
+                    animation-range-end: normal;
+                }
+            </style>
+            <style>
+                @keyframes qr-reveal {
+                    0% {
+                        opacity: 0;
+                        transform: translateY(-8px);
+                    }
+
+                    100% {
+                        opacity: 1;
+                        transform: translateY(0px);
+                    }
+                }
+            </style>
+            <style>
+                #i1mi3l {
+                    background-image: linear-gradient(to right,
+                            rgba(217, 217, 217, 0),
+                            rgba(1, 148, 154, 0.7),
+                            rgba(217, 217, 217, 0));
+                }
+            </style>
+            <style>
+                #itr5a4 {
+                    cursor: pointer;
+                }
+            </style>
+            <style>
+                #ii248s {
+                    position: relative;
+                    display: inline-block;
+                    width: 180px;
+                    height: 240px;
+                    margin: 0 auto;
+                }
+            </style>
+            <style>
+                #i25l5g {
+                    width: 180px;
+                    height: 240px;
+                    display: block;
+                }
+            </style>
+            <style>
+                #icn5ii {
+                    font-size: 42px;
+                    font-weight: bold;
+                    fill: #f1c40f;
+                    font-family: serif;
+                }
+            </style>
+            <style>
+                #iu0n3q {
+                    font-size: 11px;
+                    fill: #f8d98b;
+                    font-family: sans-serif;
+                    letter-spacing: 2px;
+                }
+            </style>
+            <style>
+                #ib0rnj {
+                    position: absolute;
+                    top: -8px;
+                    left: 10px;
+                    width: 22px;
+                    height: 22px;
+                    opacity: 0.8;
+                }
+            </style>
+            <style>
+                #iz05iy {
+                    position: absolute;
+                    top: 0px;
+                    right: 5px;
+                    width: 18px;
+                    height: 18px;
+                    opacity: 0.7;
+                }
+            </style>
+            <style>
+                #ig5hui {
+                    position: absolute;
+                    top: 30px;
+                    left: -5px;
+                    width: 16px;
+                    height: 16px;
+                    opacity: 0.6;
+                }
+            </style>
+            <style>
+                #if1x4i {
+                    position: absolute;
+                    top: 25px;
+                    right: -8px;
+                    width: 20px;
+                    height: 20px;
+                    opacity: 0.75;
+                }
+            </style>
+            <style>
+                #ifl0pc {
+                    position: absolute;
+                    bottom: 20px;
+                    left: 0px;
+                    width: 15px;
+                    height: 15px;
+                    opacity: 0.5;
+                }
+            </style>
+            <style>
+                #iay5kv {
+                    position: absolute;
+                    bottom: 15px;
+                    right: -3px;
+                    width: 17px;
+                    height: 17px;
+                    opacity: 0.65;
+                }
+            </style>
+            <style>
+                #iplcgr {
+                    position: absolute;
+                    bottom: 50px;
+                    left: -10px;
+                    width: 14px;
+                    height: 14px;
+                    opacity: 0.55;
+                }
+            </style>
+            <style>
+                #i2p8ph {
+                    position: absolute;
+                    bottom: 45px;
+                    right: -6px;
+                    width: 19px;
+                    height: 19px;
+                    opacity: 0.7;
+                }
+            </style>
+            <style>
+                #i90lg2 {
+                    color: #999;
+                    font-size: 12px;
+                    letter-spacing: 0.1em;
+                    margin-top: 12px;
+                    margin-bottom: 0;
+                }
+            </style>
+            <style>
+                #i33jyo {
+                    background: rgba(0, 0, 0, 0.08);
+                    color: #666;
+                }
+            </style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+            <style></style>
+        </div>
+        <div id="gjs-css-rules-992"></div>
+        <div id="gjs-css-rules-480"></div>
+    </div>
+       <script>
+        // Function to close mobile menu (if any)
+        function closeMobileMenu() {
+            var menu = document.getElementById('mobile-menu');
+            var icon = document.getElementById('menu-icon');
+            if (menu) menu.classList.add('hidden');
+            if (icon) icon.textContent = 'menu';
+        }
+
+        // ====== MAIN SCRIPT FOR COUNTDOWN + CALENDAR ======
+        (function() {
+            var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+            function getWeddingDateFromSection2(){
+                var monthEl=document.querySelector('[data-editable="calendar-month"]');
+                var dayEl=document.querySelector('[data-editable="calendar-day"]');
+                var yearEl=document.querySelector('[data-editable="calendar-year"]');
+                if(!monthEl||!dayEl||!yearEl)return null;
+                var monthText=monthEl.textContent.trim();
+                var dayText=dayEl.textContent.trim();
+                var yearText=yearEl.textContent.trim();
+                var monthMap={"JANUARY":"Jan","FEBRUARY":"Feb","MARCH":"Mar","APRIL":"Apr","MAY":"May","JUNE":"Jun","JULY":"Jul","AUGUST":"Aug","SEPTEMBER":"Sep","OCTOBER":"Oct","NOVEMBER":"Nov","DECEMBER":"Dec"};
+                var month=monthMap[monthText.toUpperCase().replace(/\s+\d{4}$/,'')];
+                if(!month){var numMonth=parseInt(monthText.replace(/\D/g,''));if(numMonth>=1&&numMonth<=12){var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];month=months[numMonth-1];}}
+                var year=yearText.replace(/\D/g,'')||new Date().getFullYear();
+                if(month&&dayText){return new Date(month+' '+dayText+', '+year+' 00:00:00');}
+                return null;
+            }
+
+            function updateCountdown() {
+                var weddingDate = getWeddingDateFromSection2();
+                if (!weddingDate) return;
+                var now = new Date().getTime();
+                var distance = weddingDate - now;
+                var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                var el;
+                el = document.querySelector('.vs-time-days');
+                if (el) el.textContent = days >= 0 ? days : 0;
+                el = document.querySelector('.vs-time-hours');
+                if (el) el.textContent = hours >= 0 ? hours : 0;
+                el = document.querySelector('.vs-time-minutes');
+                if (el) el.textContent = minutes >= 0 ? minutes : 0;
+                el = document.querySelector('.vs-time-seconds');
+                if (el) el.textContent = seconds >= 0 ? seconds : 0;
+            }
+
+            function updateCalendar() {
+                var weddingDate = getWeddingDateFromSection2();
+                if (!weddingDate) return;
+                var calendarMonthEl = document.querySelector('.calendar-month');
+                var calendarGridEl = document.querySelector('.calendar-grid');
+                if (!calendarMonthEl || !calendarGridEl) return;
+                var year = weddingDate.getFullYear();
+                var month = weddingDate.getMonth();
+                calendarMonthEl.textContent = MONTH_NAMES[month] + ' ' + year;
+                var firstDay = new Date(year, month, 1).getDay();
+                var daysInMonth = new Date(year, month + 1, 0).getDate();
+                var weddingDay = weddingDate.getDate();
+                var gridHTML = '<span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>';
+                for (var i = 0; i < firstDay; i++) gridHTML += '<span></span>';
+                for (var d = 1; d <= daysInMonth; d++) {
+                    if (d === weddingDay) gridHTML += '<span class="heart">' + d + '</span>';
+                    else gridHTML += '<span>' + d + '</span>';
+                }
+                calendarGridEl.innerHTML = gridHTML;
+            }
+
+            function refreshWeddingDateWidgets() { updateCalendar(); updateCountdown(); }
+
+            setInterval(updateCountdown, 1000);
+            refreshWeddingDateWidgets();
+            window.addEventListener('load', refreshWeddingDateWidgets);
+            window.addEventListener('message', function(e) {
+                var d = e && e.data;
+                if (d && typeof d === 'object' && (d.type === 'GUINE_DATE_UPDATED' || d.type === 'UPDATE_DATE_FIELD' || d.type === 'template-field-update')) {
+                    setTimeout(refreshWeddingDateWidgets, 60);
+                }
+            });
+            var observer = new MutationObserver(refreshWeddingDateWidgets);
+            document.querySelectorAll('[data-editdate="data-date"]').forEach(function(el) {
+                observer.observe(el, {
+                    subtree: true,
+                    childList: true,
+                    characterData: true,
+                    attributes: true,
+                    attributeFilter: ['data-editdate-value']
+                });
+            });
+        })();
+    </script>
+    <div class="gjs-js-cont"></div>
+    <script src="https://cdn.tailwindcss.com/"></script>
+</body>
+
+</html>

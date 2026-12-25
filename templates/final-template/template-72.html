@@ -1,0 +1,1962 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="text/javascript">
+      window.ladi_viewport = function (b) {
+        var a = document;
+        b = b ? b : "innerWidth";
+        var c = window[b];
+        var d = true;
+        if (
+          typeof window.ladi_is_desktop == "undefined" ||
+          window.ladi_is_desktop == undefined
+        ) {
+          window.ladi_is_desktop = !d;
+        }
+        var e = 960;
+        var f = 420;
+        var g = "";
+        if (!d) {
+          g = "width=" + e + ",user-scalable=no,initial-scale=1.0";
+        } else {
+          g =
+            "width=device-width,user-scalable=yes,initial-scale=1.0,minimum-scale=1.0";
+        }
+        var j = a.getElementById("viewport");
+        if (!j) {
+          j = a.createElement("meta");
+          j.id = "viewport";
+          j.name = "viewport";
+          a.head.appendChild(j);
+        }
+        j.setAttribute("content", g);
+      };
+      window.ladi_viewport();
+      window.ladi_fbq_data = [];
+      window.ladi_fbq = function () {
+        window.ladi_fbq_data.push(arguments);
+      };
+      window.ladi_ttq_data = [];
+      window.ladi_ttq = function () {
+        window.ladi_ttq_data.push(arguments);
+      };
+    </script>
+    <title>Nhật Thành & Khánh An Wedding</title>
+    <meta name="description" content="Nhật Thành & Khánh An Wedding" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ---------- RESET & BASE ---------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        font-family: "Open Sans", sans-serif;
+        background-color: #fff;
+        overflow-x: hidden;
+        width: 100%;
+      }
+      .wedding-wrapper {
+        max-width: 420px;
+        margin: 0 auto;
+        background: #fff;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* ---------- FONTS ---------- */
+      @font-face {
+        font-family: "Betalisa";
+        src: url("https://w.ladicdn.com/6322a62f2dad980013bb5005/svn-betalisa-20240504033342-r1kle.otf")
+          format("opentype");
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "CormorantMedium";
+        src: url("https://w.ladicdn.com/6322a62f2dad980013bb5005/cormorantgaramond-medium-20240504033609-ajpqh.ttf")
+          format("truetype");
+      }
+      @font-face {
+        font-family: "CormorantBold";
+        src: url("https://w.ladicdn.com/6322a62f2dad980013bb5005/cormorantgaramond-bold-20240504042649-c3egv.ttf")
+          format("truetype");
+      }
+      @font-face {
+        font-family: "CormorantSemiBold";
+        src: url("https://w.ladicdn.com/6322a62f2dad980013bb5005/cormorantgaramond-semibold-20240504034455-wikph.ttf")
+          format("truetype");
+      }
+      @font-face {
+        font-family: "SlideIciel";
+        src: url("https://w.ladicdn.com/6322a62f2dad980013bb5005/9slide03-icielnovecentosans-normal-20240318082911-dgg1p.ttf")
+          format("truetype");
+      }
+      .font-betalisa {
+        font-family: "Betalisa", cursive;
+      }
+      .font-cormorant-medium {
+        font-family: "CormorantMedium", serif;
+      }
+      .font-cormorant-bold {
+        font-family: "CormorantBold", serif;
+      }
+      .font-cormorant-semibold {
+        font-family: "CormorantSemiBold", serif;
+      }
+      .font-montserrat {
+        font-family: "Montserrat", sans-serif;
+      }
+      .font-slide {
+        font-family: "SlideIciel", sans-serif;
+      }
+
+      /* ---------- GLOBAL POSITIONING & UTILITIES ---------- */
+      .section {
+        position: relative;
+        width: 100%;
+      }
+      .abs-img,
+      .abs-box {
+        position: absolute;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        pointer-events: none;
+      }
+      .abs-box {
+        pointer-events: auto;
+      }
+
+      /* ---------- ANIMATIONS ---------- */
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeInLeft {
+        0% {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes fadeInRight {
+        0% {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes fadeInDown {
+        0% {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .animate-fadeUp {
+        animation: fadeInUp 1s ease forwards;
+      }
+      .animate-fadeLeft {
+        animation: fadeInLeft 1s ease forwards;
+      }
+      .animate-fadeRight {
+        animation: fadeInRight 1s ease forwards;
+      }
+      .animate-fadeDown {
+        animation: fadeInDown 1s ease forwards;
+      }
+
+      /* ---------- RSVP FORM ---------- */
+      .rsvp-form input,
+      .rsvp-form textarea,
+      .rsvp-form select {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #83040d;
+        border-radius: 20px;
+        background: transparent;
+        font-family: "Montserrat", sans-serif;
+        font-size: 13px;
+        color: #83040d;
+        outline: none;
+      }
+      .rsvp-form textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+      .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .radio-group label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: #83040d;
+        font-family: "Montserrat", sans-serif;
+      }
+      .submit-btn {
+        background: transparent;
+        border: 1px solid #83040d;
+        border-radius: 28px;
+        padding: 12px;
+        font-family: "CormorantBold", serif;
+        font-size: 17px;
+        color: #83040d;
+        width: 100%;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .submit-btn:hover {
+        background: #83040d10;
+      }
+      .countdown {
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+        font-family: "CormorantBold", serif;
+        font-size: 44px;
+        color: #83040d;
+      }
+      .countdown-item {
+        text-align: center;
+        min-width: 70px;
+      }
+      .countdown-label {
+        font-size: 14px;
+        font-family: "Montserrat", sans-serif;
+        margin-top: 4px;
+      }
+
+      /* ---------- SECTION SPECIFIC STYLES (NO INLINE) ---------- */
+      /* Hero Section */
+      .hero-container {
+        height: 800px;
+        overflow: hidden;
+      }
+      .hero-bg {
+        width: 100%;
+        height: 100%;
+        background-image: url("https://w.ladicdn.com/s750x950/6322a62f2dad980013bb5005/416881917_917787569710128_7940865968149828681_n-20240627071355-2lddq.jpg");
+        background-size: cover;
+        background-position: 50% 0%;
+      }
+      .hero-flower-bottom {
+        top: 647px;
+        left: 0;
+        width: 100%;
+        height: 420px;
+        background-image: url("https://w.ladicdn.com/s750x750/6322a62f2dad980013bb5005/bd95284c466fe631bf7e-20240706091144-0xksq.jpg");
+        background-size: cover;
+        opacity: 0.9;
+      }
+      .hero-left-flower {
+        top: 491.5px;
+        left: 6px;
+        width: 112px;
+        height: 112px;
+        background-image: url("https://w.ladicdn.com/s450x450/6322a62f2dad980013bb5005/may-removebg-preview-20240627072149-8a2ru.png");
+        background-size: contain;
+        animation: fadeInLeft 1s ease forwards;
+        opacity: 0;
+        animation-delay: 0.2s;
+      }
+      .hero-right-flower {
+        top: 699.5px;
+        left: 313px;
+        width: 136.5px;
+        height: 136.5px;
+        background-image: url("https://w.ladicdn.com/s450x450/6322a62f2dad980013bb5005/untitled-1-20240705083847-n_sae.png");
+        background-size: contain;
+        animation: fadeInRight 1s ease forwards;
+        opacity: 0;
+        animation-delay: 0.2s;
+      }
+      .hero-title-left {
+        position: absolute;
+        top: 582.5px;
+        left: 50px;
+        width: 200px;
+        text-align: center;
+        animation: fadeInUp 1s ease forwards;
+        opacity: 0;
+        animation-delay: 0.3s;
+      }
+      .hero-title-left p {
+        font-family: "Betalisa", cursive;
+        font-size: 40px;
+        line-height: 1.6;
+        color: #fff;
+      }
+      .hero-title-center {
+        position: absolute;
+        top: 621.5px;
+        left: 113px;
+        width: 262px;
+        text-align: center;
+        animation: fadeInUp 1s ease forwards;
+        opacity: 0;
+        animation-delay: 0.4s;
+      }
+      .hero-title-center .amp {
+        font-family: "Betalisa", cursive;
+        font-size: 24px;
+        color: #fff;
+      }
+      .hero-title-center .names {
+        font-family: "Betalisa", cursive;
+        font-size: 40px;
+        color: #fff;
+        margin-top: -10px;
+      }
+      .hero-date {
+        position: absolute;
+        top: 735.25px;
+        left: 110px;
+        width: 200px;
+        text-align: center;
+        animation: fadeInUp 1s ease forwards;
+        opacity: 0;
+        animation-delay: 0.5s;
+      }
+      .hero-date span {
+        font-family: "CormorantMedium", serif;
+        font-size: 28px;
+        letter-spacing: 3px;
+        color: #fff;
+      }
+
+      /* Section 2 - Couple Story */
+      .section2 {
+        height: 1471px;
+        background: #fff;
+      }
+      .section2-bg-pattern {
+        top: -25px;
+        left: 0;
+        width: 420px;
+        height: 420px;
+        background-image: url("https://w.ladicdn.com/s750x750/6322a62f2dad980013bb5005/1-20240705084341-nkg6e.png");
+        background-size: cover;
+        opacity: 0.6;
+      }
+      .section2-quote {
+        padding: 20px 22px 0;
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        font-family: "Montserrat", sans-serif;
+        font-size: 13px;
+        line-height: 2;
+        color: #000;
+      }
+      .bride-card {
+        top: 292px;
+        left: 0;
+        width: 340px;
+        height: 504px;
+        background-image: url("https://w.ladicdn.com/s650x850/6322a62f2dad980013bb5005/416876853_917787773043441_4382943957603245395_n-20240705084538-s-yy2.jpg");
+        background-size: cover;
+        background-position: 50% 0%;
+      }
+      .bride-label {
+        position: absolute;
+        top: 254.5px;
+        left: 15px;
+        font-family: "CormorantBold", serif;
+        font-size: 19px;
+        color: #8d040e;
+      }
+      .bride-name {
+        position: absolute;
+        top: 303.5px;
+        left: 7.5px;
+        font-family: "Betalisa", cursive;
+        font-size: 32px;
+        color: #ffff;
+      }
+      .bride-text {
+        position: absolute;
+        top: 639.5px;
+        left: 15px;
+        width: 311px;
+        font-family: "Montserrat", sans-serif;
+        font-size: 11px;
+        line-height: 2;
+        color: #fff;
+        text-align: justify;
+      }
+      .groom-card {
+        top: 881px;
+        left: 80px;
+        width: 340px;
+        height: 504px;
+        background-image: url("https://w.ladicdn.com/s650x850/6322a62f2dad980013bb5005/416868190_917787863043432_6658268952029473801_n-20240705085204-nbgib.jpg");
+        background-size: cover;
+        background-position: 50% 0%;
+      }
+      .groom-label {
+        position: absolute;
+        top: 842.5px;
+        left: 260px;
+        font-family: "CormorantBold", serif;
+        font-size: 19px;
+        color: #8d040e;
+      }
+      .groom-name {
+        position: absolute;
+        top: 893.5px;
+        left: 152px;
+        font-family: "Betalisa", cursive;
+        font-size: 32px;
+        color: #fff;
+      }
+      .groom-text {
+        position: absolute;
+        top: 1235.5px;
+        left: 92px;
+        width: 311px;
+        font-family: "Montserrat", sans-serif;
+        font-size: 11px;
+        line-height: 2;
+        color: #fff;
+        text-align: justify;
+      }
+      .flower-deco-1 {
+        top: 688px;
+        left: 341px;
+        width: 102px;
+        height: 102px;
+        background-image: url("https://w.ladicdn.com/s450x450/6322a62f2dad980013bb5005/21-20240706085438-sxxkw.png");
+        opacity: 0.15;
+      }
+      .flower-deco-2 {
+        top: 796px;
+        left: 144px;
+        width: 152px;
+        height: 152px;
+        background-image: url("https://w.ladicdn.com/s500x500/6322a62f2dad980013bb5005/19-20240706085151-h6xzr.png");
+        transform: rotate(13deg);
+        opacity: 0.37;
+      }
+      .flower-deco-3 {
+        top: 730px;
+        left: 254px;
+        width: 203px;
+        height: 203px;
+        background-image: url("https://w.ladicdn.com/s550x550/6322a62f2dad980013bb5005/19-20240706085151-h6xzr.png");
+        transform: rotate(-10deg);
+        opacity: 0.37;
+      }
+
+      /* Section 3 - Our story */
+      .section3 {
+        height: auto;
+        margin-bottom: 110px;
+      }
+      .section3-flower-overlay {
+        top: 217px;
+        left: 0;
+        width: 420px;
+        height: 420px;
+        background-image: url("https://w.ladicdn.com/s750x750/6322a62f2dad980013bb5005/bd95284c466fe631bf7e-20240706091144-0xksq.jpg");
+      }
+      .section3-petal-left {
+        top: -2px;
+        left: -109px;
+        width: 637px;
+        height: 639px;
+        background-image: url("https://w.ladicdn.com/s950x950/6322a62f2dad980013bb5005/2-20240705085525-lcmpe.png");
+      }
+      .story-content {
+        position: relative;
+        z-index: 3;
+        padding-top: 40px;
+      }
+      .story-title {
+        text-align: center;
+      }
+      .story-title .big {
+        font-family: "Betalisa", cursive;
+        font-size: 40px;
+        color: #fff;
+        transform: rotate(-8deg);
+      }
+      .story-title .sub {
+        font-family: "CormorantSemiBold", serif;
+        font-size: 18px;
+        color: #fff;
+        letter-spacing: 2px;
+      }
+      .story-text-box {
+        margin: 20px 20px 0;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 20px;
+        border-radius: 20px;
+        font-family: "Montserrat", sans-serif;
+        font-size: 12px;
+        line-height: 1.6;
+        color: #fff;
+        text-align: justify;
+      }
+      .goto-rsvp {
+        display: flex;
+        justify-content: center;
+        margin-top: 30px;
+        cursor: pointer;
+      }
+      .goto-rsvp div {
+        border-bottom: 2px solid #fff;
+        padding-bottom: 4px;
+      }
+      .goto-rsvp p {
+        font-family: "CormorantSemiBold", serif;
+        color: #fff;
+        font-size: 15px;
+        letter-spacing: 1px;
+      }
+
+      /* Section 4 - Wedding info */
+      .section4 {
+        height: auto;
+        background: #fff;
+      }
+      .section4-bg-flower {
+        top: 1217px;
+        left: 0;
+        width: 420px;
+        height: 420px;
+        background-image: url("https://w.ladicdn.com/s750x750/6322a62f2dad980013bb5005/bd95284c466fe631bf7e-20240706091144-0xksq.jpg");
+      }
+      .wedding-info-padding {
+        padding: 40px 20px;
+      }
+      .info-header {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .info-header-line {
+        border-left: 3px solid #83040d;
+        height: 70px;
+      }
+      .info-header-text {
+        font-family: "CormorantBold", serif;
+        font-size: 18px;
+        color: #83040d;
+      }
+      .parents-info {
+        font-family: "Montserrat", sans-serif;
+        font-size: 13px;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-around;
+      }
+      .parents-info div {
+        text-align: center;
+      }
+      .parents-info div p {
+        font-size: 16px;
+        margin-top: 10px;
+      }
+      .announce-text {
+        font-family: "Montserrat", sans-serif;
+        font-size: 21px;
+        margin: 12px auto;
+        text-align: center;
+        text-transform: uppercase;
+      }
+      .announce-bold {
+        font-family: "Montserrat", sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        text-align: center;
+        text-transform: uppercase;
+      }
+      .couple-names {
+        font-family: "CormorantBold", serif;
+        font-size: 30px;
+        color: #83040d;
+        margin: 12px 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .together-text {
+        font-family: "Betalisa", cursive;
+        font-size: 29px;
+        color: #83040d;
+        text-align: center;
+      }
+      .date-block {
+        text-align: center;
+        margin: 20px 0;
+      }
+      .date-day {
+        font-family: "CormorantSemiBold", serif;
+        font-size: 48px;
+        color: #83040d;
+      }
+      .date-month {
+        font-family: "CormorantSemiBold", serif;
+        font-size: 24px;
+        color: #83040d;
+      }
+      .date-year {
+        font-family: "CormorantSemiBold", serif;
+        font-size: 24px;
+        color: #83040d;
+      }
+      .date-weekday {
+        font-family: "CormorantSemiBold", serif;
+        font-size: 20px;
+        color: #83040d;
+      }
+      .lunar-date {
+        font-family: "Montserrat", sans-serif;
+        font-size: 13px;
+        color: #83040d;
+        text-align: center;
+      }
+      .party-time {
+        font-family: "CormorantSemiBold", serif;
+        font-size: 20px;
+        color: #83040d;
+        text-align: center;
+        margin: 10px 0;
+      }
+      .timeline-icons {
+        display: flex;
+        justify-content: space-around;
+        margin: 30px 0;
+        text-align: center;
+      }
+      .timeline-icons img {
+        width: 60px;
+        border-radius: 50%;
+      }
+      .timeline-icons p {
+        margin-top: 4px;
+        font-size: 12px;
+      }
+      .restaurant-name {
+        font-family: "CormorantSemiBold", serif;
+        font-size: 19px;
+        color: #83040d;
+        text-align: center;
+      }
+      .restaurant-addr {
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        color: #83040d;
+        text-align: center;
+      }
+      .map-link {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 15px;
+        text-decoration: none;
+      }
+      .map-link span {
+        font-family: "CormorantBold", serif;
+        color: #83040d;
+      }
+
+      /* Section 5 - Album */
+      .section5 {
+        min-height: auto;
+        background: #fff;
+        padding: 20px 15px;
+        position: relative;
+      }
+
+      .album-title {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+
+      .album-title .main {
+        font-family: "Betalisa", cursive;
+        font-size: 85px;
+        color: #83040d;
+        line-height: 1;
+      }
+
+      .album-title .sub {
+        font-family: "CormorantSemiBold", serif;
+        font-size: 17px;
+        color: #83040d;
+        letter-spacing: 2px;
+        margin-top: -10px;
+      }
+
+      /* Cấu trúc lưới Grid chia làm 2 cột bằng nhau */
+      .album-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px; /* Khoảng cách giữa các ảnh nhỏ */
+      }
+
+      /* Đảm bảo tất cả các thẻ chứa ảnh và ảnh hiển thị bo góc, tràn đều */
+      .album-grid > div {
+        width: 100%;
+        overflow: hidden;
+        border-radius: 4px; /* Bo góc nhẹ giống như trong ảnh */
+        cursor: pointer;
+      }
+
+      .album-grid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* --- ĐỊNH NGHĨA VỊ TRÍ TỪNG ẢNH THEO HÌNH MẪU --- */
+
+      /* Ảnh 1: Nằm hàng đầu tiên, chiếm trọn 2 cột (Ảnh ngang trên cùng) */
+      .album-grid > div:nth-child(1) {
+        grid-column: span 2;
+        aspect-ratio: 2 / 1; /* Tỷ lệ ảnh ngang rộng */
+      }
+
+      /* Ảnh 2: Ảnh nhỏ bên trái (Dưới ảnh 1, bên cạnh chữ "Album Chúng Mình") */
+      .album-grid > div:nth-child(2) {
+        grid-column: span 1;
+        aspect-ratio: 1 / 1; /* Ảnh vuông */
+      }
+
+      /* Chữ "Album Chúng Mình" nằm ở ô trống bên phải ảnh 2.
+         Vì bạn để chữ ở ngoài `.album-grid` nên ảnh 3 sẽ nhảy lên kế bên. */
+
+      /* Ảnh 3: Ảnh đứng lớn bên phải (Chiếm 2 hàng dọc) */
+      .album-grid > div:nth-child(3) {
+        grid-column: 2;
+        grid-row: span 2;
+        height: 100%;
+      }
+
+      /* Ảnh 4: Ảnh đứng lớn bên trái (Ảnh chính giữa rất to) */
+      .album-grid > div:nth-child(4) {
+        grid-column: 1;
+        grid-row: span 2;
+        height: 100%;
+      }
+
+      /* Ảnh 5: Ảnh nhỏ bên phải (Nằm dưới ảnh 3) */
+      .album-grid > div:nth-child(5) {
+        grid-column: 2;
+        aspect-ratio: 1 / 1;
+      }
+
+      /* Các ảnh từ số 6 đến số 9: Xếp cặp 2 ảnh một hàng (Dạng ảnh đứng) */
+      .album-grid > div:nth-child(6),
+      .album-grid > div:nth-child(7),
+      .album-grid > div:nth-child(8),
+      .album-grid > div:nth-weight(9),
+      .album-square {
+        grid-column: span 1;
+        aspect-ratio: 3 / 4; /* Tỷ lệ ảnh đứng chuẩn chân dung */
+      }
+
+      /* Section 6 - RSVP */
+      .section6 {
+        background: #fff;
+        padding: 0 20px 60px;
+        position: relative;
+      }
+      .rsvp-bg-flower {
+        top: 0;
+        left: 0;
+        width: 420px;
+        height: 420px;
+        background-image: url("https://w.ladicdn.com/s750x750/6322a62f2dad980013bb5005/bd95284c466fe631bf7e-20240706091144-0xksq.jpg");
+        opacity: 0.1;
+      }
+      .rsvp-header {
+        text-align: center;
+        margin: 20px 0;
+      }
+      .rsvp-header .main {
+        font-family: "Betalisa", cursive;
+        font-size: 33px;
+        color: #83040d;
+      }
+      .rsvp-header .desc {
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        color: #83040d;
+      }
+      .thankyou-message {
+        display: none;
+        text-align: center;
+        margin: 20px 0;
+        padding: 16px;
+        background: #fce4e4;
+        border-radius: 20px;
+        color: #83040d;
+      }
+      .mung-cuoi-btn {
+        border: 1px solid #83040d;
+        border-radius: 24px;
+        padding: 12px;
+        text-align: center;
+        margin: 40px 0 20px;
+        cursor: pointer;
+      }
+      .mung-cuoi-btn span {
+        font-family: "CormorantBold", serif;
+        font-size: 17px;
+        color: #83040d;
+      }
+      .thanks-note {
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        color: #83040d;
+        text-align: center;
+      }
+      .countdown-box {
+        margin: 30px 0;
+        border: 1px solid #83040d;
+        border-radius: 15px;
+        padding: 20px 10px;
+      }
+      .countdown-title {
+        font-family: "Betalisa", cursive;
+        font-size: 100px;
+        color: #83040d;
+        text-align: center;
+      }
+      .countdown-colon {
+        font-size: 44px;
+        align-self: center;
+      }
+
+      /* Footer */
+      .footer-section {
+        height: 224px;
+        background: url("https://w.ladicdn.com/s750x750/6322a62f2dad980013bb5005/16-20240706084353-vxkyc.png")
+          center/cover;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .footer-thankyou {
+        font-family: "Betalisa", cursive;
+        font-size: 33px;
+        color: #fff;
+      }
+      .footer-signature {
+        font-family: "SlideIciel", sans-serif;
+        font-size: 13px;
+        letter-spacing: 4px;
+        color: #000;
+        opacity: 0.3;
+        margin-top: 60px;
+      }
+
+      /* Popup inner */
+      .popup-img {
+        width: 100%;
+        max-height: 180px;
+        object-fit: cover;
+        border-radius: 16px;
+      }
+      .popup-bride-name {
+        font-family: "CormorantBold", serif;
+        font-size: 20px;
+        margin-top: 16px;
+      }
+      .popup-bank {
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+      }
+      .popup-thanks {
+        font-size: 12px;
+        margin-top: 12px;
+      }
+
+      /* ---------- LIGHTBOX GALLERY ---------- */
+      .lightbox {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 10000;
+        flex-direction: column;
+      }
+      .lightbox.active {
+        display: flex;
+      }
+      .lightbox-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        align-items: center;
+        padding: 15px 20px;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+        z-index: 10;
+        flex-wrap: wrap;
+      }
+      .lightbox-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .toolbar-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.7);
+        border: none;
+        color: var(--white);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+      }
+
+      .toolbar-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+      }
+
+      .toolbar-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .toolbar-divider {
+        width: 1px;
+        height: 24px;
+        background: rgba(255, 255, 255, 0.3);
+        margin: 0 8px;
+      }
+
+      .zoom-level {
+        color: #fff;
+        font-size: 0.9rem;
+        min-width: 50px;
+        text-align: center;
+      }
+
+      .lightbox-close {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.7);
+        border: none;
+        color: var(--white);
+        font-size: 28px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .slideshow-progress {
+        position: absolute;
+        top: 70px;
+        left: 20px;
+        right: 20px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 2px;
+        overflow: hidden;
+        opacity: 0;
+        z-index: 1;
+        transition: opacity 0.3s;
+      }
+
+      .slideshow-progress.active {
+        opacity: 1;
+      }
+
+      .progress-bar {
+        height: 100%;
+        background: var(--accent);
+        width: 0%;
+        transition: width 0.1s linear;
+      }
+
+      .lightbox-prev,
+      .lightbox-next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.7);
+        border: none;
+        color: var(--white);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+      }
+
+      .lightbox-prev {
+        left: 20px;
+      }
+
+      .lightbox-next {
+        right: 20px;
+      }
+
+      .lightbox-content {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 80px;
+      }
+
+      .lightbox-content img {
+        max-width: 100%;
+        max-height: 100dvh;
+        object-fit: contain;
+        cursor: zoom-in;
+        transition: transform 0.3s ease;
+      }
+
+      .lightbox-content img.zoomed {
+        cursor: zoom-out;
+      }
+
+      .lightbox-footer {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+      }
+
+      .lightbox-counter {
+        color: var(--white);
+      }
+
+      @media (max-width: 480px) {
+        .hero-title-left {
+          top: 624.5px;
+        }
+        .hero-title-center {
+          top: 666.5px;
+        }
+        .hero-left-flower {
+          top: 527.5px;
+          left: 2px;
+        }
+        .hero-right-flower {
+          top: 604.5px;
+          left: 295px;
+        }
+        .hero-date {
+          top: 778.25px;
+        }
+        .groom-name {
+          left: 211px;
+        }
+
+        .groom-label {
+          left: 319px;
+        }
+        .groom-card {
+          left: 80px;
+        }
+        .groom-text {
+          left: 93px;
+        }
+        .section3-petal-left {
+          top: -2px;
+          left: 0px;
+          width: 419px;
+          height: 639px;
+          border-radius: 30px;
+        }
+      }
+
+      @media (max-width: 391px) {
+        .hero-left-flower {
+          top: 371px;
+          left: 2px;
+        }
+        .hero-right-flower {
+          top: 515.5px;
+          left: 295px;
+        }
+        .hero-title-left {
+          top: 447.5px;
+        }
+        .hero-title-center {
+          top: 479.5px;
+        }
+        .hero-date {
+          top: 595.25px;
+        }
+        .groom-card {
+          left: 48px;
+        }
+        .groom-text {
+          left: 56px;
+        }
+        .section3-petal-left {
+          top: -2px;
+          left: 0px;
+          width: 100%;
+          height: 639px;
+          border-radius: 30px;
+        }
+        .groom-label {
+          left: 277px;
+        }
+        .groom-name {
+          left: 157px;
+        }
+      }
+
+    body[unresolved] {
+      opacity: 1 !important;
+      display: block;
+      overflow: visible;
+      position: relative;
+    }
+    .ladi-animation-hidden { visibility: visible !important; opacity: 1 !important; }
+    .ladi-section[data-tab-id] { display: block !important; }
+  </style>
+    <style id="guine-mobile-responsive-fix">
+      @media (max-width: 767px) {
+        html,
+        body {
+          width: 100%;
+          max-width: 100%;
+          overflow-x: hidden;
+          background-color: #fff;
+        }
+
+        .ladi-wraper {
+          width: 420px !important;
+          max-width: none !important;
+          margin: 0 !important;
+          transform: scale(var(--guine-mobile-scale, 1));
+          transform-origin: top left;
+          overflow: visible;
+        }
+      }
+    </style>
+    <script>
+      (function () {
+        var MOBILE_DESIGN_WIDTH = 420;
+
+        function updateMobileScale() {
+          var wrapper = document.querySelector(".ladi-wraper");
+          if (!wrapper) return;
+
+          var viewportWidth =
+            window.innerWidth ||
+            document.documentElement.clientWidth ||
+            MOBILE_DESIGN_WIDTH;
+          var scale =
+            viewportWidth < MOBILE_DESIGN_WIDTH
+              ? viewportWidth / MOBILE_DESIGN_WIDTH
+              : 1;
+
+          document.documentElement.style.setProperty(
+            "--guine-mobile-scale",
+            String(scale)
+          );
+
+        if (viewportWidth < 768) {
+            var scaledHeight = wrapper.scrollHeight * scale;
+            wrapper.style.height = scaledHeight + "px";
+            document.body.style.minHeight = scaledHeight + "px";
+          } else {
+            wrapper.style.height = "";
+            document.body.style.minHeight = "";
+          }
+        }
+        window.addEventListener("load", updateMobileScale);
+        window.addEventListener("resize", updateMobileScale);
+        window.addEventListener("orientationchange", function () {
+          window.setTimeout(updateMobileScale, 120);
+        });
+
+        if (document.readyState !== "loading") {
+          updateMobileScale();
+        } else {
+          document.addEventListener("DOMContentLoaded", updateMobileScale);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="intro"></div>
+    <div id="fall-element"></div>
+    <div class="wedding-wrapper">
+      <!-- SECTION 1 HERO -->
+      <div class="section hero-container">
+        <div class="section-container">
+          <div class="abs-box hero-bg"></div>
+          <div class="abs-img hero-left-flower"></div>
+          <div class="abs-img hero-right-flower"></div>
+          <div class="hero-title-left"><p>Nhật Thành</p></div>
+          <div class="hero-title-center">
+            <span class="amp">&amp;</span>
+            <div class="names">Khánh An</div>
+          </div>
+          <div class="hero-date">
+            <span
+              id="js-month"
+              class="font-rochester"
+              >01</span
+            >
+            |
+            <span
+              id="js-day"
+              class="font-rochester"
+              >22</span
+            >
+            |
+            <span
+              id="js-year"
+              class="font-rochester"
+              >2027</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2 COUPLE STORY -->
+      <div class="section section2">
+        <div class="section-container" style="height: 100%">
+          <div class="abs-img section2-bg-pattern"></div>
+          <div class="section2-quote">
+            Nhân danh tình yêu, hãy cùng đi hết quãng đời còn lại Từ nay trở đi,
+            đông có nắng ấm, còn mình có nhau!
+          </div>
+          <div class="abs-box bride-card"></div>
+          <div class="bride-label">CÔ DÂU</div>
+          <div class="bride-name">Trần Ngọc Khánh An</div>
+          <div class="bride-text">
+            Sự xuất hiện của anh trong cuộc đời em như một điều kỳ diệu. Anh như
+            vầng nắng sưởi ấm thế giới của em, từ ngày hôm nay dưới ánh mặt trời
+            em sẽ luôn có hai chiếc bóng, trái là của em, phải cũng là của em!
+            Chúng ta cùng viết lên một chương mới cuộc đời, bằng tình thương yêu
+            và hạnh phúc đong đầy anh nhé!
+          </div>
+          <div class="abs-box groom-card"></div>
+          <div class="groom-label">CHÚ RỂ</div>
+          <div class="groom-name">Hoàng Nhật Thành</div>
+          <div class="groom-text">
+            Hạnh phúc nhất trên đời không phải là việc gặp được người tuyệt nhất
+            ở những tháng ngày đẹp nhất. Mà là một người sẽ từ từ nhìn mình già
+            đi, không cần ở những năm tháng đẹp nhất, mà là đúng người, đúng
+            thời điểm, nắm tay nhau cùng đi. Anh đã rất hạnh phúc vì gặp được
+            bạn ấy, cùng anh về nhà nhé!
+          </div>
+          <div class="abs-img flower-deco-1"></div>
+          <div class="abs-img flower-deco-2"></div>
+          <div class="abs-img flower-deco-3"></div>
+        </div>
+      </div>
+
+      <!-- SECTION 3 OUR STORY -->
+      <div class="section section3">
+        <div class="abs-img section3-petal-left"></div>
+        <div class="story-content">
+          <div class="story-title">
+            <div class="big">Câu chuyện</div>
+            <div class="sub">CHÚNG MÌNH</div>
+          </div>
+          <div class="story-text-box">
+            Ngày 19/11/2022, khi hai đứa vẫn đang mải rong chơi đi nhậu thì vô
+            tình mình đụng phải cô. À thì ra duyên tới rồi! Hai đứa mình khá hợp
+            tính cách nên làm quen nói chuyện quên cả lối về. Làm quen, tìm hiểu
+            suốt nhiều tháng trời, vào một ngày đầy ngọt ngào dành cho những cặp
+            đôi (14/2) mình đã quyết định tỏ tình với cô ấy, "and" cô ấy "say
+            yes!, =)) chúng mình đã yêu nhau đơn giản với bao nhẹ nhàng. Cũng
+            như bao cặp đôi khác, trải qua các giai đoạn của tình yêu, cuối cùng
+            mình cầu hôn cô ấy trong hồi hộp của ngày hè tháng tư oi ả. Để đi
+            đến ngày hôm nay là cả một hành trình dài chúng mình đã cố gắng vì
+            nhau. Một cuộc sống mới vô cùng bỡ ngỡ được mở ra với nhiều mong
+            đợi, nhưng được bắt đầu hành trình này cùng sự tham dự, chứng kiến
+            của mọi người, giúp chúng mình hạnh phúc và vững tin hơn bao giờ
+            hết! Tình yêu không phải là những lời ước hẹn xa xôi. Nó chỉ đơn
+            thuần là cùng nhau tay trong tay suốt quãng đời còn lại.
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4 WEDDING INFO -->
+      <div class="section section4">
+        <div class="wedding-info-padding">
+          <div class="info-header">
+            <div class="info-header-line"></div>
+            <div class="info-header-text">LỄ<br />THÀNH<br />HÔN</div>
+          </div>
+          <div class="parents-info">
+            <div>
+              <strong>Ông bà</strong>
+              <p>Hoàng Văn Thanh</p>
+              <p>Nguyễn Thị Phương</p>
+              <br />
+              Thành phố Huế
+            </div>
+            <div>
+              <strong>Ông bà</strong>
+              <p>Trần Đức Lộc</p>
+              <p>Nguyễn Thị Quỳnh Mai</p>
+              <br />
+              Thành phố Đà Nẵng
+            </div>
+          </div>
+          <div class="announce-text">Trân trọng kính mời</div>
+          <div class="announce-bold">Lễ Thành Hôn của con chúng tôi</div>
+          <div class="couple-names">
+            <p>Hoàng Nhật Thành</p>
+            &amp;
+            <p>Trần Ngọc Khánh An</p>
+          </div>
+          <div class="together-text">Together with our family!</div>
+          <div class="date-block">
+            <div
+              class="date-day"
+              id="js-day"
+              data-editable="calendar-day"
+              data-editdate="data-date"
+              data-editdate-format="DD"
+              data-editdate-value="20 · 01 · 2027"
+            >
+              20
+            </div>
+            <div
+              class="date-month"
+              id="js-month"
+              data-editable="calendar-month"
+              data-editdate="data-date"
+              data-editdate-format="MM"
+              data-editdate-value="20 · 01 · 2027"
+            >
+              01
+            </div>
+            <div
+              class="date-year"
+              id="js-year"
+              data-editable="calendar-year"
+              data-editdate="data-date"
+              data-editdate-format="YYYY"
+              data-editdate-value="20 · 01 · 2027"
+            >
+              2027
+            </div>
+            <div class="date-weekday">SUNDAY 11:00 PM</div>
+          </div>
+          <div class="lunar-date">(Tức ngày 22 tháng 07 năm Giáp Thìn)</div>
+          <div class="party-time">LỄ THÀNH HÔN ĐƯỢC TỔ CHỨC VÀO LÚC 11:00</div>
+          <div class="timeline-icons">
+            <div>
+              <img
+                src="https://w.ladicdn.com/s400x400/6322a62f2dad980013bb5005/11-20240706032116-kv6jb.png"
+                width="60"
+                style="border-radius: 50%"
+              />
+              <p>11:00<br />Lễ thành hôn</p>
+            </div>
+            <div>
+              <img
+                src="https://w.ladicdn.com/s400x400/6322a62f2dad980013bb5005/12-20240706032116-t9lxm.png"
+                width="60"
+              />
+              <p>11:30<br />Nâng ly</p>
+            </div>
+            <div>
+              <img
+                src="https://w.ladicdn.com/s400x400/6322a62f2dad980013bb5005/13-20240706032116-tjgui.png"
+                width="60"
+              />
+              <p>11:45<br />Khai tiệc</p>
+            </div>
+          </div>
+          <div class="restaurant-name">TẠI NHÀ HÀNG TIỆC CƯỚI MINH TOÀN</div>
+          <div class="restaurant-addr">
+            Địa chỉ: <span  data-editable="location-addr"> Đường 2/9, Hải Châu, Đà Nẵng</span>
+          </div>
+          <a
+            href="https://maps.app.goo.gl/gd1VG1uCimeswNNT8"
+            target="_blank"
+            class="map-link"
+             data-edit-map-href="map_link_1"><img
+              src="https://w.ladicdn.com/s350x350/6322a62f2dad980013bb5005/14-20240706034902-01aya.png"
+              width="24"
+            /><span>CHỈ ĐƯỜNG</span></a
+          >
+        </div>
+      </div>
+
+      <!-- SECTION 5 ALBUM -->
+      <div class="section section5">
+        <div class="album-grid gallery-masonry" id="gallery">
+          <div class="album-img-card gallery-img" onclick="openGallery(0)">
+            <img
+              src="https://w.ladicdn.com/s700x450/6322a62f2dad980013bb5005/1-20240706040830-o3ar3.jpg"
+              alt=""
+            />
+          </div>
+          <div class="album-img-card gallery-img" onclick="openGallery(1)">
+            <img
+              src="https://w.ladicdn.com/s450x450/6322a62f2dad980013bb5005/2-20240706040912-hkk49.jpg"
+              alt=""
+            />
+          </div>
+          <div
+            class="album-title"
+            style="
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+            "
+          >
+            <div class="main">Album</div>
+            <div class="sub">CHÚNG MÌNH</div>
+          </div>
+          <div class="span2-col" onclick="openGallery(2)">
+            <img
+              src="https://w.ladicdn.com/s550x650/6322a62f2dad980013bb5005/3-20240706041018-rw7qd.jpg"
+              alt=""
+            />
+          </div>
+          <div class="album-img-card" onclick="openGallery(3)">
+            <img
+              src="https://w.ladicdn.com/s450x450/6322a62f2dad980013bb5005/5-20240706041203-z4mre.jpg"
+              alt=""
+            />
+          </div>
+          <div class="album-tall" onclick="openGallery(4)">
+            <img
+              src="https://w.ladicdn.com/s450x650/6322a62f2dad980013bb5005/4-20240706041116-z-vlo.jpg"
+              alt=""
+            />
+          </div>
+          <div class="album-square" onclick="openGallery(5)">
+            <img
+              src="https://w.ladicdn.com/s500x600/6322a62f2dad980013bb5005/416855791_917787473043471_6170643553258144904_n-20240706042234-jdzrh.jpg"
+              alt=""
+            />
+          </div>
+          <div class="album-square" onclick="openGallery(6)">
+            <img
+              src="https://w.ladicdn.com/s500x600/6322a62f2dad980013bb5005/416859162_917787486376803_5815449459359130103_n-20240706042242-hfxni.jpg"
+              alt=""
+            />
+          </div>
+          <div class="album-square" onclick="openGallery(7)">
+            <img
+              src="https://w.ladicdn.com/s500x600/6322a62f2dad980013bb5005/416852568_917787549710130_7274507984519986125_n-20240706042301-6i-yl.jpg"
+              alt=""
+            />
+          </div>
+          <div class="album-square" onclick="openGallery(8)">
+            <img
+              src="https://w.ladicdn.com/s500x600/6322a62f2dad980013bb5005/416881917_917787569710128_7940865968149828681_n-20240706041940-jcjsz.jpg"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 6 RSVP -->
+      <div class="section section6">
+        <div class="abs-img rsvp-bg-flower"></div>
+
+        <div class="countdown-box">
+          <div class="countdown-title">Time</div>
+          <div class="countdown" id="countdown">
+            <div class="countdown-item">
+              <span id="days">00</span>
+              <div class="countdown-label">Ngày</div>
+            </div>
+            <span class="countdown-colon">:</span>
+            <div class="countdown-item">
+              <span id="hours">00</span>
+              <div class="countdown-label">Giờ</div>
+            </div>
+            <span class="countdown-colon">:</span>
+            <div class="countdown-item">
+              <span id="minutes">00</span>
+              <div class="countdown-label">Phút</div>
+            </div>
+            <span class="countdown-colon">:</span>
+            <div class="countdown-item">
+              <span id="seconds">00</span>
+              <div class="countdown-label">Giây</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 7 FOOTER -->
+      <div class="footer-section">
+        <div class="footer-thankyou">Thank you!</div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="galleryLightbox">
+      <div class="lightbox-header">
+        <div class="lightbox-toolbar">
+          <button
+            class="toolbar-btn"
+            id="zoomOut"
+            title="Thu nhỏ"
+            onclick="zoomOut()"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </button>
+          <div class="zoom-level" id="zoomLevel">100%</div>
+          <button
+            class="toolbar-btn"
+            id="zoomIn"
+            title="Phóng to"
+            onclick="zoomIn()"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </button>
+          <div class="toolbar-divider"></div>
+          <button
+            class="toolbar-btn"
+            id="downloadBtn"
+            title="Tải ảnh"
+            onclick="downloadImage()"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </button>
+          <button
+            class="toolbar-btn"
+            id="slideshowBtn"
+            title="Slideshow"
+            onclick="toggleSlideshow()"
+          >
+            <svg
+              class="play-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <svg
+              class="pause-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              style="display: none"
+            >
+              <rect x="6" y="4" width="4" height="16" />
+              <rect x="14" y="4" width="4" height="16" />
+            </svg>
+          </button>
+        </div>
+        <button class="lightbox-close" onclick="closeGallery()">&times;</button>
+      </div>
+
+      <div class="slideshow-progress" id="slideshowProgress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <button class="lightbox-prev" onclick="prevImage()">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+      <button class="lightbox-next" onclick="nextImage()">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+
+      <div class="lightbox-content" id="lightboxContent">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+
+      <div class="lightbox-footer">
+        <div class="lightbox-counter">
+          <span id="currentIndex">1</span> / <span id="totalImages">6</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function getWeddingDateFromSection2() {
+        const monthEl = document.querySelector(
+          '[data-editable="calendar-month"]',
+        );
+        const dayEl = document.querySelector('[data-editable="calendar-day"]');
+        const yearEl = document.querySelector(
+          '[data-editable="calendar-year"]',
+        );
+
+        if (!monthEl || !dayEl || !yearEl) return null;
+
+        const monthText = monthEl.textContent.trim();
+        const dayText = dayEl.textContent.trim();
+        const yearText = yearEl.textContent.trim();
+
+        const monthMap = {
+          "THÁNG 01": "Jan",
+          "THÁNG 1": "Jan",
+          "THÁNG 02": "Feb",
+          "THÁNG 2": "Feb",
+          "THÁNG 03": "Mar",
+          "THÁNG 3": "Mar",
+          "THÁNG 04": "Apr",
+          "THÁNG 4": "Apr",
+          "THÁNG 05": "May",
+          "THÁNG 5": "May",
+          "THÁNG 06": "Jun",
+          "THÁNG 6": "Jun",
+          "THÁNG 07": "Jul",
+          "THÁNG 7": "Jul",
+          "THÁNG 08": "Aug",
+          "THÁNG 8": "Aug",
+          "THÁNG 09": "Sep",
+          "THÁNG 9": "Sep",
+          "THÁNG 10": "Oct",
+          "THÁNG 11": "Nov",
+          "THÁNG 12": "Dec",
+        };
+
+        let month = monthMap[monthText.toUpperCase()];
+        if (!month) {
+          const numMonth = parseInt(monthText.replace(/\D/g, ""));
+          if (numMonth >= 1 && numMonth <= 12) {
+            const months = [
+              "Jan",
+              "Feb",
+              "Mar",
+              "Apr",
+              "May",
+              "Jun",
+              "Jul",
+              "Aug",
+              "Sep",
+              "Oct",
+              "Nov",
+              "Dec",
+            ];
+            month = months[numMonth - 1];
+          }
+        }
+
+        const year = yearText.replace(/\D/g, "") || new Date().getFullYear();
+
+        if (month && dayText) {
+          return new Date(`${month} ${dayText}, ${year} 00:00:00`);
+        }
+        return null;
+      }
+
+      // countdown
+      // Update countdown every second
+      function updateCountdown() {
+        const weddingDate = getWeddingDateFromSection2();
+        if (!weddingDate) return;
+
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        const daysEl = document.getElementById("days");
+        const hoursEl = document.getElementById("hours");
+        const minutesEl = document.getElementById("minutes");
+        const secondsEl = document.getElementById("seconds");
+
+        if (daysEl) daysEl.innerText = days >= 0 ? days : 0;
+        if (hoursEl) hoursEl.innerText = hours >= 0 ? hours : 0;
+        if (minutesEl) minutesEl.innerText = minutes >= 0 ? minutes : 0;
+        if (secondsEl) secondsEl.innerText = seconds >= 0 ? seconds : 0;
+      }
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+    </script>
+
+    <!-- gallery lightbox -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const galleryItems = document.querySelectorAll(
+          ".gallery-masonry .gallery-img img",
+        );
+        const galleryImages = Array.from(galleryItems).map((img) => img.src);
+
+        let currentImageIndex = 0;
+        let currentScale = 1;
+        const ZOOM_STEP = 0.25;
+        const MAX_ZOOM = 3;
+        const MIN_ZOOM = 0.5;
+        let isSlideshow = false;
+        let slideshowInterval = null;
+        const SLIDESHOW_TIME = 3000;
+
+        window.openGallery = function (index) {
+          if (!galleryImages.length) return;
+
+          currentImageIndex = index;
+          currentScale = 1;
+
+          const lightbox = document.getElementById("galleryLightbox");
+          const img = document.getElementById("lightboxImg");
+          const totalSpan = document.getElementById("totalImages");
+          const currentSpan = document.getElementById("currentIndex");
+
+          img.src = galleryImages[currentImageIndex];
+          img.style.transform = "scale(1)";
+          img.classList.remove("zoomed");
+          img.style.cursor = "zoom-in";
+
+          totalSpan.textContent = galleryImages.length;
+          currentSpan.textContent = currentImageIndex + 1;
+          document.getElementById("zoomLevel").textContent = "100%";
+
+          lightbox.classList.add("active");
+          document.body.style.overflow = "hidden";
+        };
+
+        window.closeGallery = function () {
+          const lightbox = document.getElementById("galleryLightbox");
+          lightbox.classList.remove("active");
+          document.body.style.overflow = "";
+          currentScale = 1;
+
+          if (isSlideshow) {
+            toggleSlideshow();
+          }
+        };
+
+        window.nextImage = function () {
+          currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+          updateLightboxImage();
+        };
+
+        window.prevImage = function () {
+          currentImageIndex =
+            (currentImageIndex - 1 + galleryImages.length) %
+            galleryImages.length;
+          updateLightboxImage();
+        };
+
+        function updateLightboxImage() {
+          const img = document.getElementById("lightboxImg");
+          const currentSpan = document.getElementById("currentIndex");
+          img.src = galleryImages[currentImageIndex];
+          currentSpan.textContent = currentImageIndex + 1;
+        }
+
+        window.zoomIn = function () {
+          if (currentScale < MAX_ZOOM) {
+            currentScale = Math.min(MAX_ZOOM, currentScale + ZOOM_STEP);
+            updateZoom();
+          }
+        };
+
+        window.zoomOut = function () {
+          if (currentScale > MIN_ZOOM) {
+            currentScale = Math.max(MIN_ZOOM, currentScale - ZOOM_STEP);
+            updateZoom();
+          }
+        };
+
+        function updateZoom() {
+          const img = document.getElementById("lightboxImg");
+          const zoomLevel = document.getElementById("zoomLevel");
+          img.style.transform = `scale(${currentScale})`;
+          zoomLevel.textContent = `${Math.round(currentScale * 100)}%`;
+
+          if (currentScale > 1) {
+            img.classList.add("zoomed");
+            img.style.cursor = "zoom-out";
+          } else {
+            img.classList.remove("zoomed");
+            img.style.cursor = "zoom-in";
+          }
+        }
+
+        document
+          .getElementById("lightboxContent")
+          ?.addEventListener("click", function (e) {
+            if (e.target.tagName === "IMG") {
+              currentScale = currentScale > 1 ? 1 : 1.5;
+              updateZoom();
+            }
+          });
+
+        window.downloadImage = function () {
+          const img = document.getElementById("lightboxImg");
+          const link = document.createElement("a");
+          link.href = img.src;
+          link.download = "wedding-photo.jpg";
+          link.click();
+        };
+
+        window.toggleSlideshow = function () {
+          const btn = document.getElementById("slideshowBtn");
+          const progress = document.getElementById("slideshowProgress");
+          const progressBar = document.getElementById("progressBar");
+
+          isSlideshow = !isSlideshow;
+
+          if (isSlideshow) {
+            btn.querySelector(".play-icon").style.display = "none";
+            btn.querySelector(".pause-icon").style.display = "block";
+            progress.classList.add("active");
+            progressBar.style.width = "0%";
+
+            let progressValue = 0;
+            slideshowInterval = setInterval(() => {
+              progressValue += 100 / (SLIDESHOW_TIME / 100);
+              progressBar.style.width = `${progressValue}%`;
+
+              if (progressValue >= 100) {
+                nextImage();
+                progressValue = 0;
+                progressBar.style.width = "0%";
+              }
+            }, 100);
+          } else {
+            btn.querySelector(".play-icon").style.display = "block";
+            btn.querySelector(".pause-icon").style.display = "none";
+            progress.classList.remove("active");
+            progressBar.style.width = "0%";
+
+            if (slideshowInterval) {
+              clearInterval(slideshowInterval);
+              slideshowInterval = null;
+            }
+          }
+        };
+
+        document.addEventListener("keydown", function (e) {
+          const lightbox = document.getElementById("galleryLightbox");
+          if (lightbox.classList.contains("active")) {
+            if (e.key === "Escape") closeGallery();
+            if (e.key === "ArrowRight") nextImage();
+            if (e.key === "ArrowLeft") prevImage();
+            if (e.key === "+" || e.key === "=") zoomIn();
+            if (e.key === "-") zoomOut();
+          }
+        });
+
+        document
+          .getElementById("galleryLightbox")
+          ?.addEventListener("click", function (e) {
+            if (
+              e.target.classList.contains("lightbox-content") ||
+              e.target.classList.contains("lightbox")
+            ) {
+              closeGallery();
+            }
+          });
+      });
+    </script>
+  </body>
+</html>
