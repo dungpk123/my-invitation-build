@@ -5,24 +5,43 @@ if (window.openingEffectManager) {
     constructor() {
       this.effectMap = {
         // door: "https://id.guine.vn/assets/animations/opening/wedding-gate.js",
-        flower: "https://id.guine.vn/assets/animations/opening/flower.js",
-        camera: "https://id.guine.vn/assets/animations/opening/camera.js",
-        video: "https://id.guine.vn/assets/animations/opening/video.js",
-        heartcard: "https://id.guine.vn/assets/animations/opening/heart-card.js",
-        envelope: "https://id.guine.vn/assets/animations/opening/envelope.js",
-        phongbicachdieu: "https://id.guine.vn/assets/animations/opening/phongbicachdieu.js",
-        saveDateBloom: "https://id.guine.vn/assets/animations/opening/save-date-bloom.js",
-        savedatebloom: "https://id.guine.vn/assets/animations/opening/save-date-bloom.js",
-        weddingDoorCurtain: "https://id.guine.vn/assets/animations/opening/wedding-door-curtain.js",
-        weddingdoorcurtain: "https://id.guine.vn/assets/animations/opening/wedding-door-curtain.js",
-        effect1: "https://id.guine.vn/assets/animations/opening/effect1.js",
-        effect2: "https://id.guine.vn/assets/animations/opening/effect2.js",
-        effect3: "https://id.guine.vn/assets/animations/opening/effect3.js",
-        effectXe: "https://id.guine.vn/assets/animations/opening/effectXe.js",
+        flower: "/assets/animations/opening/flower.js",
+        camera: "/assets/animations/opening/camera.js",
+        video: "/assets/animations/opening/video.js",
+        heartcard: "/assets/animations/opening/heart-card.js",
+        envelope: "/assets/animations/opening/envelope.js",
+        phongbicachdieu: "/assets/animations/opening/phongbicachdieu.js",
+        saveDateBloom: "/assets/animations/opening/save-date-bloom.js",
+        savedatebloom: "/assets/animations/opening/save-date-bloom.js",
+        weddingDoorCurtain: "/assets/animations/opening/wedding-door-curtain.js",
+        weddingdoorcurtain: "/assets/animations/opening/wedding-door-curtain.js",
+        effect1: "/assets/animations/opening/effect1.js",
+        effect2: "/assets/animations/opening/effect2.js",
+        effect3: "/assets/animations/opening/effect3.js",
+        effectXe: "/assets/animations/opening/effectXe.js",
+        effectxe: "/assets/animations/opening/effectXe.js",
       };
-      this.__version = "save-date-visible-1";
+      this.localEffectMap = {
+        flower: "/assets/animations/opening/flower.js",
+        camera: "/assets/animations/opening/camera.js",
+        video: "/assets/animations/opening/video.js",
+        heartcard: "/assets/animations/opening/heart-card.js",
+        envelope: "/assets/animations/opening/envelope.js",
+        phongbicachdieu: "/assets/animations/opening/phongbicachdieu.js",
+        saveDateBloom: "/assets/animations/opening/save-date-bloom.js",
+        savedatebloom: "/assets/animations/opening/save-date-bloom.js",
+        weddingDoorCurtain: "/assets/animations/opening/wedding-door-curtain.js",
+        weddingdoorcurtain: "/assets/animations/opening/wedding-door-curtain.js",
+        effect1: "/assets/animations/opening/effect1.js",
+        effect2: "/assets/animations/opening/effect2.js",
+        effect3: "/assets/animations/opening/effect3.js",
+        effectXe: "/assets/animations/opening/effectXe.js",
+        effectxe: "/assets/animations/opening/effectXe.js",
+      };
+      this.__version = "opening-ready-css-2";
       this.currentEffect = null;
       this.shadowRoot = null;
+      this._scriptLoadToken = 0;
     }
 
     isInEditorMode() {
@@ -224,11 +243,18 @@ if (window.openingEffectManager) {
         inset: 0 !important;
         z-index: 2147483648 !important;
         background: #000 !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
         transition: opacity 1s ease;
         overflow: hidden !important;
+      }
+      :host([data-opening-effect-ready="true"]:not(.away):not(.intro-done)) {
+        background: #000 !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
       }
       :host(.away) {
         opacity: 0 !important;
@@ -255,6 +281,28 @@ if (window.openingEffectManager) {
       script.src = scriptUrl;
       script.setAttribute("data-opening-script", this.currentEffect);
       script.defer = true;
+      const loadToken = ++this._scriptLoadToken;
+      const reveal = () => {
+        if (loadToken !== this._scriptLoadToken || this.currentEffect == null) return;
+        const host = this.shadowRoot?.host;
+        if (host) {
+          host.style.setProperty("opacity", "1", "important");
+          host.style.setProperty("pointer-events", "auto", "important");
+          host.setAttribute("data-opening-effect-ready", "true");
+        }
+      };
+      script.onload = reveal;
+      script.onerror = () => {
+        if (loadToken !== this._scriptLoadToken) return;
+        const localUrl = this.localEffectMap[this.currentEffect];
+        if (localUrl && script.dataset.fallback !== "true") {
+          script.dataset.fallback = "true";
+          script.src = localUrl;
+          return;
+        }
+        console.warn(`Opening Effect: failed to load ${scriptUrl}`);
+        this.cleanup();
+      };
 
       window.__openingEffectData = {
         shadowRoot: this.shadowRoot,
@@ -299,6 +347,7 @@ if (window.openingEffectManager) {
     }
 
     cleanup() {
+      this._scriptLoadToken += 1;
       if (this._finishTimer) {
         clearTimeout(this._finishTimer);
         this._finishTimer = null;
@@ -318,6 +367,7 @@ if (window.openingEffectManager) {
           this.shadowRoot.host?.style?.setProperty("pointer-events", "none", "important");
           this.shadowRoot.host?.removeAttribute("data-opening-preview");
           this.shadowRoot.host?.removeAttribute("data-opening-preview-nonce");
+          this.shadowRoot.host?.removeAttribute("data-opening-effect-ready");
         } catch (e) {
           // ignore
         }
@@ -343,6 +393,15 @@ if (window.openingEffectManager) {
   window.openingEffectManager = new OpeningEffectManager();
 
   const runInit = () => {
+    // The editor starts previews explicitly after the manager is ready.
+    // Avoid a second automatic init while the iframe is in preview mode.
+    if (
+      document.body?.getAttribute("data-opening-preview") === "true" ||
+      document.documentElement?.getAttribute("data-opening-preview") === "true"
+    ) {
+      return;
+    }
+
     const hasOpeningEffect =
       !!document.getElementById("intro")?.getAttribute("data-opening-effect") ||
       !!document.body?.getAttribute("data-opening-effect") ||
